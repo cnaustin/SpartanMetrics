@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	 <PropertyGroup>
+		  <OutputType>WinExe</OutputType>
+		  <TargetFramework>net11.0-windows</TargetFramework>
+		  <Nullable>enable</Nullable>
+		  <UseWindowsForms>true</UseWindowsForms>
+		  <ImplicitUsings>enable</ImplicitUsings>
+		  <GenerateDocumentationFile>True</GenerateDocumentationFile>
+		  <ApplicationIcon>app_icon.ico</ApplicationIcon>
+	 </PropertyGroup>
+
+	 <ItemGroup>
+		  <PackageReference Include="ClosedXML" Version="0.105.1" />
+		  <PackageReference Include="Garmin.FIT.Sdk" Version="21.223.0" />
+		  <PackageReference Include="ScottPlot.WinForms" Version="5.1.59" />
+	 </ItemGroup>
+
+</Project>

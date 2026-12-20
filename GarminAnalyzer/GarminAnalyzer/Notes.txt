@@ -1,0 +1,3 @@
+Whenever you add or edit /// comments in Visual Studio, just re-run: 
+docfx docfx.json --serve 
+from that same folder to regenerate _site.

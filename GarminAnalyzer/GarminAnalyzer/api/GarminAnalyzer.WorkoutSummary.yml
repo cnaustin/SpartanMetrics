@@ -1,0 +1,875 @@
+### YamlMime:ManagedReference
+items:
+- uid: GarminAnalyzer.WorkoutSummary
+  commentId: T:GarminAnalyzer.WorkoutSummary
+  id: WorkoutSummary
+  parent: GarminAnalyzer
+  children:
+  - GarminAnalyzer.WorkoutSummary.AerobicTrainingEffect
+  - GarminAnalyzer.WorkoutSummary.AvgCadence
+  - GarminAnalyzer.WorkoutSummary.AvgHeartRate
+  - GarminAnalyzer.WorkoutSummary.AvgPaceMinPerMile
+  - GarminAnalyzer.WorkoutSummary.AvgSpeedMph
+  - GarminAnalyzer.WorkoutSummary.Calories
+  - GarminAnalyzer.WorkoutSummary.Date
+  - GarminAnalyzer.WorkoutSummary.DistanceMiles
+  - GarminAnalyzer.WorkoutSummary.Duration
+  - GarminAnalyzer.WorkoutSummary.FileName
+  - GarminAnalyzer.WorkoutSummary.FormattedDuration
+  - GarminAnalyzer.WorkoutSummary.FormattedPace
+  - GarminAnalyzer.WorkoutSummary.FullFilePath
+  - GarminAnalyzer.WorkoutSummary.MaxHeartRate
+  - GarminAnalyzer.WorkoutSummary.Sport
+  - GarminAnalyzer.WorkoutSummary.TotalAscentFeet
+  langs:
+  - csharp
+  - vb
+  name: WorkoutSummary
+  nameWithType: WorkoutSummary
+  fullName: GarminAnalyzer.WorkoutSummary
+  type: Class
+  source:
+    id: WorkoutSummary
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 29
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Represents a summarized workout session parsed from a Garmin FIT activity file.
+  example: []
+  syntax:
+    content: public class WorkoutSummary
+    content.vb: Public Class WorkoutSummary
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GarminAnalyzer.WorkoutSummary.FileName
+  commentId: P:GarminAnalyzer.WorkoutSummary.FileName
+  id: FileName
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: FileName
+  nameWithType: WorkoutSummary.FileName
+  fullName: GarminAnalyzer.WorkoutSummary.FileName
+  type: Property
+  source:
+    id: FileName
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 33
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the source FIT file name.
+  example: []
+  syntax:
+    content: public string FileName { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FileName As String
+  overload: GarminAnalyzer.WorkoutSummary.FileName*
+- uid: GarminAnalyzer.WorkoutSummary.FullFilePath
+  commentId: P:GarminAnalyzer.WorkoutSummary.FullFilePath
+  id: FullFilePath
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: FullFilePath
+  nameWithType: WorkoutSummary.FullFilePath
+  fullName: GarminAnalyzer.WorkoutSummary.FullFilePath
+  type: Property
+  source:
+    id: FullFilePath
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 38
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the full file path to the source FIT file.
+  example: []
+  syntax:
+    content: public string FullFilePath { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FullFilePath As String
+  overload: GarminAnalyzer.WorkoutSummary.FullFilePath*
+- uid: GarminAnalyzer.WorkoutSummary.Date
+  commentId: P:GarminAnalyzer.WorkoutSummary.Date
+  id: Date
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: Date
+  nameWithType: WorkoutSummary.Date
+  fullName: GarminAnalyzer.WorkoutSummary.Date
+  type: Property
+  source:
+    id: Date
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 43
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the local start date and time of the workout.
+  example: []
+  syntax:
+    content: public DateTime Date { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property [Date] As Date
+  overload: GarminAnalyzer.WorkoutSummary.Date*
+- uid: GarminAnalyzer.WorkoutSummary.Sport
+  commentId: P:GarminAnalyzer.WorkoutSummary.Sport
+  id: Sport
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: Sport
+  nameWithType: WorkoutSummary.Sport
+  fullName: GarminAnalyzer.WorkoutSummary.Sport
+  type: Property
+  source:
+    id: Sport
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 50
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the normalized sport category name (e.g., Running, Cycling, Swimming, Walking, Strength Training).
+  example: []
+  syntax:
+    content: public string Sport { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Sport As String
+  overload: GarminAnalyzer.WorkoutSummary.Sport*
+- uid: GarminAnalyzer.WorkoutSummary.DistanceMiles
+  commentId: P:GarminAnalyzer.WorkoutSummary.DistanceMiles
+  id: DistanceMiles
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: DistanceMiles
+  nameWithType: WorkoutSummary.DistanceMiles
+  fullName: GarminAnalyzer.WorkoutSummary.DistanceMiles
+  type: Property
+  source:
+    id: DistanceMiles
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 55
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the total workout distance in miles.
+  example: []
+  syntax:
+    content: public double DistanceMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property DistanceMiles As Double
+  overload: GarminAnalyzer.WorkoutSummary.DistanceMiles*
+- uid: GarminAnalyzer.WorkoutSummary.Duration
+  commentId: P:GarminAnalyzer.WorkoutSummary.Duration
+  id: Duration
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: Duration
+  nameWithType: WorkoutSummary.Duration
+  fullName: GarminAnalyzer.WorkoutSummary.Duration
+  type: Property
+  source:
+    id: Duration
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 62
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the active timer duration of the workout.
+  example: []
+  syntax:
+    content: public TimeSpan Duration { get; set; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property Duration As TimeSpan
+  overload: GarminAnalyzer.WorkoutSummary.Duration*
+- uid: GarminAnalyzer.WorkoutSummary.AvgPaceMinPerMile
+  commentId: P:GarminAnalyzer.WorkoutSummary.AvgPaceMinPerMile
+  id: AvgPaceMinPerMile
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: AvgPaceMinPerMile
+  nameWithType: WorkoutSummary.AvgPaceMinPerMile
+  fullName: GarminAnalyzer.WorkoutSummary.AvgPaceMinPerMile
+  type: Property
+  source:
+    id: AvgPaceMinPerMile
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 69
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the average pace in decimal minutes per mile.
+  example: []
+  syntax:
+    content: public double AvgPaceMinPerMile { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AvgPaceMinPerMile As Double
+  overload: GarminAnalyzer.WorkoutSummary.AvgPaceMinPerMile*
+- uid: GarminAnalyzer.WorkoutSummary.AvgSpeedMph
+  commentId: P:GarminAnalyzer.WorkoutSummary.AvgSpeedMph
+  id: AvgSpeedMph
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: AvgSpeedMph
+  nameWithType: WorkoutSummary.AvgSpeedMph
+  fullName: GarminAnalyzer.WorkoutSummary.AvgSpeedMph
+  type: Property
+  source:
+    id: AvgSpeedMph
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 76
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the average moving speed in miles per hour.
+  example: []
+  syntax:
+    content: public double AvgSpeedMph { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AvgSpeedMph As Double
+  overload: GarminAnalyzer.WorkoutSummary.AvgSpeedMph*
+- uid: GarminAnalyzer.WorkoutSummary.AvgHeartRate
+  commentId: P:GarminAnalyzer.WorkoutSummary.AvgHeartRate
+  id: AvgHeartRate
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: AvgHeartRate
+  nameWithType: WorkoutSummary.AvgHeartRate
+  fullName: GarminAnalyzer.WorkoutSummary.AvgHeartRate
+  type: Property
+  source:
+    id: AvgHeartRate
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 83
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the average heart rate in beats per minute.
+  example: []
+  syntax:
+    content: public int AvgHeartRate { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property AvgHeartRate As Integer
+  overload: GarminAnalyzer.WorkoutSummary.AvgHeartRate*
+- uid: GarminAnalyzer.WorkoutSummary.MaxHeartRate
+  commentId: P:GarminAnalyzer.WorkoutSummary.MaxHeartRate
+  id: MaxHeartRate
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: MaxHeartRate
+  nameWithType: WorkoutSummary.MaxHeartRate
+  fullName: GarminAnalyzer.WorkoutSummary.MaxHeartRate
+  type: Property
+  source:
+    id: MaxHeartRate
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 90
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the maximum heart rate recorded in beats per minute.
+  example: []
+  syntax:
+    content: public int MaxHeartRate { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property MaxHeartRate As Integer
+  overload: GarminAnalyzer.WorkoutSummary.MaxHeartRate*
+- uid: GarminAnalyzer.WorkoutSummary.AvgCadence
+  commentId: P:GarminAnalyzer.WorkoutSummary.AvgCadence
+  id: AvgCadence
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: AvgCadence
+  nameWithType: WorkoutSummary.AvgCadence
+  fullName: GarminAnalyzer.WorkoutSummary.AvgCadence
+  type: Property
+  source:
+    id: AvgCadence
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 97
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the average cadence (steps per minute for running, RPM for cycling).
+  example: []
+  syntax:
+    content: public int AvgCadence { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property AvgCadence As Integer
+  overload: GarminAnalyzer.WorkoutSummary.AvgCadence*
+- uid: GarminAnalyzer.WorkoutSummary.TotalAscentFeet
+  commentId: P:GarminAnalyzer.WorkoutSummary.TotalAscentFeet
+  id: TotalAscentFeet
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: TotalAscentFeet
+  nameWithType: WorkoutSummary.TotalAscentFeet
+  fullName: GarminAnalyzer.WorkoutSummary.TotalAscentFeet
+  type: Property
+  source:
+    id: TotalAscentFeet
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 104
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the total elevation gain in feet.
+  example: []
+  syntax:
+    content: public int TotalAscentFeet { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property TotalAscentFeet As Integer
+  overload: GarminAnalyzer.WorkoutSummary.TotalAscentFeet*
+- uid: GarminAnalyzer.WorkoutSummary.Calories
+  commentId: P:GarminAnalyzer.WorkoutSummary.Calories
+  id: Calories
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: Calories
+  nameWithType: WorkoutSummary.Calories
+  fullName: GarminAnalyzer.WorkoutSummary.Calories
+  type: Property
+  source:
+    id: Calories
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 111
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the total calories burned during the workout.
+  example: []
+  syntax:
+    content: public int Calories { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Calories As Integer
+  overload: GarminAnalyzer.WorkoutSummary.Calories*
+- uid: GarminAnalyzer.WorkoutSummary.AerobicTrainingEffect
+  commentId: P:GarminAnalyzer.WorkoutSummary.AerobicTrainingEffect
+  id: AerobicTrainingEffect
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: AerobicTrainingEffect
+  nameWithType: WorkoutSummary.AerobicTrainingEffect
+  fullName: GarminAnalyzer.WorkoutSummary.AerobicTrainingEffect
+  type: Property
+  source:
+    id: AerobicTrainingEffect
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 118
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets or sets the Garmin Aerobic Training Effect score (0.0 to 5.0).
+  example: []
+  syntax:
+    content: public double AerobicTrainingEffect { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AerobicTrainingEffect As Double
+  overload: GarminAnalyzer.WorkoutSummary.AerobicTrainingEffect*
+- uid: GarminAnalyzer.WorkoutSummary.FormattedDuration
+  commentId: P:GarminAnalyzer.WorkoutSummary.FormattedDuration
+  id: FormattedDuration
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: FormattedDuration
+  nameWithType: WorkoutSummary.FormattedDuration
+  fullName: GarminAnalyzer.WorkoutSummary.FormattedDuration
+  type: Property
+  source:
+    id: FormattedDuration
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 125
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets the workout duration formatted as HH:mm:ss.
+  example: []
+  syntax:
+    content: public string FormattedDuration { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property FormattedDuration As String
+  overload: GarminAnalyzer.WorkoutSummary.FormattedDuration*
+- uid: GarminAnalyzer.WorkoutSummary.FormattedPace
+  commentId: P:GarminAnalyzer.WorkoutSummary.FormattedPace
+  id: FormattedPace
+  parent: GarminAnalyzer.WorkoutSummary
+  langs:
+  - csharp
+  - vb
+  name: FormattedPace
+  nameWithType: WorkoutSummary.FormattedPace
+  fullName: GarminAnalyzer.WorkoutSummary.FormattedPace
+  type: Property
+  source:
+    id: FormattedPace
+    path: C:\Users\cnaus\Store and Go\Software Projects\Garmin Analyzer\GarminAnalyzer\GarminAnalyzer\GarminReader.cs
+    startLine: 130
+  assemblies:
+  - GarminAnalyzer
+  namespace: GarminAnalyzer
+  summary: Gets the average pace formatted as mm:ss /mi, or "--" if distance is zero.
+  example: []
+  syntax:
+    content: public string FormattedPace { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property FormattedPace As String
+  overload: GarminAnalyzer.WorkoutSummary.FormattedPace*
+references:
+- uid: GarminAnalyzer
+  commentId: N:GarminAnalyzer
+  name: GarminAnalyzer
+  nameWithType: GarminAnalyzer
+  fullName: GarminAnalyzer
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GarminAnalyzer.WorkoutSummary.FileName*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.FileName
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_FileName
+  name: FileName
+  nameWithType: WorkoutSummary.FileName
+  fullName: GarminAnalyzer.WorkoutSummary.FileName
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: GarminAnalyzer.WorkoutSummary.FullFilePath*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.FullFilePath
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_FullFilePath
+  name: FullFilePath
+  nameWithType: WorkoutSummary.FullFilePath
+  fullName: GarminAnalyzer.WorkoutSummary.FullFilePath
+- uid: GarminAnalyzer.WorkoutSummary.Date*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.Date
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_Date
+  name: Date
+  nameWithType: WorkoutSummary.Date
+  fullName: GarminAnalyzer.WorkoutSummary.Date
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: GarminAnalyzer.WorkoutSummary.Sport*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.Sport
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_Sport
+  name: Sport
+  nameWithType: WorkoutSummary.Sport
+  fullName: GarminAnalyzer.WorkoutSummary.Sport
+- uid: GarminAnalyzer.WorkoutSummary.DistanceMiles*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.DistanceMiles
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_DistanceMiles
+  name: DistanceMiles
+  nameWithType: WorkoutSummary.DistanceMiles
+  fullName: GarminAnalyzer.WorkoutSummary.DistanceMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: GarminAnalyzer.WorkoutSummary.Duration*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.Duration
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_Duration
+  name: Duration
+  nameWithType: WorkoutSummary.Duration
+  fullName: GarminAnalyzer.WorkoutSummary.Duration
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: GarminAnalyzer.WorkoutSummary.AvgPaceMinPerMile*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.AvgPaceMinPerMile
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_AvgPaceMinPerMile
+  name: AvgPaceMinPerMile
+  nameWithType: WorkoutSummary.AvgPaceMinPerMile
+  fullName: GarminAnalyzer.WorkoutSummary.AvgPaceMinPerMile
+- uid: GarminAnalyzer.WorkoutSummary.AvgSpeedMph*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.AvgSpeedMph
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_AvgSpeedMph
+  name: AvgSpeedMph
+  nameWithType: WorkoutSummary.AvgSpeedMph
+  fullName: GarminAnalyzer.WorkoutSummary.AvgSpeedMph
+- uid: GarminAnalyzer.WorkoutSummary.AvgHeartRate*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.AvgHeartRate
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_AvgHeartRate
+  name: AvgHeartRate
+  nameWithType: WorkoutSummary.AvgHeartRate
+  fullName: GarminAnalyzer.WorkoutSummary.AvgHeartRate
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GarminAnalyzer.WorkoutSummary.MaxHeartRate*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.MaxHeartRate
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_MaxHeartRate
+  name: MaxHeartRate
+  nameWithType: WorkoutSummary.MaxHeartRate
+  fullName: GarminAnalyzer.WorkoutSummary.MaxHeartRate
+- uid: GarminAnalyzer.WorkoutSummary.AvgCadence*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.AvgCadence
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_AvgCadence
+  name: AvgCadence
+  nameWithType: WorkoutSummary.AvgCadence
+  fullName: GarminAnalyzer.WorkoutSummary.AvgCadence
+- uid: GarminAnalyzer.WorkoutSummary.TotalAscentFeet*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.TotalAscentFeet
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_TotalAscentFeet
+  name: TotalAscentFeet
+  nameWithType: WorkoutSummary.TotalAscentFeet
+  fullName: GarminAnalyzer.WorkoutSummary.TotalAscentFeet
+- uid: GarminAnalyzer.WorkoutSummary.Calories*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.Calories
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_Calories
+  name: Calories
+  nameWithType: WorkoutSummary.Calories
+  fullName: GarminAnalyzer.WorkoutSummary.Calories
+- uid: GarminAnalyzer.WorkoutSummary.AerobicTrainingEffect*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.AerobicTrainingEffect
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_AerobicTrainingEffect
+  name: AerobicTrainingEffect
+  nameWithType: WorkoutSummary.AerobicTrainingEffect
+  fullName: GarminAnalyzer.WorkoutSummary.AerobicTrainingEffect
+- uid: GarminAnalyzer.WorkoutSummary.FormattedDuration*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.FormattedDuration
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_FormattedDuration
+  name: FormattedDuration
+  nameWithType: WorkoutSummary.FormattedDuration
+  fullName: GarminAnalyzer.WorkoutSummary.FormattedDuration
+- uid: GarminAnalyzer.WorkoutSummary.FormattedPace*
+  commentId: Overload:GarminAnalyzer.WorkoutSummary.FormattedPace
+  href: GarminAnalyzer.WorkoutSummary.html#GarminAnalyzer_WorkoutSummary_FormattedPace
+  name: FormattedPace
+  nameWithType: WorkoutSummary.FormattedPace
+  fullName: GarminAnalyzer.WorkoutSummary.FormattedPace
