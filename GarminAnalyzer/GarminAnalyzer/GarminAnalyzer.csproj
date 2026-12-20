@@ -16,4 +16,8 @@
 		  <PackageReference Include="ScottPlot.WinForms" Version="5.1.59" />
 	 </ItemGroup>
 
+	 <ItemGroup>
+	   <None Include=".github\workflows\deploy-docs.yml" />
+	 </ItemGroup>
+
 </Project>
