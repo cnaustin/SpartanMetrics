@@ -1680,20 +1680,20 @@ namespace GarminAnalyzer {
                 ForeColor = palette.TextFg
             };
             var lnkDocs = new LinkLabel {
-                Text = "View Local API Documentation (DocFX) ↗",
+                Text = "View Online API Documentation (DocFX) ↗",
                 Font = new System.Drawing.Font("Segoe UI", 9.5f),
                 Location = new System.Drawing.Point(rightX, 196),
                 AutoSize = true,
                 LinkColor = isThemed
-            ? palette.PrimaryAccent
-            : theme == AppTheme.Dark
-            ? System.Drawing.Color.FromArgb(88, 166, 255)
-            : System.Drawing.Color.RoyalBlue,
+                    ? palette.PrimaryAccent
+                    : theme == AppTheme.Dark
+                        ? System.Drawing.Color.FromArgb(88, 166, 255)
+                        : System.Drawing.Color.RoyalBlue,
                 ActiveLinkColor = System.Drawing.Color.DodgerBlue
             };
             lnkDocs.LinkClicked += (s, e) => {
                 try {
-                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("http://localhost:8080") { UseShellExecute = true });
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://github.io") { UseShellExecute = true });
                 }
                 catch {
                 }
