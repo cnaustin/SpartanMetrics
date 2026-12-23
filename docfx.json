@@ -4,7 +4,7 @@
     {
       "src": [
         {
-          "src": "",
+          "src": "SpartanMetrics/SpartanMetrics",
           "files": [
             "SpartanMetrics.csproj"
           ]
@@ -57,5 +57,6 @@
     }
   }
 }
+
 
 
