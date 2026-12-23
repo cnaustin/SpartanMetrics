@@ -24,11 +24,13 @@ using System.Threading;
 using System.Threading.Tasks;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Serves the bundled DocFX <c>_site</c> folder on <c>http://127.0.0.1</c> so users can
     /// view the interactive documentation, navigation sidebar, and search index offline from inside the application.
     /// </summary>
     internal static class LocalDocsServer {
+
         /// <summary>
         /// Active loopback HTTP listener serving static files from <see cref="activeSiteRoot"/>.
         /// </summary>
@@ -160,7 +162,7 @@ namespace SpartanMetrics {
 
         /// <summary>
         /// Continuously accepts incoming loopback HTTP requests and streams static DocFX HTML, CSS,
-        /// JavaScript, JSON search index, and image assets from <paramref name="siteRoot"/>.
+        /// JavaScript, JSON search index, and image assets from &lt;paramref name="siteRoot"/>.
         /// </summary>
         /// <param name="activeListener">The running <see cref="HttpListener"/> instance.</param>
         /// <param name="siteRoot">The root directory of the generated DocFX website.</param>
@@ -210,3 +212,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+

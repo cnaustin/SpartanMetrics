@@ -124,7 +124,7 @@ namespace SpartanMetrics {
 
             btnLoadFolder.BackColor = Color.FromArgb(31, 78, 120);
             btnLoadFolder.FlatStyle = FlatStyle.Flat;
-            btnLoadFolder.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnLoadFolder.Font = new Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             btnLoadFolder.ForeColor = Color.White;
             btnLoadFolder.Location = new Point(12, 18);
             btnLoadFolder.Name = "btnLoadFolder";
@@ -225,7 +225,7 @@ namespace SpartanMetrics {
 
             btnApplyFilter.BackColor = Color.FromArgb(46, 125, 50);
             btnApplyFilter.FlatStyle = FlatStyle.Flat;
-            btnApplyFilter.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnApplyFilter.Font = new Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             btnApplyFilter.ForeColor = Color.White;
             btnApplyFilter.Location = new Point(948, 18);
             btnApplyFilter.Name = "btnApplyFilter";
@@ -237,7 +237,7 @@ namespace SpartanMetrics {
 
             btnExportExcel.BackColor = Color.FromArgb(33, 115, 70);
             btnExportExcel.FlatStyle = FlatStyle.Flat;
-            btnExportExcel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnExportExcel.Font = new Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             btnExportExcel.ForeColor = Color.White;
             btnExportExcel.Location = new Point(1050, 18);
             btnExportExcel.Name = "btnExportExcel";
@@ -248,7 +248,7 @@ namespace SpartanMetrics {
             btnExportExcel.Click += btnExportExcel_Click;
 
             chkDarkMode.AutoSize = true;
-            chkDarkMode.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            chkDarkMode.Font = new Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             chkDarkMode.Location = new Point(1188, 26);
             chkDarkMode.Name = "chkDarkMode";
             chkDarkMode.Size = new Size(92, 19);
@@ -508,3 +508,7 @@ namespace SpartanMetrics {
         private FormsPlot plotElevation;
     }
 }
+
+
+
+

@@ -3,10 +3,22 @@
 // Project:     SpartanMetrics
 // Author:      Christina Austin
 // Date:        December 23, 2026
-// Description: Modal Monday–Sunday monthly calendar board for viewing and
-//              planning endurance training blocks, displaying per-activity
-//              monthly totals, activity icons, multi-line Focus tooltips,
-//              and drill-down into WeeklyTrainingPlanForm.
+// Description: Modal Monday-Sunday monthly calendar board supporting drag-and-drop
+//              pill moving between calendar dates with hover highlighting,
+//              Ctrl+C / Ctrl+V and context menu copy/paste with live clipboard
+//              badge, Delete-key pill removal, flicker-free selection updates,
+//              per-activity monthly totals, activity icons, and drill-down into
+//              WeeklyTrainingPlanForm.
+//
+// Revision History:
+// Date         Author            Description
+// ----------   ---------------   ---------------------------------------------
+// 2026-12-23   Christina Austin  Initial monthly training calendar board.
+// 2026-12-23   Christina Austin  Added drag-and-drop moving, Ctrl+C/V copy-paste,
+//                                Delete removal, and safe control disposal to
+//                                prevent Win32 handle exhaustion.
+// 2026-12-23   Christina Austin  Added live clipboard status badge, drag-over
+//                                cell highlight, and flicker-free selection.
 // ============================================================================
 using System;
 using System.Collections.Generic;
@@ -16,53 +28,43 @@ using System.Windows.Forms;
 using WorkoutList = System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Interactive Monday–Sunday monthly training calendar displaying scheduled and completed
-    /// sessions with activity icons, per-activity monthly totals, and inline session editing.
+    /// sessions with activity icons, drag-and-drop moving, copy/paste, and inline session editing.
     /// </summary>
     internal sealed class MonthlyTrainingPlanForm : Form {
-        /// <summary>Persisted list of all scheduled training plan entries.</summary>
         private readonly List<PlannedWorkoutEntry> planEntries;
-
-        /// <summary>Complete collection of loaded Garmin and Strava workouts used for auto-matching.</summary>
         private readonly WorkoutList allWorkouts;
-
-        /// <summary>Active theme color palette applied to all dialog controls.</summary>
         private readonly ThemePalette palette;
-
-        /// <summary>Indicates whether Metric units (km / m) are active instead of Imperial units (mi / yd).</summary>
         private readonly bool isMetric;
-
-        /// <summary>First calendar day of the currently displayed month.</summary>
         private DateTime currentMonthFirst;
-
-        /// <summary>Currently active date selected for adding or editing sessions.</summary>
         private DateTime selectedDate;
-
-        /// <summary>Currently selected workout entry loaded into the editor, or null when adding a new session.</summary>
         private PlannedWorkoutEntry? selectedEntry;
-
-        /// <summary>Suppresses dirty-state tracking while editor controls are populated programmatically.</summary>
+        private PlannedWorkoutEntry? copiedEntry;
+        private Point dragStartPoint = Point.Empty;
+        private PlannedWorkoutEntry? dragCandidateEntry;
         private bool isInitializing;
-
-        /// <summary>Tracks whether unsaved changes have been made since opening or last saving.</summary>
         private bool hasUnsavedChanges;
 
-        /// <summary>Shared tooltip displaying full multi-line Focus notes on hover.</summary>
         private readonly ToolTip cellToolTip = new() { AutoPopDelay = 12000, InitialDelay = 300, ReshowDelay = 150 };
-
-        /// <summary>Cached bold font used for day numbers and session pills.</summary>
-        private readonly Font pillBoldFont = new("Segoe UI", 8f, FontStyle.Bold);
-
-        /// <summary>Cached regular font used for compact session metrics.</summary>
+        private readonly Font pillBoldFont = new("Segoe UI", 8f, System.Drawing.FontStyle.Bold);
         private readonly Font pillRegularFont = new("Segoe UI", 7.75f, FontStyle.Regular);
 
-        private readonly Label lblMonthTitle = new() { AutoSize = true, Font = new Font("Segoe UI", 11f, FontStyle.Bold), Padding = new Padding(10, 4, 10, 0) };
-        private readonly Label lblMonthSummary = new() { AutoSize = true, Font = new Font("Segoe UI", 9.25f, FontStyle.Bold), Padding = new Padding(4, 4, 4, 4) };
+        private readonly Label lblMonthTitle = new() { AutoSize = true, Font = new Font("Segoe UI", 11f, System.Drawing.FontStyle.Bold), Padding = new Padding(10, 4, 10, 0) };
+        private readonly Label lblMonthSummary = new() { AutoSize = true, Font = new Font("Segoe UI", 9.25f, System.Drawing.FontStyle.Bold), Padding = new Padding(4, 4, 4, 4) };
+
+        private readonly Label lblClipboardStatus = new() {
+            AutoSize = true,
+            Font = new Font("Segoe UI", 8.75f, System.Drawing.FontStyle.Bold),
+            Padding = new Padding(10, 6, 4, 0),
+            Text = "Clipboard: Empty"
+        };
+
         private readonly TableLayoutPanel calendarGrid = new();
         private readonly Panel[] dayCells = new Panel[42];
 
-        private readonly Label lblSelectedDateValue = new() { AutoSize = true, Font = new Font("Segoe UI", 9f, FontStyle.Bold), Padding = new Padding(2, 6, 8, 0) };
+        private readonly Label lblSelectedDateValue = new() { AutoSize = true, Font = new Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold), Padding = new Padding(2, 6, 8, 0) };
         private readonly ComboBox cmbActivity = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 135 };
         private readonly ComboBox cmbWorkoutType = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 140 };
         private readonly TextBox txtFocus = new() { Width = 210, Height = 52, Multiline = true, AcceptsReturn = true, ScrollBars = ScrollBars.Vertical, WordWrap = true };
@@ -88,17 +90,9 @@ namespace SpartanMetrics {
         private readonly Button btnClose = new();
 
         /// <summary>
-        /// Initializes a new instance of the MonthlyTrainingPlanForm dialog.
+        /// Initializes a new instance of the <see cref="MonthlyTrainingPlanForm"/> dialog.
         /// </summary>
-        /// <param name="workouts">All loaded Garmin and Strava workouts used for auto-matching.</param>
-        /// <param name="activePalette">The active ThemePalette applied to the dialog.</param>
-        /// <param name="anchorDate">The reference date whose calendar month opens initially.</param>
-        /// <param name="useMetricUnits">True to display Metric units (km / m); false for Imperial (mi / yd).</param>
-        public MonthlyTrainingPlanForm(
-            WorkoutList workouts,
-            ThemePalette activePalette,
-            DateTime anchorDate,
-            bool useMetricUnits) {
+        public MonthlyTrainingPlanForm(WorkoutList workouts, ThemePalette activePalette, DateTime anchorDate, bool useMetricUnits) {
             planEntries = WeeklyPlanManager.Load();
             allWorkouts = workouts;
             palette = activePalette;
@@ -114,10 +108,13 @@ namespace SpartanMetrics {
             FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = true;
             MinimizeBox = false;
+            KeyPreview = true;
+            DoubleBuffered = true;
             BackColor = palette.FormBg;
             ForeColor = palette.TextFg;
 
             BuildLayout();
+            UpdateClipboardBadge();
             AutoMatchVisibleMonth(overwriteManual: false);
             RefreshCalendar();
             ClearEditor(selectedDate);
@@ -125,9 +122,81 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
+        /// Enables composited painting on child controls to prevent flicker during selection changes.
+        /// </summary>
+        protected override CreateParams CreateParams {
+            get {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x02000000;
+                return cp;
+            }
+        }
+
+        /// <summary>
+        /// Handles Ctrl+C (copy selected pill), Ctrl+V (paste to selected date), and Delete (remove selected pill).
+        /// </summary>
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData) {
+            bool isTypingInFocusBox = ActiveControl is TextBoxBase tb && tb.Focused;
+
+            if(keyData == (Keys.Control | Keys.C) && selectedEntry != null) {
+                if(!isTypingInFocusBox || (ActiveControl is TextBoxBase box && box.SelectionLength == 0)) {
+                    copiedEntry = selectedEntry;
+                    UpdateClipboardBadge();
+                    return true;
+                }
+            }
+
+            if(keyData == (Keys.Control | Keys.V) && copiedEntry != null && !isTypingInFocusBox) {
+                var pasted = WeeklyPlanManager.CloneEntryToDate(copiedEntry, selectedDate);
+                planEntries.Add(pasted);
+                AutoMatchVisibleMonth(overwriteManual: false);
+                LoadEntryIntoEditor(pasted, deferRefresh: true);
+                MarkDirty();
+                return true;
+            }
+
+            if(keyData == Keys.Delete && selectedEntry != null && !isTypingInFocusBox && ActiveControl is not NumericUpDown) {
+                RemoveSelectedSession();
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        /// <summary>
+        /// Ensures Ctrl+C, Ctrl+V, and Delete fire reliably whenever the user is not typing in the Focus text box.
+        /// </summary>
+        protected override void OnKeyDown(KeyEventArgs e) {
+            if(ActiveControl is not TextBoxBase) {
+                if(e.Control && e.KeyCode == Keys.C && selectedEntry != null) {
+                    copiedEntry = selectedEntry;
+                    UpdateClipboardBadge();
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    return;
+                }
+                if(e.Control && e.KeyCode == Keys.V && copiedEntry != null) {
+                    var pasted = WeeklyPlanManager.CloneEntryToDate(copiedEntry, selectedDate);
+                    planEntries.Add(pasted);
+                    AutoMatchVisibleMonth(overwriteManual: false);
+                    LoadEntryIntoEditor(pasted, deferRefresh: true);
+                    MarkDirty();
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    return;
+                }
+                if(e.KeyCode == Keys.Delete && selectedEntry != null && ActiveControl is not NumericUpDown) {
+                    RemoveSelectedSession();
+                    e.Handled = true;
+                    return;
+                }
+            }
+            base.OnKeyDown(e);
+        }
+
+        /// <summary>
         /// Releases cached GDI+ fonts and tooltips when the monthly calendar dialog is disposed.
         /// </summary>
-        /// <param name="disposing">True to release managed resources; otherwise, false.</param>
         protected override void Dispose(bool disposing) {
             if(disposing) {
                 cellToolTip.Dispose();
@@ -135,6 +204,17 @@ namespace SpartanMetrics {
                 pillRegularFont.Dispose();
             }
             base.Dispose(disposing);
+        }
+
+        /// <summary>
+        /// Disposes all child controls inside a panel before clearing so Windows USER handles are never leaked.
+        /// </summary>
+        private static void DisposeAndClearControls(Control container) {
+            while(container.Controls.Count > 0) {
+                Control child = container.Controls[0];
+                container.Controls.RemoveAt(0);
+                child.Dispose();
+            }
         }
 
         /// <summary>
@@ -148,17 +228,13 @@ namespace SpartanMetrics {
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 142));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 46));
-
-            // Top month-navigation bar
             var navBar = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
             var btnPrevMonth = new Button { Text = "< Prev Month" };
             StyleActionButton(btnPrevMonth, 102);
             btnPrevMonth.Click += (s, e) => NavigateMonth(-1);
-
             var btnNextMonth = new Button { Text = "Next Month >" };
             StyleActionButton(btnNextMonth, 102);
             btnNextMonth.Click += (s, e) => NavigateMonth(1);
-
             var btnThisMonth = new Button { Text = "This Month" };
             StyleActionButton(btnThisMonth, 94);
             btnThisMonth.Click += (s, e) => {
@@ -168,7 +244,6 @@ namespace SpartanMetrics {
                 RefreshCalendar();
                 ClearEditor(selectedDate);
             };
-
             var btnCopyPrevMonth = new Button { Text = "Copy Previous Month" };
             StyleActionButton(btnCopyPrevMonth, 148);
             btnCopyPrevMonth.Click += (s, e) => {
@@ -194,12 +269,10 @@ namespace SpartanMetrics {
             navBar.Controls.AddRange(new Control[] {
 btnPrevMonth, lblMonthTitle, btnNextMonth,
 new Label { Text = " ", Width = 8 },
-btnThisMonth, btnCopyPrevMonth, btnAutoMatch, btnOpenWeek
+btnThisMonth, btnCopyPrevMonth, btnAutoMatch, btnOpenWeek, lblClipboardStatus
 });
-            // Per-activity monthly totals bar
             var summaryPanel = new Panel { Dock = DockStyle.Fill, BackColor = palette.CardBg, Padding = new Padding(8, 2, 8, 2) };
             summaryPanel.Controls.Add(lblMonthSummary);
-            // 7-column (Mon–Sun) x 7-row (Header + 6 calendar weeks) grid
             calendarGrid.Dock = DockStyle.Fill;
             calendarGrid.ColumnCount = 7;
             calendarGrid.RowCount = 7;
@@ -215,26 +288,104 @@ btnThisMonth, btnCopyPrevMonth, btnAutoMatch, btnOpenWeek
                     Text = dayNames[c],
                     Dock = DockStyle.Fill,
                     TextAlign = ContentAlignment.MiddleCenter,
-                    Font = new Font("Segoe UI", 9f, FontStyle.Bold),
+                    Font = new Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold),
                     BackColor = palette.HeaderBg,
                     ForeColor = palette.HeaderBg.GetBrightness() > 0.6f ? Color.FromArgb(24, 24, 24) : Color.White
                 };
                 calendarGrid.Controls.Add(hdr, c, 0);
             }
+            Color dropHighlightColor = ControlPaint.Light(palette.PrimaryAccent, 0.80f);
             for(int idx = 0; idx < 42; idx++) {
                 var cell = new Panel {
                     Dock = DockStyle.Fill,
                     BackColor = palette.CardBg,
                     Padding = new Padding(3),
                     Margin = new Padding(0),
-                    AutoScroll = true
+                    AutoScroll = true,
+                    AllowDrop = true
                 };
+                cell.DragEnter += (s, e) => {
+                    if(e.Data != null && e.Data.GetDataPresent(typeof(PlannedWorkoutEntry))) {
+                        e.Effect = DragDropEffects.Move;
+                        cell.BackColor = dropHighlightColor;
+                    }
+                    else {
+                        e.Effect = DragDropEffects.None;
+                    }
+                };
+                cell.DragLeave += (s, e) => {
+                    UpdateSelectionHighlight();
+                };
+                cell.DragDrop += (s, e) => {
+                    if(e.Data?.GetData(typeof(PlannedWorkoutEntry)) is PlannedWorkoutEntry dropped &&
+                        cell.Tag is DateTime targetDate) {
+                        Point dropPt = cell.PointToClient(new Point(e.X, e.Y));
+
+                        // Pills are stacked top-to-bottom visually; measure midpoints to find insert index
+                        var visualPills = cell.Controls
+                            .OfType<Panel>()
+                            .Where(p => p.Tag is PlannedWorkoutEntry pe && pe.Id != dropped.Id)
+                            .OrderBy(p => p.Top)
+                            .ToList();
+
+                        int insertIdx = 0;
+                        foreach(Panel pillCtrl in visualPills) {
+                            int pillMidY = pillCtrl.Top + (pillCtrl.Height / 2);
+                            if(dropPt.Y > pillMidY)
+                                insertIdx++;
+                        }
+
+                        bool dateChanged = dropped.Date.Date != targetDate.Date;
+                        WeeklyPlanManager.MoveEntryToDateAtIndex(planEntries, dropped, targetDate, insertIdx);
+                        selectedDate = targetDate.Date;
+
+                        if(dateChanged && !dropped.IsManualCompletionOverride) {
+                            dropped.CompletedDistanceMiles = 0;
+                            dropped.CompletedDurationSeconds = 0;
+                            dropped.Status = "Planned";
+                            AutoMatchVisibleMonth(overwriteManual: false);
+                        }
+
+                        LoadEntryIntoEditor(dropped, deferRefresh: true);
+                        MarkDirty();
+                    }
+                    else {
+                        UpdateSelectionHighlight();
+                    }
+                };
+
+                var cellMenu = new ContextMenuStrip();
+                var copySelectedCellItem = new ToolStripMenuItem("Copy Selected Workout (Ctrl+C)");
+                copySelectedCellItem.Click += (s, e) => {
+                    if(selectedEntry != null) {
+                        copiedEntry = selectedEntry;
+                        UpdateClipboardBadge();
+                    }
+                };
+                var pasteItem = new ToolStripMenuItem("Paste Workout Here (Ctrl+V)");
+                pasteItem.Click += (s, e) => {
+                    if(copiedEntry == null || cell.Tag is not DateTime targetDate)
+                        return;
+                    var pasted = WeeklyPlanManager.CloneEntryToDate(copiedEntry, targetDate);
+                    planEntries.Add(pasted);
+                    AutoMatchVisibleMonth(overwriteManual: false);
+                    LoadEntryIntoEditor(pasted, deferRefresh: true);
+                    MarkDirty();
+                };
+                cellMenu.Opening += (s, e) => {
+                    if(cell.Tag is DateTime targetDate)
+                        selectedDate = targetDate;
+                    copySelectedCellItem.Enabled = selectedEntry != null;
+                    pasteItem.Enabled = copiedEntry != null;
+                };
+                cellMenu.Items.Add(copySelectedCellItem);
+                cellMenu.Items.Add(pasteItem);
+                cell.ContextMenuStrip = cellMenu;
                 dayCells[idx] = cell;
                 calendarGrid.Controls.Add(cell, idx % 7, (idx / 7) + 1);
             }
-            // Inline Session Editor GroupBox
             var grpEditor = new GroupBox {
-                Text = "Session Editor (Click any calendar day to schedule, click any workout pill to edit, or double-click a day to open Weekly View)",
+                Text = "Session Editor (Click pill to select, Drag to move days, Ctrl+C / Ctrl+V to copy-paste, Delete key to remove, Double-click day for Weekly View)",
                 Dock = DockStyle.Fill,
                 ForeColor = palette.TextFg,
                 BackColor = palette.CardBg,
@@ -278,7 +429,7 @@ new Label { Text = "Plan Time (H:M:S):", AutoSize = true, Padding = new Padding(
             btnUpdateSession.Click += (s, e) => UpdateSelectedSession();
             btnClearEditor.Text = "Clear";
             StyleActionButton(btnClearEditor, 62);
-            btnClearEditor.Click += (s, e) => ClearEditor(selectedDate);
+            btnClearEditor.Click += (s, e) => { ClearEditor(selectedDate); UpdateSelectionHighlight(); };
             btnRemoveSession.Text = "Remove Selected";
             StyleActionButton(btnRemoveSession, 118);
             btnRemoveSession.Enabled = false;
@@ -293,7 +444,6 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             editorRows.Controls.Add(editRow1, 0, 0);
             editorRows.Controls.Add(editRow2, 0, 1);
             grpEditor.Controls.Add(editorRows);
-            // Bottom Save / Close bar
             var bottomBar = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, Padding = new Padding(0, 4, 0, 0) };
             btnClose.Text = "Close";
             StyleActionButton(btnClose, 96);
@@ -319,9 +469,12 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             Controls.Add(root);
             UpdateEditorUnitLabels();
         }
-        /// 
-        /// Custom-draws each item in the Activity dropdown with its 16x16 activity icon.
-        /// 
+
+        /// <summary>
+        /// Executes the CmbActivity_DrawItem operation.
+        /// </summary>
+        /// <param name="sender">The sender parameter.</param>
+        /// <param name="e">The e parameter.</param>
         private void CmbActivity_DrawItem(object? sender, DrawItemEventArgs e) {
             if(e.Index < 0 || e.Index >= cmbActivity.Items.Count)
                 return;
@@ -331,19 +484,14 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             int iconY = e.Bounds.Top + (e.Bounds.Height - 16) / 2;
             e.Graphics.DrawImage(icon, new Rectangle(e.Bounds.Left + 4, iconY, 16, 16));
             Rectangle textBounds = new(e.Bounds.Left + 24, e.Bounds.Top, e.Bounds.Width - 26, e.Bounds.Height);
-            TextRenderer.DrawText(
-            e.Graphics,
-            activityText,
-            e.Font ?? Font,
-            textBounds,
-            e.ForeColor,
-            TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
+            TextRenderer.DrawText(e.Graphics, activityText, e.Font ?? Font, textBounds, e.ForeColor, TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
             e.DrawFocusRectangle();
         }
-        /// 
-        /// Shifts the active calendar month by the specified offset, auto-matches workouts, and redraws the grid.
-        /// 
-        /// Number of months to shift (-1 for previous month, +1 for next month).
+
+        /// <summary>
+        /// Executes the NavigateMonth operation.
+        /// </summary>
+        /// <param name="monthOffset">The monthOffset parameter.</param>
         private void NavigateMonth(int monthOffset) {
             currentMonthFirst = currentMonthFirst.AddMonths(monthOffset);
             selectedDate = currentMonthFirst;
@@ -351,33 +499,62 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             RefreshCalendar();
             ClearEditor(selectedDate);
         }
-        /// 
-        /// Auto-matches completed Garmin and Strava workouts across the active calendar month.
-        /// 
-        /// True to overwrite manual completion entries; false to preserve them.
+
+        /// <summary>
+        /// Executes the AutoMatchVisibleMonth operation.
+        /// </summary>
+        /// <param name="overwriteManual">The overwriteManual parameter.</param>
         private void AutoMatchVisibleMonth(bool overwriteManual) {
             DateTime monthLast = currentMonthFirst.AddMonths(1).AddDays(-1);
             WeeklyPlanManager.AutoMatchRange(planEntries, allWorkouts, currentMonthFirst, monthLast, overwriteManual);
         }
-        /// 
-        /// Opens WeeklyTrainingPlanForm focused on the selected calendar date and reloads entries upon return.
-        /// 
+
+        /// <summary>
+        /// Executes the OpenWeeklyPlanForSelectedDate operation.
+        /// </summary>
         private void OpenWeeklyPlanForSelectedDate() {
             if(hasUnsavedChanges)
                 SavePlan();
             using var weekDlg = new WeeklyTrainingPlanForm(allWorkouts, palette, selectedDate, isMetric);
             weekDlg.ShowDialog(this);
-            // Reload from disk in case edits were saved inside WeeklyTrainingPlanForm
             planEntries.Clear();
             planEntries.AddRange(WeeklyPlanManager.Load());
             RefreshCalendar();
             ClearEditor(selectedDate);
         }
         /// 
-        /// Rebuilds all 42 Monday–Sunday calendar cells, session pills with activity icons,
+        /// Updates day cell and session pill selection colors in-place without recreating controls,
+        /// eliminating flicker when clicking between calendar dates or pills.
+        /// 
+        private void UpdateSelectionHighlight() {
+            for(int idx = 0; idx < 42; idx++) {
+                Panel cell = dayCells[idx];
+                if(cell.Tag is not DateTime cellDate)
+                    continue;
+                bool isCurrentMonth = cellDate.Month == currentMonthFirst.Month;
+                bool isSelectedDay = cellDate.Date == selectedDate.Date;
+                cell.BackColor = isSelectedDay
+                ? ControlPaint.Light(palette.PrimaryAccent, 0.75f)
+                : isCurrentMonth ? palette.CardBg : palette.FormBg;
+                foreach(Control child in cell.Controls) {
+                    if(child is Panel pill && pill.Tag is PlannedWorkoutEntry entry) {
+                        bool isPillSelected = selectedEntry != null && selectedEntry.Id == entry.Id;
+                        pill.BackColor = isPillSelected ? palette.SelectionBg : palette.FormBg;
+                        foreach(Control sub in pill.Controls) {
+                            if(sub is Label lbl)
+                                lbl.ForeColor = isPillSelected && palette.WhiteSelectionText ? Color.White : palette.TextFg;
+                        }
+                    }
+                }
+            }
+        }
+        /// 
+        /// Safely disposes old cell controls and rebuilds all 42 Monday–Sunday calendar cells, session pills,
         /// and the per-activity monthly totals summary strip.
         /// 
         private void RefreshCalendar() {
+            if(IsDisposed)
+                return;
             DateTime monthLast = currentMonthFirst.AddMonths(1).AddDays(-1);
             lblMonthTitle.Text = $"{currentMonthFirst:MMMM yyyy}";
             int leadingOffset = (7 + (currentMonthFirst.DayOfWeek - DayOfWeek.Monday)) % 7;
@@ -392,26 +569,27 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                 bool isToday = cellDate.Date == DateTime.Today;
                 bool isSelectedDay = cellDate.Date == selectedDate.Date;
                 Panel cell = dayCells[idx];
+                cell.Tag = cellDate;
                 cell.SuspendLayout();
-                cell.Controls.Clear();
+                DisposeAndClearControls(cell);
                 cell.BackColor = isSelectedDay
                 ? ControlPaint.Light(palette.PrimaryAccent, 0.75f)
-                : isCurrentMonth
-                ? palette.CardBg
-                : palette.FormBg;
-                // Top header strip inside each calendar day cell
-                var topRow = new Panel { Dock = DockStyle.Top, Height = 20, BackColor = Color.Transparent, Cursor = Cursors.Hand };
+                : isCurrentMonth ? palette.CardBg : palette.FormBg;
+                var topRow = new Panel {
+                    Dock = DockStyle.Top,
+                    Height = 20,
+                    BackColor = Color.Transparent,
+                    Cursor = Cursors.Hand,
+                    ContextMenuStrip = cell.ContextMenuStrip
+                };
                 var lblDayNum = new Label {
                     Text = isToday ? $"{cellDate.Day} • Today" : $"{cellDate.Day}",
                     Font = pillBoldFont,
-                    ForeColor = isToday
-                ? palette.PrimaryAccent
-                : isCurrentMonth
-                ? palette.TextFg
-                : palette.MutedFg,
+                    ForeColor = isToday ? palette.PrimaryAccent : isCurrentMonth ? palette.TextFg : palette.MutedFg,
                     AutoSize = true,
                     Location = new Point(2, 2),
-                    Cursor = Cursors.Hand
+                    Cursor = Cursors.Hand,
+                    ContextMenuStrip = cell.ContextMenuStrip
                 };
                 var lblAddHint = new Label {
                     Text = "+",
@@ -420,14 +598,15 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                     AutoSize = true,
                     Dock = DockStyle.Right,
                     Padding = new Padding(0, 1, 4, 0),
-                    Cursor = Cursors.Hand
+                    Cursor = Cursors.Hand,
+                    ContextMenuStrip = cell.ContextMenuStrip
                 };
                 DateTime capturedDate = cellDate;
                 void SelectDay(object? s, EventArgs e) {
                     selectedDate = capturedDate;
                     ClearEditor(capturedDate);
-                    RefreshCalendar();
-                    txtFocus.Focus();
+                    UpdateSelectionHighlight();
+                    btnSave.Focus();
                 }
                 void DrillDownWeek(object? s, EventArgs e) {
                     selectedDate = capturedDate;
@@ -442,18 +621,16 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                 lblDayNum.DoubleClick += DrillDownWeek;
                 topRow.Controls.Add(lblDayNum);
                 topRow.Controls.Add(lblAddHint);
-                // Render compact session pills from bottom-to-top then add topRow last so Dock.Top stacks cleanly
                 var dayItems = visibleEntries.Where(p => p.Date.Date == cellDate.Date).ToList();
                 for(int i = dayItems.Count - 1; i >= 0; i--)
                     cell.Controls.Add(CreateSessionPill(dayItems[i]));
                 cell.Controls.Add(topRow);
                 cell.ResumeLayout();
             }
-            // Compute per-activity totals strictly for the active calendar month
             var monthEntries = planEntries
             .Where(p => p.Date.Date >= currentMonthFirst && p.Date.Date <= monthLast)
             .ToList();
-            List<string> activityParts = new List<string>();
+            List<string> activityParts = new();
             foreach(var grp in monthEntries.GroupBy(p => WeeklyPlanManager.NormalizeActivityLabel(p.Sport))) {
                 string activityName = grp.Key;
                 double actPlanMiles = grp.Sum(p => p.PlannedDistanceMiles);
@@ -494,11 +671,9 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             $"Sessions: {monthEntries.Count(p => p.Status == "Completed")}/{monthEntries.Count}   |   Compliance: {pct:F0}%";
         }
         /// 
-        /// Builds a compact clickable session pill containing the 16x16 activity icon, distance/time summary,
-        /// status stripe, and full multi-line Focus tooltip.
+        /// Builds a compact clickable, draggable session pill with right-click Copy/Duplicate/Delete menu,
+        /// 16x16 activity icon, status stripe, and full multi-line Focus tooltip.
         /// 
-        /// The PlannedWorkoutEntry to render.
-        /// A configured Panel pill control.
         private Panel CreateSessionPill(PlannedWorkoutEntry item) {
             bool isSelected = selectedEntry != null && selectedEntry.Id == item.Id;
             Color statusColor = item.Status switch {
@@ -517,7 +692,8 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                 BackColor = isSelected ? palette.SelectionBg : palette.FormBg,
                 Margin = new Padding(0, 2, 0, 0),
                 Cursor = Cursors.Hand,
-                BorderStyle = BorderStyle.FixedSingle
+                BorderStyle = BorderStyle.FixedSingle,
+                Tag = item
             };
             var stripe = new Panel { Dock = DockStyle.Left, Width = 3, BackColor = statusColor };
             var pic = new PictureBox {
@@ -546,19 +722,63 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             $"Plan: {FormatCompactMetric(displayActivity, item.PlannedDistanceMiles, item.PlannedDurationSeconds)}\n" +
             $"Done: {FormatCompactMetric(displayActivity, item.CompletedDistanceMiles, item.CompletedDurationSeconds)}" +
             focusDetail;
-            cellToolTip.SetToolTip(pill, tipText);
-            cellToolTip.SetToolTip(pic, tipText);
-            cellToolTip.SetToolTip(lbl, tipText);
-            void SelectPill(object? s, EventArgs e) => LoadEntryIntoEditor(item);
-            pill.Click += SelectPill;
-            pic.Click += SelectPill;
-            lbl.Click += SelectPill;
+            foreach(Control c in new Control[] { pill, pic, lbl })
+                cellToolTip.SetToolTip(c, tipText);
+            var pillMenu = new ContextMenuStrip();
+            pillMenu.Items.Add("Copy Workout (Ctrl+C)", null, (s, e) => {
+                LoadEntryIntoEditor(item, deferRefresh: true);
+                copiedEntry = item;
+                UpdateClipboardBadge();
+            });
+            pillMenu.Items.Add("Duplicate on This Date", null, (s, e) => {
+                var dup = WeeklyPlanManager.CloneEntryToDate(item, item.Date);
+                planEntries.Add(dup);
+                LoadEntryIntoEditor(dup, deferRefresh: true);
+                MarkDirty();
+            });
+            pillMenu.Items.Add(new ToolStripSeparator());
+            pillMenu.Items.Add("Delete Workout (Del)", null, (s, e) => {
+                selectedEntry = item;
+                RemoveSelectedSession();
+            });
+            void OnMouseDown(object? s, MouseEventArgs e) {
+                if(e.Button == MouseButtons.Left) {
+                    dragStartPoint = e.Location;
+                    dragCandidateEntry = item;
+                }
+            }
+            void OnMouseMove(object? s, MouseEventArgs e) {
+                if(e.Button == MouseButtons.Left && dragCandidateEntry != null &&
+                (Math.Abs(e.X - dragStartPoint.X) >= 5 || Math.Abs(e.Y - dragStartPoint.Y) >= 5)) {
+                    var toDrag = dragCandidateEntry;
+                    dragCandidateEntry = null;
+                    pill.DoDragDrop(toDrag, DragDropEffects.Move);
+                }
+            }
+            void OnMouseUp(object? s, MouseEventArgs e) {
+                dragCandidateEntry = null;
+                if(e.Button == MouseButtons.Left) {
+                    LoadEntryIntoEditor(item, deferRefresh: false);
+                    btnSave.Focus();
+                }
+            }
+            foreach(Control ctrl in new Control[] { pill, stripe, pic, lbl }) {
+                ctrl.ContextMenuStrip = pillMenu;
+                ctrl.MouseDown += OnMouseDown;
+                ctrl.MouseMove += OnMouseMove;
+                ctrl.MouseUp += OnMouseUp;
+            }
             pill.Controls.AddRange(new Control[] { stripe, pic, lbl });
             return pill;
         }
-        /// 
-        /// Formats distance or duration compactly for calendar cell pills.
-        /// 
+
+        /// <summary>
+        /// Executes the FormatCompactMetric operation.
+        /// </summary>
+        /// <param name="activity">The activity parameter.</param>
+        /// <param name="miles">The miles parameter.</param>
+        /// <param name="seconds">The seconds parameter.</param>
+        /// <returns>The result of FormatCompactMetric.</returns>
         private string FormatCompactMetric(string activity, double miles, double seconds) {
             if(miles > 0) {
                 if(activity.Contains("Swim", StringComparison.OrdinalIgnoreCase)) {
@@ -574,9 +794,10 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             }
             return "--";
         }
-        /// 
-        /// Updates the Plan and Done distance unit labels in the editor based on Activity and Imperial/Metric mode.
-        /// 
+
+        /// <summary>
+        /// Executes the UpdateEditorUnitLabels operation.
+        /// </summary>
         private void UpdateEditorUnitLabels() {
             bool isSwim = (cmbActivity.SelectedItem?.ToString() ?? "").Contains("Swim", StringComparison.OrdinalIgnoreCase);
             string unit = isSwim ? (isMetric ? "m" : "yd") : (isMetric ? "km" : "mi");
@@ -585,10 +806,13 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             numPlanDist.DecimalPlaces = isSwim ? 0 : 2;
             numDoneDist.DecimalPlaces = isSwim ? 0 : 2;
         }
-        /// 
-        /// Loads the clicked workout pill into the bottom editor controls.
-        /// 
-        private void LoadEntryIntoEditor(PlannedWorkoutEntry entry) {
+
+        /// <summary>
+        /// Executes the LoadEntryIntoEditor operation.
+        /// </summary>
+        /// <param name="entry">The entry parameter.</param>
+        /// <param name="deferRefresh">The deferRefresh parameter.</param>
+        private void LoadEntryIntoEditor(PlannedWorkoutEntry entry, bool deferRefresh = false) {
             isInitializing = true;
             try {
                 selectedEntry = entry;
@@ -618,15 +842,19 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                     cmbStatus.SelectedIndex = statusIdx >= 0 ? statusIdx : 0;
                 btnUpdateSession.Enabled = true;
                 btnRemoveSession.Enabled = true;
-                RefreshCalendar();
+                if(deferRefresh && IsHandleCreated)
+                    BeginInvoke(new Action(RefreshCalendar));
+                else
+                    UpdateSelectionHighlight();
             }
             finally {
                 isInitializing = false;
             }
         }
-        /// 
-        /// Adds a new scheduled session to the currently selected calendar date.
-        /// 
+
+        /// <summary>
+        /// Executes the AddNewSession operation.
+        /// </summary>
         private void AddNewSession() {
             string activity = cmbActivity.SelectedItem?.ToString() ?? "Run";
             double planSec = ((double)numPlanHours.Value * 3600) + ((double)numPlanMins.Value * 60) + (double)numPlanSecs.Value;
@@ -651,9 +879,10 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             RefreshCalendar();
             MarkDirty();
         }
-        /// 
-        /// Updates the currently selected session pill with values from the inline editor.
-        /// 
+
+        /// <summary>
+        /// Executes the UpdateSelectedSession operation.
+        /// </summary>
         private void UpdateSelectedSession() {
             if(selectedEntry == null)
                 return;
@@ -672,20 +901,27 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             RefreshCalendar();
             MarkDirty();
         }
-        /// 
-        /// Removes the currently selected session from the training plan.
-        /// 
+
+        /// <summary>
+        /// Executes the RemoveSelectedSession operation.
+        /// </summary>
         private void RemoveSelectedSession() {
             if(selectedEntry == null)
                 return;
+            DateTime removedDate = selectedEntry.Date;
             planEntries.Remove(selectedEntry);
-            ClearEditor(selectedDate);
-            RefreshCalendar();
+            ClearEditor(removedDate);
+            if(IsHandleCreated)
+                BeginInvoke(new Action(RefreshCalendar));
+            else
+                RefreshCalendar();
             MarkDirty();
         }
-        /// 
-        /// Resets the session editor fields for the specified calendar date.
-        /// 
+
+        /// <summary>
+        /// Executes the ClearEditor operation.
+        /// </summary>
+        /// <param name="targetDate">The targetDate parameter.</param>
         private void ClearEditor(DateTime targetDate) {
             selectedEntry = null;
             selectedDate = targetDate.Date;
@@ -709,23 +945,49 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             btnUpdateSession.Enabled = false;
             btnRemoveSession.Enabled = false;
         }
-        /// 
-        /// Persists all plan entries to weekly_plan.json.
-        /// 
+
+        /// <summary>
+        /// Executes the SavePlan operation.
+        /// </summary>
         private void SavePlan() {
             if(selectedEntry != null)
                 UpdateSelectedSession();
             WeeklyPlanManager.Save(planEntries);
             ClearDirty();
         }
+
+        /// <summary>
+        /// Executes the MarkDirty operation.
+        /// </summary>
         private void MarkDirty() {
             if(!isInitializing)
                 hasUnsavedChanges = true;
         }
+
+        /// <summary>
+        /// Executes the ClearDirty operation.
+        /// </summary>
         private void ClearDirty() => hasUnsavedChanges = false;
         /// 
-        /// Applies theme-appropriate styling to dialog action buttons.
+        /// Updates the top toolbar clipboard indicator whenever a workout pill is copied.
         /// 
+        private void UpdateClipboardBadge() {
+            if(copiedEntry == null) {
+                lblClipboardStatus.Text = "Clipboard: Empty";
+                lblClipboardStatus.ForeColor = palette.MutedFg;
+            }
+            else {
+                string act = WeeklyPlanManager.NormalizeActivityLabel(copiedEntry.Sport);
+                lblClipboardStatus.Text = $"Clipboard: {act} ({copiedEntry.WorkoutType}) — Ctrl+V to paste";
+                lblClipboardStatus.ForeColor = palette.PrimaryAccent;
+            }
+        }
+
+        /// <summary>
+        /// Executes the StyleActionButton operation.
+        /// </summary>
+        /// <param name="btn">The btn parameter.</param>
+        /// <param name="width">The width parameter.</param>
         private void StyleActionButton(Button btn, int width) {
             btn.Width = width;
             btn.Height = 28;
