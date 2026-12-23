@@ -50,9 +50,9 @@
 
 ### Prerequisites
 * **Windows 10 / Windows 11**
-* **.NET 8.0 SDK** (or newer) with Windows Desktop workload (`net8.0-windows`)
+* **.NET 11.0 SDK** (or newer) with Windows Desktop workload (`net8.0-windows`)
 * **Microsoft Edge WebView2 Runtime** (pre-installed on Windows 11; used for Strava and UltraSignup browser capture)
-* **Visual Studio 2022** (v17.8+) or the `dotnet` CLI
+* **Visual Studio 2026** (v18.13.2+) or the `dotnet` CLI
 
 ### Build & Run
 1. Clone the repository and navigate to the solution folder:
@@ -85,10 +85,10 @@
 
 ## Data Storage & Privacy
 
-SpartanMetrics is **100% local-first**—no cloud account or external database is required. All imported workouts, training plans, gear definitions, race goals, and cached UltraSignup PRs are stored locally on your machine under:
+SpartanMetrics is **100% local-first**—no cloud account or external database is required. Your personal data is never stored inside the source repository; instead, each JSON file below is generated automatically at runtime in your Windows user profile folder (`C:\Users\<username>\AppData\Roaming\SpartanMetrics\`, accessible via `Win + R` → `%AppData%\SpartanMetrics`) as you sync or save each feature:
 
 ```text
-%AppData%\SpartanMetrics\
+C:\Users\<username>\AppData\Roaming\SpartanMetrics\   (%AppData%\SpartanMetrics\)
 ├── garmin_workouts.json
 ├── strava_workouts.json
 ├── weekly_plan.json
