@@ -34,3 +34,4 @@ jobs:
       - name: Run xUnit tests
         run: dotnet test --configuration Release --no-build --verbosity normal
 
+
