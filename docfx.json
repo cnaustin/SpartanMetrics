@@ -4,7 +4,7 @@
     {
       "src": [
         {
-          "src": "SpartanMetrics/SpartanMetrics",
+          "src": "SpartanMetrics",
           "files": [
             "SpartanMetrics.csproj"
           ]
@@ -25,25 +25,25 @@
           "**/bin/**",
           "**/obj/**",
           "**/_site/**",
-		  "SpartanMetrics/**",
+          "SpartanMetrics/**",
           "CoverageReport/**"
         ]
       }
     ],
- "resource": [
-   {
-     "files": [
-       "LICENSE",
-       "docs/images/**",
-       "SpartanMetrics/Icons/**"
-     ],
-     "exclude": [
-       "_site/**",
-       "**/bin/**",
-       "**/obj/**"
-     ]
-   }
- ],
+    "resource": [
+      {
+        "files": [
+          "LICENSE",
+          "docs/images/**",
+          "SpartanMetrics/Icons/**"
+        ],
+        "exclude": [
+          "_site/**",
+          "**/bin/**",
+          "**/obj/**"
+        ]
+      }
+    ],
     "output": "_site",
     "template": [
       "default",
