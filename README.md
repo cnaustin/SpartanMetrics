@@ -1,7 +1,7 @@
 # SpartanMetrics
 
 [![SpartanMetrics](https://img.shields.io/badge/SpartanMetrics-.NET_11_%7C_WinForms-8B0000?style=for-the-badge&logo=dotnet&logoColor=white)](https://github.com/cnaustin/SpartanMetrics)
-[![Download Release](https://shields.io)](https://github.com)
+[![Download Release](https://img.shields.io/badge/Download-Windows_v1.0.0-2EA44F?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/cnaustin/SpartanMetrics/releases/latest)
 [![Documentation](https://img.shields.io/badge/Docs-GitHub_Pages-005A9C?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cnaustin.github.io/SpartanMetrics/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-DAA520?style=for-the-badge)](LICENSE)
 
