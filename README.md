@@ -1,9 +1,10 @@
 # SpartanMetrics
 
-[![SpartanMetrics](https://shields.io)](https://github.com/cnaustin/SpartanMetrics)
-[![Docs Build](https://shields.io)](https://github.com)
-[![Documentation](https://shields.io)](https://github.io)
-[![License: MIT](https://shields.io)](LICENSE)
+[![SpartanMetrics](https://img.shields.io/badge/SpartanMetrics-.NET_11_%7C_WinForms-8B0000?style=for-the-badge&logo=dotnet&logoColor=white)](https://github.com/cnaustin/SpartanMetrics)
+[![Docs Build](https://img.shields.io/github/actions/workflow/status/cnaustin/SpartanMetrics/deploy-docs.yml?branch=main&label=Docs%20Build&style=for-the-badge&logo=github)](https://github.com/cnaustin/SpartanMetrics/actions/workflows/deploy-docs.yml)
+[![Documentation](https://img.shields.io/badge/Docs-GitHub_Pages-005A9C?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cnaustin.github.io/SpartanMetrics/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-DAA520?style=for-the-badge)](LICENSE)
+
 
 **Created & Developed by Christina Austin**
 
