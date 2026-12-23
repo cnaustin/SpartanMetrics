@@ -50,7 +50,7 @@
 
 ### Prerequisites
 * **Windows 10 / Windows 11**
-* **.NET 11.0 SDK** (or newer) with Windows Desktop workload (`net8.0-windows`)
+* **.NET 11.0 SDK** (or newer) with Windows Desktop workload (`net11.0-windows`)
 * **Microsoft Edge WebView2 Runtime** (pre-installed on Windows 11; used for Strava and UltraSignup browser capture)
 * **Visual Studio 2026** (v18.13.2+) or the `dotnet` CLI
 
