@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	 <PropertyGroup>
+		  <OutputType>WinExe</OutputType>
+		  <TargetFramework>net11.0-windows</TargetFramework>
+		  <Nullable>enable</Nullable>
+		  <UseWindowsForms>true</UseWindowsForms>
+		  <ImplicitUsings>enable</ImplicitUsings>
+		  <GenerateDocumentationFile>True</GenerateDocumentationFile>
+		  <ApplicationIcon>app_icon.ico</ApplicationIcon>
+		  <AssemblyName>SpartanMetrics</AssemblyName>
+		  <RootNamespace>SpartanMetrics</RootNamespace>
+		  <NoWarn>NU1701;MSB3277</NoWarn>
+	 </PropertyGroup>
+
+	 <ItemGroup>
+		  <PackageReference Include="ClosedXML" Version="0.105.1" />
+		  <PackageReference Include="Garmin.FIT.Sdk" Version="21.223.0" />
+		  <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+		  <PackageReference Include="ScottPlot.WinForms" Version="5.1.59" />
+	 </ItemGroup>
+
+	 <ItemGroup>
+		  <None Include=".github\workflows\deploy-docs.yml" />
+	 </ItemGroup>
+
+	 <ItemGroup>
+		  <None Update="app_icon.jpg">
+				<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		  </None>
+		  <None Update="app_icon.png">
+				<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		  </None>
+		  <None Update="spartathlon_icon.png">
+				<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		  </None>
+		  <None Update="Icons\*.png">
+				<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		  </None>
+		  <None Update="Icons\*.jpeg">
+				<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		  </None>
+	 </ItemGroup>
+
+	 <ItemGroup>
+		  <Content Include="_site\**\*.*" CopyToOutputDirectory="PreserveNewest" />
+	 </ItemGroup>
+
+</Project>
