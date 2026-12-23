@@ -1,4 +1,4 @@
-name: .NET Build & Test
+﻿name: .NET Build & Test
 
 on:
   push:
@@ -22,10 +22,8 @@ jobs:
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
-            10.0.x
+          dotnet-version: 11.0.x
+          dotnet-quality: preview
 
       - name: Restore NuGet dependencies
         run: dotnet restore
@@ -35,3 +33,4 @@ jobs:
 
       - name: Run xUnit tests
         run: dotnet test --configuration Release --no-build --verbosity normal
+
