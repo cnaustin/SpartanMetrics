@@ -58,6 +58,8 @@
 2. Right-click the `.zip` archive, select **Extract All...**, and choose a folder on your PC (for example, `C:\Apps\SpartanMetrics\`).
 3. Open the extracted folder and double-click **`SpartanMetrics.exe`**.
 
+> **First-Time Launch Note (Windows SmartScreen):** Because `SpartanMetrics.exe` is an unsigned open-source release, Windows may display a *"Windows protected your PC"* popup the first time you run it. Click **More info** → **Run anyway** to launch the app (Windows will remember your choice for future launches).
+
 ### Option 2: Build from Source
 
 #### Prerequisites
@@ -69,7 +71,7 @@
 #### Build & Run
 1. Clone the repository and navigate to the solution folder:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/cnaustin/SpartanMetrics.git
    cd SpartanMetrics/SpartanMetrics
    ```
 2. Restore NuGet packages and build the solution:
