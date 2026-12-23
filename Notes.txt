@@ -1,0 +1,7 @@
+Strava Client Secret: 272ae269c64dbcfe20336c8c2a98b120ba7f0bd7
+Client ID: 141388
+
+Garmin API Key: GCDC_7bbed4ee-7616-4e7c-839f-466c4bca83dc.ec12861b-4119-4bc5-8b8c-9b7b9c2507df.tyxpun8YCtsEhvFBmlD6SrS+X3rd6c77RX6UKgQS0PM.3942568459
+
+Run docfx serve _site in your PowerShell window and open http://localhost:8080 in your browser—that launches the full interactive DocFX website 
+locally with your User Guide (index.md) and every C# class/method XML comment under the API Reference tab.

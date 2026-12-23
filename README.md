@@ -1,24 +1,117 @@
-# Garmin Workout Analyzer
+# SpartanMetrics
 
-A Windows desktop app built on .NET 11, ScottPlot 5, Garmin FIT SDK, and ClosedXML to chart, inspect, and export Garmin `.FIT` workouts.
+**Created & Developed by Christina Austin**
 
-* [Download Release v1.0.0](https://github.com/cnaustin/GarminAnalyzer/releases/tag/v1.0.0)
-* [API Documentation (DocFX)](https://github.io)
+**SpartanMetrics** is a local-first Windows desktop analytics, training-planning, and race-management application built with **.NET (C# / WinForms)** for endurance and ultra-endurance athletes. It consolidates workout telemetry from **Garmin**, **Strava**, and **UltraSignup** into a unified dashboard with fitness/fatigue modeling, weekly and monthly training calendars, official race PR tracking, and 8-sheet Excel workbook exports.
 
-## Quick Start
+---
 
-1. Download `GarminAnalyzer-v1.0.0-win-x64.zip` from [Releases](https://github.com/cnaustin/GarminAnalyzer/releases/tag/v1.0.0) and extract it.
-2. Run `GarminAnalyzer.exe` (click **More info > Run anyway** if SmartScreen prompts).
-3. Click **Load .FIT Folder** to pick your workouts folder, then filter by sport, dates, or presets (*This Week*, *Last 30 Days*, *All Time*).
-4. Select any workout row to view lap splits, heart-rate zone GPS routes, and elevation profiles, switch themes in the top menu, or click **Export Excel**.
+## Key Features
 
-## Getting Your `.FIT` Files
+### Multi-Source Telemetry & Deduplication
+* **Garmin Integration**: Import binary `.FIT` files (including lap splits, heart-rate zones, cadence, elevation gain, and Aerobic Training Effect) or sync incrementally via the Garmin API.
+* **Strava Integration**: Sync via OAuth2 API, embedded **WebView2** browser session capture, or bulk RFC-4180 CSV archive imports.
+* **Smart Deduplication**: Automatically deduplicates overlapping Garmin and Strava activities (`All (Unique Entries Only)`) so volume, KPIs, and training load metrics are never double-counted.
 
-* **Via USB Cable:** Plug your Garmin watch into your PC, open `GARMIN\Activity` (or `Primary\GARMIN\Activity`) in File Explorer, and copy the `.FIT` files to a local folder.
-* **Via Garmin Connect:** Sign in to [Garmin Connect](https://garmin.com), open an activity, and click **⚙️ > Export File** (or use [Garmin Account Management](https://garmin.com) for a full bulk export).
+### Performance & Fitness Analytics
+* **CTL / ATL / TSB Training Load Model**: Tracks Chronic Training Load (Fitness), Acute Training Load (Fatigue), and Training Stress Balance (Form) with a 60-day warmup window.
+* **Interactive Dashboard**: Filter by date presets, custom date ranges, sport discipline, or data source with dynamic KPI cards, performance summaries, and sport-colored charts.
+* **Multi-Sport Brick & Stage Race Detection**: Automatically identifies back-to-back Brick sessions (≤ 45-minute transition gap) and consecutive-day Race/Key stage blocks.
+* **Subjective Logging & Gear Mileage**: Record session RPE, weather, nutrition, race/key tags, and track cumulative shoe and bike mileage against replacement thresholds.
 
-## Highlights & Stack
+### Weekly & Monthly Training Plans (Planned vs. Completed)
+* **Weekly Board & Monthly Calendar**: Switch between a 7-column Monday–Sunday weekly board and a 6×7 monthly calendar grid with custom activity icons (`Run`, `Bike`, `Mountain Bike`, `Swim`, `Triathlon`, `Trail / Ultra`, `Strength`, `Walk / Hike`, `Rest / Mobility`).
+* **Auto-Matching & Templates**: Automatically matches completed Garmin/Strava workouts against scheduled sessions, supports multi-line Focus notes with hover tooltips, and copies previous weeks or months in one click.
+* **Per-Activity Rollups**: Tracks completed vs. planned distance (miles/km, plus yards/meters for swimming) and compliance percentage per activity.
 
-* **Visuals & Themes:** Bar, line, area, scatter, donut, and weekly stacked charts across 6 themes (Miami Dolphins, Arizona Cardinals, New England Patriots, AEK Athens F.C., Light, and Dark).
-* **Build from Source:** Clone `https://github.com/cnaustin/GarminAnalyzer.git`, open `GarminAnalyzer.slnx` in Visual Studio 2026 (.NET 11 SDK), and press **F5**.
-* **Docs & License:** Full API reference hosted at [cnaustin.github.io/GarminAnalyzer](https://github.io). © 2026 Christina Austin.
+### Race Goals & UltraSignup Official PRs
+* **Race Countdown & Pace Calculator**: Track upcoming races with countdown timers, triathlon leg splits, fixed-time endurance targets, recommended taper dates, and weekly/annual Run, Bike, and Swim volume goals.
+* **UltraSignup Official PRs**: Search by runner name or capture results via embedded **WebView2** (supporting multi-profile disambiguation and fixed-time mileage events like 6H/12H/24H) to view official PRs per distance alongside your complete finish history.
+
+### 8-Sheet Excel Reporting & 16 Themes
+* **ClosedXML `.xlsx` Export**: Generates a styled workbook with live Excel formulas (`COUNTIF`, `SUMIF`, `AVERAGEIFS` excluding zero-HR sessions, and compliance `%`) across up to 8 worksheets: *Filtered Workouts*, *Sport Summary*, *Gear Mileage*, *Selected Workout Laps*, *Training Plan Compliance*, *Bricks & Stage Races*, *Race & Goals*, and *UltraSignup PRs*.
+* **16 Light & Dark Themes + Unit Toggle**: Switch dynamically between **Imperial (`mi`, `yd`, `ft`, `/mi`)** and **Metric (`km`, `m`, `/km`)** units, and choose from 8 palettes (*Default*, *Spartathlon*, *Greece*, *USA*, *Miami Dolphins*, *Arizona Cardinals*, *New England Patriots*, *AEK Athens F.C.*) in both Light and Dark modes.
+
+---
+
+## Screenshots
+
+> Replace the placeholder paths below with screenshots saved in a `docs/images/` folder in your repository.
+
+| Main Analytics Dashboard | Weekly & Monthly Training Plan |
+| :---: | :---: |
+| ![Main Dashboard](docs/images/dashboard.png) | ![Weekly Training Plan](docs/images/weekly-plan.png) |
+
+| UltraSignup Official PRs | Race Countdown & Pace Calculator |
+| :---: | :---: |
+| ![UltraSignup PRs](docs/images/ultrasignup-prs.png) | ![Race Goals](docs/images/race-goals.png) |
+
+---
+
+## Getting Started
+
+### Prerequisites
+* **Windows 10 / Windows 11**
+* **.NET 8.0 SDK** (or newer) with Windows Desktop workload (`net8.0-windows`)
+* **Microsoft Edge WebView2 Runtime** (pre-installed on Windows 11; used for Strava and UltraSignup browser capture)
+* **Visual Studio 2022** (v17.8+) or the `dotnet` CLI
+
+### Build & Run
+1. Clone the repository:
+   ```bash
+   git clone https://github.com<your-username>/SpartanMetrics.git
+   cd SpartanMetrics
+   ```
+2. Restore NuGet packages and build the solution:
+   ```bash
+   dotnet restore
+   dotnet build --configuration Release
+   ```
+3. Run the application:
+   ```bash
+   dotnet run --project SpartanMetrics
+   ```
+4. *(Optional)* Run the xUnit test suite:
+   ```bash
+   dotnet test
+   ```
+
+---
+
+## Data Storage & Privacy
+
+SpartanMetrics is **100% local-first**—no cloud account or external database is required. All imported workouts, training plans, gear definitions, race goals, and cached UltraSignup PRs are stored locally on your machine under:
+
+```text
+%AppData%\SpartanMetrics\
+├── garmin_workouts.json
+├── strava_workouts.json
+├── weekly_plan.json
+├── ultrasignup_prs.json
+└── workout_notes_gear.json
+```
+
+---
+
+## Documentation & Architecture
+
+* **System Architecture**: See [ARCHITECTURE.md](ARCHITECTURE.md) for layer diagrams, data-sync sequences, and component responsibilities.
+* **API Reference**: Built-in **DocFX** documentation is accessible directly from the application's **Help** menu via `LocalDocsServer`.
+
+---
+
+## Author & Credits
+
+* **Author & Developer**: **Christina Austin**
+* **Third-Party Libraries**:
+  * [ClosedXML](https://github.com) — Multi-sheet Excel `.xlsx` workbook generation
+  * [Microsoft Edge WebView2](https://microsoft.com) — Embedded browser authentication and page capture
+  * [Garmin FIT SDK](https://garmin.com) — Binary `.FIT` activity and lap telemetry decoding
+  * [DocFX](https://github.io) — Static API documentation generation
+
+---
+
+## License
+
+Copyright © 2026 **Christina Austin**.  
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

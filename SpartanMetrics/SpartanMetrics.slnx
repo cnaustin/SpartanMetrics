@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SpartanMetrics.Tests/SpartanMetrics.Tests.csproj" Id="fa6c1809-cd0c-4a0c-91a8-00fbe17b7f41" />
+  <Project Path="SpartanMetrics/SpartanMetrics.csproj" />
+</Solution>
