@@ -28,6 +28,7 @@ using static SpartanMetrics.GarminFitReader;
 using Control = System.Windows.Forms.Control;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Manages persistent <see cref="WebView2"/> Strava session cookies and fetches paginated
     /// workout history directly from Strava's training activities endpoint in memory.
@@ -53,9 +54,25 @@ namespace SpartanMetrics {
         /// Represents a serialized browser cookie saved from an authenticated Strava session.
         /// </summary>
         private sealed class SavedCookie {
+
+            /// <summary>
+            /// Gets or sets the Name property.
+            /// </summary>
             public string Name { get; set; } = string.Empty;
+
+            /// <summary>
+            /// Gets or sets the Value property.
+            /// </summary>
             public string Value { get; set; } = string.Empty;
+
+            /// <summary>
+            /// Gets or sets the Domain property.
+            /// </summary>
             public string Domain { get; set; } = string.Empty;
+
+            /// <summary>
+            /// Gets or sets the Path property.
+            /// </summary>
             public string Path { get; set; } = "/";
         }
 
@@ -96,13 +113,13 @@ namespace SpartanMetrics {
 
         /// <summary>
         /// Fetches Strava workouts using the saved <see cref="WebView2"/> session cookies.
-        /// Stops pagination early when <paramref name="knownActivityIds"/> is supplied and an
+        /// Stops pagination early when &lt;paramref name="knownActivityIds"/> is supplied and an
         /// already-cached activity ID is encountered.
         /// </summary>
         /// <param name="knownActivityIds">Optional set of Strava activity IDs already cached locally.</param>
         /// <param name="progress">Optional progress reporter updated during pagination.</param>
         /// <param name="token">Cancellation token used to abort the request.</param>
-        /// <returns>A list of fetched <see cref="WorkoutSummary"/> objects sorted newest first.</returns>
+        /// <returns>A List of WorkoutSummary of fetched <see cref="WorkoutSummary"/> objects sorted newest first.</returns>
         public static async Task<System.Collections.Generic.List<WorkoutSummary>> FetchActivitiesWithSavedSessionAsync(
             HashSet<string>? knownActivityIds = null,
             IProgress<string>? progress = null,
@@ -274,11 +291,23 @@ namespace SpartanMetrics {
             };
         }
 
+        /// <summary>
+        /// Executes the GetDouble operation.
+        /// </summary>
+        /// <param name="item">The item parameter.</param>
+        /// <param name="propName">The propName parameter.</param>
+        /// <returns>The result of GetDouble.</returns>
         private static double GetDouble(JsonElement item, string propName) {
             if(item.TryGetProperty(propName, out var prop) && prop.ValueKind == JsonValueKind.Number)
                 return prop.GetDouble();
             return 0;
         }
+
+        /// <summary>
+        /// Executes the NormalizeStravaSport operation.
+        /// </summary>
+        /// <param name="raw">The raw parameter.</param>
+        /// <returns>The result of NormalizeStravaSport.</returns>
         private static string NormalizeStravaSport(string raw) {
             string lower = raw.ToLowerInvariant();
             if(lower.Contains("run"))
@@ -307,6 +336,10 @@ namespace SpartanMetrics {
         private readonly Label lblStatus = new();
         private readonly Button btnSyncNow = new();
         private readonly Button btnCancel = new();
+
+        /// <summary>
+        /// Gets or sets the SyncedWorkouts property.
+        /// </summary>
         public System.Collections.Generic.List<WorkoutSummary> SyncedWorkouts { get; private set; } = new();
         public StravaSyncDialogForm(Icon? appIcon, AppTheme theme, bool darkMode) {
             ThemePalette palette = ThemePalette.Get(theme, darkMode);
@@ -353,6 +386,10 @@ namespace SpartanMetrics {
             Controls.Add(pnlBottom);
             Shown += async (s, e) => await InitializeBrowserAsync();
         }
+
+        /// <summary>
+        /// Executes the InitializeBrowserAsync operation.
+        /// </summary>
         private async Task InitializeBrowserAsync() {
             try {
                 Directory.CreateDirectory(StravaApiClient.WebViewProfileDir);
@@ -366,6 +403,10 @@ namespace SpartanMetrics {
                 MessageBox.Show(this, $"WebView2 failed to initialize:\n{ex.Message}", "WebView2 Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        /// <summary>
+        /// Executes the CaptureSessionAndSyncAsync operation.
+        /// </summary>
         private async Task CaptureSessionAndSyncAsync() {
             if(webView.CoreWebView2 == null)
                 return;
@@ -385,3 +426,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+

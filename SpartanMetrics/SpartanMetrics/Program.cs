@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        Program.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -14,6 +14,9 @@
 // ============================================================================
 namespace SpartanMetrics
 {
+    /// <summary>
+    /// Represents the Program class in SpartanMetrics.
+    /// </summary>
     internal static class Program
     {
         /// <summary>
@@ -29,3 +32,7 @@ namespace SpartanMetrics
         }
     }
 }
+
+
+
+

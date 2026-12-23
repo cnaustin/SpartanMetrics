@@ -26,15 +26,17 @@ using System.Linq;
 using System.Text;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Imports workout summaries from a Strava bulk export ZIP archive or standalone <c>activities.csv</c> file.
     /// </summary>
     public static class StravaArchiveImporter {
+
         /// <summary>
         /// Reads and parses workout activities from either a Strava <c>.zip</c> export archive or an <c>activities.csv</c> file.
         /// </summary>
         /// <param name="filePath">The full file path to the Strava <c>.zip</c> archive or <c>.csv</c> export file.</param>
-        /// <returns>A list of <see cref="WorkoutSummary"/> objects parsed from the export file.</returns>
+        /// <returns>A List of WorkoutSummary of <see cref="WorkoutSummary"/> objects parsed from the export file.</returns>
         public static List<WorkoutSummary> ImportFromFile(string filePath) {
             if(filePath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) {
                 using ZipArchive archive = ZipFile.OpenRead(filePath);
@@ -56,7 +58,7 @@ namespace SpartanMetrics {
         /// <see cref="WorkoutSummary"/> records.
         /// </summary>
         /// <param name="reader">The <see cref="TextReader"/> positioned at the start of <c>activities.csv</c>.</param>
-        /// <returns>A list of populated <see cref="WorkoutSummary"/> instances.</returns>
+        /// <returns>A List of WorkoutSummary of populated <see cref="WorkoutSummary"/> instances.</returns>
         private static List<WorkoutSummary> ParseActivitiesCsv(TextReader reader) {
             var results = new List<WorkoutSummary>();
             List<string>? headers = ReadNextCsvRecord(reader);
@@ -135,11 +137,11 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
-        /// Reads the next complete RFC-4180 CSV record from <paramref name="reader"/>, keeping newlines
+        /// Reads the next complete RFC-4180 CSV record from &lt;paramref name="reader"/>, keeping newlines
         /// inside double-quoted fields intact so multi-line descriptions never split into false rows.
         /// </summary>
         /// <param name="reader">The underlying CSV text stream.</param>
-        /// <returns>A list of unquoted field values for the next record, or <see langword="null"/> at EOF.</returns>
+        /// <returns>A List of WorkoutSummary of unquoted field values for the next record, or <see langword="null"/> at EOF.</returns>
         private static List<string>? ReadNextCsvRecord(TextReader reader) {
             var fields = new List<string>();
             var current = new StringBuilder();
@@ -206,7 +208,7 @@ namespace SpartanMetrics {
         /// <summary>
         /// Finds the zero-based column index matching the specified header name (case-insensitive).
         /// </summary>
-        /// <param name="headers">The parsed list of CSV header names.</param>
+        /// <param name="headers">The parsed List of WorkoutSummary of CSV header names.</param>
         /// <param name="name">The target column header name to locate.</param>
         /// <returns>The matching column index, or <c>-1</c> if not found.</returns>
         private static int FindColumn(List<string> headers, string name) {
@@ -219,7 +221,7 @@ namespace SpartanMetrics {
         /// 
         /// Safely retrieves and trims a column value by index from a parsed CSV row.
         /// 
-        /// The list of column values for the current CSV row.
+        /// The List of WorkoutSummary of column values for the current CSV row.
         /// The zero-based column index.
         /// The trimmed string value, or  if out of range.
         private static string GetCol(List<string> cols, int index) =>
@@ -251,3 +253,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+

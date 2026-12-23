@@ -5,7 +5,7 @@
 // Date:        December 21, 2026
 // Description: Pure, UI-independent business logic extracted from MainForm.cs
 //              for date preset resolution, duplicate-aware workout filtering,
-//              Strava list merging, KPI aggregation, summary report formatting,
+//              Strava List<WorkoutSummary> merging, KPI aggregation, summary report formatting,
 //              chart metric/color calculations, and CTL/ATL/TSB training load
 //              modeling.
 // ============================================================================
@@ -20,10 +20,12 @@ using WorkoutReadOnlyList = System.Collections.Generic.IReadOnlyCollection<Spart
 using WorkoutEnumerable = System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Holds aggregated KPI metrics displayed in the top dashboard summary cards.
     /// </summary>
     internal sealed class DashboardKpiMetrics {
+
         /// <summary>
         /// Gets the cumulative workout distance in miles across all matched sessions.
         /// </summary>
@@ -55,6 +57,7 @@ namespace SpartanMetrics {
     /// Fatigue (ATL), and Form (TSB) metrics.
     /// </summary>
     internal sealed class TrainingLoadPoint {
+
         /// <summary>
         /// Gets the calendar date represented by this data point.
         /// </summary>
@@ -85,6 +88,7 @@ namespace SpartanMetrics {
     /// Holds computed pace, speed, countdown, and taper guidance for a target race.
     /// </summary>
     internal sealed class RacePlanSummary {
+
         /// <summary>
         /// Gets the race display name.
         /// </summary>
@@ -145,6 +149,7 @@ namespace SpartanMetrics {
     /// Holds current weekly and annual mileage progress against configured athlete goals.
     /// </summary>
     internal sealed class MileageGoalProgress {
+
         /// <summary>
         /// Gets actual deduplicated miles logged in the current Monday–Sunday week.
         /// </summary>
@@ -180,9 +185,10 @@ namespace SpartanMetrics {
     /// Provides pure, unit-testable helper methods extracted from <see cref="MainForm"/>.
     /// </summary>
     internal static class DashboardLogic {
+
         /// <summary>
         /// Resolves the inclusive start and end calendar dates for a named date range preset
-        /// relative to <paramref name="referenceDate"/>.
+        /// relative to &lt;paramref name="referenceDate"/>.
         /// </summary>
         /// <param name="preset">The selected date preset label (for example, "This Week" or "All Time").</param>
         /// <param name="referenceDate">The anchor date used to compute relative ranges.</param>
@@ -294,9 +300,10 @@ namespace SpartanMetrics {
         /// Merges incoming Strava workouts into an existing workout collection, skipping any
         /// <see cref="WorkoutSummary.StravaActivityId"/> already present and sorting newest first.
         /// </summary>
-        /// <param name="existingWorkouts">The current master list of loaded workouts.</param>
+        /// <param name="existingWorkouts">The current master List of WorkoutSummary of loaded workouts.</param>
         /// Newly synced or imported Strava workouts to merge.
         /// A tuple containing the sorted merged  and the count of newly added records.
+
         /// <summary>
         /// Merges incoming Strava workouts into an existing workout collection, skipping any
         /// <see cref="WorkoutSummary.StravaActivityId"/> already present and sorting newest first.
@@ -417,7 +424,7 @@ namespace SpartanMetrics {
         /// All workouts matching the active source and sport filters (unbounded by date).
         /// The first visible date on the chart.
         /// The final visible date on the chart.
-        /// An ordered daily list of  values from  to .
+        /// An ordered daily List of WorkoutSummary of  values from  to .
         public static TrainingLoadList CalculateTrainingLoadSeries(
         WorkoutEnumerable sourceWorkouts,
         DateTime startDate,
@@ -635,7 +642,7 @@ namespace SpartanMetrics {
         /// Calculates deduplicated weekly (Monday–Sunday) and calendar-year mileage progress
         /// filtered to a specific discipline (<c>"Run"</c>, <c>"Bike"</c>, or <c>"Swim"</c>).
         /// </summary>
-        /// <param name="allWorkouts">Complete list of loaded workouts across all sources.</param>
+        /// <param name="allWorkouts">Complete List of WorkoutSummary of loaded workouts across all sources.</param>
         /// <param name="discipline">The target discipline (<c>"Run"</c>, <c>"Bike"</c>, or <c>"Swim"</c>).</param>
         /// <param name="weeklyGoalMiles">The athlete's target weekly distance in miles for that discipline.</param>
         /// <param name="annualGoalMiles">The athlete's target annual distance in miles for that discipline.</param>
@@ -660,6 +667,11 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
 
 
 

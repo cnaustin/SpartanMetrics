@@ -20,10 +20,12 @@ using System.Windows.Forms;
 using WorkoutList = System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Stores user-entered subjective context, gear assignment, and race flags for a single workout.
     /// </summary>
     public sealed class WorkoutNoteEntry {
+
         /// <summary>
         /// Gets or sets the unique identifier key used to track and deduplicate the workout record.
         /// </summary>
@@ -64,6 +66,7 @@ namespace SpartanMetrics {
     /// Represents a piece of athletic equipment (running shoes, bike, etc.) and its wear threshold.
     /// </summary>
     public sealed class GearItem {
+
         /// <summary>
         /// Gets or sets the display name or model of the gear item.
         /// </summary>
@@ -94,13 +97,14 @@ namespace SpartanMetrics {
     /// Root JSON container persisted to <c>%AppData%\SpartanMetrics\workout_notes.json</c>.
     /// </summary>
     public sealed class WorkoutDataStore {
+
         /// <summary>
         /// Gets or sets the dictionary mapping unique workout keys to their corresponding <see cref="WorkoutNoteEntry"/> metadata.
         /// </summary>
         public Dictionary<string, WorkoutNoteEntry> NotesByKey { get; set; } = new();
 
         /// <summary>
-        /// Gets or sets the list of tracked <see cref="GearItem"/> entries.
+        /// Gets or sets the List of WorkoutSummary of tracked <see cref="GearItem"/> entries.
         /// </summary>
         public List<GearItem> GearList { get; set; } = new();
 
@@ -115,7 +119,7 @@ namespace SpartanMetrics {
         public double AnnualMileageGoal { get; set; } = 1500.0;
 
         /// <summary>
-        /// Gets or sets the list of upcoming target races for countdown and pace planning.
+        /// Gets or sets the List of WorkoutSummary of upcoming target races for countdown and pace planning.
         /// </summary>
         public List<TargetRaceEntry> TargetRaces { get; set; } = new();
 
@@ -144,6 +148,7 @@ namespace SpartanMetrics {
     /// Represents a grouped Multi-Sport Brick session (same-day back-to-back) or Multi-Day Stage block.
     /// </summary>
     public sealed class GroupedWorkoutEvent {
+
         /// <summary>
         /// Gets the classification or grouping type for the combined workout (for example, Triathlon or Brick).
         /// </summary>
@@ -199,6 +204,7 @@ namespace SpartanMetrics {
     /// Represents an upcoming target race configured by the athlete for countdown and pace planning.
     /// </summary>
     public sealed class TargetRaceEntry {
+
         /// <summary>
         /// Gets or sets the display name of the target race (for example, <c>"Spartathlon"</c>).
         /// </summary>
@@ -419,6 +425,9 @@ namespace SpartanMetrics {
         private readonly TextBox txtNotes = new();
         private readonly CheckBox chkRaceFlag = new();
 
+        /// <summary>
+        /// Gets or sets the ResultEntry property.
+        /// </summary>
         public WorkoutNoteEntry ResultEntry {
             get;
         }
@@ -429,7 +438,7 @@ namespace SpartanMetrics {
         /// </summary>
         /// <param name="workout">The <see cref="WorkoutSummary"/> being annotated.</param>
         /// <param name="existing">The existing <see cref="WorkoutNoteEntry"/> for the workout.</param>
-        /// <param name="availableGear">The list of configured <see cref="GearItem"/> entries.</param>
+        /// <param name="availableGear">The List of WorkoutSummary of configured <see cref="GearItem"/> entries.</param>
         /// <param name="appIcon">The application icon displayed in the dialog title bar.</param>
         /// <param name="theme">The active <see cref="AppTheme"/> palette.</param>
         /// <param name="darkMode"><see langword="true"/> if Dark Mode is enabled; otherwise, <see langword="false"/>.</param>
@@ -464,7 +473,7 @@ namespace SpartanMetrics {
 
             var lblHeader = new Label {
                 Text = $"{workout.Date:MM/dd/yyyy HH:mm}  •  {workout.Sport}  •  {workout.DistanceMiles:F2} mi  ({workout.FormattedDuration})",
-                Font = new Font("Segoe UI", 10f, FontStyle.Bold),
+                Font = new Font("Segoe UI", 10f, System.Drawing.FontStyle.Bold),
                 Location = new Point(20, 16),
                 Size = new Size(480, 24),
                 ForeColor = (theme == AppTheme.AekAthens && !darkMode) || (theme == AppTheme.Spartathlon && darkMode)
@@ -495,7 +504,7 @@ namespace SpartanMetrics {
 
             cmbRpe.SelectedIndex = Math.Clamp(existing.Rpe, 0, 10);
             chkRaceFlag.Text = "★ Race / Key Workout";
-            chkRaceFlag.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            chkRaceFlag.Font = new Font("Segoe UI", 9.5f, System.Drawing.FontStyle.Bold);
             chkRaceFlag.Location = new Point(305, 52);
             chkRaceFlag.AutoSize = true;
             chkRaceFlag.Checked = existing.IsRaceOrKeyWorkout;
@@ -907,13 +916,14 @@ namespace SpartanMetrics {
     /// Themed dialog displaying detected Multi-Sport Brick sessions and Multi-Day Stage Race blocks.
     /// </summary>
     internal sealed class BrickAndStageSummaryForm : Form {
+
             /// <summary>
             /// Sets the value of Desktop Window Manager (DWM) non-client rendering attributes for a window.
             /// </summary>
             /// <param name="hwnd">The handle to the window for which the attribute value is to be set.</param>
             /// <param name="attr">A flag describing which value to set, specified as a value of the <c>DWMWINDOWATTRIBUTE</c> enumeration.</param>
             /// <param name="attrValue">A pointer to an object containing the attribute value to set.</param>
-            /// <param name="attrSize">The size, in bytes, of the attribute value being set via the <paramref name="attrValue"/> parameter.</param>
+            /// <param name="attrSize">The size, in bytes, of the attribute value being set via the &lt;paramref name="attrValue"/> parameter.</param>
             /// <returns>If the function succeeds, it returns <c>0</c> (<c>S_OK</c>); otherwise, it returns an <c>HRESULT</c> error code.</returns>
             [DllImport("dwmapi.dll", PreserveSig = true)]
             private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
@@ -921,7 +931,7 @@ namespace SpartanMetrics {
             /// <summary>
             /// Initializes a new instance of the <see cref="BrickAndStageSummaryForm"/> class and populates the grouped workout table.
             /// </summary>
-            /// <param name="events">The list of detected <see cref="GroupedWorkoutEvent"/> bricks and multi-day stage blocks.</param>
+            /// <param name="events">The List of WorkoutSummary of detected <see cref="GroupedWorkoutEvent"/> bricks and multi-day stage blocks.</param>
             /// <param name="appIcon">The application icon to display in the dialog title bar.</param>
             /// <param name="theme">The active <see cref="AppTheme"/> color scheme.</param>
             /// <param name="darkMode"><see langword="true"/> to apply dark mode colors; otherwise, <see langword="false"/>.</param>
@@ -985,7 +995,7 @@ namespace SpartanMetrics {
                 dgvGroups.Columns.Add("colTrans", "Transition / Gap");
                 dgvGroups.Columns.Add("colElev", "Ascent (ft)");
 
-                // Populate grid rows from the detected GroupedWorkoutEvent list
+                // Populate grid rows from the detected GroupedWorkoutEvent List<WorkoutSummary>
                 foreach(var ev in events) {
                     dgvGroups.Rows.Add(
                         ev.StartDate.ToString(ev.StartDate.Date == ev.EndDate.Date ? ev.StartDate.ToString("MM/dd/yyyy") : $"{ev.StartDate:MM/dd/yyyy} → {ev.EndDate:MM/dd/yyyy}"),
@@ -1013,3 +1023,8 @@ namespace SpartanMetrics {
             }
         }
     }
+
+
+
+
+

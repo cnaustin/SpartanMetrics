@@ -20,10 +20,12 @@ using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Stores Strava API credentials and OAuth tokens on disk.
     /// </summary>
     public sealed class StravaConfig {
+
         /// <summary>
         /// Gets or sets the OAuth application Client ID registered with the API provider.
         /// </summary>
@@ -54,6 +56,7 @@ namespace SpartanMetrics {
     /// Provides OAuth 2.0 authentication and activity retrieval from the Strava v3 REST API.
     /// </summary>
     public sealed class StravaService {
+
         /// <summary>
         /// Gets the most recent error message recorded during OAuth authentication, token refresh, or activity sync.
         /// </summary>
@@ -140,6 +143,9 @@ namespace SpartanMetrics {
             return new StravaConfig();
         }
 
+        /// <summary>
+        /// Executes the SaveConfig operation.
+        /// </summary>
         private void SaveConfig() {
             try {
                 Directory.CreateDirectory(Path.GetDirectoryName(ConfigPath)!);
@@ -196,6 +202,10 @@ namespace SpartanMetrics {
             });
         }
 
+        /// <summary>
+        /// Executes the GetValidAccessTokenAsync operation.
+        /// </summary>
+        /// <returns>The result of GetValidAccessTokenAsync.</returns>
         private async Task<string?> GetValidAccessTokenAsync() {
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             if(!string.IsNullOrWhiteSpace(Config.AccessToken) && now < Config.ExpiresAt - 60)
@@ -214,6 +224,12 @@ namespace SpartanMetrics {
             return refreshed ? Config.AccessToken : null;
         }
 
+        /// <summary>
+        /// Executes the ExchangeTokenAsync operation.
+        /// </summary>
+        /// <param name="Dictionarystring">The Dictionarystring parameter.</param>
+        /// <param name="payload">The payload parameter.</param>
+        /// <returns>The result of ExchangeTokenAsync.</returns>
         private async Task<bool> ExchangeTokenAsync(Dictionary<string, string> payload) {
             string tokenUrl = new UriBuilder("https", "www.strava.com") {
                 Path = "oauth/token"
@@ -247,7 +263,7 @@ namespace SpartanMetrics {
         /// <param name="page">The 1-based page number to request from Strava's <c>/athlete/activities</c> endpoint (default <c>1</c>).</param>
         /// <param name="perPage">The maximum number of activities to return per page, up to Strava's limit of <c>200</c> (default <c>200</c>).</param>
         /// <returns>
-        /// A list of normalized <see cref="WorkoutSummary"/> records on success, or <see langword="null"/>
+        /// A List of WorkoutSummary of normalized <see cref="WorkoutSummary"/> records on success, or <see langword="null"/>
         /// if authentication or the HTTP request failed (with details recorded in <see cref="LastError"/>).
         /// </returns>
         public async Task<List<WorkoutSummary>?> FetchActivitiesAsync(int page = 1, int perPage = 200) {
@@ -277,6 +293,11 @@ namespace SpartanMetrics {
             return ParseActivitiesJson(json);
         }
 
+        /// <summary>
+        /// Executes the ParseActivitiesJson operation.
+        /// </summary>
+        /// <param name="json">The json parameter.</param>
+        /// <returns>The result of ParseActivitiesJson.</returns>
         private static List<WorkoutSummary> ParseActivitiesJson(string json) {
             var results = new List<WorkoutSummary>();
             using JsonDocument doc = JsonDocument.Parse(json);
@@ -336,6 +357,12 @@ namespace SpartanMetrics {
             }
             return results;
         }
+
+        /// <summary>
+        /// Executes the NormalizeStravaSport operation.
+        /// </summary>
+        /// <param name="stravaSport">The stravaSport parameter.</param>
+        /// <returns>The result of NormalizeStravaSport.</returns>
         private static string NormalizeStravaSport(string stravaSport) {
             return stravaSport switch {
                 "Run" or "TrailRun" or "VirtualRun" => "Running",
@@ -349,3 +376,8 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+

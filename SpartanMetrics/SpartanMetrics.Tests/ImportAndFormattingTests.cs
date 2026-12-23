@@ -55,7 +55,7 @@ namespace SpartanMetrics.Tests {
         }
 
         /// <summary>
-        /// Verifies that importing a ZIP archive missing <c>activities.csv</c> returns an empty list cleanly.
+        /// Verifies that importing a ZIP archive missing <c>activities.csv</c> returns an empty List<WorkoutSummary> cleanly.
         /// </summary>
         [Fact]
         public void ImportFromFile_ZipWithoutActivitiesCsv_ReturnsEmptyList() {

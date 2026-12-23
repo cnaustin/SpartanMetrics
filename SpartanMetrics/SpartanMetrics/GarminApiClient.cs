@@ -25,11 +25,13 @@ using System.Windows.Forms;
 using static SpartanMetrics.GarminFitReader;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Communicates with the Garmin Connect Personal API to fetch paginated workout history,
     /// cache activity summaries locally, and stream raw <c>.FIT</c> files directly in memory.
     /// </summary>
     internal static class GarminApiClient {
+
         /// <summary>
         /// Hostname for the official Garmin Connect Personal API endpoints.
         /// </summary>
@@ -112,7 +114,7 @@ namespace SpartanMetrics {
         /// <summary>
         /// Loads previously synced Garmin API workout summaries from local application data.
         /// </summary>
-        /// <returns>A list of cached <see cref="WorkoutSummary"/> entries, or an empty list if none exist.</returns>
+        /// <returns>A List of WorkoutSummary of cached <see cref="WorkoutSummary"/> entries, or an empty List of WorkoutSummary if none exist.</returns>
         public static System.Collections.Generic.List<WorkoutSummary> LoadCachedWorkouts() {
             try {
                 if(File.Exists(GarminCachePath)) {
@@ -195,9 +197,9 @@ namespace SpartanMetrics {
         /// <param name="apiKey">The user's Garmin Connect Personal API Key.</param>
         /// <param name="progress">Optional progress reporter updated with the current batch range.</param>
         /// <param name="token">Cancellation token used to abort the sync operation.</param>
-        /// <returns>A list of all fetched <see cref="WorkoutSummary"/> entries sorted descending by date.</returns>
+        /// <returns>A List of WorkoutSummary of all fetched <see cref="WorkoutSummary"/> entries sorted descending by date.</returns>
         /// <exception cref="InvalidOperationException">
-        /// Thrown when the Garmin activity list endpoint returns a non-success HTTP status code.
+        /// Thrown when the Garmin activity List of WorkoutSummary endpoint returns a non-success HTTP status code.
         /// </exception>
         public static async Task<System.Collections.Generic.List<WorkoutSummary>> FetchAllActivitiesAsync(
             string apiKey,
@@ -235,13 +237,13 @@ namespace SpartanMetrics {
 
         /// <summary>
         /// Incrementally fetches only new Garmin Connect activities that are not yet present in
-        /// <paramref name="existingActivityIds"/>, stopping pagination as soon as an already-cached
+        /// &lt;paramref name="existingActivityIds"/>, stopping pagination as soon as an already-cached
         /// activity ID is encountered so startup syncs complete in a single request.
         /// </summary>
         /// <param name="apiKey">The user's Garmin Connect Personal API Key.</param>
         /// <param name="existingActivityIds">Set of Garmin activity IDs already loaded in memory.</param>
         /// <param name="token">Cancellation token used to abort the background request.</param>
-        /// <returns>A list of newly discovered <see cref="WorkoutSummary"/> entries sorted newest first.</returns>
+        /// <returns>A List of WorkoutSummary of newly discovered <see cref="WorkoutSummary"/> entries sorted newest first.</returns>
         public static async Task<System.Collections.Generic.List<WorkoutSummary>> FetchNewActivitiesAsync(
             string apiKey,
             HashSet<string> existingActivityIds,
@@ -463,7 +465,7 @@ namespace SpartanMetrics {
         private readonly Button btnCancel = new();
 
         /// 
-        /// Gets the list of  objects retrieved during the completed sync operation.
+        /// Gets the List of WorkoutSummary of  objects retrieved during the completed sync operation.
         /// 
         public System.Collections.Generic.List<WorkoutSummary> SyncedWorkouts { get; private set; } = new();
 
@@ -591,4 +593,9 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
 

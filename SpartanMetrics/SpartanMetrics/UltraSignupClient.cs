@@ -21,10 +21,12 @@ using System.Threading;
 using System.Threading.Tasks;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Represents a single official race finish retrieved from UltraSignup.
     /// </summary>
     public sealed class UltraSignupRaceResult {
+
         /// <summary>
         /// Gets or sets the runner profile header (name, age, city/state) associated with this result.
         /// </summary>
@@ -91,6 +93,7 @@ namespace SpartanMetrics {
     /// Holds persisted UltraSignup runner search preferences and cached race results.
     /// </summary>
     public sealed class UltraSignupCacheStore {
+
         /// <summary>
         /// Gets or sets the runner's first name used for UltraSignup lookups.
         /// </summary>
@@ -121,6 +124,7 @@ namespace SpartanMetrics {
     /// Represents a computed Personal Record (PR) summary row for a single standard distance or fixed-time category.
     /// </summary>
     internal sealed class UltraSignupPrRecord {
+
         /// <summary>
         /// Gets the standardized distance or timed-event category label.
         /// </summary>
@@ -205,7 +209,7 @@ namespace SpartanMetrics {
         /// <param name="firstName">Runner's first name.</param>
         /// <param name="lastName">Runner's last name.</param>
         /// <param name="token">Cancellation token used to abort the HTTP request.</param>
-        /// <returns>A list of parsed <see cref="UltraSignupRaceResult"/> entries.</returns>
+        /// <returns>A List of WorkoutSummary of parsed <see cref="UltraSignupRaceResult"/> entries.</returns>
         public static async Task<List<UltraSignupRaceResult>> FetchResultsByNameAsync(
             string firstName,
             string lastName,
@@ -238,7 +242,7 @@ namespace SpartanMetrics {
         /// 
         /// The HTML markup retrieved via HTTP or WebView2 DOM capture.
         /// Fallback runner profile name when no group header precedes a table.
-        /// A list of normalized UltraSignupRaceResult records.
+        /// A List of WorkoutSummary of normalized UltraSignupRaceResult records.
         public static List<UltraSignupRaceResult> ParseParticipantHtml(string html, string defaultProfile) {
             var results = new List<UltraSignupRaceResult>();
             if(string.IsNullOrWhiteSpace(html))
@@ -343,7 +347,7 @@ namespace SpartanMetrics {
         /// </summary>
         /// <param name="pageText">The combined plain text extracted from the rendered UltraSignup page.</param>
         /// <param name="defaultProfile">Fallback runner profile name when no profile banner is detected.</param>
-        /// <returns>A deduplicated list of <see cref="UltraSignupRaceResult"/> records sorted newest first.</returns>
+        /// <returns>A deduplicated List of WorkoutSummary of <see cref="UltraSignupRaceResult"/> records sorted newest first.</returns>
         public static List<UltraSignupRaceResult> ParseRenderedPageText(string pageText, string defaultProfile) {
             var results = new List<UltraSignupRaceResult>();
             if(string.IsNullOrWhiteSpace(pageText))
@@ -477,7 +481,7 @@ namespace SpartanMetrics {
         /// </summary>
         /// <param name="text">The raw date token extracted from the rendered UltraSignup page.</param>
         /// <param name="date">Receives the parsed calendar <see cref="DateTime"/> when successful; otherwise <see cref="DateTime.MinValue"/>.</param>
-        /// <returns><see langword="true"/> if <paramref name="text"/> matched a valid UltraSignup date format; otherwise, <see langword="false"/>.</returns>
+        /// <returns><see langword="true"/> if &lt;paramref name="text"/> matched a valid UltraSignup date format; otherwise, <see langword="false"/>.</returns>
         private static bool TryParseUltraDateLine(string text, out DateTime date) {
             date = DateTime.MinValue;
             string clean = Regex.Replace(text.Trim(), @"\s+", " ");
@@ -563,6 +567,12 @@ namespace SpartanMetrics {
             string clean = string.IsNullOrWhiteSpace(rawDistance) ? "Other Ultra" : rawDistance.Trim();
             return (clean, 0, false);
         }
+
+        /// <summary>
+        /// Executes the ExtractNumericMiles operation.
+        /// </summary>
+        /// <param name="text">The text parameter.</param>
+        /// <returns>The result of ExtractNumericMiles.</returns>
         private static double ExtractNumericMiles(string text) {
             Match mi = Regex.Match(text, @"(\d+(.\d+)?)\s*(mi|mile|miles)\b", RegexOptions.IgnoreCase);
             if(mi.Success && double.TryParse(mi.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double miVal))
@@ -572,6 +582,12 @@ namespace SpartanMetrics {
                 return kmVal * 0.621371;
             return 0;
         }
+
+        /// <summary>
+        /// Executes the EstimateSortMilesFromCategory operation.
+        /// </summary>
+        /// <param name="category">The category parameter.</param>
+        /// <returns>The result of EstimateSortMilesFromCategory.</returns>
         private static double EstimateSortMilesFromCategory(string category) {
             Match hr = Regex.Match(category, @"^(\d+)\s*Hour", RegexOptions.IgnoreCase);
             if(hr.Success && int.TryParse(hr.Groups[1].Value, out int h))
@@ -581,8 +597,20 @@ namespace SpartanMetrics {
                 return 300.0 + (d * 24);
             return 999.0;
         }
+
+        /// <summary>
+        /// Executes the LooksLikeDistanceOrTimedLabel operation.
+        /// </summary>
+        /// <param name="text">The text parameter.</param>
+        /// <returns>The result of LooksLikeDistanceOrTimedLabel.</returns>
         private static bool LooksLikeDistanceOrTimedLabel(string text) =>
         Regex.IsMatch(text, @"\b(\d+(.\d+)?\s*(k|km|m|mi|mile|miles|h|hr|hrs|hour|hours|d|day|days)|marathon|half marathon|spartathlon)\b", RegexOptions.IgnoreCase);
+
+        /// <summary>
+        /// Executes the ExtractDistanceFromEventName operation.
+        /// </summary>
+        /// <param name="eventName">The eventName parameter.</param>
+        /// <returns>The result of ExtractDistanceFromEventName.</returns>
         private static string ExtractDistanceFromEventName(string eventName) {
             Match m = Regex.Match(eventName, @"\b(\d+(.\d+)?\s*(k|km|mi|mile|miles|h|hr|hour|hours)|half marathon|marathon|spartathlon)\b", RegexOptions.IgnoreCase);
             return m.Success ? m.Value.Trim() : string.Empty;
@@ -592,9 +620,9 @@ namespace SpartanMetrics {
         /// Parses an UltraSignup finish duration string formatted as <c>H:MM:SS</c>, <c>HH:MM:SS</c>,
         /// or <c>D:HH:MM:SS</c> into a <see cref="TimeSpan"/>.
         /// </summary>
-        /// <param name="text">The raw duration text token from the UltraSignup results list.</param>
+        /// <param name="text">The raw duration text token from the UltraSignup results List of WorkoutSummary.</param>
         /// <param name="duration">Receives the parsed <see cref="TimeSpan"/> when valid; otherwise <see cref="TimeSpan.Zero"/>.</param>
-        /// <returns><see langword="true"/> if <paramref name="text"/> is a valid positive finish duration; otherwise, <see langword="false"/>.</returns>
+        /// <returns><see langword="true"/> if &lt;paramref name="text"/> is a valid positive finish duration; otherwise, <see langword="false"/>.</returns>
         private static bool TryParseUltraDuration(string text, out TimeSpan duration) {
             duration = TimeSpan.Zero;
             string clean = text.Trim();
@@ -622,8 +650,19 @@ namespace SpartanMetrics {
             return false;
         }
 
+        /// <summary>
+        /// Executes the FormatDuration operation.
+        /// </summary>
+        /// <param name="ts">The ts parameter.</param>
+        /// <returns>The result of FormatDuration.</returns>
         private static string FormatDuration(TimeSpan ts) =>
         $"{(int)ts.TotalHours}:{ts.Minutes:D2}:{ts.Seconds:D2}";
+
+        /// <summary>
+        /// Executes the CleanHtmlText operation.
+        /// </summary>
+        /// <param name="htmlFragment">The htmlFragment parameter.</param>
+        /// <returns>The result of CleanHtmlText.</returns>
         private static string CleanHtmlText(string htmlFragment) {
             string noTags = Regex.Replace(htmlFragment, "<.*?>", " ");
             string decoded = WebUtility.HtmlDecode(noTags);
@@ -631,4 +670,9 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
 

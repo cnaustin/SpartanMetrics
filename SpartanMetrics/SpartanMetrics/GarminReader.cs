@@ -24,10 +24,12 @@ using File = System.IO.File;
 using DateTime = System.DateTime;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Represents a summarized workout session parsed from a Garmin FIT activity file.
     /// </summary>
     public class WorkoutSummary {
+
         /// <summary>
         /// Gets or sets the source FIT file name.
         /// </summary>
@@ -146,23 +148,119 @@ namespace SpartanMetrics {
         /// </summary>
         public string FormattedDuration => $"{(int)Duration.TotalHours:D2}:{Duration.Minutes:D2}:{Duration.Seconds:D2}";
 
-        /// <summary>
-        /// Gets the average pace formatted as mm:ss /mi, or "--" if distance is zero.
+                /// <summary>
+        /// Gets the formatted speed or pace string using Imperial units by default.
         /// </summary>
-        public string FormattedPace => AvgPaceMinPerMile > 0 && AvgPaceMinPerMile < 60
-            ? $"{(int)AvgPaceMinPerMile}:{(int)((AvgPaceMinPerMile % 1) * 60):D2} /mi"
-            : "--";
+        public string FormattedPace => FormatPace(false);
+
+        /// <summary>
+        /// Formats the workout speed or pace in either Imperial (mph, /100yd, /mi)
+        /// or Metric (km/h, /100m, /km) units based on the sport.
+        /// </summary>
+        /// <param name="isMetric"><see langword="true"/> for Metric units; <see langword="false"/> for Imperial units.</param>
+        /// <returns>A formatted speed or pace string, or <c>"--"</c> if distance or duration is zero.</returns>
+        public string FormatPace(bool isMetric) {
+            if(DistanceMiles <= 0 || Duration.TotalSeconds <= 0)
+                return "--";
+
+            double distanceKm = DistanceMiles * 1.609344;
+
+            // Display speed in km/h (Metric) or mph (Imperial) for Cycling workouts
+            if(Sport.Equals("Cycling", StringComparison.OrdinalIgnoreCase)) {
+                if(isMetric) {
+                    double kmh = distanceKm / Duration.TotalHours;
+                    return $"{kmh:F1} km/h";
+                }
+                double 
+
+
+
+
+
+
+
+mph = AvgSpeedMph > 0
+                    ? AvgSpeedMph
+                    : DistanceMiles / Duration.TotalHours;
+                return $"{mph:F1} mph";
+            }
+
+            // Display pace per 100 meters (Metric) or per 100 yards (Imperial) for Swimming workouts
+            if(Sport.Equals("Swimming", StringComparison.OrdinalIgnoreCase)) {
+                double totalSwimUnits = isMetric
+                    ? DistanceMiles * 1609.344
+                    : DistanceMiles * 1760.0;
+                if(totalSwimUnits <= 0)
+                    return "--";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                double secPer100 = Duration.TotalSeconds / (totalSwimUnits / 100.0);
+                TimeSpan swimPace = TimeSpan.FromSeconds(secPer100);
+                string unitLabel = isMetric ? "/100m" : "/100yd";
+                return $"{(int)swimPace.TotalMinutes}:{swimPace.Seconds:D2} {unitLabel}";
+            }
+
+            // Display mm:ss /km (Metric) or mm:ss /mi (Imperial) for Running, Walking, and Hiking
+ 
+
+
+
+
+
+
+
+           double paceMinutes = isMetric
+                ? Duration.TotalMinutes / distanceKm
+                : (AvgPaceMinPerMile > 0 ? AvgPaceMinPerMile : Duration.TotalMinutes / DistanceMiles);
+
+            if(paceMinutes <= 0 || paceMinutes > 60)
+                return "--";
+
+ 
+
+
+
+
+
+
+           int mins = (int)paceMinutes;
+            int secs = (int)Math.Round((paceMinutes - mins) * 60);
+            if(secs == 60) {
+                mins++;
+                secs = 0;
+            }
+ 
+
+
+
+
+
+           return isMetric ? $"{mins}:{secs:D2} /km" : $"{mins}:{secs:D2} /mi";
+        }
     }
 
     /// <summary>
     /// Provides methods for reading and decoding Garmin FIT activity files from disk.
     /// </summary>
     public static class GarminFitReader {
+
         /// <summary>
         /// Recursively scans a directory for valid Garmin FIT files and parses their session summaries.
         /// </summary>
         /// <param name="folderPath">The root directory path containing Garmin FIT files.</param>
-        /// <returns>A list of <see cref="WorkoutSummary"/> objects sorted newest first.</returns>
+        /// <returns>A List of WorkoutSummary of <see cref="WorkoutSummary"/> objects sorted newest first.</returns>
         public static List<WorkoutSummary> LoadFolder(string folderPath) {
             var results = new List<WorkoutSummary>();
             string[] fitFiles = Directory.GetFiles(folderPath, "*.fit", SearchOption.AllDirectories);
@@ -322,6 +420,7 @@ namespace SpartanMetrics {
         /// Represents a single lap or auto-lap split extracted from a Garmin FIT activity file.
         /// </summary>
         public class WorkoutLap {
+
             /// <summary>
             /// Gets or sets the 1-based lap sequence number.
             /// </summary>
@@ -390,6 +489,7 @@ namespace SpartanMetrics {
         /// Represents a single timestamped GPS coordinate, altitude, heart rate, and pace sample from a Garmin FIT record message.
         /// </summary>
         public class GpsPoint {
+
             /// <summary>
             /// Gets or sets the latitude in decimal degrees.
             /// </summary>
@@ -437,13 +537,14 @@ namespace SpartanMetrics {
         /// Holds detailed lap splits and GPS trackpoint series for a single workout file.
         /// </summary>
         public class WorkoutDetails {
+
             /// <summary>
-            /// Gets or sets the ordered list of lap splits for the workout.
+            /// Gets or sets the ordered List of WorkoutSummary of lap splits for the workout.
             /// </summary>
             public List<WorkoutLap> Laps { get; set; } = new();
 
             /// <summary>
-            /// Gets or sets the ordered list of GPS and elevation trackpoints for the workout.
+            /// Gets or sets the ordered List of WorkoutSummary of GPS and elevation trackpoints for the workout.
             /// </summary>
             public List<GpsPoint> TrackPoints { get; set; } = new();
         }
@@ -470,3 +571,9 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
+

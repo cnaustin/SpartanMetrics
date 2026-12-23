@@ -18,10 +18,12 @@ using System.Text.Json;
 using WorkoutList = System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Represents a single planned and/or completed training session on a specific calendar date.
     /// </summary>
     public sealed class PlannedWorkoutEntry {
+
         /// <summary>
         /// Gets or sets the unique identifier for this scheduled workout card.
         /// </summary>
@@ -103,7 +105,7 @@ namespace SpartanMetrics {
         /// <summary>
         /// Loads all saved <see cref="PlannedWorkoutEntry"/> items from <c>%AppData%\SpartanMetrics\weekly_plan.json</c>.
         /// </summary>
-        /// <returns>A list of scheduled workout entries.</returns>
+        /// <returns>A List of WorkoutSummary of scheduled workout entries.</returns>
         public static List<PlannedWorkoutEntry> Load() {
             try {
                 if(File.Exists(PlanFilePath)) {
@@ -200,7 +202,7 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
-        /// Copies all planned sessions from the preceding week into <paramref name="targetWeekMonday"/> as fresh Planned entries.
+        /// Copies all planned sessions from the preceding week into &lt;paramref name="targetWeekMonday"/> as fresh Planned entries.
         /// </summary>
         /// <param name="allEntries">All stored training plan entries.</param>
         /// <param name="targetWeekMonday">The Monday start date of the destination week.</param>
@@ -254,6 +256,64 @@ namespace SpartanMetrics {
             }
             return prevEntries.Count;
         }
+
+        /// <summary>
+        /// Creates a fresh copy of &lt;paramref name="source"/> scheduled on &lt;paramref name="targetDate"/>
+        /// with a new unique identifier and <c>"Planned"</c> status.
+        /// </summary>
+        public static PlannedWorkoutEntry CloneEntryToDate(PlannedWorkoutEntry source, DateTime targetDate) {
+            return new PlannedWorkoutEntry {
+                Id = Guid.NewGuid().ToString("N"),
+                Date = targetDate.Date,
+                Sport = source.Sport,
+                WorkoutType = source.WorkoutType,
+                Title = source.Title,
+                PlannedDistanceMiles = source.PlannedDistanceMiles,
+                PlannedDurationSeconds = source.PlannedDurationSeconds,
+                CompletedDistanceMiles = 0,
+                CompletedDurationSeconds = 0,
+                Status = "Planned",
+                IsManualCompletionOverride = false
+            };
+        }
+
+        /// <summary>
+        /// Moves &lt;paramref name="entry"/> to &lt;paramref name="targetDate"/> and inserts it at the exact
+        /// zero-based &lt;paramref name="targetIndexWithinDay"/> position among workouts scheduled on that date.
+        /// </summary>
+        public static void MoveEntryToDateAtIndex(
+            List<PlannedWorkoutEntry> allEntries,
+            PlannedWorkoutEntry entry,
+            DateTime targetDate,
+            int targetIndexWithinDay) {
+            allEntries.Remove(entry);
+            entry.Date = targetDate.Date;
+
+            var sameDayEntries = allEntries
+                .Where(p => p.Date.Date == targetDate.Date)
+                .ToList();
+
+            if(sameDayEntries.Count == 0 || targetIndexWithinDay <= 0) {
+                int firstSameDayIdx = allEntries.FindIndex(p => p.Date.Date == targetDate.Date);
+                if(firstSameDayIdx >= 0)
+                    allEntries.Insert(firstSameDayIdx, entry);
+                else
+                    allEntries.Add(entry);
+                return;
+            }
+
+            if(targetIndexWithinDay >= sameDayEntries.Count) {
+                PlannedWorkoutEntry lastSameDay = sameDayEntries[sameDayEntries.Count - 1];
+                int lastIdx = allEntries.IndexOf(lastSameDay);
+                allEntries.Insert(lastIdx + 1, entry);
+                return;
+            }
+
+            PlannedWorkoutEntry anchorEntry = sameDayEntries[targetIndexWithinDay];
+            int anchorIdx = allEntries.IndexOf(anchorEntry);
+            allEntries.Insert(anchorIdx, entry);
+        }
+
         /// 
         /// Determines whether a planned activity category matches an imported Garmin or Strava sport name.
         /// 
@@ -472,3 +532,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+

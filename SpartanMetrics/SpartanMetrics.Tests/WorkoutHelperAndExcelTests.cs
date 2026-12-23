@@ -158,7 +158,7 @@ namespace SpartanMetrics.Tests {
 
                 Assert.True(File.Exists(tempFile));
                 using var wb = new XLWorkbook(tempFile);
-                Assert.Equal(4, wb.Worksheets.Count);
+                Assert.Equal(6, wb.Worksheets.Count);
                 Assert.True(wb.Worksheets.Contains("Filtered Workouts"));
                 Assert.True(wb.Worksheets.Contains("Sport Summary"));
                 Assert.True(wb.Worksheets.Contains("Gear Mileage"));

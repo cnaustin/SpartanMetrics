@@ -29,12 +29,14 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Displays official UltraSignup race finishes and computed Personal Records (PRs)
     /// across standard trail/ultra distances and fixed-time events, supporting direct lookup,
     /// embedded WebView2 login/page capture, and local JSON caching.
     /// </summary>
     internal sealed class UltraSignupPrForm : Form {
+
         /// <summary>
         /// Sets a Desktop Window Manager (DWM) attribute to enable dark title bars when Dark Mode is active.
         /// </summary>
@@ -213,13 +215,13 @@ namespace SpartanMetrics {
             lblSummary.AutoSize = true;
             lblSummary.Dock = DockStyle.Right;
             lblSummary.ForeColor = activePalette.TextFg;
-            lblSummary.Font = new Font(Font, FontStyle.Bold);
+            lblSummary.Font = new Font(Font, System.Drawing.FontStyle.Bold);
             lblSummary.Text = "0 Official Finishes | 0 PR Categories";
 
             lblSummary.AutoSize = true;
             lblSummary.Dock = DockStyle.Right;
             lblSummary.ForeColor = activePalette.TextFg;
-            lblSummary.Font = new Font(Font, FontStyle.Bold);
+            lblSummary.Font = new Font(Font, System.Drawing.FontStyle.Bold);
             lblSummary.Text = "0 Official Finishes | 0 PR Categories";
             statusPanel.Controls.Add(lblStatus, 0, 0);
             statusPanel.Controls.Add(lblSummary, 1, 0);
@@ -328,7 +330,7 @@ namespace SpartanMetrics {
             grid.ColumnHeadersDefaultCellStyle.ForeColor = activePalette.HeaderBg.GetBrightness() > 0.6f
                 ? Color.FromArgb(24, 24, 24)
                 : Color.White;
-            grid.ColumnHeadersDefaultCellStyle.Font = new Font(Font, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.Font = new Font(Font, System.Drawing.FontStyle.Bold);
         }
 
         /// 
@@ -790,3 +792,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+

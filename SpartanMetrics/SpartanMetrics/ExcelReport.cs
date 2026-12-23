@@ -33,6 +33,7 @@ using System.Linq;
 using static SpartanMetrics.GarminFitReader;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Generates multi-sheet formatted Excel workbooks from filtered Garmin and Strava workout data.
     /// </summary>
@@ -70,8 +71,7 @@ namespace SpartanMetrics {
 
             // Sheet 1: Detailed Workout Log
             var worksheetData = workbook.Worksheets.Add("Filtered Workouts");
-            string[] headers = {
-                "Date", "Sport", "Source", $"Distance ({distUnit})", "Duration", $"Avg Pace ({paceUnit})",
+            string[] headers = { "Date", "Sport", "Source", $"Distance ({distUnit})", "Duration", "Pace / Speed",
                 $"Avg Speed ({speedUnit})", "Avg HR (bpm)", "Max HR (bpm)", "Cadence",
                 $"Ascent ({elevUnit})", "Calories", "Aerobic TE", "Source File",
                 "Tag", "RPE", "Gear", "Weather", "Nutrition", "Session Notes"
@@ -108,7 +108,7 @@ namespace SpartanMetrics {
                 worksheetData.Cell(excelRow, 3).Value = workout.Source;
                 worksheetData.Cell(excelRow, 4).Value = exportDist;
                 worksheetData.Cell(excelRow, 5).Value = workout.FormattedDuration;
-                worksheetData.Cell(excelRow, 6).Value = exportPace;
+                worksheetData.Cell(excelRow, 6).Value = workout.FormatPace(isMetric);
                 worksheetData.Cell(excelRow, 7).Value = exportSpeed;
                 worksheetData.Cell(excelRow, 8).Value = workout.AvgHeartRate;
                 worksheetData.Cell(excelRow, 9).Value = workout.MaxHeartRate;
@@ -564,3 +564,11 @@ $"Distance ({distUnit})", "Goal Time", "Required Pace / Speed", "Taper Starts"
         }
     }
 }
+
+
+
+
+
+
+
+

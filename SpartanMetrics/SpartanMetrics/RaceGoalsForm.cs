@@ -18,11 +18,13 @@ using System.Windows.Forms;
 using WorkoutList = System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>;
 
 namespace SpartanMetrics {
+
     /// <summary>
     /// Interactive dialog for managing multi-sport target race countdowns, calculating discipline-specific
     /// race paces and splits, and tracking customizable weekly and annual Run, Bike, and Swim mileage goals.
     /// </summary>
     internal sealed class RaceGoalsForm : Form {
+
         /// <summary>
         /// Conversion factor from miles to yards (1,760 yards = 1 mile).
         /// </summary>
