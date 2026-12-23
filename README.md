@@ -56,20 +56,27 @@
 
 ### Build & Run
 1. Clone the repository and navigate to the solution folder:
+
    ```bash
-   git clone https://github.com/cnaustin/SpartanMetrics.git
-   cd SpartanMetrics/SpartanMetrics
+   git clone https://github.com/cnaustin/SpartanMetrics.git && cd SpartanMetrics/SpartanMetrics
    ```
-2. Restore NuGet packages and build the solution:
+
+2. Restore NuGet packages:
    ```bash
    dotnet restore
+   ```
+
+3. Build the solution in Release configuration:
+   ```bash
    dotnet build --configuration Release
    ```
-3. Run the application:
+
+4. Run the application:
    ```bash
    dotnet run --project SpartanMetrics
    ```
-4. *(Optional)* Run the xUnit test suite:
+   
+5. *(Optional)* Run the xUnit test suite:
    ```bash
    dotnet test
    ```
