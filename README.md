@@ -1,9 +1,9 @@
 # SpartanMetrics
 
 [![SpartanMetrics](https://img.shields.io/badge/SpartanMetrics-.NET_11_%7C_WinForms-8B0000?style=for-the-badge&logo=dotnet&logoColor=white)](https://github.com/cnaustin/SpartanMetrics)
+[![Download Release](https://shields.io)](https://github.com)
 [![Documentation](https://img.shields.io/badge/Docs-GitHub_Pages-005A9C?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cnaustin.github.io/SpartanMetrics/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-DAA520?style=for-the-badge)](LICENSE)
-
 
 **Created & Developed by Christina Austin**
 
@@ -53,13 +53,20 @@
 
 ## Getting Started
 
-### Prerequisites
+### Option 1: Quick Download (Windows 10 / 11 — No Setup Required)
+1. Go to the [Latest Release](https://github.com) page and download **`SpartanMetrics-v1.0.0-win-x64.zip`** under **Assets**.
+2. Right-click the `.zip` archive, select **Extract All...**, and choose a folder on your PC (for example, `C:\Apps\SpartanMetrics\`).
+3. Open the extracted folder and double-click **`SpartanMetrics.exe`**.
+
+### Option 2: Build from Source
+
+#### Prerequisites
 * **Windows 10 / Windows 11**
 * **.NET 11.0 SDK** (or newer) with Windows Desktop workload (`net11.0-windows`)
 * **Microsoft Edge WebView2 Runtime** (pre-installed on Windows 11; used for Strava and UltraSignup browser capture)
 * **Visual Studio 2026** (or latest Visual Studio with .NET 11.0 SDK support) or the `dotnet` CLI
 
-### Build & Run
+#### Build & Run
 1. Clone the repository and navigate to the solution folder:
    ```bash
    git clone https://github.com
