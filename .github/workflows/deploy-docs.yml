@@ -1,8 +1,48 @@
-      - name: Build DocFX site
-        run: docfx SpartanMetrics/SpartanMetrics/docfx.json
+name: Deploy DocFX Documentation
 
-      - name: Upload GitHub Pages artifact
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Install DocFX
+        run: dotnet tool update -g docfx
+
+      - name: Build DocFX site
+        run: docfx docfx.json
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'SpartanMetrics/SpartanMetrics/_site'
+          path: _site
 
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
