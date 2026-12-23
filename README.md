@@ -57,7 +57,7 @@
 ### Build & Run
 1. Clone the repository and navigate to the solution folder:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/cnaustin/SpartanMetrics.git
    cd SpartanMetrics/SpartanMetrics
    ```
 2. Restore NuGet packages and build the solution:
