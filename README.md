@@ -36,8 +36,6 @@
 
 ## Screenshots
 
-> Replace the placeholder paths below with screenshots saved in a `docs/images/` folder in your repository.
-
 | Main Analytics Dashboard | Weekly & Monthly Training Plan |
 | :---: | :---: |
 | ![Main Dashboard](docs/images/dashboard.png) | ![Weekly Training Plan](docs/images/weekly-plan.png) |
@@ -57,10 +55,10 @@
 * **Visual Studio 2022** (v17.8+) or the `dotnet` CLI
 
 ### Build & Run
-1. Clone the repository:
+1. Clone the repository and navigate to the solution folder:
    ```bash
-   git clone https://github.com<your-username>/SpartanMetrics.git
-   cd SpartanMetrics
+   git clone https://github.com
+   cd SpartanMetrics/SpartanMetrics
    ```
 2. Restore NuGet packages and build the solution:
    ```bash
