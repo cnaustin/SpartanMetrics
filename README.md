@@ -1,5 +1,10 @@
 # SpartanMetrics
 
+[![SpartanMetrics](https://shields.io)](https://github.com/cnaustin/SpartanMetrics)
+[![Docs Build](https://shields.io)](https://github.com)
+[![Documentation](https://shields.io)](https://github.io)
+[![License: MIT](https://shields.io)](LICENSE)
+
 **Created & Developed by Christina Austin**
 
 **SpartanMetrics** is a local-first Windows desktop analytics, training-planning, and race-management application built with **.NET (C# / WinForms)** for endurance and ultra-endurance athletes. It consolidates workout telemetry from **Garmin**, **Strava**, and **UltraSignup** into a unified dashboard with fitness/fatigue modeling, weekly and monthly training calendars, official race PR tracking, and 8-sheet Excel workbook exports.
