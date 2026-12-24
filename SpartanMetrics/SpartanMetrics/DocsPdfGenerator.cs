@@ -6,7 +6,7 @@ public static class DocsPdfGenerator {
 public static int BuildHandbookPdf(string siteDir, string outputPdfPath) {
 string fullSite = Path.GetFullPath(siteDir), fullPdf = Path.GetFullPath(outputPdfPath);
 Directory.CreateDirectory(Path.GetDirectoryName(fullPdf)!);
-var plan = new (string Rel, string Label, int Level)[] { ("docs/installation.html","Installation",0),("docs/tutorials.html","Tutorials",0),("ARCHITECTURE.html","Architecture",0),("docs/introduction.html","User Guide",0),("docs/getting-started.html","",1),("docs/menus-and-data.html","",1),("docs/menu-reference.html","",1),("docs/charts-and-analytics.html","",1),("docs/training-load.html","",1),("docs/planning-and-recovery.html","",1),("api/SpartanMetrics.html","API Reference",0),("docs/release-notes.html","Release Notes",0),("docs/release-v1.1.0.html","",1),("docs/release-v1.0.0.html","",1),("docs/license-terms.html","License Terms",0),("docs/notifications.html","Notifications",0),("docs/send-feedback.html","Send feedback",0) };
+var plan = new (string Rel, string Label, int Level)[] { ("docs/installation.html","Installation",0),("docs/tutorials.html","Tutorials",0),("ARCHITECTURE.html","Architecture",0),("docs/introduction.html","User Guide",0),("docs/getting-started.html","",1),("docs/menus-and-data.html","",1),("docs/menu-reference.html","",1),("docs/charts-and-analytics.html","",1),("docs/training-load.html","",1),("docs/planning-and-recovery.html","",1),("api/SpartanMetrics.html","API Reference",0),("docs/release-notes.html","Release Notes",0),("docs/release-v1.2.0.html","",1),("docs/release-v1.1.0.html","",1),("docs/release-v1.0.0.html","",1),("docs/license-terms.html","License Terms",0),("docs/notifications.html","Notifications",0),("docs/send-feedback.html","Send feedback",0) };
 var anchors = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 var secs = new List<(string Id, string Title, int Level, string Body, string Dir)>();
 for (int i = 0; i < plan.Length; i++) {
@@ -38,6 +38,7 @@ var t = new Thread(() => { try { using var f = new Form { ShowInTaskbar = false,
 t.SetApartmentState(ApartmentState.STA); t.Start(); done.Wait(); File.Delete(tmp); if (err != null) throw err;
 return Regex.Matches(File.ReadAllText(fullPdf, Encoding.Latin1), @"/Type\s*/Page\b").Count;
 } }
+
 
 
 
