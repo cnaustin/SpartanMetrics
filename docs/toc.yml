@@ -1,1 +1,32 @@
-[]
+﻿- name: Installation
+  href: installation.md
+- name: Tutorials
+  href: tutorials.md
+- name: User Guide
+  href: introduction.md
+  items:
+  - name: Getting Started
+    href: getting-started.md
+  - name: Menus & Data Sources
+    href: menus-and-data.md
+  - name: Menu Reference & Examples
+    href: menu-reference.md
+  - name: Charts & Analytics
+    href: charts-and-analytics.md
+  - name: Training Load & Readiness
+    href: training-load.md
+  - name: Planning & Recovery
+    href: planning-and-recovery.md
+- name: Release Notes
+  href: release-notes.md
+  items:
+  - name: Release Notes v1.1.0
+    href: release-v1.1.0.md
+  - name: Release Notes v1.0.0
+    href: release-v1.0.0.md
+- name: License Terms
+  href: license-terms.md
+- name: Notifications
+  href: notifications.md
+- name: Send Feedback
+  href: send-feedback.md

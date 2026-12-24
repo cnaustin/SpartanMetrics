@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        MainForm.MenusAndImports.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -197,12 +197,9 @@ namespace SpartanMetrics {
             pnlTop.Dock = DockStyle.Top;
             mainMenuStrip.SendToBack();
         }
-        /// 
-        /// Loads a custom 16x16 menu icon by exact filename from the Icons</c> directory,
-        /// or renders a crisp procedural fallback icon when no custom file exists for .
-        /// 
-        /// The identifier string specifying which menu icon to load or draw.
-        /// A 16x16  icon for the menu item.
+        /// <summary>Loads a custom 16x16 menu icon or renders a procedural fallback icon.</summary>
+        /// <param name="kind">The identifier string specifying which menu icon to load or draw.</param>
+        /// <returns>A 16x16 Bitmap icon for the menu item.</returns>
         private Bitmap CreateMenuIcon(string kind) {
             if(kind == "aboutApp" && this.Icon != null)
                 return new Bitmap(this.Icon.ToBitmap(), new Size(16, 16));
@@ -274,12 +271,9 @@ namespace SpartanMetrics {
             }
             return bmp;
         }
-        /// 
-        /// Locates  inside the runtime, project, or solution Icons</c> directory
-        /// by exact filename and scales it cleanly into a 16x16 menu bitmap.
-        /// 
-        /// The exact filename (including extension) inside Icons</c>.
-        /// A 16x16  if the exact file exists; otherwise, .
+        /// <summary>Locates and scales a custom icon file into a 16x16 menu bitmap.</summary>
+        /// <param name="exactFileName">The exact filename inside the Icons directory.</param>
+        /// <returns>A 16x16 Bitmap if the file exists; otherwise null.</returns>
         private static Bitmap? LoadCustomMenuIconFile(string exactFileName) {
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
             string projectRoot = Path.GetFullPath(Path.Combine(baseDir, "..", "..", ".."));

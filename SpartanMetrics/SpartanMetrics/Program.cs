@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        Program.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -23,11 +23,11 @@ namespace SpartanMetrics
         ///  The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
+            if (args.Length > 0 && args[0] == "--build-pdf") { int p = DocsPdfGenerator.BuildHandbookPdf(args[1], args[2]); Console.WriteLine($"Generated PDF: {p} pages"); return; } ApplicationConfiguration.Initialize();
             Application.Run(new MainForm());
         }
     }

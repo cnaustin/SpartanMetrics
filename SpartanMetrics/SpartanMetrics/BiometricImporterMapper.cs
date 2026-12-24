@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File: BiometricImporterMapper.cs
 // Author: Christina Austin
 // Date: December 24, 2026
@@ -35,6 +35,7 @@ namespace SpartanMetrics {
                 .Select(g => new DailyBiometricRecord { Date = g.Key, RestingHeartRate = Math.Clamp(g.Min(w => w.AvgHeartRate) * 0.45, 42.0, 75.0) }).ToList();
         }
 
+        /// <summary>Loads persisted biometric recovery records from local storage.</summary>
         public static List<DailyBiometricRecord> LoadBiometricHistory() {
             if(!File.Exists(BiometricsFilePath))
                 return new List<DailyBiometricRecord>();

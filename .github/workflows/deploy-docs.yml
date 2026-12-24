@@ -38,6 +38,9 @@ jobs:
         run: |
           docfx metadata docfx.json
           docfx build docfx.json
+      - name: Generate Handbook PDF
+        run: dotnet run --project SpartanMetrics/SpartanMetrics/SpartanMetrics.csproj -- --build-pdf _site _site/SpartanMetrics.pdf
+
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4
@@ -54,6 +57,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
 
 
 

@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        MainForm.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -213,10 +213,8 @@ namespace SpartanMetrics {
             }
         }
 
-        /// <summary>
-        /// Applies dark or light styling to the native Windows title bar via DWM.
-        /// 
-        ///  to enable dark title bar rendering; otherwise .
+        /// <summary>Applies dark or light styling to the native Windows title bar via DWM.</summary>
+        /// <param name="dark">True to enable dark title bar rendering; otherwise false.</param>
         private void ApplyDarkTitleBar(bool dark) {
             if(IsHandleCreated) {
                 int useDark = dark ? 1 : 0;

@@ -11,6 +11,8 @@
   "SpartanMetrics.DailyBiometricRecord.RestingHeartRate": "SpartanMetrics.DailyBiometricRecord.yml",
   "SpartanMetrics.DailyBiometricRecord.SleepHours": "SpartanMetrics.DailyBiometricRecord.yml",
   "SpartanMetrics.DailyBiometricRecord.SleepScore": "SpartanMetrics.DailyBiometricRecord.yml",
+  "SpartanMetrics.DocsPdfGenerator": "SpartanMetrics.DocsPdfGenerator.yml",
+  "SpartanMetrics.DocsPdfGenerator.BuildHandbookPdf(System.String,System.String)": "SpartanMetrics.DocsPdfGenerator.yml",
   "SpartanMetrics.ExcelReport": "SpartanMetrics.ExcelReport.yml",
   "SpartanMetrics.ExcelReport.Export(System.String,System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},SpartanMetrics.WorkoutSummary,System.Collections.Generic.List{SpartanMetrics.GarminFitReader.WorkoutLap},SpartanMetrics.WorkoutDataStore,System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.Boolean)": "SpartanMetrics.ExcelReport.yml",
   "SpartanMetrics.GarminFitReader": "SpartanMetrics.GarminFitReader.yml",

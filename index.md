@@ -19,4 +19,4 @@ Welcome to SpartanMetrics, an all-in-one Windows desktop endurance analytics, re
 - **<a href="docs/license-terms.html" target="spartan_license">License Terms</a>**
 - **<a href="docs/notifications.html" target="spartan_notifications">Notifications</a>**
 - **<a href="docs/send-feedback.html" target="spartan_feedback">Send feedback</a>**
-- **<a href="SpartanMetrics.pdf" target="spartan_pdf">Download PDF</a>**
+- **<a href="SpartanMetrics.pdf" download="SpartanMetrics.pdf" target="spartan_pdf">Download PDF</a>**
