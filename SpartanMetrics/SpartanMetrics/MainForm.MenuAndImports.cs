@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        MainForm.MenusAndImports.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -40,7 +40,7 @@ namespace SpartanMetrics {
         /// </summary>
         private void InitializeMenuStrip() {
             mainMenuStrip = new MenuStrip {
-                Name = "mainMenuStrip",
+                Name = "mainMenuStrip", ImageScalingSize = new Size(28, 28),
                 Dock = DockStyle.Top
             };
 
@@ -53,14 +53,14 @@ namespace SpartanMetrics {
             var clearStravaItem = new ToolStripMenuItem("&Clear Imported Strava Data", CreateMenuIcon("clearStrava"), (s, e) => ClearCachedStravaWorkouts());
 
             // Additional Multi-Source Importers (Zwift, Wahoo KICKR, Apple Watch, Oura, Polar)
-            var importMultiSourceMenu = new ToolStripMenuItem("Import &Additional Sources...");
-            var importZwiftItem = new ToolStripMenuItem("&Zwift (Auto-Detect Documents\\Zwift\\Activities or Folder)...", null, (s, e) => ImportFitSourceFromFolder("Zwift", GetDefaultZwiftActivitiesFolder()));
-            var importWahooItem = new ToolStripMenuItem("&Wahoo KICKR / ELEMNT (.FIT Folder)...", null, (s, e) => ImportFitSourceFromFolder("Wahoo KICKR", string.Empty));
-            var importAppleWatchItem = new ToolStripMenuItem("&Apple Watch (HealthFit .FIT or export.xml)...", null, (s, e) => ImportAppleWatchData());
-            var importOuraItem = new ToolStripMenuItem("&Oura Ring (Workout JSON File)...", null, (s, e) => ImportOuraData());
-            var importPolarItem = new ToolStripMenuItem("&Polar Flow (.TCX or .FIT File)...", null, (s, e) => ImportPolarData());
-            var generateSamplesItem = new ToolStripMenuItem("Generate &Sample Test Files on Desktop (Dev Test)", null, (s, e) => GenerateOfflineTestFixtures());
-            var clearAdditionalItem = new ToolStripMenuItem("Clear Imported Additional Sources", null, (s, e) => ClearCachedAdditionalSources());
+            var importMultiSourceMenu = new ToolStripMenuItem("Import &Additional Sources...", CreateMenuIcon("importAdditional"));
+            var importZwiftItem = new ToolStripMenuItem("&Zwift (Auto-Detect Documents\\Zwift\\Activities or Folder)...", CreateMenuIcon("importZwift"), (s, e) => ImportFitSourceFromFolder("Zwift", GetDefaultZwiftActivitiesFolder()));
+            var importWahooItem = new ToolStripMenuItem("&Wahoo KICKR / ELEMNT (.FIT Folder)...", CreateMenuIcon("importWahoo"), (s, e) => ImportFitSourceFromFolder("Wahoo KICKR", string.Empty));
+            var importAppleWatchItem = new ToolStripMenuItem("&Apple Watch (HealthFit .FIT or export.xml)...", CreateMenuIcon("importAppleWatch"), (s, e) => ImportAppleWatchData());
+            var importOuraItem = new ToolStripMenuItem("&Oura Ring (Workout JSON File)...", CreateMenuIcon("importOura"), (s, e) => ImportOuraData());
+            var importPolarItem = new ToolStripMenuItem("&Polar Flow (.TCX or .FIT File)...", CreateMenuIcon("importPolar"), (s, e) => ImportPolarData());
+            var generateSamplesItem = new ToolStripMenuItem("Generate &Sample Test Files on Desktop (Dev Test)", CreateMenuIcon("generateSamples"), (s, e) => GenerateOfflineTestFixtures());
+            var clearAdditionalItem = new ToolStripMenuItem("Clear Imported Additional Sources", CreateMenuIcon("clearAdditional"), (s, e) => ClearCachedAdditionalSources());
 
             importMultiSourceMenu.DropDownItems.Add(importZwiftItem);
             importMultiSourceMenu.DropDownItems.Add(importWahooItem);
@@ -92,7 +92,7 @@ namespace SpartanMetrics {
             dataMenu.DropDownItems.Add(new ToolStripMenuItem("Multi-Sport &Bricks && Stage Races...", CreateMenuIcon("bricks"), (s, e) => {
                 var grouped = WorkoutHelper.DetectBricksAndStages(filteredWorkouts, workoutDataStore);
                 if(grouped.Count == 0) {
-                    MessageBox.Show(this, "No back-to-back Brick sessions (≤45 min gap) or multi-day Race/Key stage blocks were found in the active filter.", "Bricks & Stage Races", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, "No back-to-back Brick sessions (â‰¤45 min gap) or multi-day Race/Key stage blocks were found in the active filter.", "Bricks & Stage Races", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 using var groupDlg = new BrickAndStageSummaryForm(grouped, this.Icon, currentTheme, isDarkMode);
@@ -122,11 +122,11 @@ namespace SpartanMetrics {
             themesMenu.DropDownItems.Add(menuThemeSpartathlon);
 
             // 2b. Units Menu (Imperial vs. Metric)
-            var unitsMenu = new ToolStripMenuItem("&Units", CreateMenuIcon("unitsHeader"));
-            menuUnitsImperial = new ToolStripMenuItem("&Imperial (mi / yd / ft)", null, (s, e) => SelectUnits(false)) {
+            var unitsMenu = new ToolStripMenuItem("&Units", LoadCustomMenuIconFile("units.png") ?? CreateMenuIcon("unitsHeader"));
+            menuUnitsImperial = new ToolStripMenuItem("&Imperial (mi / yd / ft)", CreateMenuIcon("unitsImperial"), (s, e) => SelectUnits(false)) {
                 Checked = !isMetricUnits
             };
-            menuUnitsMetric = new ToolStripMenuItem("&Metric (km / m)", null, (s, e) => SelectUnits(true)) {
+            menuUnitsMetric = new ToolStripMenuItem("&Metric (km / m)", CreateMenuIcon("unitsMetric"), (s, e) => SelectUnits(true)) {
                 Checked = isMetricUnits
             };
             unitsMenu.DropDownItems.Add(menuUnitsImperial);
@@ -135,7 +135,7 @@ namespace SpartanMetrics {
             // 3. Races Menu (Countdown, Pace Calculator, Mileage Goals, UltraSignup PRs & Live Summary)
             var racesMenu = new ToolStripMenuItem("&Races", CreateMenuIcon("racesHeader"));
             var openRaceGoalsItem = new ToolStripMenuItem("Race Countdown, Pace Calculator && &Goals...", CreateMenuIcon("raceGoals"), (s, e) => OpenRaceGoalsDialog());
-            var openUltraSignupPrsItem = new ToolStripMenuItem("&UltraSignup Personal Records (PRs)...", CreateMenuIcon("raceGoals"), (s, e) => OpenUltraSignupPrDialog());
+            var openUltraSignupPrsItem = new ToolStripMenuItem("&UltraSignup Personal Records (PRs)...", CreateMenuIcon("ultraSignupPrs"), (s, e) => OpenUltraSignupPrDialog());
             var raceSummaryMenuItem = new ToolStripMenuItem("Next Race: None set") { Enabled = false };
             racesMenu.DropDownItems.Add(openRaceGoalsItem);
             racesMenu.DropDownItems.Add(openUltraSignupPrsItem);
@@ -146,16 +146,16 @@ namespace SpartanMetrics {
             };
             // 3b. Training Menu (Weekly & Monthly Boards)
             var trainingMenu = new ToolStripMenuItem("&Training", CreateMenuIcon("fitness"));
-            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("&Weekly Training Plan...", CreateMenuIcon("fitness"), (s, e) => {
+            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("&Weekly Training Plan...", CreateMenuIcon("weeklyPlan"), (s, e) => {
                 using var dlg = new WeeklyTrainingPlanForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode), dtpStart.Value.Date, isMetricUnits);
                 dlg.ShowDialog(this);
             }));
-            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("&Monthly Training Plan...", CreateMenuIcon("fitness"), (s, e) => {
+            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("&Monthly Training Plan...", CreateMenuIcon("monthlyPlan"), (s, e) => {
                 using var dlg = new MonthlyTrainingPlanForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode), dtpStart.Value.Date, isMetricUnits);
                 dlg.ShowDialog(this);
             }));
             // 4. Help Menu
-            var helpMenu = new ToolStripMenuItem("&Help", CreateMenuIcon("helpHeader"));
+            var helpMenu = new ToolStripMenuItem("&Help", CreateMenuIcon("helpHeader")) { ImageScaling = ToolStripItemImageScaling.None };
             var fitnessFormGuideItem = new ToolStripMenuItem("&Fitness && Form (CTL/ATL/TSB) Guide...", CreateMenuIcon("fitness"), (s, e) => OpenFitnessAndFormDocs());
             var userGuideItem = new ToolStripMenuItem("&User Guide", CreateMenuIcon("guide"), (s, e) => OpenAppDocumentation()) {
                 ShortcutKeys = Keys.F1
@@ -168,8 +168,8 @@ namespace SpartanMetrics {
             helpMenu.DropDownItems.Add(docsItem);
             helpMenu.DropDownItems.Add(aerobicTeGuideItem);
             // 5. About Menu & Right-Aligned Status Badges
-            var aboutMenu = new ToolStripMenuItem("&About", CreateMenuIcon("aboutHeader"));
-            var aboutAppItem = new ToolStripMenuItem("&About SpartanMetrics", CreateMenuIcon("aboutApp"), menuAbout_Click);
+            var aboutMenu = new ToolStripMenuItem("&About", CreateMenuIcon("aboutHeader")) { ImageScaling = ToolStripItemImageScaling.None };
+            var aboutAppItem = new ToolStripMenuItem("&About SpartanMetrics", CreateMenuIcon("aboutApp"), menuAbout_Click) { ImageScaling = ToolStripItemImageScaling.None };
             aboutMenu.DropDownItems.Add(aboutAppItem);
             lblActiveThemeBadge = new ToolStripLabel {
                 Alignment = ToolStripItemAlignment.Right,
@@ -189,27 +189,29 @@ namespace SpartanMetrics {
             mainMenuStrip.Items.Add(racesMenu);
             mainMenuStrip.Items.Add(trainingMenu);
             mainMenuStrip.Items.Add(helpMenu);
-            mainMenuStrip.Items.Add(aboutMenu);
+            mainMenuStrip.Items.Add(aboutMenu); foreach (ToolStripItem it in mainMenuStrip.Items) { it.ImageScaling = ToolStripItemImageScaling.None; if (it is ToolStripMenuItem mi && mi.DropDown is ToolStripDropDownMenu dd) { dd.ImageScalingSize = new Size(28, 28); foreach (ToolStripItem s in dd.Items) { s.ImageScaling = ToolStripItemImageScaling.None; if (s is ToolStripMenuItem sm && sm.DropDown is ToolStripDropDownMenu sdd) { sdd.ImageScalingSize = new Size(28, 28); foreach (ToolStripItem l in sdd.Items) l.ImageScaling = ToolStripItemImageScaling.None; } } } }
             mainMenuStrip.Items.Add(lblActiveUnitsBadge);
             mainMenuStrip.Items.Add(lblActiveThemeBadge);
             this.MainMenuStrip = mainMenuStrip;
             this.Controls.Add(mainMenuStrip);
+        InitializeCustomTitleBar();
             pnlTop.Dock = DockStyle.Top;
             mainMenuStrip.SendToBack();
         }
         /// <summary>Loads a custom 16x16 menu icon or renders a procedural fallback icon.</summary>
         /// <param name="kind">The identifier string specifying which menu icon to load or draw.</param>
         /// <returns>A 16x16 Bitmap icon for the menu item.</returns>
+    private static Bitmap ScaleMenuBitmap(Image src, int size) { var bmp = new Bitmap(size, size); using var g = Graphics.FromImage(bmp); g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic; g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality; g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality; g.DrawImage(src, 0, 0, size, size); return bmp; }
         private Bitmap CreateMenuIcon(string kind) {
             if(kind == "aboutApp" && this.Icon != null)
-                return new Bitmap(this.Icon.ToBitmap(), new Size(16, 16));
+                return new Bitmap(this.Icon.ToBitmap(), new Size(28, 28));
             // Strict exact filename mapping to SpartanMetrics\Icons
             string? exactFileName = kind switch {
                 "dataHeader" => "data.png",
-                "syncGarmin" => "sync_garmin_connect.jpeg",
+                "syncGarmin" => "sync_garmin_connect.png",
                 "loadGarminFolder" => "load_garmin_fit_folder.png",
                 "syncStrava" => "sync_strava_web_login.png",
-                "importStrava" => "import_strava_export.jpeg",
+                "importStrava" => "import_strava_export.png",
                 "clearStrava" => "clear_imported_strava_data.jpeg",
                 "editNotes" => "edit_selected_workout_notes.png",
                 "gear" => "shoe_bike_gear.png",
@@ -217,31 +219,46 @@ namespace SpartanMetrics {
                 "themesHeader" => "themes.png",
                 "themeDolphins" => "miami_dolphins.jpeg",
                 "themeCardinals" => "arizona_cardinals.png",
-                "themePatriots" => "new_England_patriots.jpeg",
-                "themeAek" => "aek_athens.png",
-                "themeUsa" => "usa.jpeg",
+                "themePatriots" => "new_england_patriots.png",
+                "themeDefault" => "theme_default.png", "themeAek" => "aek_athens.png",
+                "themeUsa" => "usa.png",
                 "themeGreece" => "greece.png",
                 "themeSpartathlon" => "spartathlon.png",
-                "racesHeader" => "races.jpeg",
+                "racesHeader" => "races.png",
                 "raceGoals" => "race_pace_goals.jpeg",
                 "fitness" => "fitness_form.png",
-                "aerobic" => "fitness_form.png",
-                "guide" => "user_guide.png",
+                "analyticsHeader" => "analytics_header.png",
+            "painBodyMap" => "pain_body_map.png",
+            "importBiometrics" => "import_biometrics.png",
+            "trainingDigest" => "training_digest.png",
+            "planTemplates" => "plan_templates.png",
+            "heatFueling" => "heat_fueling.png",
+            "importAdditional" => "import_additional.png",
+            "importZwift" => "import_zwift.png",
+            "importWahoo" => "import_wahoo.png",
+            "importAppleWatch" => "import_apple_watch.png",
+            "importOura" => "import_oura.png",
+            "importPolar" => "import_polar.png",
+            "generateSamples" => "generate_samples.png",
+            "clearAdditional" => "clear_additional.png",
+            "unitsImperial" => "units_imperial.png",
+            "unitsMetric" => "units_metric.png",
+            "ultraSignupPrs" => "ultrasignup_prs.png",
+            "weeklyPlan" => "weekly_plan.png",
+            "monthlyPlan" => "monthly_plan.png",
+            "aerobic" => "aerobic_te.png",
+                "helpHeader" => "help_header.png", "aboutHeader" => "about_header.png", "guide" => "user_guide.png",
                 "docs" => "user_guide_api_docs.png",
                 _ => null
             };
-            if(exactFileName != null) {
-                Bitmap? loaded = LoadCustomMenuIconFile(exactFileName);
-                if(loaded != null)
-                    return loaded;
-            }
-            if(kind == "themeSpartathlon") {
+            if (exactFileName != null) { var loaded = LoadCustomMenuIconFile(exactFileName); if (loaded != null) return ScaleMenuBitmap(loaded, 28); }
+        if (kind == "themeSpartathlon") {
                 Bitmap? spartathlonBmp = LoadSpartathlonMenuIcon();
                 if(spartathlonBmp != null)
-                    return spartathlonBmp;
+                    return ScaleMenuBitmap(spartathlonBmp, 28);
             }
             // Procedural 16x16 fallback for items without a custom file
-            var bmp = new Bitmap(16, 16);
+            int sz = 28; var bmp = new Bitmap(sz, sz);
             using var g = Graphics.FromImage(bmp);
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
@@ -256,17 +273,17 @@ namespace SpartanMetrics {
                 break;
                 case "helpHeader":
                 using(var bgBrush = new SolidBrush(Color.FromArgb(45, 125, 210)))
-                    g.FillEllipse(bgBrush, 1, 1, 14, 14);
+                    g.FillEllipse(bgBrush, 1, 1, 18, 18);
                 using(var font = new Font("Segoe UI", 9.5f, System.Drawing.FontStyle.Bold, GraphicsUnit.Pixel))
                 using(var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-                    g.DrawString("?", font, Brushes.White, new RectangleF(0, 0, 16, 16), sf);
+                    g.DrawString("?", font, Brushes.White, new RectangleF(0, 0, 28, 28), sf);
                 break;
                 default:
                 using(var infoBrush = new SolidBrush(Color.FromArgb(52, 152, 136)))
-                    g.FillEllipse(infoBrush, 1, 1, 14, 14);
+                    g.FillEllipse(infoBrush, 1, 1, 18, 18);
                 using(var font = new Font("Segoe UI", 9.5f, System.Drawing.FontStyle.Bold, GraphicsUnit.Pixel))
                 using(var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-                    g.DrawString("i", font, Brushes.White, new RectangleF(0, 0, 16, 16), sf);
+                    g.DrawString("i", font, Brushes.White, new RectangleF(0, 0, 28, 28), sf);
                 break;
             }
             return bmp;
@@ -290,13 +307,13 @@ Path.Combine(solutionRoot, "Icons", exactFileName)
                 byte[] bytes = File.ReadAllBytes(path);
                 using var ms = new MemoryStream(bytes);
                 using var src = Image.FromStream(ms);
-                var scaled = new Bitmap(16, 16);
+                var scaled = new Bitmap(28, 28);
                 using var g = Graphics.FromImage(scaled);
                 g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
                 g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
                 g.Clear(Color.Transparent);
-                g.DrawImage(src, new Rectangle(0, 0, 16, 16));
+                g.DrawImage(src, new Rectangle(0, 0, 28, 28));
                 return scaled;
             }
             catch {
@@ -324,7 +341,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
                 Rectangle cropRect = src.Width > src.Height
                 ? new Rectangle((int)(src.Width * 0.28), (int)(src.Height * 0.04), (int)(src.Width * 0.40), (int)(src.Height * 0.62))
                 : new Rectangle(0, 0, src.Width, src.Height);
-                var iconBmp = new Bitmap(16, 16);
+                var iconBmp = new Bitmap(28, 28);
                 using var g = Graphics.FromImage(iconBmp);
                 g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
@@ -374,7 +391,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             .FirstOrDefault();
             return nextRace == null
             ? "Next Race: None set"
-            : $"Next Race: {nextRace.Name} ({nextRace.RaceDate:MM/dd/yyyy} — {(nextRace.RaceDate.Date - DateTime.Today).Days}d)";
+            : $"Next Race: {nextRace.Name} ({nextRace.RaceDate:MM/dd/yyyy} â€” {(nextRace.RaceDate.Date - DateTime.Today).Days}d)";
         }
         /// 
         /// Opens the DocFX Fitness &amp; Form (docs/charts-and-analytics.html) guide in the user's browser,
@@ -414,20 +431,20 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "============================================================\n\n" +
             "The Fitness & Form chart models how your body adapts to training stress and recovery over time so you can build endurance safely and peak for race day.\n\n" +
             "1. HOW DAILY TRAINING STRESS (TSS) IS CALCULATED\n" +
-            "• Heart-Rate Based (hrTSS): When heart rate is recorded, effort is computed using Heart Rate Reserve (TRIMP) normalized so 1 hour at lactate threshold equals 100 TSS.\n" +
-            "• Duration Fallback: When heart rate is absent (pool swims, strength), TSS is estimated from duration (~50 TSS/hr for aerobic sports; ~35 TSS/hr for strength, walking, or yoga).\n\n" +
+            "\u2022 Heart-Rate Based (hrTSS): When heart rate is recorded, effort is computed using Heart Rate Reserve (TRIMP) normalized so 1 hour at lactate threshold equals 100 TSS.\n" +
+            "\u2022 Duration Fallback: When heart rate is absent (pool swims, strength), TSS is estimated from duration (~50 TSS/hr for aerobic sports; ~35 TSS/hr for strength, walking, or yoga).\n\n" +
             "2. THE THREE TREND LINES (WITH 60-DAY WARM-UP)\n" +
-            "• Fitness — Chronic Training Load (CTL, Blue): 42-day rolling weighted average of daily TSS representing long-term aerobic conditioning.\n" +
-            "• Fatigue — Acute Training Load (ATL, Orange): 7-day rolling weighted average of daily TSS reflecting short-term strain.\n" +
-            "• Form — Training Stress Balance (TSB, Green): Fitness minus Fatigue (CTL - ATL), showing net freshness.\n\n" +
+            "\u2022 Fitness â€” Chronic Training Load (CTL, Blue): 42-day rolling weighted average of daily TSS representing long-term aerobic conditioning.\n" +
+            "\u2022 Fatigue â€” Acute Training Load (ATL, Orange): 7-day rolling weighted average of daily TSS reflecting short-term strain.\n" +
+            "\u2022 Form â€” Training Stress Balance (TSB, Green): Fitness minus Fatigue (CTL - ATL), showing net freshness.\n\n" +
             "3. INTERPRETING YOUR FORM (TSB) SCORE\n" +
-            "• +5 or higher (Fresh / Race Ready): Fatigue has cleared while fitness stays high — ideal for key races.\n" +
-            "• -10 to +5 (Optimal Training): Balanced load for steady, sustainable progress.\n" +
-            "• -25 to -10 (Productive Overload): Normal during heavy build blocks and peak marathon/ultra weeks.\n" +
-            "• Below -25 (High Fatigue / Taper Needed): Heavy accumulated strain; schedule extra recovery.\n\n" +
+            "\u2022 +5 or higher (Fresh / Race Ready): Fatigue has cleared while fitness stays high â€” ideal for key races.\n" +
+            "\u2022 -10 to +5 (Optimal Training): Balanced load for steady, sustainable progress.\n" +
+            "\u2022 -25 to -10 (Productive Overload): Normal during heavy build blocks and peak marathon/ultra weeks.\n" +
+            "\u2022 Below -25 (High Fatigue / Taper Needed): Heavy accumulated strain; schedule extra recovery.\n\n" +
             "4. INTERACTIVE CHART TIPS\n" +
-            "• Hover anywhere over the chart to inspect that day's exact Daily TSS, Fitness, Fatigue, and Form.\n" +
-            "• Use the top Source, Activity, and Date Preset filters to isolate a single sport or view combined load."
+            "\u2022 Hover anywhere over the chart to inspect that day's exact Daily TSS, Fitness, Fatigue, and Form.\n" +
+            "\u2022 Use the top Source, Activity, and Date Preset filters to isolate a single sport or view combined load."
             };
             var pnlBottom = new Panel {
                 Dock = DockStyle.Bottom,
@@ -469,55 +486,55 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// 
         private void menuUserGuide_Click(object? sender, EventArgs e) {
             string guideText =
-            "1. CONNECTING GARMIN CONNECT (DIRECT API SYNC — NO LOCAL FILES)\n" +
-            "   • Step 1 — Create a Personal API Key: Open Data > Sync Garmin Connect\n" +
+            "1. CONNECTING GARMIN CONNECT (DIRECT API SYNC â€” NO LOCAL FILES)\n" +
+            "   \u2022 Step 1 â€” Create a Personal API Key: Open Data > Sync Garmin Connect\n" +
             "     (API)... and click the link to open Garmin Connect Account Settings in\n" +
             "     your browser. Under Personal API Key, click Create Key, choose an\n" +
-            "     expiration (30–365 days), and copy the key.\n" +
-            "   • Step 2 — Initial Sync: Paste your key into SpartanMetrics and click\n" +
+            "     expiration (30â€“365 days), and copy the key.\n" +
+            "   \u2022 Step 2 â€” Initial Sync: Paste your key into SpartanMetrics and click\n" +
             "     Sync All Activities. Your full workout history loads into memory and\n" +
             "     caches locally in your Windows user profile.\n" +
-            "   • Automatic Background Sync on Startup: You do NOT need to manually sync\n" +
+            "   \u2022 Automatic Background Sync on Startup: You do NOT need to manually sync\n" +
             "     every day. On launch, SpartanMetrics loads your cached workouts\n" +
             "     immediately (even offline) and silently checks Garmin Connect in the\n" +
             "     background for any new activities since your last session.\n" +
-            "   • On-Demand GPS & Laps: Clicking any synced Garmin workout streams its\n" +
+            "   \u2022 On-Demand GPS & Laps: Clicking any synced Garmin workout streams its\n" +
             "     .FIT trackpoints and lap splits in memory without saving files to disk.\n" +
-            "   • Privacy Note: Your API key and cached data stay strictly on your own PC.\n\n" +
+            "   \u2022 Privacy Note: Your API key and cached data stay strictly on your own PC.\n\n" +
             "2. MULTI-SOURCE IMPORTS (STRAVA, ZWIFT, WAHOO, APPLE WATCH, OURA & POLAR)\n" +
-            "   • Additional Platforms: Use Data > Import Additional Sources... to import\n" +
+            "   \u2022 Additional Platforms: Use Data > Import Additional Sources... to import\n" +
             "     Zwift (.FIT), Wahoo KICKR (.FIT), Apple Watch (HealthFit .FIT or\n" +
             "     export.xml), Oura Ring (.JSON), and Polar Flow (.TCX or .FIT).\n" +
-            "   • Source Filter: Use the Source dropdown on the toolbar:\n" +
-            "       – All (Unique Entries Only) : Combines all 7 sources and removes\n" +
-            "         cross-platform duplicates within ±5 min while retaining the richest telemetry.\n" +
-            "       – All (Raw / Unfiltered) : Shows every imported record across all sources.\n\n" +
+            "   \u2022 Source Filter: Use the Source dropdown on the toolbar:\n" +
+            "       â€“ All (Unique Entries Only) : Combines all 7 sources and removes\n" +
+            "         cross-platform duplicates within Â±5 min while retaining the richest telemetry.\n" +
+            "       â€“ All (Raw / Unfiltered) : Shows every imported record across all sources.\n\n" +
             "3. WORKOUT NOTES, RPE, RACE TAGS & GEAR MILEAGE TRACKER\n" +
-            "   • Logging Subjective Context: Double-click any workout row (or click\n" +
-            "     Data > Edit Selected Workout Notes / RPE...) to log RPE (1–10), Weather,\n" +
-            "     Nutrition/Fuel, Session Notes, Gear, and the ★ Race / Key Workout flag.\n" +
-            "   • Shoe & Bike Mileage Alerts: Open Data > Shoe & Bike Gear Mileage\n" +
+            "   \u2022 Logging Subjective Context: Double-click any workout row (or click\n" +
+            "     Data > Edit Selected Workout Notes / RPE...) to log RPE (1â€“10), Weather,\n" +
+            "     Nutrition/Fuel, Session Notes, Gear, and the â˜… Race / Key Workout flag.\n" +
+            "   \u2022 Shoe & Bike Mileage Alerts: Open Data > Shoe & Bike Gear Mileage\n" +
             "     Tracker... to add, edit, or retire shoes and bikes. SpartanMetrics sums\n" +
-            "     lifetime miles and flags gear with a ⚠ warning once it hits your limit.\n\n" +
+            "     lifetime miles and flags gear with a âš  warning once it hits your limit.\n\n" +
             "4. MULTI-SPORT BRICKS & STAGE RACES\n" +
-            "   • Bricks & Stage Races: Open Data > Multi-Sport Bricks & Stage Races... to\n" +
-            "     automatically group back-to-back workouts (≤ 45 min transition) and\n" +
-            "     consecutive days flagged as ★ Race / Key Workout.\n\n" +
+            "   \u2022 Bricks & Stage Races: Open Data > Multi-Sport Bricks & Stage Races... to\n" +
+            "     automatically group back-to-back workouts (â‰¤ 45 min transition) and\n" +
+            "     consecutive days flagged as â˜… Race / Key Workout.\n\n" +
             "5. CHARTS, GPS / ELEVATION & EXCEL (.XLSX) EXPORTS\n" +
-            "   • Continuous Weekly Charts: Distance, Heart Rate, and Weekly Stacked\n" +
+            "   \u2022 Continuous Weekly Charts: Distance, Heart Rate, and Weekly Stacked\n" +
             "     charts align to a Monday-to-Monday calendar grid so rest weeks and\n" +
             "     weekly dates stay visible. Hover over any chart to inspect workouts.\n" +
-            "   • Multi-Sheet Excel Export: Click Export Excel to generate a formatted\n" +
+            "   \u2022 Multi-Sheet Excel Export: Click Export Excel to generate a formatted\n" +
             "     .xlsx workbook containing Filtered Workouts (with Tag, RPE, Gear, and\n" +
             "     Notes), Sport Summary (live formulas), Gear Mileage, and Workout Laps.\n\n" +
             "6. THEMES, LIGHT/DARK MODE & SHORTCUTS\n" +
-            "   • Themes Menu: Choose Default (Windows), Miami Dolphins, Arizona\n" +
+            "   \u2022 Themes Menu: Choose Default (Windows), Miami Dolphins, Arizona\n" +
             "     Cardinals, New England Patriots, AEK Athens F.C., USA, Greece, or\n" +
-            "     Spartathlon—each with Light Mode and Dark Mode (toolbar checkbox).\n" +
-            "   • Press F1 anytime to open this User Guide.";
+            "     Spartathlonâ€”each with Light Mode and Dark Mode (toolbar checkbox).\n" +
+            "   \u2022 Press F1 anytime to open this User Guide.";
             using var dlg = new InfoDialogForm(
-            "SpartanMetrics — Complete User's Guide",
-            "SpartanMetrics User’s Guide",
+            "SpartanMetrics â€” Complete User's Guide",
+            "SpartanMetrics Userâ€™s Guide",
             guideText,
             this.Icon,
             currentTheme,
@@ -527,25 +544,25 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             dlg.ShowDialog(this);
         }
         /// 
-        /// Opens the custom reference dialog explaining Garmin's 0.0–5.0 Aerobic Training Effect scale.
+        /// Opens the custom reference dialog explaining Garmin's 0.0â€“5.0 Aerobic Training Effect scale.
         /// 
         private void menuAerobicTe_Click(object? sender, EventArgs e) {
             string teText =
-            "Garmin's Aerobic Training Effect (0.0 – 5.0) measures how a single session\n" +
+            "Garmin's Aerobic Training Effect (0.0 â€“ 5.0) measures how a single session\n" +
             "impacts your aerobic endurance and cardiovascular capacity:\n\n" +
-            "•  0.0 – 0.9  |  No Benefit\n" +
+            "\u2022  0.0 â€“ 0.9  |  No Benefit\n" +
             "    Minimal aerobic stimulus; short casual walk or brief warm-up.\n\n" +
-            "•  1.0 – 1.9  |  Minor\n" +
+            "\u2022  1.0 â€“ 1.9  |  Minor\n" +
             "    Easy recovery effort that promotes blood flow without fatigue.\n\n" +
-            "•  2.0 – 2.9  |  Maintaining\n" +
+            "\u2022  2.0 â€“ 2.9  |  Maintaining\n" +
             "    Sustains your existing aerobic base fitness.\n\n" +
-            "•  3.0 – 3.9  |  Improving\n" +
+            "\u2022  3.0 â€“ 3.9  |  Improving\n" +
             "    Productive training stimulus that builds endurance.\n\n" +
-            "•  4.0 – 4.9  |  Highly Improving\n" +
+            "\u2022  4.0 â€“ 4.9  |  Highly Improving\n" +
             "    Major aerobic overload; requires extra recovery afterward.\n\n" +
-            "•  5.0        |  Overreaching\n" +
+            "\u2022  5.0        |  Overreaching\n" +
             "    Maximum physiological strain; use sparingly.";
-            using var dlg = new InfoDialogForm("Aerobic Training Effect Reference", "Understanding Aerobic TE (0.0 – 5.0)", teText, this.Icon, currentTheme, isDarkMode);
+            using var dlg = new InfoDialogForm("Aerobic Training Effect Reference", "Understanding Aerobic TE (0.0 â€“ 5.0)", teText, this.Icon, currentTheme, isDarkMode);
             dlg.ShowDialog(this);
         }
         /// 
@@ -955,7 +972,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
                 ForeColor = palette.TextFg
             };
             var lblVersion = new Label {
-                Text = "Version 1.0  •  .NET 11 Windows Forms",
+                Text = "Version 1.0  \u2022  .NET 11 Windows Forms",
                 Font = new Font("Segoe UI", 9.5f),
                 Location = new Point(rightX, 102),
                 Size = new Size(rightW, 22),
@@ -968,27 +985,27 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
                 Size = new Size(rightW, 22),
                 ForeColor = palette.MutedFg
             };
-            var lblDescription = new Label { Text = "All-in-one endurance performance workspace unifying workouts, GPS routes, and recovery biometrics across wearables and training apps—with PMC load modeling, readiness scoring, PR medals, injury tracking, digests, and adaptive race plans.", Font = new Font("Segoe UI", 8.5f), Location = new Point(rightX, 142), Size = new Size(rightW + 14, 78), ForeColor = palette.TextFg }; Controls.Add(lblDescription); var pnlDivider = new Panel {
+            var lblDescription = new Label { Text = "All-in-one endurance performance workspace unifying workouts, GPS routes, and recovery biometrics across wearables and training apps \u2014 with PMC load modeling, readiness scoring, PR medals, injury tracking, digests, and adaptive race plans.", Font = new Font("Segoe UI", 8.5f), Location = new Point(rightX, 142), Size = new Size(rightW + 14, 78), ForeColor = palette.TextFg }; Controls.Add(lblDescription); var pnlDivider = new Panel {
                 Location = new Point(rightX, 226),
                 Size = new Size(rightW, 1),
                 BackColor = borderCol
             };
             var lblBuiltWithHeader = new Label {
-                Text = "Built with:",
+                Text = "Supported Apps & Devices:", UseMnemonic = false,
                 Font = new Font("Segoe UI", 9f),
                 Location = new Point(rightX, 236),
                 Size = new Size(rightW, 18),
                 ForeColor = palette.MutedFg
             };
             var lblStack = new Label {
-                Text = "Garmin • Strava • Apple • Oura • Zwift • Wahoo • Polar",
+                Text = "Garmin \u2022 Strava \u2022 Apple \u2022 Oura \u2022 Zwift \u2022 Wahoo \u2022 Polar",
                 Font = new Font("Segoe UI", 8.75f),
                 Location = new Point(rightX, 256),
-                Size = new Size(rightW + 12, 22),
+                Size = new Size(rightW + 24, 34),
                 ForeColor = palette.TextFg
             };
             var lnkDocs = new LinkLabel {
-                Text = "User Guide && API Documentation (DocFX) ↗",
+                Text = "User Guide && API Documentation (DocFX) \u2197",
                 Font = new Font("Segoe UI", 9.5f),
                 Location = new Point(rightX, 286),
                 AutoSize = true,
@@ -998,7 +1015,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             lnkDocs.LinkArea = new LinkArea(0, lnkDocs.Text.Length);
             lnkDocs.LinkClicked += (s, e) => MainForm.OpenAppDocumentation();
             var lblCopyright = new Label {
-                Text = "© 2026 Christina Austin. All rights reserved.",
+                Text = "\u00A9 2026 Christina Austin. All rights reserved.",
                 Font = new Font("Segoe UI", 8.5f),
                 Location = new Point(rightX, 316),
                 Size = new Size(rightW, 20),
@@ -1027,6 +1044,20 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             Controls.Add(lnkDocs);
             Controls.Add(lblCopyright);
             Controls.Add(btnOk);
+        FormBorderStyle = FormBorderStyle.None;
+        Height += 40;
+        foreach (Control c in Controls) c.Top += 40;
+        var aBar = new Panel { Location = new Point(1, 1), Size = new Size(ClientSize.Width - 2, 42), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, BackColor = Color.FromArgb(248, 250, 252) };
+        var aLogo = new PictureBox { Size = new Size(30, 30), Location = new Point(12, 6), SizeMode = PictureBoxSizeMode.Zoom, Image = this.Icon?.ToBitmap() };
+        var aTitle = new Label { Text = "About SpartanMetrics", AutoSize = false, Location = new Point(50, 0), Height = 42, Width = 360, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), ForeColor = Color.FromArgb(15, 23, 42) };
+        var aClose = new Button { Text = "✕", Size = new Size(44, 41), Location = new Point(aBar.Width - 44, 0), Anchor = AnchorStyles.Top | AnchorStyles.Right, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 11f), ForeColor = Color.FromArgb(71, 85, 105), BackColor = Color.Transparent, TabStop = false };
+        aClose.FlatAppearance.BorderSize = 0; aClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(232, 17, 35);
+        aClose.MouseEnter += (_, _) => aClose.ForeColor = Color.White; aClose.MouseLeave += (_, _) => aClose.ForeColor = Color.FromArgb(71, 85, 105);
+        aClose.Click += (_, _) => Close();
+        aBar.Width = ClientSize.Width - 2; aBar.Paint += (_, e) => { using var sep = new Pen(Color.FromArgb(226, 232, 240)); e.Graphics.DrawLine(sep, 0, aBar.Height - 1, aBar.Width, aBar.Height - 1); };
+        aBar.Controls.AddRange(new Control[] { aLogo, aTitle, aClose });
+        Controls.Add(aBar);
+        foreach (Control c in Controls) if (c.Right > ClientSize.Width - 2) c.Width = ClientSize.Width - 2 - c.Left; Paint += (_, e) => { using var p = new Pen(Color.FromArgb(148, 163, 184), 1f); e.Graphics.DrawRectangle(p, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1); };
         }
         /// 
         /// Releases the loaded portrait bitmap when the About dialog is disposed.
@@ -1183,6 +1214,39 @@ Path.Combine(projectRoot, "SpartanMetrics")
         public override Color MenuItemPressedGradientEnd => palette.PrimaryAccent;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

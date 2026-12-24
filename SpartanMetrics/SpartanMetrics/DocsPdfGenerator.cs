@@ -39,3 +39,5 @@ t.SetApartmentState(ApartmentState.STA); t.Start(); done.Wait(); File.Delete(tmp
 return Regex.Matches(File.ReadAllText(fullPdf, Encoding.Latin1), @"/Type\s*/Page\b").Count;
 } }
 
+
+
