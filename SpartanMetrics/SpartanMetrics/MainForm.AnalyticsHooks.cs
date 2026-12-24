@@ -25,11 +25,11 @@ namespace SpartanMetrics
 
  SelectWorkoutByKey);
 
-            var menu = new ToolStripMenuItem("Analytics");
-            var itemPain = new ToolStripMenuItem("Pain && Injury Body Map...");
+            var menu = new ToolStripMenuItem("Analytics", CreateMenuIcon("analyticsHeader"));
+            var itemPain = new ToolStripMenuItem("Pain && Injury Body Map...", CreateMenuIcon("painBodyMap"));
             itemPain.Click += (_, _) => { using var dlg = new PainInjuryDialogForm(); dlg.ShowDialog(this); UpdateCharts(); };
 
-            var itemBio = new ToolStripMenuItem("Import Biometrics JSON...");
+            var itemBio = new ToolStripMenuItem("Import Biometrics JSON...", CreateMenuIcon("importBiometrics"));
             itemBio.Click += (_, _) =>
             {
                 using var ofd = new OpenFileDialog { Filter = "JSON Files (*.json)|*.json" };
@@ -56,8 +56,8 @@ namespace SpartanMetrics
            };
 
             menu.DropDownItems.Add(itemPain);
-            menu.DropDownItems.Add(itemBio); var itemDigest = new ToolStripMenuItem("Training Digest Report (Weekly / Monthly)..."); itemDigest.Click += (_, _) => { var bio = BiometricImporterMapper.LoadBiometricHistory(); if (bio.Count == 0) bio = BiometricImporterMapper.BuildFallbackFromWorkouts(allWorkouts); var pmc = currentTrainingLoadSeries.Select(p => (p.Date, p.CtlFitness, p.AtlFatigue, p.TsbForm)).ToList(); using var dlg = new TrainingDigestDialogForm(allWorkouts, pmc, bio, PainInjuryDialogForm.LoadPainEntries(), isMetricUnits); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemDigest); var itemTemplates = new ToolStripMenuItem("Plan Templates & Smart Rebalancing..."); itemTemplates.Click += (_, _) => { using var dlg = new PlanTemplatesDialogForm(isMetricUnits, pnlTrainingLoadHeader.BackColor, dgvWorkouts.BackgroundColor, dgvWorkouts.DefaultCellStyle.ForeColor, dgvWorkouts.ColumnHeadersDefaultCellStyle.BackColor, dgvWorkouts.ColumnHeadersDefaultCellStyle.ForeColor); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemTemplates); var itemFuel = new ToolStripMenuItem("Heat Strain Pace & Race Fueling Planner..."); itemFuel.Click += (_, _) => { using var dlg = new RaceFuelingDialogForm(pnlTrainingLoadHeader.BackColor, dgvWorkouts.BackgroundColor, dgvWorkouts.DefaultCellStyle.ForeColor); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemFuel);
-            int helpIdx = mainMenuStrip.Items.IndexOf(mainMenuStrip.Items.Cast<ToolStripItem>().First(x => x.Text.Contains("Help"))); mainMenuStrip.Items.Insert(helpIdx, menu);
+            menu.DropDownItems.Add(itemBio); var itemDigest = new ToolStripMenuItem("Training Digest Report (Weekly / Monthly)...", CreateMenuIcon("trainingDigest")); itemDigest.Click += (_, _) => { var bio = BiometricImporterMapper.LoadBiometricHistory(); if (bio.Count == 0) bio = BiometricImporterMapper.BuildFallbackFromWorkouts(allWorkouts); var pmc = currentTrainingLoadSeries.Select(p => (p.Date, p.CtlFitness, p.AtlFatigue, p.TsbForm)).ToList(); using var dlg = new TrainingDigestDialogForm(allWorkouts, pmc, bio, PainInjuryDialogForm.LoadPainEntries(), isMetricUnits); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemDigest); var itemTemplates = new ToolStripMenuItem("Plan Templates & Smart Rebalancing...", CreateMenuIcon("planTemplates")); itemTemplates.Click += (_, _) => { using var dlg = new PlanTemplatesDialogForm(isMetricUnits, pnlTrainingLoadHeader.BackColor, dgvWorkouts.BackgroundColor, dgvWorkouts.DefaultCellStyle.ForeColor, dgvWorkouts.ColumnHeadersDefaultCellStyle.BackColor, dgvWorkouts.ColumnHeadersDefaultCellStyle.ForeColor); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemTemplates); var itemFuel = new ToolStripMenuItem("Heat Strain Pace & Race Fueling Planner...", CreateMenuIcon("heatFueling")); itemFuel.Click += (_, _) => { using var dlg = new RaceFuelingDialogForm(pnlTrainingLoadHeader.BackColor, dgvWorkouts.BackgroundColor, dgvWorkouts.DefaultCellStyle.ForeColor); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemFuel);
+            int helpIdx = mainMenuStrip.Items.IndexOf(mainMenuStrip.Items.Cast<ToolStripItem>().First(x => x.Text.Contains("Help"))); menu.ImageScaling = ToolStripItemImageScaling.None; if (menu.DropDown is ToolStripDropDownMenu add) { add.ImageScalingSize = new Size(28, 28); foreach (ToolStripItem s in add.Items) s.ImageScaling = ToolStripItemImageScaling.None; } mainMenuStrip.Items.Insert(helpIdx, menu);
 
             lblReadinessBadge = new ToolStripLabel("Readiness: --") { Alignment = ToolStripItemAlignment.Right, Font = new Font("Segoe UI", 9f, FontStyle.Bold) };
             mainMenuStrip.Items.Add(lblReadinessBadge);
@@ -135,6 +135,12 @@ namespace SpartanMetrics
 
    }
 }
+
+
+
+
+
+
 
 
 
