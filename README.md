@@ -25,8 +25,8 @@
 * **Subjective Logging & Gear Mileage**: Record session RPE, weather, nutrition, race/key tags, and track cumulative shoe and bike mileage against replacement thresholds.
 
 ### Weekly & Monthly Training Plans (Planned vs. Completed)
-* **Weekly Board & Monthly Calendar**: Switch between a 7-column Mondayâ€“Sunday weekly board and a 6Ã—7 monthly calendar grid with custom activity icons (`Run`, `Bike`, `Mountain Bike`, `Swim`, `Triathlon`, `Trail / Ultra`, `Strength`, `Walk / Hike`, `Rest / Mobility`).
-* **Auto-Matching & Templates**: Automatically matches completed Garmin/Strava workouts against scheduled sessions, supports multi-line Focus notes with hover tooltips, and copies previous weeks or months in one click.
+* **Weekly Board & Monthly Calendar**: Switch between a 7-column Monday through Sunday weekly board and a monthly calendar grid with custom activity icons (`Run`, `Bike`, `Mountain Bike`, `Swim`, `Triathlon`, `Trail / Ultra`, `Strength`, `Walk / Hike`, `Rest / Mobility`).
+* **Auto-Matching & Templates**: Automatically matches completed workouts against scheduled sessions, supports multi-line Focus notes with hover tooltips, and copies previous weeks or months in one click.
 * **Per-Activity Rollups**: Tracks completed vs. planned distance (miles/km, plus yards/meters for swimming) and compliance percentage per activity.
 
 ### Race Goals & UltraSignup Official PRs
@@ -53,7 +53,7 @@
 
 ## Getting Started
 
-### Option 1: Quick Download (Windows 10 / 11 â€” No Setup Required)
+### Option 1: Quick Download (Windows 10 / 11 - No Setup Required)
 1. Go to the [Latest Release](https://github.com) page and download **`SpartanMetrics-v1.1.0-win-x64.zip`** under **Assets**.
 2. Right-click the `.zip` archive, select **Extract All...**, and choose a folder on your PC (for example, `C:\Apps\SpartanMetrics\`).
 3. Open the extracted folder and double-click **`SpartanMetrics.exe`**.
