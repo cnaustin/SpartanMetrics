@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File: PainBodyMapControl.cs
 // Author: Christina Austin
 // Date: December 24, 2026
@@ -17,6 +17,7 @@ namespace SpartanMetrics {
     /// <summary>
     /// Interactive anatomical body diagram control allowing athletes to select regions and visualize pain severity.
     /// </summary>
+    /// <summary>Represents PainBodyMapControl.</summary>
     public class PainBodyMapControl : UserControl {
         private readonly Dictionary<string, Rectangle> hotspotRegions = new();
         private readonly Dictionary<string, int> activeSeverityByRegion = new();
@@ -24,6 +25,7 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets the currently selected anatomical region name.
         /// </summary>
+        /// <summary>Provides SelectedRegion functionality.</summary>
         public string SelectedRegion { get; private set; } = "Left Achilles";
 
         /// <summary>
@@ -44,6 +46,7 @@ namespace SpartanMetrics {
         /// Updates the severity heatmap dots displayed on the body diagram from recent pain entries.
         /// </summary>
         /// <param name="recentEntries">Recent pain log entries used to color-code anatomical regions.</param>
+        /// <summary>Provides SetActivePainEntries functionality.</summary>
         public void SetActivePainEntries(IEnumerable<PainLogEntry> recentEntries) {
             activeSeverityByRegion.Clear();
 

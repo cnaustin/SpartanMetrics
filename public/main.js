@@ -1,1 +1,1 @@
-export default { start: () => {} };
+export default { start: () => { if (window.location.pathname.includes('/api/')) { const art = document.querySelector('article'); if (art && !document.getElementById('spartan-back-link')) { const p = document.createElement('p'); p.id = 'spartan-back-link'; p.innerHTML = '<a href="../index.html" style="font-weight:600;">&larr; Back to SpartanMetrics Documentation</a>'; art.prepend(p); } } } };

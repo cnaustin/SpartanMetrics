@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File: PerformanceAnalyticsEngine.cs
 // Author: Christina Austin
 // Date: December 24, 2026
@@ -113,6 +113,7 @@ namespace SpartanMetrics {
         /// </summary>
         /// <param name="workouts">The collection of normalized workout records to evaluate.</param>
         /// <param name="referenceDate">The anchor date from which rolling windows are calculated.</param>
+        /// <param name="isMetricUnits">True for metric units; false for imperial.</param>
         /// <returns>A list of <see cref="PeakPerformanceRecord"/> entries across all evaluated windows.</returns>
         public static List<PeakPerformanceRecord> ExtractPeakPerformances(
             IEnumerable<WorkoutSummary> workouts,

@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File: PmcChartEnhancer.cs
 // Author: Christina Austin
 // Date: December 24, 2026
@@ -16,6 +16,7 @@ namespace SpartanMetrics {
     /// <summary>
     /// Enhances an existing ScottPlot Performance Management Chart with Form zones and ramp rate alerts.
     /// </summary>
+    /// <summary>Represents PmcChartEnhancer.</summary>
     public static class PmcChartEnhancer {
         /// <summary>
         /// Applies horizontal Form (TSB) color bands and updates the ramp rate status label on a PMC plot.
@@ -23,6 +24,7 @@ namespace SpartanMetrics {
         /// <param name="plot">The ScottPlot <see cref="Plot"/> instance rendering CTL, ATL, and TSB.</param>
         /// <param name="pmcSeries">The daily PMC data series used to evaluate the 7-day CTL ramp rate.</param>
         /// <param name="rampStatusLabel">The WinForms <see cref="System.Windows.Forms.Label"/> displaying the ramp status.</param>
+        /// <summary>Provides ApplyZonesAndRampAlert functionality.</summary>
         public static void ApplyZonesAndRampAlert(
             Plot plot,
             IReadOnlyList<(DateTime Date, double Ctl, double Atl, double Tsb)> pmcSeries,
@@ -55,6 +57,7 @@ namespace SpartanMetrics {
         /// <param name="plot">The ScottPlot <see cref="Plot"/> instance rendering the PMC chart.</param>
         /// <param name="painEntries">The collection of logged pain and soreness records.</param>
         /// <param name="minimumSeverity">The minimum pain severity threshold (1-10) required to display a marker.</param>
+        /// <summary>Provides OverlayPainMarkers functionality.</summary>
         public static void OverlayPainMarkers(
             Plot plot,
             IEnumerable<PainLogEntry> painEntries,

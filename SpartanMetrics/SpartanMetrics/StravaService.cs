@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        StravaService.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -227,7 +227,7 @@ namespace SpartanMetrics {
         /// <summary>
         /// Executes the ExchangeTokenAsync operation.
         /// </summary>
-        /// <param name="Dictionarystring">The Dictionarystring parameter.</param>
+        
         /// <param name="payload">The payload parameter.</param>
         /// <returns>The result of ExchangeTokenAsync.</returns>
         private async Task<bool> ExchangeTokenAsync(Dictionary<string, string> payload) {
