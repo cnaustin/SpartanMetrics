@@ -1,130 +1,70 @@
-﻿# SpartanMetrics
+# SpartanMetrics Ã¢â‚¬â€ Performance Analytics across Connected Apps & Devices
 
-[![SpartanMetrics](https://img.shields.io/badge/SpartanMetrics-.NET_11_%7C_WinForms-8B0000?style=for-the-badge&logo=dotnet&logoColor=white)](https://github.com/cnaustin/SpartanMetrics)
-[![Download Release](https://img.shields.io/badge/Download-Windows_v1.1.0-2EA44F?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/cnaustin/SpartanMetrics/releases/latest)
-[![Documentation](https://img.shields.io/badge/Docs-GitHub_Pages-005A9C?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cnaustin.github.io/SpartanMetrics/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-DAA520?style=for-the-badge)](LICENSE)
-
-**Created & Developed by Christina Austin**
-
-**SpartanMetrics** is a local-first Windows desktop analytics, training-planning, and race-management application built with **.NET (C# / WinForms)** for endurance and ultra-endurance athletes. It consolidates workout telemetry from **Garmin**, **Strava**, **Apple-Watch**, **Zwift**, **Wahoo-kickr**, **Polar**, and **UltraSignup** into a unified dashboard with fitness/fatigue modeling, weekly and monthly training calendars, official race PR tracking, and Excel workbook exports.
-
----
+Welcome to **SpartanMetrics**, an all-in-one Windows desktop endurance analytics, reporting, and race-planning application built on **.NET 11 (C# / Windows Forms)**, **ScottPlot 5**, and **ClosedXML**. SpartanMetrics unifies workout telemetry, recovery biometrics, and official race results across connected apps and devicesÃ¢â‚¬â€including **Garmin** (`.FIT` files and API), **Strava** (OAuth2 API, WebView2 sync, and archive exports), **Apple Watch**, **Zwift**, **Wahoo KICKR**, **Polar**, **Oura Ring**, and **UltraSignup**Ã¢â‚¬â€into a single local-first performance dashboard, adaptive training planner, race calculator, and multi-sheet Excel & Markdown report generator.
 
 ## Key Features
 
-### Multi-Source Telemetry & Deduplication
-* **Garmin Integration**: Import binary `.FIT` files (including lap splits, heart-rate zones, cadence, elevation gain, and Aerobic Training Effect) or sync incrementally via the Garmin API.
-* **Strava Integration**: Sync via OAuth2 API, embedded **WebView2** browser session capture, or bulk RFC-4180 CSV archive imports.
-* **Smart Deduplication**: Automatically deduplicates overlapping Garmin and Strava activities (`All (Unique Entries Only)`) so volume, KPIs, and training load metrics are never double-counted.
+### 1. Connected Apps & Devices (`Apps & Devices` Menu)
+- **Multi-Source Sync & Import:** Sync directly with Garmin Connect API, scan local `.FIT` folders, import Strava `.ZIP` / `.CSV` exports, and load activities from **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch** (HealthFit `.FIT` & `export.xml`), **Oura Ring** (`.JSON`), **Polar Flow** (`.TCX` / `.FIT`), and **UltraSignup**.
+- **Cross-Source Deduplication:** Filter by **All (Unique Entries Only)** to merge overlapping recordings of the same workout across devices without double-counting volume or `TSS`.
+- **Subjective Workout Journal, `Tag` Badges & Gear Tracking:** Assign custom **`Tag`** flags (`Race`, `Key`, `Brick`, `Injury / Pain`), log **RPE (`1Ã¢â‚¬â€œ10`)**, track shoe/bike mileage against replacement thresholds, and group multi-sport bricks and stage races.
+- **Global Imperial & Metric Switching:** Toggle seamlessly between Imperial (`mi`, `yd`, `ft`, `/mi`, `/100yd`) and Metric (`km`, `m`, `/km`, `/100m`) across all grids, KPI cards, charts, PR medals, and race plans.
 
-### Performance & Fitness Analytics
-* **CTL / ATL / TSB Training Load Model**: Tracks Chronic Training Load (Fitness), Acute Training Load (Fatigue), and Training Stress Balance (Form) with a 60-day warmup window.
-* **Interactive Dashboard**: Filter by date presets, custom date ranges, sport discipline, or data source with dynamic KPI cards, performance summaries, and sport-colored charts.
-* **Multi-Sport Brick & Stage Race Detection**: Automatically identifies back-to-back Brick sessions (â‰¤ 45-minute transition gap) and consecutive-day Race/Key stage blocks.
-* **Subjective Logging & Gear Mileage**: Record session RPE, weather, nutrition, race/key tags, and track cumulative shoe and bike mileage against replacement thresholds.
+### 2. Visual Performance & Load Analytics
+- **Performance Management Chart (`Fitness_Form` Tab):** Models **Fitness (`CTL` 42d)**, **Fatigue (`ATL` 7d)**, and **Form (`TSB = CTL - ATL`)** using `hrTSS` / TRIMP with shaded Form zones (**Fresh / Race Ready** `+5 to +25`, **Optimal Training** `-10 to -30`, **High Overreaching Risk** `below -30`), **7-day CTL Ramp Rate** injury alerts (`>5.0` Elevated, `>8.0` High Risk), and overlaid pain correlation markers.
+- **Live Biometric Readiness Score (`0Ã¢â‚¬â€œ100`):** Synthesizes imported Oura Ring or Apple Health HRV, resting heart rate, and sleep scores against rolling 30-day baselines and current Form (`TSB`), with automatic resting heart rate fallback baselines derived from cached workouts.
+- **Peak Performance & PR Medals (`PR Medals` Tab):** Auto-detects **Gold (`All-Time`)**, **Silver (`Yearly`)**, and **Bronze (`90-Day`)** personal records across **Run (`Best 5K+ Pace`)**, **Swim (`Best 100yd / 100m Pace`)**, **Ride (`Fastest 20m+ Speed`)**, and **Longest Distance**Ã¢â‚¬â€with unit toggling, PR deletion, and double-click jump-to-workout highlighting.
+- **Interactive Charts, Lap Splits & GPS Elevation:** Explore Distance, Heart Rate Trend, Training Load Summary, Sport Breakdown Donut, Weekly Stacked Volume, Lap Splits, and interactive GPS Route + Elevation profiles.
 
-### Weekly & Monthly Training Plans (Planned vs. Completed)
-* **Weekly Board & Monthly Calendar**: Switch between a 7-column Monday through Sunday weekly board and a monthly calendar grid with custom activity icons (`Run`, `Bike`, `Mountain Bike`, `Swim`, `Triathlon`, `Trail / Ultra`, `Strength`, `Walk / Hike`, `Rest / Mobility`).
-* **Auto-Matching & Templates**: Automatically matches completed workouts against scheduled sessions, supports multi-line Focus notes with hover tooltips, and copies previous weeks or months in one click.
-* **Per-Activity Rollups**: Tracks completed vs. planned distance (miles/km, plus yards/meters for swimming) and compliance percentage per activity.
+### 3. Recovery, Reporting & Adaptive Race Planning (`Analytics` & `Training` Menus)
+- **Pain & Injury Body Map:** Interactive anatomical body silhouette to log soreness severity (`1Ã¢â‚¬â€œ10`) and notes; active 14-day entries render as color-coded heatmap dots and plot warning markers along the `0` line on the `Fitness_Form` chart.
+- **Weekly & Monthly Training Digest Reports:** Generates 5-section executive summaries covering volume by sport, `CTL / ATL / TSB` changes, ramp status, biometric recovery averages, PR highlights, and pain watchlistsÃ¢â‚¬â€with one-click clipboard copy and `.MD` / `.TXT` export.
+- **Training Plan Templates & Smart Rebalancing:** Builds backward-scheduled 28-day mesocycles (*Low-Mileage Ultra*, *Half-Ironman 70.3*, *Masters Recovery & Base*) anchored on your A-race date, auto-shifts colliding sessions (`Shift (+1d)`), and syncs directly with your Weekly & Monthly Training Plan calendars.
+- **Heat Strain Pace & Race Fueling Planner:** Normalizes raw running pace for uphill grade (`%`), temperature (`Ã‚Â°F`), and humidity (`%`), and computes hourly carbohydrate (`g/hr`), fluid (`oz/hr`), and sodium (`mg/hr`) targets.
+- **8-Sheet Excel Export & Embedded DocFX Portal:** Exports formatted `.xlsx` workbooks with live Excel formulas (`COUNTIF`, `SUMIF`, `AVERAGEIFS`) and hosts searchable offline User Guide & API documentation (`F1`).
 
-### Race Goals & UltraSignup Official PRs
-* **Race Countdown & Pace Calculator**: Track upcoming races with countdown timers, triathlon leg splits, fixed-time endurance targets, recommended taper dates, and weekly/annual Run, Bike, and Swim volume goals.
-* **UltraSignup Official PRs**: Search by runner name or capture results via embedded **WebView2** (supporting multi-profile disambiguation and fixed-time mileage events like 6H/12H/24H) to view official PRs per distance alongside your complete finish history.
 
-### 8-Sheet Excel Reporting & 16 Themes
-* **ClosedXML `.xlsx` Export**: Generates a styled workbook with live Excel formulas (`COUNTIF`, `SUMIF`, `AVERAGEIFS` excluding zero-HR sessions, and compliance `%`) across up to 8 worksheets: *Filtered Workouts*, *Sport Summary*, *Gear Mileage*, *Selected Workout Laps*, *Training Plan Compliance*, *Bricks & Stage Races*, *Race & Goals*, and *UltraSignup PRs*.
-* **16 Light & Dark Themes + Unit Toggle**: Switch dynamically between **Imperial (`mi`, `yd`, `ft`, `/mi`)** and **Metric (`km`, `m`, `/km`)** units, and choose from 8 palettes (*Default*, *Spartathlon*, *Greece*, *USA*, *Miami Dolphins*, *Arizona Cardinals*, *New England Patriots*, *AEK Athens F.C.*) in both Light and Dark modes.
-
----
-
-## Screenshots
-
-| Main Analytics Dashboard | Weekly & Monthly Training Plan |
-| :---: | :---: |
-| ![Main Dashboard](docs/images/dashboard.png) | ![Weekly Training Plan](docs/images/weekly-plan.png) |
-
-| UltraSignup Official PRs | Race Countdown & Pace Calculator |
-| :---: | :---: |
-| ![UltraSignup PRs](docs/images/ultrasignup-prs.png) | ![Race Goals](docs/images/race-goals.png) |
-
----
-
-## Getting Started
+## Installation
 
 ### Option 1: Quick Download (Windows 10 / 11 - No Setup Required)
-1. Go to the [Latest Release](https://github.com) page and download **`SpartanMetrics-v1.1.0-win-x64.zip`** under **Assets**.
-2. Right-click the `.zip` archive, select **Extract All...**, and choose a folder on your PC (for example, `C:\Apps\SpartanMetrics\`).
-3. Open the extracted folder and double-click **`SpartanMetrics.exe`**.
 
-> **First-Time Launch Note (Windows SmartScreen):** Because `SpartanMetrics.exe` is an unsigned open-source release, Windows may display a *"Windows protected your PC"* popup the first time you run it. Click **More info** â†’ **Run anyway** to launch the app (Windows will remember your choice for future launches).
+1. Go to the [Latest Release](https://github.com) page and download `SpartanMetrics-v1.1.0-win-x64.zip` under **Assets**.
+2. Right-click the `.zip` archive, select **Extract All...**, and choose a folder on your PC (for example, `C:\Apps\SpartanMetrics\`).
+3. Open the extracted folder and double-click `SpartanMetrics.exe`.
+
+> **First-Time Launch Note (Windows SmartScreen):** Because `SpartanMetrics.exe` is an unsigned open-source release, Windows may display a *"Windows protected your PC"* popup the first time you run it. Click **More info Ã¢â€ â€™ Run anyway** to launch the app (Windows will remember your choice for future launches).
 
 ### Option 2: Build from Source
 
 #### Prerequisites
-* **Windows 10 / Windows 11**
-* **.NET 11.0 SDK** (or newer) with Windows Desktop workload (`net11.0-windows`)
-* **Microsoft Edge WebView2 Runtime** (pre-installed on Windows 11; used for Strava and UltraSignup browser capture)
-* **Visual Studio 2026** (or latest Visual Studio with .NET 11.0 SDK support) or the `dotnet` CLI
+- **Windows 10 / Windows 11**
+- **.NET 11.0 SDK** (or newer) with Windows Desktop workload (`net11.0-windows`)
+- **Microsoft Edge WebView2 Runtime** (pre-installed on Windows 11; used for Strava and UltraSignup browser capture)
+- **Visual Studio 2026** (or latest Visual Studio with .NET 11.0 SDK support) or the `dotnet` CLI
 
 #### Build & Run
-1. Clone the repository and navigate to the solution folder:
-   ```bash
-   git clone https://github.com/cnaustin/SpartanMetrics.git
+
+1. Open a **Windows Command Prompt (`cmd.exe`)** or **PowerShell** terminal window, clone the repository, and navigate to the solution folder:
+   ```powershell
+   git clone https://github.com
    cd SpartanMetrics/SpartanMetrics
    ```
 2. Restore NuGet packages and build the solution:
-   ```bash
+   ```powershell
    dotnet restore
    dotnet build --configuration Release
    ```
 3. Run the application:
-   ```bash
+   ```powershell
    dotnet run --project SpartanMetrics
    ```
 4. *(Optional)* Run the xUnit test suite:
-   ```bash
+   ```powershell
    dotnet test
    ```
 
----
-
-## Data Storage & Privacy
-
-SpartanMetrics is **100% local-first**â€”no cloud account or external database is required. Your personal data is never stored inside the source repository; instead, each JSON file below is generated automatically at runtime in your Windows user profile folder (`C:\Users\<username>\AppData\Roaming\SpartanMetrics\`, accessible via `Win + R` â†’ `%AppData%\SpartanMetrics`) as you sync or save each feature:
-
-```text
-C:\Users\<username>\AppData\Roaming\SpartanMetrics\   (%AppData%\SpartanMetrics\)
-â”œâ”€â”€ garmin_workouts.json
-â”œâ”€â”€ strava_workouts.json
-â”œâ”€â”€ weekly_plan.json
-â”œâ”€â”€ ultrasignup_prs.json
-â””â”€â”€ workout_notes_gear.json
-```
-
----
-
 ## Documentation & Architecture
 
-* **System Architecture**: See [ARCHITECTURE.md](ARCHITECTURE.md) for layer diagrams, data-sync sequences, and component responsibilities.
-* **API Reference**: Built-in **DocFX** documentation is accessible directly from the application's **Help** menu via `LocalDocsServer`.
-
----
-
-## Author & Credits
-
-* **Author & Developer**: **Christina Austin**
-* **Third-Party Libraries**:
-  * [ClosedXML](https://github.com) â€” Multi-sheet Excel `.xlsx` workbook generation
-  * [Microsoft Edge WebView2](https://microsoft.com) â€” Embedded browser authentication and page capture
-  * [Garmin FIT SDK](https://garmin.com) â€” Binary `.FIT` activity and lap telemetry decoding
-  * [ScottPlot.WinForms](https://scottplot.net) â€” Interactive performance and training-load charting
-  * [DocFX](https://github.io) â€” Static API documentation generation
-
----
-
-## License
-
-Copyright Â© 2026 **Christina Austin**.  
-This project is licensed under the MIT License â€” see the [LICENSE](LICENSE) file for details.
+- **User Guide & Menu Reference:** Press **`F1`** inside SpartanMetrics (or open **Help > User Guide**) to browse the searchable offline DocFX portal covering every menu, submenu, chart tab, and usage example.
+- **Software Architecture:** See [ARCHITECTURE.md](ARCHITECTURE.md) for system diagrams, layer responsibilities, and `%AppData%\SpartanMetrics\` local JSON storage schemas.
+- **License:** See [LICENSE](LICENSE) for license terms.

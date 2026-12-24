@@ -1,0 +1,1 @@
+nav.navbar ul, .navbar-nav { list-style: none !important; padding-left: 0 !important; gap: 1.5rem !important; } nav.navbar li::marker { content: none !important; } .toc-offcanvas, #toc, .actionbar { display: none !important; }

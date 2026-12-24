@@ -45,7 +45,7 @@ namespace SpartanMetrics {
             };
 
             // 1. Data Menu
-            var dataMenu = new ToolStripMenuItem("&Data", CreateMenuIcon("dataHeader"));
+            var dataMenu = new ToolStripMenuItem("&Apps && Devices", CreateMenuIcon("dataHeader"));
             var syncGarminApiItem = new ToolStripMenuItem("&Sync Garmin Connect (API)...", CreateMenuIcon("syncGarmin"), (s, e) => SyncGarminConnectApi());
             var loadGarminItem = new ToolStripMenuItem("&Load Garmin .FIT Folder...", CreateMenuIcon("loadGarminFolder"), (s, e) => PromptForDefaultFitFolder());
             var syncStravaApiItem = new ToolStripMenuItem("Sync &Strava (Web Login)...", CreateMenuIcon("syncStrava"), (s, e) => SyncStravaApi());
@@ -157,7 +157,7 @@ namespace SpartanMetrics {
             // 4. Help Menu
             var helpMenu = new ToolStripMenuItem("&Help", CreateMenuIcon("helpHeader"));
             var fitnessFormGuideItem = new ToolStripMenuItem("&Fitness && Form (CTL/ATL/TSB) Guide...", CreateMenuIcon("fitness"), (s, e) => OpenFitnessAndFormDocs());
-            var userGuideItem = new ToolStripMenuItem("&User Guide", CreateMenuIcon("guide"), menuUserGuide_Click) {
+            var userGuideItem = new ToolStripMenuItem("&User Guide", CreateMenuIcon("guide"), (s, e) => OpenAppDocumentation()) {
                 ShortcutKeys = Keys.F1
             };
             var docsItem = new ToolStripMenuItem("&User Guide && API Docs (DocFX)", CreateMenuIcon("docs"), (s, e) => OpenAppDocumentation());
@@ -187,9 +187,9 @@ namespace SpartanMetrics {
             mainMenuStrip.Items.Add(themesMenu);
             mainMenuStrip.Items.Add(unitsMenu);
             mainMenuStrip.Items.Add(racesMenu);
+            mainMenuStrip.Items.Add(trainingMenu);
             mainMenuStrip.Items.Add(helpMenu);
             mainMenuStrip.Items.Add(aboutMenu);
-            mainMenuStrip.Items.Add(trainingMenu);
             mainMenuStrip.Items.Add(lblActiveUnitsBadge);
             mainMenuStrip.Items.Add(lblActiveThemeBadge);
             this.MainMenuStrip = mainMenuStrip;
@@ -383,11 +383,11 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             : $"Next Race: {nextRace.Name} ({nextRace.RaceDate:MM/dd/yyyy} — {(nextRace.RaceDate.Date - DateTime.Today).Days}d)";
         }
         /// 
-        /// Opens the DocFX Fitness &amp; Form (docs/training-load.html) guide in the user's browser,
+        /// Opens the DocFX Fitness &amp; Form (docs/charts-and-analytics.html) guide in the user's browser,
         /// falling back to a built-in dialog if the local DocFX site is unavailable.
         /// 
         private void OpenFitnessAndFormDocs() {
-            if(LocalDocsServer.OpenDocumentation("docs/training-load.html"))
+            if(LocalDocsServer.OpenDocumentation("docs/charts-and-analytics.html"))
                 return;
             ShowFitnessAndFormHelp();
         }
@@ -921,7 +921,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             MaximizeBox = false;
             MinimizeBox = false;
             StartPosition = FormStartPosition.CenterParent;
-            ClientSize = new Size(560, 295);
+            ClientSize = new Size(560, 405);
             Icon = appIcon;
             if(palette.UseDarkTitleBar) {
                 int darkModeVal = 1;
@@ -954,49 +954,49 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             int rightX = 232;
             int rightW = 304;
             var lblTitle = new Label {
-                Text = "SpartanMetrics\nEndurance Workout Analyzer",
+                Text = "SpartanMetrics\nPerformance Analytics across\nConnected Apps && Devices",
                 Font = new Font("Segoe UI", 13.5f, System.Drawing.FontStyle.Bold),
                 Location = new Point(rightX, 22),
-                Size = new Size(rightW, 52),
+                Size = new Size(rightW + 24, 78),
                 ForeColor = palette.TextFg
             };
             var lblVersion = new Label {
                 Text = "Version 1.0  •  .NET 11 Windows Forms",
                 Font = new Font("Segoe UI", 9.5f),
-                Location = new Point(rightX, 78),
+                Location = new Point(rightX, 102),
                 Size = new Size(rightW, 22),
                 ForeColor = palette.MutedFg
             };
             var lblAuthor = new Label {
                 Text = "Author: Christina Austin",
                 Font = new Font("Segoe UI", 9.5f),
-                Location = new Point(rightX, 106),
+                Location = new Point(rightX, 124),
                 Size = new Size(rightW, 22),
                 ForeColor = palette.MutedFg
             };
-            var pnlDivider = new Panel {
-                Location = new Point(rightX, 136),
+            var lblDescription = new Label { Text = "All-in-one endurance performance workspace unifying workouts, GPS routes, and recovery biometrics across wearables and training apps—with PMC load modeling, readiness scoring, PR medals, injury tracking, digests, and adaptive race plans.", Font = new Font("Segoe UI", 8.5f), Location = new Point(rightX, 142), Size = new Size(rightW + 14, 78), ForeColor = palette.TextFg }; Controls.Add(lblDescription); var pnlDivider = new Panel {
+                Location = new Point(rightX, 226),
                 Size = new Size(rightW, 1),
                 BackColor = borderCol
             };
             var lblBuiltWithHeader = new Label {
                 Text = "Built with:",
                 Font = new Font("Segoe UI", 9f),
-                Location = new Point(rightX, 146),
+                Location = new Point(rightX, 236),
                 Size = new Size(rightW, 18),
                 ForeColor = palette.MutedFg
             };
             var lblStack = new Label {
-                Text = "Garmin FIT SDK • Strava Export • ScottPlot 5 • ClosedXML",
+                Text = "Garmin • Strava • Apple • Oura • Zwift • Wahoo • Polar",
                 Font = new Font("Segoe UI", 8.75f),
-                Location = new Point(rightX, 166),
+                Location = new Point(rightX, 256),
                 Size = new Size(rightW + 12, 22),
                 ForeColor = palette.TextFg
             };
             var lnkDocs = new LinkLabel {
                 Text = "User Guide && API Documentation (DocFX) ↗",
                 Font = new Font("Segoe UI", 9.5f),
-                Location = new Point(rightX, 196),
+                Location = new Point(rightX, 286),
                 AutoSize = true,
                 LinkColor = (theme == AppTheme.AekAthens && !darkMode) ? palette.TextFg : palette.PrimaryAccent,
                 ActiveLinkColor = Color.DodgerBlue
@@ -1006,14 +1006,14 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             var lblCopyright = new Label {
                 Text = "© 2026 Christina Austin. All rights reserved.",
                 Font = new Font("Segoe UI", 8.5f),
-                Location = new Point(rightX, 226),
+                Location = new Point(rightX, 316),
                 Size = new Size(rightW, 20),
                 ForeColor = palette.MutedFg
             };
             var btnOk = new Button {
                 Text = "OK",
                 DialogResult = DialogResult.OK,
-                Location = new Point(440, 250),
+                Location = new Point(440, 348),
                 Size = new Size(96, 30),
                 Font = new Font("Segoe UI", 9.5f),
                 FlatStyle = FlatStyle.Flat,
@@ -1189,6 +1189,15 @@ Path.Combine(projectRoot, "SpartanMetrics")
         public override Color MenuItemPressedGradientEnd => palette.PrimaryAccent;
     }
 }
+
+
+
+
+
+
+
+
+
 
 
 

@@ -242,16 +242,16 @@ namespace SpartanMetrics {
                 RefreshSportDropdown();
                 ApplyDatePreset(cmbDatePreset.SelectedItem?.ToString() ?? "This Week");
                 ApplyFilters();
-                await SyncNewGarminActivitiesSilentlyAsync();
+                try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); }
                 return;
             }
             activeFitFolder = LoadFolderPreference();
             if(!string.IsNullOrEmpty(activeFitFolder) && Directory.Exists(activeFitFolder)) {
                 await LoadWorkoutsAsync(activeFitFolder, isStartup: true);
-                await SyncNewGarminActivitiesSilentlyAsync();
+                try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); }
             }
             else if(!string.IsNullOrWhiteSpace(GarminApiClient.LoadSavedApiKey())) {
-                await SyncNewGarminActivitiesSilentlyAsync();
+                try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); }
             }
             else {
                 PromptForDefaultFitFolder(
@@ -390,6 +390,7 @@ namespace SpartanMetrics {
             chkDarkMode.CheckedChanged += chkDarkMode_CheckedChanged;
             ApplyTheme(currentTheme, isDarkMode);
             UpdateCharts();
+            ApplyAnalyticsTheme();
         }
         /// 
         /// Switches between Imperial and Metric measurement units, persists the preference,
@@ -397,7 +398,7 @@ namespace SpartanMetrics {
         /// 
         ///  to activate Metric units;  for Imperial.
         private void SelectUnits(bool metric) {
-            isMetricUnits = metric;
+            isMetricUnits = metric; RefreshAnalyticsExtensions();
             SaveUnitsPreference(isMetricUnits);
             menuUnitsImperial.Checked = !isMetricUnits;
             menuUnitsMetric.Checked = isMetricUnits;
@@ -420,6 +421,7 @@ namespace SpartanMetrics {
             UpdateKpiCards();
             UpdateCharts();
             UpdateFancySummary();
+            RefreshAnalyticsExtensions();
         }
         /// 
         /// Applies the selected theme and Light/Dark mode palette to all controls, menus, grids, KPI cards, and charts.
@@ -838,6 +840,7 @@ namespace SpartanMetrics {
             SaveThemePreference(currentTheme, isDarkMode);
             ApplyTheme(currentTheme, isDarkMode);
             UpdateCharts();
+            ApplyAnalyticsTheme();
         }
         /// 
         /// Applies active UI filters when the Apply Filter button is clicked.
@@ -898,6 +901,7 @@ namespace SpartanMetrics {
             UpdateKpiCards();
             UpdateCharts();
             UpdateFancySummary();
+            RefreshAnalyticsExtensions();
         }
 
         /// <summary>
@@ -960,6 +964,8 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
 
 
 

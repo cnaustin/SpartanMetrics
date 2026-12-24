@@ -1,21 +1,22 @@
 ---
 title: SpartanMetrics Documentation
-description: Windows desktop endurance analytics dashboard for Garmin Connect, .FIT files, and Strava.
+description: Performance Analytics across Connected Apps & Devices
 ---
 
 # SpartanMetrics Documentation
 
-**SpartanMetrics** is a Windows desktop endurance analytics dashboard built on **.NET 11**, **ScottPlot 5**, **Garmin FIT SDK**, and **ClosedXML** to sync, chart, inspect, and export your Garmin Connect, local `.FIT`, and Strava workouts.
+Welcome to SpartanMetrics, an all-in-one Windows desktop endurance analytics, reporting, and race-planning application built on .NET 11 (C# / Windows Forms), ScottPlot 5, and ClosedXML. SpartanMetrics unifies workout telemetry, recovery biometrics, and official race results across connected apps and devices&mdash;including Garmin (.FIT files and API), Strava (OAuth2 API, WebView2 sync, and archive exports), Apple Watch, Zwift, Wahoo KICKR, Polar, Oura Ring, and UltraSignup&mdash;into a single local-first performance dashboard, adaptive training planner, race calculator, and multi-sheet Excel & Markdown report generator.
 
-## Explore the Documentation
+## Topics
 
-* **[User Guide & Fitness/Form Modeling](ARCHITECTURE.md)** — Learn how to import workouts, track gear mileage, group multi-sport bricks, and interpret **Fitness (CTL), Fatigue (ATL), and Form (TSB)**.
-* **[Fitness & Form (CTL / ATL / TSB) Guide](training-load.md)** — Detailed breakdown of daily Training Stress Score (`hrTSS`), 42-day fitness, 7-day fatigue, and race-taper readiness zones.
-* **[C# API Reference](api/SpartanMetrics.yml)** — Auto-generated XML documentation for `DashboardLogic`, `WorkoutHelper`, `GarminApiClient`, `StravaApiClient`, `ExcelReport`, and `LocalDocsServer`.
-
-## Key Features
-
-* **Multi-Platform Sync & Deduplication:** Combines Garmin Connect API, local `.FIT` files, Strava Web Sync, and Strava bulk `.ZIP`/`.CSV` archives while automatically suppressing duplicate uploads.
-* **Interactive Analytics & Telemetry:** Cumulative distance, pace vs. heart-rate scatter, sport distribution, weekly volume, **Fitness/Fatigue/Form (CTL/ATL/TSB)** trends, lap splits, and GPS route/elevation profiles.
-* **Gear & Multi-Sport Tracking:** Automatic mileage alerts, subjective RPE/nutrition/weather logs, and multi-sport brick / stage-race detection.
-* **Excel Reporting:** One-click four-sheet `.xlsx` exports via ClosedXML.
+- **<a href="docs/installation.html" target="spartan_installation">Installation</a>**
+- **<a href="docs/tutorials.html" target="spartan_tutorials">Tutorials</a>**
+- **<a href="ARCHITECTURE.html" target="spartan_architecture">Architecture</a>**
+- **<a href="https://github.com/cnaustin/SpartanMetrics" target="spartan_github">GitHub</a>**
+- **<a href="docs/introduction.html" target="spartan_userguide">User Guide</a>**
+- **<a href="api/SpartanMetrics.html" target="spartan_apiref">API Reference</a>**
+- **<a href="docs/release-notes.html" target="spartan_releasenotes">Release Notes</a>**
+- **<a href="docs/license-terms.html" target="spartan_license">License Terms</a>**
+- **<a href="docs/notifications.html" target="spartan_notifications">Notifications</a>**
+- **<a href="docs/send-feedback.html" target="spartan_feedback">Send feedback</a>**
+- **<a href="SpartanMetrics.pdf" target="spartan_pdf">Download PDF</a>**
