@@ -1,4 +1,4 @@
-# SpartanMetrics -- Performance Analytics across Connected Apps & Devices
+﻿# SpartanMetrics -- Performance Analytics across Connected Apps & Devices
 
 Welcome to **SpartanMetrics**, an all-in-one Windows desktop endurance analytics, reporting, and race-planning application built on **.NET 11 (C# / Windows Forms)**, **ScottPlot 5**, and **ClosedXML**. SpartanMetrics unifies workout telemetry, recovery biometrics, and official race results across connected apps and devices -- including **Garmin** (`.FIT` files and API), **Strava** (OAuth2 API, WebView2 sync, and archive exports), **Apple Watch**, **Zwift**, **Wahoo KICKR**, **Polar**, **Oura Ring**, and **UltraSignup** -- into a single local-first performance dashboard, adaptive training planner, race calculator, and multi-sheet Excel & Markdown report generator.
 
@@ -64,6 +64,9 @@ Welcome to **SpartanMetrics**, an all-in-one Windows desktop endurance analytics
 
 ## Documentation & Architecture
 
+- **Live Documentation Portal:** [SpartanMetrics Online Docs & API Reference](https://cnaustin.github.io/SpartanMetrics/) — Browse the full rendered DocFX site with system diagrams, user guide, and downloadable PDF handbook.
+
 - **User Guide & Menu Reference:** Press **`F1`** inside SpartanMetrics (or open **Help > User Guide**) to browse the searchable offline DocFX portal covering every menu, submenu, chart tab, and usage example.
 - **Software Architecture:** See [ARCHITECTURE.md](ARCHITECTURE.md) for system diagrams, layer responsibilities, and `%AppData%\SpartanMetrics\` local JSON storage schemas.
 - **License:** See [LICENSE](LICENSE) for license terms.
+
