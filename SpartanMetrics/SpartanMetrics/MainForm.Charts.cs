@@ -59,7 +59,8 @@ namespace SpartanMetrics {
             btnTrainingLoadHelp.Cursor = Cursors.Hand;
             btnTrainingLoadHelp.Click += (s, e) => OpenFitnessAndFormDocs();
 
-            pnlTrainingLoadHeader.Controls.Add(btnTrainingLoadHelp);
+            lblPmcRampStatus.Dock = DockStyle.Left; lblPmcRampStatus.TextAlign = ContentAlignment.MiddleLeft; pnlTrainingLoadHeader.Controls.Add(lblPmcRampStatus);
+            btnTrainingLoadHelp.Visible = false;
             plotTrainingLoad.Dock = DockStyle.Fill;
             tabTrainingLoad.Controls.Add(plotTrainingLoad);
             tabTrainingLoad.Controls.Add(pnlTrainingLoadHeader);
@@ -117,7 +118,7 @@ namespace SpartanMetrics {
             using var bgBrush = new SolidBrush(bgColor);
             e.Graphics.FillRectangle(bgBrush, e.Bounds);
 
-            if(page == tabTrainingLoad) {
+            if(false && page == tabTrainingLoad) {
                 int badgeSize = 16;
                 int badgeX = e.Bounds.Right - badgeSize - 6;
                 int badgeY = e.Bounds.Top + (e.Bounds.Height - badgeSize) / 2;
@@ -613,6 +614,8 @@ namespace SpartanMetrics {
             double[] ctlYs = currentTrainingLoadSeries.Select(p => p.CtlFitness).ToArray();
             double[] atlYs = currentTrainingLoadSeries.Select(p => p.AtlFatigue).ToArray();
             double[] tsbYs = currentTrainingLoadSeries.Select(p => p.TsbForm).ToArray();
+            PmcChartEnhancer.ApplyZonesAndRampAlert(plotTrainingLoad.Plot, currentTrainingLoadSeries.Select(p => (p.Date, p.CtlFitness, p.AtlFatigue, p.TsbForm)).ToList(), lblPmcRampStatus);
+            PmcChartEnhancer.OverlayPainMarkers(plotTrainingLoad.Plot, PainInjuryDialogForm.LoadPainEntries().Where(p => p.Date >= currentTrainingLoadSeries.First().Date && p.Date <= currentTrainingLoadSeries.Last().Date), minimumSeverity: 3);
             var zeroLine = plotTrainingLoad.Plot.Add.HorizontalLine(0);
             zeroLine.Color = ScottPlot.Colors.Gray.WithAlpha(0.5);
             zeroLine.LinePattern = ScottPlot.LinePattern.Dashed;
@@ -646,6 +649,7 @@ namespace SpartanMetrics {
             plotTrainingLoad.Plot.YLabel("Training Load (TSS / Day)");
             plotTrainingLoad.Plot.ShowLegend(ScottPlot.Alignment.UpperLeft);
             plotTrainingLoad.Plot.Axes.AutoScale();
+            if (xs.Length > 0) plotTrainingLoad.Plot.Axes.SetLimitsX(xs[0], xs[^1]);
             plotTrainingLoad.Refresh();
         }
 
@@ -676,6 +680,13 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
+
+
 
 
 

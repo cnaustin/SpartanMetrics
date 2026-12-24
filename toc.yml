@@ -1,8 +1,1 @@
-- name: Home
-  href: index.md
-- name: Architecture
-  href: ARCHITECTURE.md
-- name: Training Load Guide
-  href: training-load.md
-- name: API Reference
-  href: api/
+[]

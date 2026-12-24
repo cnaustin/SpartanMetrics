@@ -445,7 +445,7 @@ namespace SpartanMetrics {
             MinimumSize = new Size(1100, 620);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "SpartanMetrics Workout Analyzer & Report Generator";
+            Text = "SpartanMetrics - Performance Analytics across Connected Apps & Devices";
             pnlTop.ResumeLayout(false);
             pnlTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numMinDistance).EndInit();
@@ -508,6 +508,8 @@ namespace SpartanMetrics {
         private FormsPlot plotElevation;
     }
 }
+
+
 
 
 
