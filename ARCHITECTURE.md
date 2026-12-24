@@ -17,7 +17,7 @@ Welcome to SpartanMetrics, an all-in-one Windows desktop endurance analytics, re
 ## 2. High-Level System Architecture
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "primaryColor": "#1e3a5f", "primaryTextColor": "#ffffff", "primaryBorderColor": "#60a5fa", "lineColor": "#93c5fd", "secondaryColor": "#0f2942", "tertiaryColor": "#16324f"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "primaryColor": "#1d4ed8", "primaryTextColor": "#ffffff", "primaryBorderColor": "#93c5fd", "lineColor": "#93c5fd", "secondaryColor": "#1e3a8a", "tertiaryColor": "#0f172a"}}}%%
 flowchart TB
     subgraph Sources["1. Connected Apps, Devices & Local Files"]
         S1["Garmin (.FIT & API)"]
@@ -49,6 +49,15 @@ flowchart TB
         U4["ExcelReport (ClosedXML 8-Sheet) & LocalDocsServer (DocFX)"]
     end
     Sources --> Ingestion --> Storage --> Logic --> UI
+    classDef blueNode fill:#1d4ed8,stroke:#93c5fd,stroke-width:1.5px,color:#ffffff;
+    classDef dbNode fill:#1e40af,stroke:#93c5fd,stroke-width:2px,color:#ffffff;
+    class S1,S2,S3,S4,S5,S6,I1,I2,I3,I4,L1,L2,L3,L4,U1,U2,U3,U4 blueNode;
+    class DB dbNode;
+    style Sources fill:#cbd5e1,stroke:#1d4ed8,stroke-width:2px,color:#0f172a;
+    style Ingestion fill:#cbd5e1,stroke:#1d4ed8,stroke-width:2px,color:#0f172a;
+    style Storage fill:#cbd5e1,stroke:#1d4ed8,stroke-width:2px,color:#0f172a;
+    style Logic fill:#cbd5e1,stroke:#1d4ed8,stroke-width:2px,color:#0f172a;
+    style UI fill:#cbd5e1,stroke:#1d4ed8,stroke-width:2px,color:#0f172a;
 ```
 
 ## 3. Architectural Layers & Component Responsibilities
@@ -77,20 +86,21 @@ flowchart TB
 ## 4. Data Sync & Deduplication Sequence
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "primaryColor": "#1e3a5f", "primaryTextColor": "#ffffff", "actorBkg": "#1e3a5f", "actorTextColor": "#ffffff", "signalColor": "#93c5fd", "signalTextColor": "#f8fafc"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "actorFontSize": "16px", "messageFontSize": "15px", "actorBkg": "#1d4ed8", "actorBorder": "#93c5fd", "actorTextColor": "#ffffff", "background": "#cbd5e1", "mainBkg": "#cbd5e1", "signalColor": "#1e3a8a", "signalTextColor": "#0f172a", "actorLineColor": "#1d4ed8", "sequenceNumberColor": "#ffffff", "labelBoxBkgColor": "#1e293b", "labelTextColor": "#ffffff"}}}%%
 sequenceDiagram
-    participant Athlete
-    participant UI as MainForm / Dialogs
-    participant Sync as Garmin / Strava / Zwift / Apple / Oura / UltraSignup
-    participant Store as %AppData%\SpartanMetrics\*.json
-    participant Engine as DashboardLogic & Analytics Engines
-    Athlete->>UI: Launch App or Trigger Sync / Import
-    UI->>Sync: Fetch workouts, biometrics, or race results
-    Sync-->>UI: Parsed WorkoutSummary, DailyBiometricRecord & RaceResult lists
+    autonumber
+    actor Athlete
+    participant UI as MainForm &<br/>Analytics Dialogs
+    participant Sync as Connected Apps<br/>& Devices
+    participant Store as Local JSON<br/>(%AppData%)
+    participant Engine as Analytics &<br/>Load Engines
+    Athlete->>+UI: Launch App or Trigger Sync / Import
+    UI->>+Sync: Fetch workouts, biometrics & race PRs
+    Sync-->>-UI: Parsed WorkoutSummary & Biometric lists
     UI->>Store: Merge & persist deduplicated JSON caches
-    UI->>Engine: FilterWorkouts("All (Unique Entries Only)"), CalculateReadiness & ExtractPRs
-    Engine-->>UI: Deduplicated metrics, CTL/ATL/TSB zones, Readiness & PR Medals
-    UI-->>Athlete: Render KPIs, Charts, Readiness Badge, Calendar & PR Grids
+    UI->>+Engine: Deduplicate, compute CTL/ATL/TSB, Readiness & PRs
+    Engine-->>-UI: Metrics, Form zones, Readiness & PR Medals
+    UI-->>-Athlete: Update KPIs, Charts, Readiness Badge & PR Grid
 ```
 
 ## 5. Local Storage Schema (`%AppData%\SpartanMetrics\`)
