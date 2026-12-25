@@ -60,7 +60,7 @@ namespace SpartanMetrics
             int helpIdx = mainMenuStrip.Items.IndexOf(mainMenuStrip.Items.Cast<ToolStripItem>().First(x => x.Text.Contains("Help"))); menu.ImageScaling = ToolStripItemImageScaling.None; if (menu.DropDown is ToolStripDropDownMenu add) { add.ImageScalingSize = new Size(28, 28); foreach (ToolStripItem s in add.Items) s.ImageScaling = ToolStripItemImageScaling.None; } mainMenuStrip.Items.Insert(helpIdx, menu);
 
             lblReadinessBadge = new ToolStripLabel("Readiness: --") { Alignment = ToolStripItemAlignment.Right, Font = new Font("Segoe UI", 9f, FontStyle.Bold) };
-            mainMenuStrip.Items.Add(lblReadinessBadge);
+            mainMenuStrip.Items.Add(lblReadinessBadge); var qBmp=new Bitmap(20,20);using(var g=Graphics.FromImage(qBmp)){g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;using var bg=new SolidBrush(Color.FromArgb(0,120,215));g.FillEllipse(bg,1,1,18,18);using var fn=new Font("Segoe UI",9.5f,FontStyle.Bold);var sz=g.MeasureString("?",fn);g.DrawString("?",fn,Brushes.White,(20-sz.Width)/2f,(20-sz.Height)/2f);}var btnReadinessHelp=new ToolStripButton(qBmp){Alignment=ToolStripItemAlignment.Right,ToolTipText="What does Readiness mean?",DisplayStyle=ToolStripItemDisplayStyle.Image,ImageScaling=ToolStripItemImageScaling.None};btnReadinessHelp.Click+=(s,e)=>ReadinessHelpDialog.Show(this);mainMenuStrip.Items.Add(btnReadinessHelp);
         }
 
  
@@ -135,6 +135,8 @@ namespace SpartanMetrics
 
    }
 }
+
+
 
 
 
