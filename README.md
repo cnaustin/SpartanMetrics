@@ -1,6 +1,6 @@
 ﻿# SpartanMetrics
 
-[![Download Latest Release](https://shields.io)](https://github.com)
+[![Download Latest Release](https://shields.io/github/v/release/cnaustin/SpartanMetrics?label=Download%20Latest%20Release&style=for-the-badge&color=dc2626)](https://github.com/cnaustin/SpartanMetrics/releases/latest)
 
 **SpartanMetrics** is a local-first, privacy-focused multi-sport endurance analytics desktop application built with **.NET 11 / C# Windows Forms**. Designed for runners, cyclists, triathletes, and ultra-endurance athletes, it unifies workouts and biometrics across major fitness ecosystems without requiring cloud subscriptions.
 
