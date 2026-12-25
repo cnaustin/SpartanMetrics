@@ -18,3 +18,4 @@
 dotnet build .\SpartanMetrics\SpartanMetrics.csproj
 dotnet run --project .\SpartanMetrics\SpartanMetrics.csproj
 ```
+
