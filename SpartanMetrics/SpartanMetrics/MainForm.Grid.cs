@@ -78,7 +78,7 @@ namespace SpartanMetrics {
             dgvWorkouts.Columns.Clear();
 
             dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTag", HeaderText = "Tag", Width = 48, AutoSizeMode = DataGridViewAutoSizeColumnMode.None, SortMode = DataGridViewColumnSortMode.Programmatic });
-            dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDate", HeaderText = "Date", DataPropertyName = "Date", DefaultCellStyle = { Format = "MM/dd/yyyy HH:mm" }, SortMode = DataGridViewColumnSortMode.Programmatic });
+            dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDate", HeaderText = "Date", DataPropertyName = "Date", DefaultCellStyle = { Format = (DateFormatManager.CurrentPattern + " HH:mm") }, SortMode = DataGridViewColumnSortMode.Programmatic });
             dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSport", HeaderText = "Sport", DataPropertyName = "Sport", SortMode = DataGridViewColumnSortMode.Programmatic });
             dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn {
                 Name = "colSource",
@@ -473,6 +473,8 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
 
 
 

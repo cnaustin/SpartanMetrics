@@ -33,7 +33,7 @@ namespace SpartanMetrics {
                     Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
                     "SpartanMetrics_TestSources");
 
-            Directory.CreateDirectory(rootOutputFolder);
+            Directory.CreateDirectory(rootOutputFolder!);
 
             // Base timestamp for a simulated morning triple-recorded indoor ride (Zwift + Wahoo + Apple Watch)
             System.DateTime sharedRideUtc = new System.DateTime(2026, 12, 22, 14, 0, 0, DateTimeKind.Utc);
@@ -84,7 +84,7 @@ namespace SpartanMetrics {
 
             // 5. Oura Ring API v2 sample JSON (Strength session + Walk)
             string ouraFolder = Path.Combine(rootOutputFolder, "Oura");
-            Directory.CreateDirectory(ouraFolder);
+            Directory.CreateDirectory(ouraFolder!);
             string ouraJson = @"{
   ""data"": [
     {
@@ -109,7 +109,7 @@ namespace SpartanMetrics {
 
             // 6. Polar Flow TCX sample file (10-mile outdoor run)
             string polarFolder = Path.Combine(rootOutputFolder, "Polar");
-            Directory.CreateDirectory(polarFolder);
+            Directory.CreateDirectory(polarFolder!);
             string polarTcx = @"<?xml version=""1.0"" encoding=""UTF-8""?>
 <TrainingCenterDatabase xmlns=""http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"">
   <Activities>
@@ -196,6 +196,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 
 

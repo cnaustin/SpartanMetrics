@@ -80,7 +80,7 @@ namespace SpartanMetrics {
             // Capture manufacturer ID from FileIdMesg to identify Zwift, Wahoo, Apple, or Polar
             broadcaster.FileIdMesgEvent += (sender, e) => {
                 if(e.mesg is FileIdMesg fileId && fileId.GetManufacturer().HasValue)
-                    manufacturerId = fileId.GetManufacturer().Value;
+                    manufacturerId = fileId.GetManufacturer()!.Value;
             };
 
             // Capture the primary session summary message
@@ -291,12 +291,12 @@ namespace SpartanMetrics {
 
                     XElement? avgHrVal = lap.Elements().FirstOrDefault(e => e.Name.LocalName == "AverageHeartRateBpm")?
                         .Elements().FirstOrDefault(e => e.Name.LocalName == "Value");
-                    if(avgHrVal != null && double.TryParse(avgHrVal.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double hr))
+                    if(avgHrVal != null && double.TryParse(avgHrVal!.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double hr))
                         lapAvgHrs.Add(hr);
 
                     XElement? maxHrVal = lap.Elements().FirstOrDefault(e => e.Name.LocalName == "MaximumHeartRateBpm")?
                         .Elements().FirstOrDefault(e => e.Name.LocalName == "Value");
-                    if(maxHrVal != null && double.TryParse(maxHrVal.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double maxHr))
+                    if(maxHrVal != null && double.TryParse(maxHrVal!.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double maxHr))
                         lapMaxHrs.Add(maxHr);
 
                     if(double.TryParse(lap.Elements().FirstOrDefault(e => e.Name.LocalName == "Cadence")?.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double cad))
@@ -307,9 +307,9 @@ namespace SpartanMetrics {
                 double ascentMeters = 0;
                 double? prevAlt = null;
                 foreach(XElement altElem in activity.Descendants().Where(e => e.Name.LocalName == "AltitudeMeters")) {
-                    if(double.TryParse(altElem.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double alt)) {
-                        if(prevAlt.HasValue && alt > prevAlt.Value)
-                            ascentMeters += (alt - prevAlt.Value);
+                    if(double.TryParse(altElem!.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double alt)) {
+                        if(prevAlt.HasValue && alt > prevAlt!.Value)
+                            ascentMeters += (alt - prevAlt!.Value);
                         prevAlt = alt;
                     }
                 }
@@ -433,14 +433,14 @@ namespace SpartanMetrics {
         private static string MapFitSport(Sport? fitSport) {
             if(!fitSport.HasValue)
                 return "Other";
-            return fitSport.Value switch {
+            return fitSport!.Value switch {
                 Sport.Running => "Running",
                 Sport.Cycling => "Cycling",
                 Sport.Swimming => "Swimming",
                 Sport.Walking => "Walking",
                 Sport.Hiking => "Hiking",
                 Sport.Training => "Strength",
-                _ => fitSport.Value.ToString()
+                _ => fitSport!.Value.ToString()
             };
         }
         /// 
@@ -466,6 +466,9 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
 
 
 

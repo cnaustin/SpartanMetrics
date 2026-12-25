@@ -456,7 +456,7 @@ namespace SpartanMetrics {
                 IsRaceOrKeyWorkout = existing.IsRaceOrKeyWorkout
             };
 
-            Text = $"Workout Log & Notes — {workout.Sport} ({workout.Date:yyyy-MM-dd})";
+            Text = $"Workout Log & Notes — {workout.Sport} ({workout.Date:MM/dd/yyyy})";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -998,7 +998,7 @@ namespace SpartanMetrics {
                 // Populate grid rows from the detected GroupedWorkoutEvent List<WorkoutSummary>
                 foreach(var ev in events) {
                     dgvGroups.Rows.Add(
-                        ev.StartDate.ToString(ev.StartDate.Date == ev.EndDate.Date ? ev.StartDate.ToString("MM/dd/yyyy") : $"{ev.StartDate:MM/dd/yyyy} → {ev.EndDate:MM/dd/yyyy}"),
+                        ev.StartDate.ToString(ev.StartDate.Date == ev.EndDate.Date ? ev.StartDate.ToString(DateFormatManager.CurrentPattern) : $"{ev.StartDate:MM/dd/yyyy} → {ev.EndDate:MM/dd/yyyy}"),
                         ev.GroupType,
                         ev.Disciplines,
                         $"{ev.TotalMiles:F2} mi",
@@ -1023,6 +1023,8 @@ namespace SpartanMetrics {
             }
         }
     }
+
+
 
 
 

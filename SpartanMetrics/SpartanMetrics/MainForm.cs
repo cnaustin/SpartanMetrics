@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        MainForm.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -125,7 +125,7 @@ namespace SpartanMetrics {
         private System.Windows.Forms.Label lblKpiElevationValue = new();
         private System.Windows.Forms.Label lblKpiAvgHrValue = new();
 
-        private ToolStripMenuItem menuThemeDefault = new();
+        private ToolStripMenuItem menuThemeDefault = new(); private ToolStripMenuItem menuThemeMacOs = new(), menuThemeLinux = new();
         private ToolStripMenuItem menuThemeDolphins = new();
         private ToolStripMenuItem menuThemeCardinals = new();
         private ToolStripMenuItem menuThemePatriots = new();
@@ -133,6 +133,7 @@ namespace SpartanMetrics {
         private ToolStripMenuItem menuThemeUsa = new();
         private ToolStripMenuItem menuThemeGreece = new();
         private ToolStripMenuItem menuThemeSpartathlon = new();
+        private ToolStripMenuItem menuThemeGarmin=new(),menuThemeStrava=new(),menuThemeWahoo=new(),menuThemeApple=new(),menuThemeZwift=new(),menuThemePolar=new(),menuThemeOura=new(),menuThemeCustom=new();
         private ToolStripMenuItem menuUnitsImperial = new();
         private ToolStripMenuItem menuUnitsMetric = new();
 
@@ -179,7 +180,7 @@ namespace SpartanMetrics {
             WireChartHoverEvents();
 
             // Restore saved theme, Dark Mode, and Imperial/Metric unit preferences
-            (currentTheme, isDarkMode) = LoadThemePreference();
+            (currentTheme, isDarkMode) = LoadThemePreference(); SelectDateFormat(DateFormatManager.CurrentPattern);
             isMetricUnits = LoadUnitsPreference();
             menuUnitsImperial.Checked = !isMetricUnits;
             menuUnitsMetric.Checked = isMetricUnits;
@@ -203,15 +204,7 @@ namespace SpartanMetrics {
         /// <summary>
         /// Extracts the embedded application icon from the executable and assigns it to the form title bar and taskbar.
         /// </summary>
-        private void ApplyCustomAppIcon() {
-            try {
-                Icon? exeIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-                if(exeIcon != null)
-                    this.Icon = exeIcon;
-            }
-            catch {
-            }
-        }
+        private static Bitmap RenderCrispAppBitmap(int s) { var b = new Bitmap(s, s); using var g = Graphics.FromImage(b); g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality; using var bg = new SolidBrush(Color.FromArgb(15, 42, 74)); g.FillRectangle(bg, 0, 0, s, s); using var gold = new Pen(Color.FromArgb(234, 179, 8), s >= 24 ? 2f : 1.3f); g.DrawRectangle(gold, 1, 1, s - 2, s - 2); using var bar1 = new SolidBrush(Color.FromArgb(56, 189, 248)); using var bar2 = new SolidBrush(Color.FromArgb(34, 197, 94)); using var bar3 = new SolidBrush(Color.FromArgb(250, 204, 21)); int m = Math.Max(3, s / 6), w = Math.Max(2, (s - m * 4) / 3); g.FillRectangle(bar1, m, s - m - (int)(s * 0.35), w, (int)(s * 0.35)); g.FillRectangle(bar2, m * 2 + w, s - m - (int)(s * 0.55), w, (int)(s * 0.55)); g.FillRectangle(bar3, m * 3 + w * 2, s - m - (int)(s * 0.72), w, (int)(s * 0.72)); return b; } private void ApplyCustomAppIcon() { try { SpartanLogoRenderer.EnsureAssets(AppDomain.CurrentDomain.BaseDirectory); string projDir = Path.GetDirectoryName(typeof(MainForm).Assembly.Location) ?? AppDomain.CurrentDomain.BaseDirectory; string srcDir = Path.Combine(Directory.GetCurrentDirectory(), "SpartanMetrics"); if (Directory.Exists(srcDir)) SpartanLogoRenderer.EnsureAssets(srcDir); else SpartanLogoRenderer.EnsureAssets(Directory.GetCurrentDirectory()); using var b16 = SpartanLogoRenderer.Render(16); using var b32 = SpartanLogoRenderer.Render(32); this.Icon = Icon.FromHandle(b32.GetHicon()); SendMessage(this.Handle, 0x0080, IntPtr.Zero, Icon.FromHandle(b16.GetHicon()).Handle); SendMessage(this.Handle, 0x0080, new IntPtr(1), this.Icon.Handle); } catch { } }
 
         /// <summary>Applies dark or light styling to the native Windows title bar via DWM.</summary>
         /// <param name="dark">True to enable dark title bar rendering; otherwise false.</param>
@@ -381,11 +374,7 @@ namespace SpartanMetrics {
         /// The  to activate.
         private void SelectTheme(AppTheme theme) {
             currentTheme = theme;
-            isDarkMode = false;
-            SaveThemePreference(currentTheme, isDarkMode);
-            chkDarkMode.CheckedChanged -= chkDarkMode_CheckedChanged;
-            chkDarkMode.Checked = false;
-            chkDarkMode.CheckedChanged += chkDarkMode_CheckedChanged;
+            isDarkMode = chkDarkMode.Checked; SaveThemePreference(currentTheme, isDarkMode);
             ApplyTheme(currentTheme, isDarkMode);
             UpdateCharts();
             ApplyAnalyticsTheme();
@@ -395,6 +384,7 @@ namespace SpartanMetrics {
         /// updates the right-aligned menu badge, and refreshes all dashboard grids, KPI cards, charts, and summaries.
         /// 
         ///  to activate Metric units;  for Imperial.
+        private ToolStripMenuItem[] dateFormatMenuItems=Array.Empty<ToolStripMenuItem>(); private void SelectDateFormat(string pattern){DateFormatManager.SetFormat(pattern);dtpStart.CustomFormat=pattern;dtpEnd.CustomFormat=pattern;foreach(var it in dateFormatMenuItems)if(it.Tag is DateFormatManager.DateFormatOption o){it.Checked=o.Pattern==pattern;it.Image=DateFormatManager.CreateOptionIcon(o.Badge,it.Checked);}if(dgvWorkouts.Columns.Contains("Date"))dgvWorkouts.Columns["Date"]!.DefaultCellStyle.Format=DateFormatManager.CurrentPattern+" HH:mm";dgvWorkouts.Invalidate();UpdateCharts();} private readonly System.Collections.Generic.Dictionary<Panel,(Color Accent,string Trend,bool? Good)> kpiCardMeta=new(); private void AttachModernKpiCards(){var defs=new (Panel P,Color C)[]{(((Panel)lblKpiMilesValue.Parent!),Color.FromArgb(0,122,255)),(((Panel)lblKpiWorkoutsValue.Parent!),Color.FromArgb(16,185,129)),(((Panel)lblKpiTimeValue.Parent!),Color.FromArgb(245,158,11)),(((Panel)lblKpiAvgHrValue.Parent!),Color.FromArgb(139,92,246)),(((Panel)lblKpiElevationValue.Parent!),Color.FromArgb(236,72,153))};foreach(var d in defs){kpiCardMeta[d.P]=(d.C,"",null);foreach(Control ch in d.P.Controls)if(ch is Panel)ch.Visible=false;d.P.Paint+=(s,e)=>{var pal=ThemePalette.Get(currentTheme,isDarkMode);var m=kpiCardMeta[d.P];KpiCardRenderer.PaintCard(d.P,e,m.Accent,pal,m.Trend,m.Good);};}} 
         private void SelectUnits(bool metric) {
             isMetricUnits = metric; RefreshAnalyticsExtensions();
             SaveUnitsPreference(isMetricUnits);
@@ -436,14 +426,14 @@ namespace SpartanMetrics {
             btnTrainingLoadHelp.FlatAppearance.BorderColor = palette.HeaderBg;
             StylePlot(plotTrainingLoad, theme, darkMode);
             tabCharts.Invalidate();
-            menuThemeDefault.Checked = theme == AppTheme.Default;
+            menuThemeDefault.Checked = theme == AppTheme.Default; menuThemeMacOs.Checked = theme == AppTheme.MacOs; menuThemeLinux.Checked = theme == AppTheme.Linux;
             menuThemeDolphins.Checked = theme == AppTheme.MiamiDolphins;
             menuThemeCardinals.Checked = theme == AppTheme.ArizonaCardinals;
             menuThemePatriots.Checked = theme == AppTheme.NewEnglandPatriots;
             menuThemeAek.Checked = theme == AppTheme.AekAthens;
             menuThemeUsa.Checked = theme == AppTheme.Usa;
             menuThemeGreece.Checked = theme == AppTheme.Greece;
-            menuThemeSpartathlon.Checked = theme == AppTheme.Spartathlon;
+            menuThemeSpartathlon.Checked = theme == AppTheme.Spartathlon; menuThemeGarmin.Checked=theme==AppTheme.Garmin;menuThemeStrava.Checked=theme==AppTheme.Strava;menuThemeWahoo.Checked=theme==AppTheme.WahooKickr;menuThemeApple.Checked=theme==AppTheme.Apple;menuThemeZwift.Checked=theme==AppTheme.Zwift;menuThemePolar.Checked=theme==AppTheme.Polar;menuThemeOura.Checked=theme==AppTheme.Oura;menuThemeCustom.Checked=theme==AppTheme.Custom;
             this.BackColor = palette.FormBg;
             this.ForeColor = palette.TextFg;
             splitMain.BackColor = palette.GridColor;
@@ -962,6 +952,26 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

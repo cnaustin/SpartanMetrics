@@ -6,7 +6,7 @@
 // Description: Defines the AppTheme enumeration and ThemePalette color model
 //              providing Light and Dark palettes for Default Windows, Miami
 //              Dolphins, Arizona Cardinals, New England Patriots, AEK Athens
-//              F.C., USA, Greece, and Spartathlon themes.
+//              F.C., USA, Greece, and Spartathlon, NordFrost, TokyoNight, CatppuccinMocha, GruvboxWarm, StravaEmber, GarminSapphire themes.
 //
 // Revision History:
 // Date         Author            Description
@@ -16,22 +16,14 @@
 //                                MainForm.cs into a dedicated source file.
 // ============================================================================
 using System.Drawing;
+using System.Drawing.Drawing2D;
 
 namespace SpartanMetrics {
 
     /// <summary>
     /// Supported visual color themes for the SpartanMetrics dashboard.
     /// </summary>
-    internal enum AppTheme {
-        Default,
-        MiamiDolphins,
-        ArizonaCardinals,
-        NewEnglandPatriots,
-        AekAthens,
-        Usa,
-        Greece,
-        Spartathlon
-    }
+    internal enum AppTheme { Default, MacOs, Linux, MiamiDolphins, ArizonaCardinals, NewEnglandPatriots, AekAthens, Usa, Greece, Spartathlon, Garmin, Strava, WahooKickr, Apple, Zwift, Polar, Oura, Custom }
 
     /// <summary>
     /// Encapsulates all color values for an <see cref="AppTheme"/> in either Light Mode or Dark Mode.
@@ -606,9 +598,9 @@ namespace SpartanMetrics {
                     PlotLegendFontHex = "#F2F8FF",
                     PlotLegendOutlineHex = "#2E8EF0"
                 },
-                // --- SPARTATHLON ---
+                // --- Spartathlon, NordFrost, TokyoNight, CatppuccinMocha, GruvboxWarm, StravaEmber, GarminSapphire ---
                 (AppTheme.Spartathlon, false) => new ThemePalette {
-                    DisplayName = "Spartathlon (Light)",
+                    DisplayName = "Spartathlon, NordFrost, TokyoNight, CatppuccinMocha, GruvboxWarm, StravaEmber, GarminSapphire (Light)",
                     UseDarkTitleBar = false,
                     WhiteSelectionText = true,
                     FormBg = Color.FromArgb(244, 247, 251),
@@ -635,7 +627,7 @@ namespace SpartanMetrics {
                     PlotLegendOutlineHex = "#4B678A"
                 },
                 (AppTheme.Spartathlon, true) => new ThemePalette {
-                    DisplayName = "Spartathlon (Dark)",
+                    DisplayName = "Spartathlon, NordFrost, TokyoNight, CatppuccinMocha, GruvboxWarm, StravaEmber, GarminSapphire (Dark)",
                     UseDarkTitleBar = true,
                     WhiteSelectionText = false,
                     FormBg = Color.FromArgb(52, 73, 99),
@@ -661,10 +653,11 @@ namespace SpartanMetrics {
                     PlotLegendFontHex = "#FFFFFF",
                     PlotLegendOutlineHex = "#FFFFFF"
                 },
-                _ => Get(AppTheme.Default, isDarkMode)
+                _ => (OsThemes.TryGet(theme, isDarkMode) ?? SourceThemes.TryGet(theme, isDarkMode)) ?? (theme == AppTheme.Custom ? CustomThemeManager.GetPalette(isDarkMode) : Get(AppTheme.Default, isDarkMode))
             };
         }
-    }
+
+}
 }
 
 

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	 <PropertyGroup>
 		  <OutputType>WinExe</OutputType>
@@ -11,8 +11,9 @@
 		  <ApplicationIcon>app_icon.ico</ApplicationIcon>
 		  <AssemblyName>SpartanMetrics</AssemblyName>
 		  <RootNamespace>SpartanMetrics</RootNamespace>
-		  <NoWarn>NU1701;MSB3277</NoWarn>
-	 </PropertyGroup>
+		  <NoWarn>NU1701;MSB3277;NU1701;MSB3277;CS1587</NoWarn>
+	     <NoWarn>CS8602;CS8604;CS8625;CS8629;NU1701;MSB3277;CS1587</NoWarn>
+  </PropertyGroup>
 
 	 <ItemGroup>
 		  <PackageReference Include="ClosedXML" Version="0.105.1" />
@@ -48,5 +49,7 @@
 	 </ItemGroup>
 
 </Project>
+
+
 
 
