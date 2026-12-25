@@ -3,7 +3,7 @@ title: Complete Menu Documentation w/Examples
 description: Exhaustive guide to every top-level menu and submenu in SpartanMetrics with usage examples
 ---
 
-[&larr; Back to SpartanMetrics Documentation](../index.html)
+[&larr; Back to SpartanMetrics Documentation](../index.md)
 
 # Complete Menu Documentation w/Examples
 

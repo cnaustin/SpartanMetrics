@@ -3,7 +3,7 @@ title: Training Plans, Readiness, Digests & Fueling
 description: Step-by-step guide to Training and Analytics menu tools
 ---
 
-[&larr; Back to SpartanMetrics Documentation](../index.html)
+[&larr; Back to SpartanMetrics Documentation](../index.md)
 
 # Training Plans, Readiness, Digests & Race Fueling
 

@@ -3,7 +3,7 @@ title: Apps & Devices, Themes, Units & Races Menus
 description: Complete menu reference with step-by-step usage examples
 ---
 
-[&larr; Back to SpartanMetrics Documentation](../index.html)
+[&larr; Back to SpartanMetrics Documentation](../index.md)
 
 # Menu Reference & Step-by-Step Usage Examples
 

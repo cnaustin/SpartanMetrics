@@ -1,11 +1,11 @@
-[&larr; Back to SpartanMetrics Documentation](../index.html)
+[&larr; Back to SpartanMetrics Documentation](../index.md)
 
 # SpartanMetrics User Guide &mdash; Complete Menu &amp; Feature Reference
 
 Welcome to the **SpartanMetrics User Guide**. Below is the complete walkthrough of every top-level menu and submenu from **Apps &amp; Devices** through **About**, along with quick links to chart analytics and workout columns.
 
-- **[Jump to Workout Table Columns (Tag, Source, RPE, TSS) &amp; All 9 Analytics Tabs](charts-and-analytics.html)**
-- **[Jump to Installation Guide](installation.html)**
+- **[Jump to Workout Table Columns (Tag, Source, RPE, TSS) &amp; All 9 Analytics Tabs](charts-and-analytics.md)**
+- **[Jump to Installation Guide](installation.md)**
 
 ---
 

@@ -2,7 +2,7 @@
 title: tutorials
 ---
 
-[&larr; Back to SpartanMetrics Documentation](../index.html)
+[&larr; Back to SpartanMetrics Documentation](../index.md)
 
 # Tutorials
 

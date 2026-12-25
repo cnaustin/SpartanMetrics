@@ -1,4 +1,4 @@
-﻿[&larr; Back to SpartanMetrics Documentation](../index.html)
+[&larr; Back to SpartanMetrics Documentation](../index.md)
 
 # Release Notes
 
@@ -7,6 +7,6 @@
 - Added multi-source imports for **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch**, **Oura Ring**, and **Polar Flow**.
 - Added custom title bar with 32x32 SpartanMetrics logo, uniform 28x28 menu icons, updated About dialog, interactive Send Feedback page, and clickable handbook PDF.
 
-- **[v1.1.0](release-v1.1.0.html)**
-- **[v1.0.0](release-v1.0.0.html)**
+- **[v1.1.0](release-v1.1.0.md)**
+- **[v1.0.0](release-v1.0.0.md)**
 

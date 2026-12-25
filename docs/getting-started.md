@@ -3,7 +3,7 @@ title: Getting Started
 description: Connecting apps and devices, importing biometrics, and customizing themes
 ---
 
-[&larr; Back to SpartanMetrics Documentation](../index.html)
+[&larr; Back to SpartanMetrics Documentation](../index.md)
 
 # Getting Started
 

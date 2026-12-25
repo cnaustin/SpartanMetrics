@@ -3,7 +3,7 @@ title: Installation
 description: Quick Download and Build from Source instructions for SpartanMetrics
 ---
 
-[&larr; Back to SpartanMetrics Documentation](../index.html)
+[&larr; Back to SpartanMetrics Documentation](../index.md)
 
 # Installation
 

@@ -1,4 +1,4 @@
-[&larr; Back to Release Notes](release-notes.html)
+[&larr; Back to Release Notes](release-notes.md)
 
 # Release Notes &mdash; v1.0.0
 

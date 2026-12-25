@@ -9,14 +9,14 @@ Welcome to SpartanMetrics, an all-in-one Windows desktop endurance analytics, re
 
 ## Topics
 
-- **<a href="docs/installation.html" target="spartan_installation">Installation</a>**
-- **<a href="docs/tutorials.html" target="spartan_tutorials">Tutorials</a>**
-- **<a href="ARCHITECTURE.html" target="spartan_architecture">Architecture</a>**
+- **<a href="docs/installation.md" target="spartan_installation">Installation</a>**
+- **<a href="docs/tutorials.md" target="spartan_tutorials">Tutorials</a>**
+- **<a href="ARCHITECTURE.md" target="spartan_architecture">Architecture</a>**
 - **<a href="https://github.com/cnaustin/SpartanMetrics" target="spartan_github">GitHub</a>**
-- **<a href="docs/introduction.html" target="spartan_userguide">User Guide</a>**
-- **<a href="api/SpartanMetrics.html" target="spartan_apiref">API Reference</a>**
-- **<a href="docs/release-notes.html" target="spartan_releasenotes">Release Notes</a>**
-- **<a href="docs/license-terms.html" target="spartan_license">License Terms</a>**
-- **<a href="docs/notifications.html" target="spartan_notifications">Notifications</a>**
-- **<a href="docs/send-feedback.html" target="spartan_feedback">Send feedback</a>**
-- **<a href="SpartanMetrics.pdf" download="SpartanMetrics.pdf" target="spartan_pdf">Download PDF</a>**
+- **<a href="docs/introduction.md" target="spartan_userguide">User Guide</a>**
+- **<a href="api/SpartanMetrics.yml" target="spartan_apiref">API Reference</a>**
+- **<a href="docs/release-notes.md" target="spartan_releasenotes">Release Notes</a>**
+- **<a href="docs/license-terms.md" target="spartan_license">License Terms</a>**
+- **<a href="docs/notifications.md" target="spartan_notifications">Notifications</a>**
+- **<a href="docs/send-feedback.md" target="spartan_feedback">Send feedback</a>**
+- **<a href="toc.yml" download="toc.yml" target="spartan_pdf">Download PDF</a>**
