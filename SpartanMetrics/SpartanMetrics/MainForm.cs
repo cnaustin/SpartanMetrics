@@ -146,6 +146,7 @@ namespace SpartanMetrics {
         /// <param name="attrSize">The size of &lt;paramref name="attrValue"/> in bytes.</param>
         /// <returns>0 (S_OK) on success; otherwise an HRESULT error code.</returns>
         [DllImport("dwmapi.dll")]
+        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
         /// <summary>
@@ -385,6 +386,7 @@ namespace SpartanMetrics {
         /// 
         ///  to activate Metric units;  for Imperial.
         private ToolStripMenuItem[] dateFormatMenuItems=Array.Empty<ToolStripMenuItem>(); private void SelectDateFormat(string pattern){DateFormatManager.SetFormat(pattern);dtpStart.CustomFormat=pattern;dtpEnd.CustomFormat=pattern;foreach(var it in dateFormatMenuItems)if(it.Tag is DateFormatManager.DateFormatOption o){it.Checked=o.Pattern==pattern;it.Image=DateFormatManager.CreateOptionIcon(o.Badge,it.Checked);}if(dgvWorkouts.Columns.Contains("Date"))dgvWorkouts.Columns["Date"]!.DefaultCellStyle.Format=DateFormatManager.CurrentPattern+" HH:mm";dgvWorkouts.Invalidate();UpdateCharts();} private readonly System.Collections.Generic.Dictionary<Panel,(Color Accent,string Trend,bool? Good)> kpiCardMeta=new(); private void AttachModernKpiCards(){var defs=new (Panel P,Color C)[]{(((Panel)lblKpiMilesValue.Parent!),Color.FromArgb(0,122,255)),(((Panel)lblKpiWorkoutsValue.Parent!),Color.FromArgb(16,185,129)),(((Panel)lblKpiTimeValue.Parent!),Color.FromArgb(245,158,11)),(((Panel)lblKpiAvgHrValue.Parent!),Color.FromArgb(139,92,246)),(((Panel)lblKpiElevationValue.Parent!),Color.FromArgb(236,72,153))};foreach(var d in defs){kpiCardMeta[d.P]=(d.C,"",null);foreach(Control ch in d.P.Controls)if(ch is Panel)ch.Visible=false;d.P.Paint+=(s,e)=>{var pal=ThemePalette.Get(currentTheme,isDarkMode);var m=kpiCardMeta[d.P];KpiCardRenderer.PaintCard(d.P,e,m.Accent,pal,m.Trend,m.Good);};}} 
+        /// <summary>Gets or executes <c>SelectUnits</c>.</summary>
         private void SelectUnits(bool metric) {
             isMetricUnits = metric; RefreshAnalyticsExtensions();
             SaveUnitsPreference(isMetricUnits);

@@ -300,6 +300,7 @@ namespace SpartanMetrics {
                 _ => workout.DistanceMiles
             };
         }
+        /// <summary>Gets or executes <c>ConfigureWeeklyAxisAndShading</c>.</summary>
         private static void ConfigureWeeklyAxisAndShading(
         ScottPlot.WinForms.FormsPlot plotControl,
         DateReadOnlyList dates,

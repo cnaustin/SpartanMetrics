@@ -2,6 +2,7 @@
 namespace SpartanMetrics {
 /// <summary>Modern styled dialog explaining the Daily Readiness Score and color zones.</summary>
 internal static class ReadinessHelpDialog {
+/// <summary>Gets or executes <c>Show</c>.</summary>
 public static void Show(IWin32Window owner){
 using var dlg=new Form{Text="Daily Readiness Score",Size=new Size(470,385),FormBorderStyle=FormBorderStyle.FixedDialog,StartPosition=FormStartPosition.CenterParent,MaximizeBox=false,MinimizeBox=false,BackColor=Color.White};
 var hdr=new Panel{Dock=DockStyle.Top,Height=54,BackColor=Color.FromArgb(18,36,58),Padding=new Padding(16,12,16,10)};

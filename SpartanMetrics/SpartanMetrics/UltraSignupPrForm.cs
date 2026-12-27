@@ -46,6 +46,7 @@ namespace SpartanMetrics {
         /// <param name="attrSize">The size, in bytes, of the attribute value.</param>
         /// <returns>Zero (<c>S_OK</c>) on success; otherwise an <c>HRESULT</c> error code.</returns>
         [DllImport("dwmapi.dll", PreserveSig = true)]
+        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
         private const double MilesToKm = 1.609344;
@@ -621,6 +622,7 @@ namespace SpartanMetrics {
         /// The size, in bytes, of the attribute value.
         /// Zero (S_OK) on success; otherwise an HRESULT error code.
         [DllImport("dwmapi.dll", PreserveSig = true)]
+        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
         private readonly WebView2 webView = new();
         private readonly Label lblStatus = new();

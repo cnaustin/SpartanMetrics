@@ -59,6 +59,7 @@ namespace SpartanMetrics {
         /// <param name="lParam">Second message parameter.</param>
         /// <returns>The result of message processing.</returns>
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        /// <summary>Gets or executes <c>SendMessage</c>.</summary>
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
         /// <summary>
@@ -70,6 +71,7 @@ namespace SpartanMetrics {
         /// <param name="pszSubIdList">Sub-ID list (pass empty string).</param>
         /// <returns>Zero if successful; otherwise an HRESULT error code.</returns>
         [DllImport("uxtheme.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+        /// <summary>Gets or executes <c>SetWindowTheme</c>.</summary>
         private static extern int SetWindowTheme(IntPtr hwnd, string pszSubAppName, string pszSubIdList);
 
         private readonly WorkoutDataStore dataStore;

@@ -9,6 +9,7 @@ public enum CurveSport { Running, Cycling, Swimming }
 public static readonly (string Label,double Minutes)[] Buckets={("1m",1),("5m",5),("10m",10),("20m",20),("45m",45),("60m",60),("90m",90),("2h",120),("3h",180)};
 /// <summary>Encapsulates 30-day, 90-day, and all-time duration curve values along with threshold metrics.</summary>
 public sealed record CurveResult(double[] AllTime,double[] Days90,double[] Days30,double CriticalSpeedMph,double DPrimeMeters,int EstFtpWatts,CurveSport Sport);
+/// <summary>Gets or executes <c>GetWatts</c>.</summary>
 private static double GetWatts(WorkoutSummary w){var p=w.GetType().GetProperty("AvgPowerWatts")??w.GetType().GetProperty("NormalizedPowerWatts");if(p!=null&&p.GetValue(w) is IConvertible c){double v=Convert.ToDouble(c);if(v>0)return v;}if(w.AvgSpeedMph<=0)return 0;double vms=w.AvgSpeedMph*0.44704;return 0.5*1.225*0.32*vms*vms*vms+75*9.81*0.004*vms;}
 /// <summary>Computes duration curves and Monod-Scherrer threshold estimates for Running, Cycling, or Swimming.</summary>
 /// <param name="all">Complete workout collection.</param><param name="sport">Target sport discipline.</param><returns>Computed curve result.</returns>

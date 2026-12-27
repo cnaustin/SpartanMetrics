@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -58,8 +58,10 @@ namespace SpartanMetrics
             ApplyFilters();
         }
 
+        /// <summary>Gets or executes <c>LoadIgnoredIds</c>.</summary>
         private static HashSet<string> LoadIgnoredIds() => File.Exists(IgnoredFile) ? (JsonSerializer.Deserialize<HashSet<string>>(File.ReadAllText(IgnoredFile)) ?? new()) : new();
 
+        /// <summary>Gets or executes <c>SaveIgnoredIds</c>.</summary>
         private static void SaveIgnoredIds(HashSet<string> ids)
         {
             string dir = Path.GetDirectoryName(IgnoredFile) ?? string.Empty;
@@ -67,6 +69,7 @@ namespace SpartanMetrics
             File.WriteAllText(IgnoredFile, JsonSerializer.Serialize(ids));
         }
 
+        /// <summary>Gets or executes <c>BuildTab</c>.</summary>
         private void BuildTab(TabControl targetTabControl)
         {
             var tab = new TabPage("PR Medals") { Name = "tabPeakPerformanceMedals", Padding = new Padding(8) };
@@ -88,6 +91,7 @@ namespace SpartanMetrics
             tab.Controls.Add(dgvMedals); tab.Controls.Add(bar); targetTabControl.TabPages.Add(tab);
         }
 
+        /// <summary>Gets or executes <c>ApplyFilters</c>.</summary>
         private void ApplyFilters()
         {
             string win = cmbWindowFilter.SelectedItem?.ToString() ?? "All Windows";

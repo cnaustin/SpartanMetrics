@@ -57,6 +57,9 @@ namespace SpartanMetrics
 
             menu.DropDownItems.Add(itemPain);
             menu.DropDownItems.Add(itemBio); var itemDigest = new ToolStripMenuItem("Training Digest Report (Weekly / Monthly)...", CreateMenuIcon("trainingDigest")); itemDigest.Click += (_, _) => { var bio = BiometricImporterMapper.LoadBiometricHistory(); if (bio.Count == 0) bio = BiometricImporterMapper.BuildFallbackFromWorkouts(allWorkouts); var pmc = currentTrainingLoadSeries.Select(p => (p.Date, p.CtlFitness, p.AtlFatigue, p.TsbForm)).ToList(); using var dlg = new TrainingDigestDialogForm(allWorkouts, pmc, bio, PainInjuryDialogForm.LoadPainEntries(), isMetricUnits); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemDigest); var itemTemplates = new ToolStripMenuItem("Plan Templates && Smart Rebalancing...", CreateMenuIcon("planTemplates")); itemTemplates.Click += (_, _) => { using var dlg = new PlanTemplatesDialogForm(isMetricUnits, pnlTrainingLoadHeader.BackColor, dgvWorkouts.BackgroundColor, dgvWorkouts.DefaultCellStyle.ForeColor, dgvWorkouts.ColumnHeadersDefaultCellStyle.BackColor, dgvWorkouts.ColumnHeadersDefaultCellStyle.ForeColor); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemTemplates); var itemFuel = new ToolStripMenuItem("Heat Strain Pace && Race Fueling Planner...", CreateMenuIcon("heatFueling")); itemFuel.Click += (_, _) => { using var dlg = new RaceFuelingDialogForm(pnlTrainingLoadHeader.BackColor, dgvWorkouts.BackgroundColor, dgvWorkouts.DefaultCellStyle.ForeColor); dlg.ShowDialog(this); }; menu.DropDownItems.Add(itemFuel);
+            var gpxBmp = new Bitmap(28, 28); using (var gg = Graphics.FromImage(gpxBmp)) { gg.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; using var mtn = new SolidBrush(Color.FromArgb(46, 125, 210)); gg.FillPolygon(mtn, new[] { new Point(2, 24), new Point(10, 9), new Point(16, 17), new Point(20, 11), new Point(26, 24) }); using var pin = new SolidBrush(Color.FromArgb(235, 87, 87)); gg.FillEllipse(pin, 17, 3, 7, 7); } var itemGpxSolver = new ToolStripMenuItem("GPX Course Pacing && Aid-Station Fueling Solver...", gpxBmp);
+            itemGpxSolver.Click += (_, _) => { using var dlg = new CourseSimulationForm(!isMetricUnits, pnlTrainingLoadHeader.BackColor, dgvWorkouts.BackgroundColor, dgvWorkouts.DefaultCellStyle.ForeColor, dgvWorkouts.ColumnHeadersDefaultCellStyle.BackColor, dgvWorkouts.ColumnHeadersDefaultCellStyle.ForeColor); dlg.ShowDialog(this); };
+            menu.DropDownItems.Add(itemGpxSolver);
             int helpIdx = mainMenuStrip.Items.IndexOf(mainMenuStrip.Items.Cast<ToolStripItem>().First(x => x.Text.Contains("Help"))); menu.ImageScaling = ToolStripItemImageScaling.None; if (menu.DropDown is ToolStripDropDownMenu add) { add.ImageScalingSize = new Size(28, 28); foreach (ToolStripItem s in add.Items) s.ImageScaling = ToolStripItemImageScaling.None; } mainMenuStrip.Items.Insert(helpIdx, menu);
 
             lblReadinessBadge = new ToolStripLabel("Readiness: --") { Alignment = ToolStripItemAlignment.Right, Font = new Font("Segoe UI", 9f, FontStyle.Bold) };
@@ -109,6 +112,7 @@ namespace SpartanMetrics
  
 
 
+       /// <summary>Gets or executes <c>SelectWorkoutByKey</c>.</summary>
        private void SelectWorkoutByKey(string workoutKey)
         {
             for (int i = 0; i < filteredWorkouts.Count; i++)
@@ -135,6 +139,9 @@ namespace SpartanMetrics
 
    }
 }
+
+
+
 
 
 

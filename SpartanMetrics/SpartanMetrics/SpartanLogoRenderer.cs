@@ -1,7 +1,10 @@
 ﻿using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Drawing2D; using System.IO; using System.Linq;
 namespace SpartanMetrics {
+/// <summary>Gets or executes <c>SpartanLogoRenderer</c>.</summary>
 internal static class SpartanLogoRenderer {
+/// <summary>Gets or executes <c>FindSrc</c>.</summary>
 private static string? FindSrc(){string[] dirs={AppDomain.CurrentDomain.BaseDirectory,Directory.GetCurrentDirectory(),Path.Combine(Directory.GetCurrentDirectory(),"SpartanMetrics")};string[] names={"app_icon.png"};return dirs.SelectMany(d=>names.Select(n=>Path.Combine(d,n))).FirstOrDefault(File.Exists);}
+/// <summary>Gets or executes <c>Render</c>.</summary>
 public static Bitmap Render(int s){
 string? p=FindSrc();if(p==null)return new Bitmap(s,s);
 using var raw=new Bitmap(p);int w=raw.Width,h=raw.Height;using var clean=new Bitmap(w,h,System.Drawing.Imaging.PixelFormat.Format32bppArgb);
@@ -16,6 +19,7 @@ using var sq=new Bitmap(side,side);using(var gs=Graphics.FromImage(sq)){gs.Inter
 Bitmap cur=(Bitmap)sq.Clone();while(cur.Width>s*2){int nw=cur.Width/2;var nxt=new Bitmap(nw,nw);using(var gn=Graphics.FromImage(nxt)){gn.InterpolationMode=InterpolationMode.HighQualityBicubic;gn.DrawImage(cur,0,0,nw,nw);}cur.Dispose();cur=nxt;}
 var dst=new Bitmap(s,s);using(var gd=Graphics.FromImage(dst)){gd.InterpolationMode=InterpolationMode.HighQualityBicubic;gd.SmoothingMode=SmoothingMode.AntiAlias;gd.PixelOffsetMode=PixelOffsetMode.HighQuality;gd.DrawImage(cur,0,0,s,s);}cur.Dispose();
 var sharp=new Bitmap(s,s);for(int y=0;y<s;y++)for(int x=0;x<s;x++){var c=dst.GetPixel(x,y);if(c.A<20||x==0||y==0||x==s-1||y==s-1){sharp.SetPixel(x,y,c);continue;}int r=c.R*5,g2=c.G*5,b2=c.B*5;foreach(var(dx,dy) in new[]{(-1,0),(1,0),(0,-1),(0,1)}){var n=dst.GetPixel(x+dx,y+dy);r-=n.R;g2-=n.G;b2-=n.B;}sharp.SetPixel(x,y,Color.FromArgb(c.A,Math.Clamp(r,0,255),Math.Clamp(g2,0,255),Math.Clamp(b2,0,255)));}dst.Dispose();return sharp;}
+/// <summary>Gets or executes <c>EnsureAssets</c>.</summary>
 public static void EnsureAssets(string dir){try{int[] sz={16,24,32,64};using var ms=new MemoryStream();using var bw=new BinaryWriter(ms);bw.Write((short)0);bw.Write((short)1);bw.Write((short)sz.Length);var pngs=new byte[sz.Length][];for(int i=0;i<sz.Length;i++){using var bmp=Render(sz[i]);using var pms=new MemoryStream();bmp.Save(pms,System.Drawing.Imaging.ImageFormat.Png);pngs[i]=pms.ToArray();}int off=6+16*sz.Length;for(int i=0;i<sz.Length;i++){bw.Write((byte)sz[i]);bw.Write((byte)sz[i]);bw.Write((byte)0);bw.Write((byte)0);bw.Write((short)1);bw.Write((short)32);bw.Write(pngs[i].Length);bw.Write(off);off+=pngs[i].Length;}foreach(var p in pngs)bw.Write(p);File.WriteAllBytes(Path.Combine(dir,"app_icon.ico"),ms.ToArray());}catch{}}
 }}
 

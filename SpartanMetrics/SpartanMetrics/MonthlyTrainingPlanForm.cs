@@ -1,4 +1,4 @@
-ï»¿// ============================================================================
+// ============================================================================
 // File:        MonthlyTrainingPlanForm.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -30,7 +30,7 @@ using WorkoutList = System.Collections.Generic.List<SpartanMetrics.WorkoutSummar
 namespace SpartanMetrics {
 
     /// <summary>
-    /// Interactive Mondayâ€“Sunday monthly training calendar displaying scheduled and completed
+    /// Interactive Monday–Sunday monthly training calendar displaying scheduled and completed
     /// sessions with activity icons, drag-and-drop moving, copy/paste, and inline session editing.
     /// </summary>
     internal sealed class MonthlyTrainingPlanForm : Form {
@@ -218,7 +218,7 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
-        /// Builds the month navigation toolbar, per-activity monthly totals bar, 6x7 Mondayâ€“Sunday calendar grid,
+        /// Builds the month navigation toolbar, per-activity monthly totals bar, 6x7 Monday–Sunday calendar grid,
         /// inline session editor, and Save/Close action bar.
         /// </summary>
         private void BuildLayout() {
@@ -549,7 +549,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             }
         }
         /// 
-        /// Safely disposes old cell controls and rebuilds all 42 Mondayâ€“Sunday calendar cells, session pills,
+        /// Safely disposes old cell controls and rebuilds all 42 Monday–Sunday calendar cells, session pills,
         /// and the per-activity monthly totals summary strip.
         /// 
         private void RefreshCalendar() {
@@ -583,7 +583,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                     ContextMenuStrip = cell.ContextMenuStrip
                 };
                 var lblDayNum = new Label {
-                    Text = isToday ? $"{cellDate.Day} â€¢ Today" : $"{cellDate.Day}",
+                    Text = isToday ? $"{cellDate.Day} • Today" : $"{cellDate.Day}",
                     Font = pillBoldFont,
                     ForeColor = isToday ? palette.PrimaryAccent : isCurrentMonth ? palette.TextFg : palette.MutedFg,
                     AutoSize = true,
@@ -706,7 +706,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             };
             string pillLabel = string.IsNullOrEmpty(metricText)
             ? $"{displayActivity} ({item.WorkoutType})"
-            : $"{metricText} â€¢ {item.WorkoutType}";
+            : $"{metricText} • {item.WorkoutType}";
             var lbl = new Label {
                 Text = pillLabel,
                 Font = pillRegularFont,
@@ -718,7 +718,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                 Cursor = Cursors.Hand
             };
             string focusDetail = string.IsNullOrWhiteSpace(item.Title) ? string.Empty : $"\nFocus: {item.Title.Trim()}";
-            string tipText = $"{displayActivity} [{item.Status}] â€” {item.WorkoutType}\n" +
+            string tipText = $"{displayActivity} [{item.Status}] — {item.WorkoutType}\n" +
             $"Plan: {FormatCompactMetric(displayActivity, item.PlannedDistanceMiles, item.PlannedDurationSeconds)}\n" +
             $"Done: {FormatCompactMetric(displayActivity, item.CompletedDistanceMiles, item.CompletedDurationSeconds)}" +
             focusDetail;
@@ -896,7 +896,9 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             selectedEntry.CompletedDistanceMiles = WeeklyPlanManager.DisplayToMiles(activity, numDoneDist.Value, isMetric);
             selectedEntry.CompletedDurationSeconds = ((double)numDoneHours.Value * 3600) + ((double)numDoneMins.Value * 60) + (double)numDoneSecs.Value;
             selectedEntry.Status = cmbStatus.SelectedItem?.ToString() ?? "Planned";
-            selectedEntry.IsManualCompletionOverride = true;
+            selectedEntry.IsManualCompletionOverride = selectedEntry.CompletedDistanceMiles > 0 || selectedEntry.CompletedDurationSeconds > 0 || selectedEntry.Status != "Planned";
+            if(!selectedEntry.IsManualCompletionOverride)
+                AutoMatchVisibleMonth(overwriteManual: false);
             ClearEditor(selectedDate);
             RefreshCalendar();
             MarkDirty();
@@ -978,7 +980,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             }
             else {
                 string act = WeeklyPlanManager.NormalizeActivityLabel(copiedEntry.Sport);
-                lblClipboardStatus.Text = $"Clipboard: {act} ({copiedEntry.WorkoutType}) â€” Ctrl+V to paste";
+                lblClipboardStatus.Text = $"Clipboard: {act} ({copiedEntry.WorkoutType}) — Ctrl+V to paste";
                 lblClipboardStatus.ForeColor = palette.PrimaryAccent;
             }
         }

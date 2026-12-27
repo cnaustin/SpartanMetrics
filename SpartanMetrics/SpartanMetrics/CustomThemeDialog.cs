@@ -21,6 +21,7 @@ var ok=new Button{Text="Save && Apply",Width=105,Height=28,DialogResult=DialogRe
 ok.Click+=(s,e)=>CustomThemeManager.Save(cfg); btns.Controls.AddRange(new Control[]{cancel,ok});
 Controls.Add(pnlPreview); Controls.Add(g); Controls.Add(btns); AcceptButton=ok; CancelButton=cancel; pnlPreview.BackColor=Color.FromArgb(cfg.LightBgRgb);
 }
+/// <summary>Gets or executes <c>Row</c>.</summary>
 private void Row(TableLayoutPanel g,int r,string lbl,Func<Color> get,Action<Color> set){
 g.Controls.Add(new Label{Text=lbl,AutoSize=true,Margin=new Padding(0,6,0,6)},0,r);
 var b=new Button{Width=115,Height=25,FlatStyle=FlatStyle.Flat,BackColor=get(),Text="Choose..."}; b.ForeColor=b.BackColor.GetBrightness()<0.5f?Color.White:Color.Black;

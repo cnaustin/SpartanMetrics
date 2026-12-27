@@ -4,6 +4,7 @@ using System.Drawing.Drawing2D;
 namespace SpartanMetrics {
     /// <summary>Provides Light/Dark palettes and 28x28 swatch icons for workout data sources.</summary>
     internal static class SourceThemes {
+        /// <summary>Gets or executes <c>Make</c>.</summary>
         private static ThemePalette Make(string name, bool dark, Color bg, Color panel, Color menu, Color panelFg, Color ctrl, Color card, Color alt, Color fg, Color muted, Color grid, Color hdr, Color sel, Color p1, Color p2, Color hover, string fig, string data, string axis, string pgrid, string lbg, string lfg, string lout) => new() {
             DisplayName = name, UseDarkTitleBar = dark, WhiteSelectionText = true, FormBg = bg, PanelBg = panel, MenuBg = menu, PanelTextFg = panelFg, ControlBg = ctrl, CardBg = card, AltRowBg = alt, TextFg = fg, MutedFg = muted, GridColor = grid, HeaderBg = hdr, SelectionBg = sel, PrimaryAccent = p1, SecondaryAccent = p2, MenuHoverBg = hover, PlotFigureHex = fig, PlotDataHex = data, PlotAxisHex = axis, PlotGridHex = pgrid, PlotLegendBgHex = lbg, PlotLegendFontHex = lfg, PlotLegendOutlineHex = lout
         };

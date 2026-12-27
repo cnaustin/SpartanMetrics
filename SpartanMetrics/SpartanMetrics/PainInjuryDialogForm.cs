@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -40,6 +40,7 @@ namespace SpartanMetrics
             return list.OrderByDescending(e => e.Date).ToList();
         }
 
+        /// <summary>Gets or executes <c>SavePainEntries</c>.</summary>
         private static void SavePainEntries(IEnumerable<PainLogEntry> entries)
         {
             string dir = Path.GetDirectoryName(PainLogFilePath) ?? string.Empty;
@@ -47,6 +48,7 @@ namespace SpartanMetrics
             File.WriteAllText(PainLogFilePath, JsonSerializer.Serialize(entries.OrderByDescending(e => e.Date).ToList(), new JsonSerializerOptions { WriteIndented = true }));
         }
 
+        /// <summary>Gets or executes <c>BuildLayout</c>.</summary>
         private void BuildLayout()
         {
             Text = "SpartanMetrics - Pain & Injury Body Map";
@@ -92,6 +94,7 @@ namespace SpartanMetrics
             Controls.Add(dgvHistory);
         }
 
+        /// <summary>Gets or executes <c>RefreshView</c>.</summary>
         private void RefreshView()
         {
             dgvHistory.DataSource = null;

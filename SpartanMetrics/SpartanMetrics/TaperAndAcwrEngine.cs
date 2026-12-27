@@ -7,6 +7,7 @@ internal static class TaperAndAcwrEngine {
 public sealed record PmcPoint(DateTime Date,double Ctl,double Atl,double Tsb,bool IsFuture);
 /// <summary>Encapsulates current ACWR risk status, historical/projected points, and race-day readiness.</summary>
 public sealed record TaperProjection(double CurrentCtl,double CurrentAtl,double CurrentTsb,double Acwr,string AcwrStatus,double RaceDayCtl,double RaceDayTsb,string RaceVerdict,List<PmcPoint> Points);
+/// <summary>Gets or executes <c>EstimateTss</c>.</summary>
 private static double EstimateTss(WorkoutSummary w){double h=Math.Max(0,w.Duration.TotalHours);double hrFactor=w.AvgHeartRate>80?Math.Pow(w.AvgHeartRate/152.0,2):0.75;return Math.Clamp(h*hrFactor*85.0,5.0,450.0);}
 /// <summary>Simulates CTL, ATL, TSB, and ACWR from historical workouts through a target race taper.</summary>
 /// <param name="workouts">Workout history.</param><param name="raceDate">Target race date.</param><param name="taperDays">Length of taper in days.</param><param name="taperVolumePct">Percentage of normal daily TSS maintained during taper.</param><returns>Complete taper projection.</returns>

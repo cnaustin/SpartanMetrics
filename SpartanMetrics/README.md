@@ -1,20 +1,51 @@
-# SpartanMetrics
+﻿# SpartanMetrics
 
-**SpartanMetrics** is a local-first, privacy-focused multi-sport endurance analytics desktop application built with **.NET 11 / C# Windows Forms**. Designed for runners, cyclists, triathletes, and ultra-endurance athletes, it unifies workouts and biometrics across major fitness ecosystems without requiring cloud subscriptions.
+[![Download Latest Release](https://shields.io)](https://github.com)
+[![Online Docs](https://shields.io)](https://github.io)
+![.NET 11 Windows](https://shields.io)
 
-## Pro & Elite Endurance Analytics Suite
-* **Structured Interval Workout Builder & Exporter (`StructuredWorkoutEngine`, `StructuredWorkoutBuilderForm`):** Build custom step-by-step workouts (`Warmup`, `Steady`, `Intervals`, `Cooldown`) for **Bike (`% FTP`)**, **Run (`% Threshold Pace`)**, and **Swim (`% CSS`)** with live total duration, estimated TSS, color-coded interval profile preview, and export to **Garmin (`.fit` with USB `GARMIN\NewFiles` auto-detect)**, **Zwift (`.zwo`)**, and **Wahoo KICKR / TrainerRoad (`.mrc`)**.
-* **Mean Maximal Pace & Power Duration Curve (`DurationCurveEngine`, `DurationCurveForm`):** Compare **All-Time PR**, **Last 90 Days**, and **Last 30 Days** performance curves (`1m` to `3h`) across **Running**, **Cycling**, and **Swimming**, estimating **Critical Pace (`CS`)**, **Critical Swim Speed (`CSS`)**, **eFTP (Watts)**, and **D' / W' Anaerobic Reserve**.
-* **Aerobic Decoupling & 80/20 Polarized Zone Audit (`PolarizedAndDecouplingEngine`, `PolarizedAndDecouplingForm`):** Audits **Zone 1 (`< LT1`)**, **Zone 2 (`Grey Zone`)**, and **Zone 3 (`> LT2`)** distribution against the elite **Seiler 80/20 Polarized** benchmark and scores long sessions (`>= 45 min`) for **Efficiency Factor (`EF`)** and **Cardiac Drift %**.
-* **Future Taper PMC Simulator & ACWR Injury Guardrails (`TaperAndAcwrEngine`, `TaperAndAcwrForm`):** Tracks current **CTL**, **ATL**, **TSB**, and **ACWR (`ATL / CTL`)** injury-risk guardrails and projects CTL/ATL/TSB forward to a target race date with a shaded `+10 to +25` peak race-readiness zone.
+**SpartanMetrics** is a local-first Windows desktop endurance analytics, training planner, and race-pacing suite built on **.NET 11 (Windows Forms)**, **ScottPlot 5**, and **ClosedXML** by **Christina Austin** ([@cnaustin](https://github.com/cnaustin)). All data stays locally in `%AppData%\SpartanMetrics\`.
 
-## Multi-Source Aggregation, UI & Getting Started
-* **7-Platform Import & Deduplication:** Garmin, Strava, Wahoo KICKR, Apple Health / Fitness, Zwift, Polar Flow, and Oura Ring, plus **Daily Readiness Score (`0�100`)**, **Race Fueling Calculator**, **UltraSignup PR Lookup**, **Pain & Injury Body Map**, and **Shoe & Bike Gear Mileage Tracker**.
-* **OS & Data-Source Themes + Persistent Date Formats:** Default (Windows), Apple (macOS), Linux (Ubuntu), Garmin, Strava, Wahoo, Apple Fitness, Zwift, Polar, Oura, **Custom Theme Builder**, persistent **Dark Mode**, and global **Date Format** presets.
+---
 
+## Core Capabilities
+
+* **Multi-Source Sync & Deduplication:** Import from **Garmin** (`.FIT` & API), **Strava** (OAuth2, WebView2 & `.ZIP`/`.CSV`), **Apple Watch** (HealthFit & `export.xml`), **Zwift**, **Wahoo KICKR/ELEMNT**, **Oura Ring** (`.JSON`), **Polar Flow** (`.TCX`/`.FIT`), and **UltraSignup** with automatic cross-device deduplication.
+* **Performance & Load Analytics:** Track **Fitness (`CTL`), Fatigue (`ATL`), and Form (`TSB`)** with ramp-rate alerts, **1m–3h Duration Curves** (`CS`, `CSS`, `eFTP`, `D'/W'`), **Aerobic Decoupling & 80/20 Polarized Audits**, **Future Taper & ACWR Projections**, **Biometric Readiness (`0–100`)**, and **Gold/Silver/Bronze PR Medals**.
+* **GPX Course Pacing & Fueling Solver:** Load `.GPX` routes, enrich elevation via **DEM lookup**, extract checkpoints (`CP`), auto-fill Target Races, and model grade/fatigue/heat splits, aid-station stops, and hourly **carbs/fluids/sodium**—with **Crew CSV** and **Pace Band** export.
+* **Workouts, Training Plans & Heat Pacing:** Build multi-step structured workouts (**Garmin `.fit`**, **Zwift `.zwo`**, **Wahoo `.mrc`**), drag-and-drop Weekly/Monthly calendars with 28-day templates, model heat/grade-adjusted paces, and log soreness on the **Pain & Injury Body Map**.
+* **Reporting, Themes & Offline Docs:** Export **8-sheet Excel workbooks** with live formulas and **Weekly/Monthly Training Digests**; switch Imperial/Metric units, date formats, and OS/Data-Source themes; and press **`F1`** for the embedded DocFX User Guide & PDF handbook.
+
+---
+
+## Release History
+
+| Version | Date | Key Additions |
+| :--- | :--- | :--- |
+| **`v1.4.0` (Current)** | 12/27/2026 | GPX Course Pacing & Aid-Station Fueling Solver (DEM elevation, CP extraction, thermal/fatigue physics, Crew CSV, Pace Band). |
+| **`v1.3.0`** | 12/25/2026 | Structured Interval Workout Builder (`.fit`/`.zwo`/`.mrc`), Duration Curve (`CS`/`CSS`/`eFTP`), 80/20 & Decoupling Audit, Taper/ACWR Simulator, OS/Source themes & Custom Theme Builder. |
+| **`v1.2.0`** | 12/24/2026 | Zwift, Wahoo, Apple Watch, Oura & Polar imports; Pain Body Map; Biometrics JSON; Digest Reports; Plan Templates; Heat/Fueling Planner; custom title bar & printable PDF handbook. |
+| **`v1.1.0`** | 12/23/2026 | Live search, sortable columns & Tag badges, Imperial/Metric unit sync, Muted Nordic chart palette, drag-and-drop/copy-paste plans, Excel `TOTAL` rows & DocFX API docs. |
+| **`v1.0.0`** | 12/23/2026 | Initial `win-x64` release with Garmin/Strava sync, deduplication, `Fitness_Form` PMC chart, `PR Medals`, ScottPlot 5 charts & 8-sheet Excel export. |
+
+---
+
+## Quick Start
+
+### Option 1: Windows Download (No Setup Required)
+1. Download **`SpartanMetrics-win-x64.zip`** from the [Latest Release](https://github.com) page.
+2. Extract the `.zip` archive and double-click **`SpartanMetrics.exe`**. *(On Windows SmartScreen, click **More info → Run anyway**.)*
+
+### Option 2: Build from Source (.NET 11 SDK)
 ```powershell
-dotnet build .\SpartanMetrics\SpartanMetrics.csproj
-dotnet run --project .\SpartanMetrics\SpartanMetrics.csproj
+git clone https://github.com
+cd SpartanMetrics/SpartanMetrics
+dotnet run --project SpartanMetrics
 ```
 
+---
 
+## Author, Documentation & License
+* **Author:** Created and maintained by **Christina Austin** ([@cnaustin](https://github.com/cnaustin))
+* **Documentation & PDF Handbook:** [cnaustin.github.io/SpartanMetrics](https://github.io) (or press **`F1`** in-app)
+* **Architecture & Storage:** [`ARCHITECTURE.md`](ARCHITECTURE.md) | **License:** [`LICENSE`](LICENSE)

@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        MainForm.MenusAndImports.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -200,6 +200,7 @@ namespace SpartanMetrics {
         /// <returns>A 16x16 Bitmap icon for the menu item.</returns>
     /// <param name="src">Source image.</param><param name="size">Target icon size.</param>
         private static Bitmap ScaleMenuBitmap(Image src, int size) { var bmp = new Bitmap(size, size); using var g = Graphics.FromImage(bmp); g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic; g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality; g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality; g.DrawImage(src, 0, 0, size, size); return bmp; }
+        /// <summary>Gets or executes <c>CreateTaperIcon</c>.</summary>
         private static Bitmap CreateTaperIcon(){var b=new Bitmap(28,28);using var g=Graphics.FromImage(b);g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;using var bg=new SolidBrush(Color.FromArgb(15,118,110));g.FillEllipse(bg,2,2,24,24);using var band=new SolidBrush(Color.FromArgb(70,52,211,153));g.FillRectangle(band,5,7,18,6);using var pen=new Pen(Color.FromArgb(110,231,183),2.2f);g.DrawLines(pen,new[]{new Point(6,21),new Point(11,19),new Point(16,13),new Point(22,9)});using var star=new SolidBrush(Color.FromArgb(250,204,21));g.FillEllipse(star,19,7,5,5);return b;} private Bitmap CreateMenuIcon(string kind) {
             if(kind == "aboutApp")
                 return SpartanLogoRenderer.Render(64);
@@ -389,7 +390,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             .FirstOrDefault();
             return nextRace == null
             ? "Next Race: None set"
-            : $"Next Race: {nextRace.Name} ({nextRace.RaceDate:MM/dd/yyyy} â€” {(nextRace.RaceDate.Date - DateTime.Today).Days}d)";
+            : $"Next Race: {nextRace.Name} ({nextRace.RaceDate:MM/dd/yyyy} — {(nextRace.RaceDate.Date - DateTime.Today).Days}d)";
         }
         /// 
         /// Opens the DocFX Fitness &amp; Form (docs/charts-and-analytics.html) guide in the user's browser,
@@ -432,11 +433,11 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "\u2022 Heart-Rate Based (hrTSS): When heart rate is recorded, effort is computed using Heart Rate Reserve (TRIMP) normalized so 1 hour at lactate threshold equals 100 TSS.\n" +
             "\u2022 Duration Fallback: When heart rate is absent (pool swims, strength), TSS is estimated from duration (~50 TSS/hr for aerobic sports; ~35 TSS/hr for strength, walking, or yoga).\n\n" +
             "2. THE THREE TREND LINES (WITH 60-DAY WARM-UP)\n" +
-            "\u2022 Fitness â€” Chronic Training Load (CTL, Blue): 42-day rolling weighted average of daily TSS representing long-term aerobic conditioning.\n" +
-            "\u2022 Fatigue â€” Acute Training Load (ATL, Orange): 7-day rolling weighted average of daily TSS reflecting short-term strain.\n" +
-            "\u2022 Form â€” Training Stress Balance (TSB, Green): Fitness minus Fatigue (CTL - ATL), showing net freshness.\n\n" +
+            "\u2022 Fitness — Chronic Training Load (CTL, Blue): 42-day rolling weighted average of daily TSS representing long-term aerobic conditioning.\n" +
+            "\u2022 Fatigue — Acute Training Load (ATL, Orange): 7-day rolling weighted average of daily TSS reflecting short-term strain.\n" +
+            "\u2022 Form — Training Stress Balance (TSB, Green): Fitness minus Fatigue (CTL - ATL), showing net freshness.\n\n" +
             "3. INTERPRETING YOUR FORM (TSB) SCORE\n" +
-            "\u2022 +5 or higher (Fresh / Race Ready): Fatigue has cleared while fitness stays high â€” ideal for key races.\n" +
+            "\u2022 +5 or higher (Fresh / Race Ready): Fatigue has cleared while fitness stays high — ideal for key races.\n" +
             "\u2022 -10 to +5 (Optimal Training): Balanced load for steady, sustainable progress.\n" +
             "\u2022 -25 to -10 (Productive Overload): Normal during heavy build blocks and peak marathon/ultra weeks.\n" +
             "\u2022 Below -25 (High Fatigue / Taper Needed): Heavy accumulated strain; schedule extra recovery.\n\n" +
@@ -484,12 +485,12 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// 
         private void menuUserGuide_Click(object? sender, EventArgs e) {
             string guideText =
-            "1. CONNECTING GARMIN CONNECT (DIRECT API SYNC â€” NO LOCAL FILES)\n" +
-            "   \u2022 Step 1 â€” Create a Personal API Key: Open Data > Sync Garmin Connect\n" +
+            "1. CONNECTING GARMIN CONNECT (DIRECT API SYNC — NO LOCAL FILES)\n" +
+            "   \u2022 Step 1 — Create a Personal API Key: Open Data > Sync Garmin Connect\n" +
             "     (API)... and click the link to open Garmin Connect Account Settings in\n" +
             "     your browser. Under Personal API Key, click Create Key, choose an\n" +
-            "     expiration (30â€“365 days), and copy the key.\n" +
-            "   \u2022 Step 2 â€” Initial Sync: Paste your key into SpartanMetrics and click\n" +
+            "     expiration (30–365 days), and copy the key.\n" +
+            "   \u2022 Step 2 — Initial Sync: Paste your key into SpartanMetrics and click\n" +
             "     Sync All Activities. Your full workout history loads into memory and\n" +
             "     caches locally in your Windows user profile.\n" +
             "   \u2022 Automatic Background Sync on Startup: You do NOT need to manually sync\n" +
@@ -504,20 +505,20 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "     Zwift (.FIT), Wahoo KICKR (.FIT), Apple Watch (HealthFit .FIT or\n" +
             "     export.xml), Oura Ring (.JSON), and Polar Flow (.TCX or .FIT).\n" +
             "   \u2022 Source Filter: Use the Source dropdown on the toolbar:\n" +
-            "       â€“ All (Unique Entries Only) : Combines all 7 sources and removes\n" +
-            "         cross-platform duplicates within Â±5 min while retaining the richest telemetry.\n" +
-            "       â€“ All (Raw / Unfiltered) : Shows every imported record across all sources.\n\n" +
+            "       – All (Unique Entries Only) : Combines all 7 sources and removes\n" +
+            "         cross-platform duplicates within ±5 min while retaining the richest telemetry.\n" +
+            "       – All (Raw / Unfiltered) : Shows every imported record across all sources.\n\n" +
             "3. WORKOUT NOTES, RPE, RACE TAGS & GEAR MILEAGE TRACKER\n" +
             "   \u2022 Logging Subjective Context: Double-click any workout row (or click\n" +
-            "     Data > Edit Selected Workout Notes / RPE...) to log RPE (1â€“10), Weather,\n" +
-            "     Nutrition/Fuel, Session Notes, Gear, and the â˜… Race / Key Workout flag.\n" +
+            "     Data > Edit Selected Workout Notes / RPE...) to log RPE (1–10), Weather,\n" +
+            "     Nutrition/Fuel, Session Notes, Gear, and the ★ Race / Key Workout flag.\n" +
             "   \u2022 Shoe & Bike Mileage Alerts: Open Data > Shoe & Bike Gear Mileage\n" +
             "     Tracker... to add, edit, or retire shoes and bikes. SpartanMetrics sums\n" +
-            "     lifetime miles and flags gear with a âš  warning once it hits your limit.\n\n" +
+            "     lifetime miles and flags gear with a ⚠ warning once it hits your limit.\n\n" +
             "4. MULTI-SPORT BRICKS & STAGE RACES\n" +
             "   \u2022 Bricks & Stage Races: Open Data > Multi-Sport Bricks & Stage Races... to\n" +
             "     automatically group back-to-back workouts (<= 45 min transition) and\n" +
-            "     consecutive days flagged as â˜… Race / Key Workout.\n\n" +
+            "     consecutive days flagged as ★ Race / Key Workout.\n\n" +
             "5. CHARTS, GPS / ELEVATION & EXCEL (.XLSX) EXPORTS\n" +
             "   \u2022 Continuous Weekly Charts: Distance, Heart Rate, and Weekly Stacked\n" +
             "     charts align to a Monday-to-Monday calendar grid so rest weeks and\n" +
@@ -528,11 +529,11 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "6. THEMES, LIGHT/DARK MODE & SHORTCUTS\n" +
             "   \u2022 Themes Menu: Choose Default (Windows), Miami Dolphins, Arizona\n" +
             "     Cardinals, New England Patriots, AEK Athens F.C., USA, Greece, or\n" +
-            "     Spartathlonâ€”each with Light Mode and Dark Mode (toolbar checkbox).\n" +
+            "     Spartathlon—each with Light Mode and Dark Mode (toolbar checkbox).\n" +
             "   \u2022 Press F1 anytime to open this User Guide.";
             using var dlg = new InfoDialogForm(
-            "SpartanMetrics â€” Complete User's Guide",
-            "SpartanMetrics Userâ€™s Guide",
+            "SpartanMetrics — Complete User's Guide",
+            "SpartanMetrics User’s Guide",
             guideText,
             this.Icon,
             currentTheme,
@@ -542,25 +543,25 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             dlg.ShowDialog(this);
         }
         /// 
-        /// Opens the custom reference dialog explaining Garmin's 0.0â€“5.0 Aerobic Training Effect scale.
+        /// Opens the custom reference dialog explaining Garmin's 0.0–5.0 Aerobic Training Effect scale.
         /// 
         private void menuAerobicTe_Click(object? sender, EventArgs e) {
             string teText =
-            "Garmin's Aerobic Training Effect (0.0 â€“ 5.0) measures how a single session\n" +
+            "Garmin's Aerobic Training Effect (0.0 – 5.0) measures how a single session\n" +
             "impacts your aerobic endurance and cardiovascular capacity:\n\n" +
-            "\u2022  0.0 â€“ 0.9  |  No Benefit\n" +
+            "\u2022  0.0 – 0.9  |  No Benefit\n" +
             "    Minimal aerobic stimulus; short casual walk or brief warm-up.\n\n" +
-            "\u2022  1.0 â€“ 1.9  |  Minor\n" +
+            "\u2022  1.0 – 1.9  |  Minor\n" +
             "    Easy recovery effort that promotes blood flow without fatigue.\n\n" +
-            "\u2022  2.0 â€“ 2.9  |  Maintaining\n" +
+            "\u2022  2.0 – 2.9  |  Maintaining\n" +
             "    Sustains your existing aerobic base fitness.\n\n" +
-            "\u2022  3.0 â€“ 3.9  |  Improving\n" +
+            "\u2022  3.0 – 3.9  |  Improving\n" +
             "    Productive training stimulus that builds endurance.\n\n" +
-            "\u2022  4.0 â€“ 4.9  |  Highly Improving\n" +
+            "\u2022  4.0 – 4.9  |  Highly Improving\n" +
             "    Major aerobic overload; requires extra recovery afterward.\n\n" +
             "\u2022  5.0        |  Overreaching\n" +
             "    Maximum physiological strain; use sparingly.";
-            using var dlg = new InfoDialogForm("Aerobic Training Effect Reference", "Understanding Aerobic TE (0.0 â€“ 5.0)", teText, this.Icon, currentTheme, isDarkMode);
+            using var dlg = new InfoDialogForm("Aerobic Training Effect Reference", "Understanding Aerobic TE (0.0 – 5.0)", teText, this.Icon, currentTheme, isDarkMode);
             dlg.ShowDialog(this);
         }
         /// 
@@ -914,6 +915,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
     /// 
     internal sealed class AboutForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
+        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
         private readonly Image? portraitImage;
         /// 
@@ -1048,7 +1050,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         var aBar = new Panel { Location = new Point(1, 1), Size = new Size(ClientSize.Width - 2, 42), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, BackColor = Color.FromArgb(248, 250, 252) };
         var aLogo = new PictureBox { Size = new Size(30, 30), Location = new Point(12, 6), SizeMode = PictureBoxSizeMode.Zoom, Image = this.Icon?.ToBitmap() };
         var aTitle = new Label { Text = "About SpartanMetrics", AutoSize = false, Location = new Point(50, 0), Height = 42, Width = 360, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), ForeColor = Color.FromArgb(15, 23, 42) };
-        var aClose = new Button { Text = "✕", Size = new Size(44, 41), Location = new Point(aBar.Width - 44, 0), Anchor = AnchorStyles.Top | AnchorStyles.Right, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 11f), ForeColor = Color.FromArgb(71, 85, 105), BackColor = Color.Transparent, TabStop = false };
+        var aClose = new Button { Text = "?", Size = new Size(44, 41), Location = new Point(aBar.Width - 44, 0), Anchor = AnchorStyles.Top | AnchorStyles.Right, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 11f), ForeColor = Color.FromArgb(71, 85, 105), BackColor = Color.Transparent, TabStop = false };
         aClose.FlatAppearance.BorderSize = 0; aClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(232, 17, 35);
         aClose.MouseEnter += (_, _) => aClose.ForeColor = Color.White; aClose.MouseLeave += (_, _) => aClose.ForeColor = Color.FromArgb(71, 85, 105);
         aClose.Click += (_, _) => Close();
@@ -1109,6 +1111,7 @@ Path.Combine(projectRoot, "SpartanMetrics")
     /// 
     internal sealed class InfoDialogForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
+        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
         /// 
         /// Initializes a new instance of the  class.
@@ -1197,19 +1200,33 @@ Path.Combine(projectRoot, "SpartanMetrics")
         /// Initializes a new instance of the  class.
         /// 
         public ThemedMenuColorTable(AppTheme activeTheme, bool darkMode) => palette = ThemePalette.Get(activeTheme, darkMode);
+        /// <summary>Gets or executes <c>MenuStripGradientBegin</c>.</summary>
         public override Color MenuStripGradientBegin => palette.MenuBg;
+        /// <summary>Gets or executes <c>MenuStripGradientEnd</c>.</summary>
         public override Color MenuStripGradientEnd => palette.MenuBg;
+        /// <summary>Gets or executes <c>ToolStripDropDownBackground</c>.</summary>
         public override Color ToolStripDropDownBackground => palette.ControlBg;
+        /// <summary>Gets or executes <c>ImageMarginGradientBegin</c>.</summary>
         public override Color ImageMarginGradientBegin => palette.ControlBg;
+        /// <summary>Gets or executes <c>ImageMarginGradientMiddle</c>.</summary>
         public override Color ImageMarginGradientMiddle => palette.ControlBg;
+        /// <summary>Gets or executes <c>ImageMarginGradientEnd</c>.</summary>
         public override Color ImageMarginGradientEnd => palette.ControlBg;
+        /// <summary>Gets or executes <c>MenuBorder</c>.</summary>
         public override Color MenuBorder => palette.GridColor;
+        /// <summary>Gets or executes <c>MenuItemBorder</c>.</summary>
         public override Color MenuItemBorder => palette.PrimaryAccent;
+        /// <summary>Gets or executes <c>MenuItemSelected</c>.</summary>
         public override Color MenuItemSelected => palette.MenuHoverBg;
+        /// <summary>Gets or executes <c>MenuItemSelectedGradientBegin</c>.</summary>
         public override Color MenuItemSelectedGradientBegin => palette.MenuHoverBg;
+        /// <summary>Gets or executes <c>MenuItemSelectedGradientEnd</c>.</summary>
         public override Color MenuItemSelectedGradientEnd => palette.MenuHoverBg;
+        /// <summary>Gets or executes <c>MenuItemPressedGradientBegin</c>.</summary>
         public override Color MenuItemPressedGradientBegin => palette.PrimaryAccent;
+        /// <summary>Gets or executes <c>MenuItemPressedGradientEnd</c>.</summary>
         public override Color MenuItemPressedGradientEnd => palette.PrimaryAccent;
+/// <summary>Gets or executes <c>CreateCompactFlagIcon</c>.</summary>
 private static Bitmap CreateCompactFlagIcon(bool usa){var b=new Bitmap(28,28);using var g=Graphics.FromImage(b);g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;int x=3,y=6,w=22,h=16;using var wht=new SolidBrush(Color.White);g.FillRectangle(wht,x,y,w,h);if(usa){using var red=new SolidBrush(Color.FromArgb(178,34,52));for(int i=0;i<7;i+=2)g.FillRectangle(red,x,y+i*h/7f,w,h/7f+0.5f);using var blu=new SolidBrush(Color.FromArgb(60,59,110));g.FillRectangle(blu,x,y,w*0.45f,h*0.56f);}else{using var blu=new SolidBrush(Color.FromArgb(13,94,175));for(int i=0;i<9;i+=2)g.FillRectangle(blu,x,y+i*h/9f,w,h/9f+0.5f);g.FillRectangle(blu,x,y,9,9);g.FillRectangle(wht,x+3.6f,y,1.8f,9);g.FillRectangle(wht,x,y+3.6f,9,1.8f);}using var pen=new Pen(Color.FromArgb(150,120,120,120),1f);g.DrawRectangle(pen,x,y,w,h);return b;
 }
 

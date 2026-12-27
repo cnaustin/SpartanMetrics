@@ -1,4 +1,4 @@
-ï»¿// ============================================================================
+// ============================================================================
 // File:        WeeklyTrainingPlanForm.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -27,7 +27,7 @@ using WorkoutList = System.Collections.Generic.List<SpartanMetrics.WorkoutSummar
 namespace SpartanMetrics {
 
     /// <summary>
-    /// Interactive 7-day Mondayâ€“Sunday training board allowing athletes to schedule multiple workouts
+    /// Interactive 7-day Monday–Sunday training board allowing athletes to schedule multiple workouts
     /// per day, drag-and-drop cards across days, copy/paste sessions, delete selected cards, and compare compliance.
     /// </summary>
     internal sealed class WeeklyTrainingPlanForm : Form {
@@ -112,7 +112,18 @@ namespace SpartanMetrics {
             int diff = (7 + (anchorDate.Date.DayOfWeek - DayOfWeek.Monday)) % 7;
             currentWeekMonday = anchorDate.Date.AddDays(-diff);
 
-            Text = "Weekly Training Plan";
+                        Text = "Weekly Training Plan";
+            using (Bitmap bmp = new Bitmap(32, 32))
+            using (Graphics g = Graphics.FromImage(bmp)) {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using SolidBrush body = new SolidBrush(Color.FromArgb(46, 125, 210));
+                using SolidBrush header = new SolidBrush(Color.FromArgb(24, 78, 148));
+                using SolidBrush cell = new SolidBrush(Color.FromArgb(225, 240, 255));
+                g.FillRectangle(body, 3, 5, 26, 23);
+                g.FillRectangle(header, 3, 5, 26, 7);
+                g.FillRectangle(cell, 6, 15, 20, 10);
+                Icon = Icon.FromHandle(bmp.GetHicon());
+            }
             Size = new Size(1380, 860);
             MinimumSize = new Size(1240, 760);
             StartPosition = FormStartPosition.CenterParent;
@@ -203,7 +214,7 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
-        /// Builds the top week-navigation toolbar, compliance summary strip, 7-column Monâ€“Sun calendar board
+        /// Builds the top week-navigation toolbar, compliance summary strip, 7-column Mon–Sun calendar board
         /// with drag-and-drop targets and Paste context menus, inline Planned/Completed session editor, and Save/Close bar.
         /// </summary>
         private void BuildLayout() {
@@ -513,13 +524,13 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             }
         }
         /// 
-        /// Safely disposes old card controls and rebuilds all 7 Mondayâ€“Sunday day columns and weekly totals.
+        /// Safely disposes old card controls and rebuilds all 7 Monday–Sunday day columns and weekly totals.
         /// 
         private void RefreshBoard() {
             if(IsDisposed)
                 return;
             DateTime weekSunday = currentWeekMonday.AddDays(6);
-            lblWeekRange.Text = $"Week of {currentWeekMonday:MM/dd/yyyy} â€“ {weekSunday:MM/dd/yyyy}";
+            lblWeekRange.Text = $"Week of {currentWeekMonday:MM/dd/yyyy} – {weekSunday:MM/dd/yyyy}";
             var weekEntries = planEntries
             .Where(p => p.Date.Date >= currentWeekMonday && p.Date.Date <= weekSunday)
             .ToList();
@@ -615,7 +626,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             string displayActivity = NormalizeActivityLabel(item.Sport);
             string cleanFocus = string.IsNullOrWhiteSpace(item.Title)
             ? string.Empty
-            : string.Join(" â€¢ ", item.Title.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries).Select(line => line.Trim()));
+            : string.Join(" • ", item.Title.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries).Select(line => line.Trim()));
             string summaryText = string.IsNullOrEmpty(cleanFocus) ? item.WorkoutType : $"{item.WorkoutType}: {cleanFocus}";
             var stripe = new Panel { Dock = DockStyle.Left, Width = 4, BackColor = statusColor };
             var picSport = new PictureBox { Image = GetSportIcon(displayActivity), SizeMode = PictureBoxSizeMode.Zoom, Location = new Point(10, 4), Size = new Size(16, 16), BackColor = Color.Transparent };
@@ -624,7 +635,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             var lblPlan = new Label { Text = $"Plan: {FormatEntryMetrics(displayActivity, item.PlannedDistanceMiles, item.PlannedDurationSeconds)}", Font = cardBodyFont, ForeColor = textColor, Location = new Point(10, 44), Size = new Size(width - 16, 18), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, AutoEllipsis = true };
             var lblDone = new Label { Text = $"Done: {FormatEntryMetrics(displayActivity, item.CompletedDistanceMiles, item.CompletedDurationSeconds)}", Font = cardBodyFont, ForeColor = textColor, Location = new Point(10, 64), Size = new Size(width - 16, 18), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, AutoEllipsis = true };
             if(!string.IsNullOrWhiteSpace(item.Title)) {
-                string tipText = $"{displayActivity} â€” {item.WorkoutType}\n{item.Title.Trim()}";
+                string tipText = $"{displayActivity} — {item.WorkoutType}\n{item.Title.Trim()}";
                 foreach(Control c in new Control[] { card, picSport, lblTop, lblName, lblPlan, lblDone })
                     cardToolTip.SetToolTip(c, tipText);
             }
@@ -852,7 +863,9 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             selectedEntry.CompletedDistanceMiles = WeeklyPlanManager.DisplayToMiles(sport, numDoneDist.Value, isMetric);
             selectedEntry.CompletedDurationSeconds = ((double)numDoneHours.Value * 3600) + ((double)numDoneMins.Value * 60) + (double)numDoneSecs.Value;
             selectedEntry.Status = cmbStatus.SelectedItem?.ToString() ?? "Planned";
-            selectedEntry.IsManualCompletionOverride = true;
+            selectedEntry.IsManualCompletionOverride = selectedEntry.CompletedDistanceMiles > 0 || selectedEntry.CompletedDurationSeconds > 0 || selectedEntry.Status != "Planned";
+            if(!selectedEntry.IsManualCompletionOverride)
+                WeeklyPlanManager.AutoMatchWeek(planEntries, allWorkouts, currentWeekMonday, overwriteManual: false);
             ClearEditor(selectedEntry.Date.DayOfWeek);
             RefreshBoard();
             MarkDirty();
@@ -935,7 +948,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             }
             else {
                 string act = NormalizeActivityLabel(copiedEntry.Sport);
-                lblClipboardStatus.Text = $"Clipboard: {act} ({copiedEntry.WorkoutType}) â€” Ctrl+V to paste";
+                lblClipboardStatus.Text = $"Clipboard: {act} ({copiedEntry.WorkoutType}) — Ctrl+V to paste";
                 lblClipboardStatus.ForeColor = palette.PrimaryAccent;
             }
         }
