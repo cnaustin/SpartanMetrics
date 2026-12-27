@@ -1,4 +1,4 @@
-﻿# SpartanMetrics
+# SpartanMetrics
 
 **SpartanMetrics** is a local-first, privacy-focused multi-sport endurance analytics desktop application built with **.NET 11 / C# Windows Forms**. Designed for runners, cyclists, triathletes, and ultra-endurance athletes, it unifies workouts and biometrics across major fitness ecosystems without requiring cloud subscriptions.
 
@@ -9,7 +9,7 @@
 * **Future Taper PMC Simulator & ACWR Injury Guardrails (`TaperAndAcwrEngine`, `TaperAndAcwrForm`):** Tracks current **CTL**, **ATL**, **TSB**, and **ACWR (`ATL / CTL`)** injury-risk guardrails and projects CTL/ATL/TSB forward to a target race date with a shaded `+10 to +25` peak race-readiness zone.
 
 ## Multi-Source Aggregation, UI & Getting Started
-* **7-Platform Import & Deduplication:** Garmin, Strava, Wahoo KICKR, Apple Health / Fitness, Zwift, Polar Flow, and Oura Ring, plus **Daily Readiness Score (`0–100`)**, **Race Fueling Calculator**, **UltraSignup PR Lookup**, **Pain & Injury Body Map**, and **Shoe & Bike Gear Mileage Tracker**.
+* **7-Platform Import & Deduplication:** Garmin, Strava, Wahoo KICKR, Apple Health / Fitness, Zwift, Polar Flow, and Oura Ring, plus **Daily Readiness Score (`0�100`)**, **Race Fueling Calculator**, **UltraSignup PR Lookup**, **Pain & Injury Body Map**, and **Shoe & Bike Gear Mileage Tracker**.
 * **OS & Data-Source Themes + Persistent Date Formats:** Default (Windows), Apple (macOS), Linux (Ubuntu), Garmin, Strava, Wahoo, Apple Fitness, Zwift, Polar, Oura, **Custom Theme Builder**, persistent **Dark Mode**, and global **Date Format** presets.
 
 ```powershell
