@@ -9,7 +9,7 @@
 
 ## Core Capabilities
 
-* **Multi-Source Sync & Deduplication:** Import from **Garmin** (`.FIT` & API), **Strava** (OAuth2, WebView2 & `.ZIP`/`.CSV`), **Apple Watch** (HealthFit & `export.xml`), **Zwift**, **Wahoo KICKR/ELEMNT**, **Oura Ring** (`.JSON`), **Polar Flow** (`.TCX`/`.FIT`), and **UltraSignup** with automatic cross-device deduplication.
+* **Multi-Source Sync & Duplicate Detection:** Import from **Garmin** (`.FIT` & API), **Strava** (OAuth2, WebView2 & `.ZIP`/`.CSV`), **Apple Watch** (HealthFit & `export.xml`), **Zwift**, **Wahoo KICKR/ELEMNT**, **Oura Ring** (`.JSON`), **Polar Flow** (`.TCX`/`.FIT`), and **UltraSignup** with automatic cross-device duplicate detection.
 * **Performance & Load Analytics:** Track **Fitness (`CTL`), Fatigue (`ATL`), and Form (`TSB`)** with ramp-rate alerts, **1m–3h Duration Curves** (`CS`, `CSS`, `eFTP`, `D'/W'`), **Aerobic Decoupling & 80/20 Polarized Audits**, **Future Taper & ACWR Projections**, **Biometric Readiness (`0–100`)**, and **Gold/Silver/Bronze PR Medals**.
 * **GPX Course Pacing & Fueling Solver:** Load `.GPX` routes, enrich elevation via **DEM lookup**, extract checkpoints (`CP`), auto-fill Target Races, and model grade/fatigue/heat splits, aid-station stops, and hourly **carbs/fluids/sodium**—with **Crew CSV** and **Pace Band** export.
 * **Workouts, Training Plans & Heat Pacing:** Build multi-step structured workouts (**Garmin `.fit`**, **Zwift `.zwo`**, **Wahoo `.mrc`**), drag-and-drop Weekly/Monthly calendars with 28-day templates, model heat/grade-adjusted paces, and log soreness on the **Pain & Injury Body Map**.
@@ -25,7 +25,7 @@
 | **`v1.3.0`** | 12/25/2026 | Structured Interval Workout Builder (`.fit`/`.zwo`/`.mrc`), Duration Curve (`CS`/`CSS`/`eFTP`), 80/20 & Decoupling Audit, Taper/ACWR Simulator, OS/Source themes & Custom Theme Builder. |
 | **`v1.2.0`** | 12/24/2026 | Zwift, Wahoo, Apple Watch, Oura & Polar imports; Pain Body Map; Biometrics JSON; Digest Reports; Plan Templates; Heat/Fueling Planner; custom title bar & printable PDF handbook. |
 | **`v1.1.0`** | 12/23/2026 | Live search, sortable columns & Tag badges, Imperial/Metric unit sync, Muted Nordic chart palette, drag-and-drop/copy-paste plans, Excel `TOTAL` rows & DocFX API docs. |
-| **`v1.0.0`** | 12/23/2026 | Initial `win-x64` release with Garmin/Strava sync, deduplication, `Fitness_Form` PMC chart, `PR Medals`, ScottPlot 5 charts & 8-sheet Excel export. |
+| **`v1.0.0`** | 12/23/2026 | Initial `win-x64` release with Garmin/Strava sync, duplicate detection, `Fitness_Form` PMC chart, `PR Medals`, ScottPlot 5 charts & 8-sheet Excel export. |
 
 ---
 
