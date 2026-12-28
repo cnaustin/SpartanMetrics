@@ -61,7 +61,7 @@ Have an idea for a new endurance metric, file importer, chart, or pacing tool—
 * **Architecture & Storage:** [`ARCHITECTURE.md`](ARCHITECTURE.md) | **License:** [`LICENSE`](LICENSE)
 ---
 
-## What's New in v1.2.0 (December 2026)
+## What's New in v1.5.0 (December 2026)
 
 - **195 World Country Themes Grouped by Continent:** Browse **Themes → Country** organized alphabetically under **Africa**, **Asia**, **Europe** (with EU flag), **North America**, **Oceania**, and **South America**, each with Light/Dark palettes and lazy-loaded 28×28 GDI+ flag icons.
 - **All 50 U.S. State Themes:** Select any U.S. state (Alabama through Wyoming) under **Themes → State** with custom GDI+ state flag icons and tailored Light/Dark palettes (including a 4-color Arizona flag theme).

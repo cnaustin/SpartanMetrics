@@ -1017,7 +1017,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
                 ForeColor = palette.TextFg
             };
             var lblVersion = new Label {
-                Text = "Version 1.0  \u2022  .NET 11 Windows Forms",
+                Text = "Version 1.5  \u2022  .NET 11 Windows Forms",
                 Font = new Font("Segoe UI", 9.5f),
                 Location = new Point(rightX, 102),
                 Size = new Size(rightW, 22),
