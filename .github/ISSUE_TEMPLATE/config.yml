@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: General Feedback, Ideas & Q&A
+    url: https://github.com/cnaustin/SpartanMetrics/discussions
+    about: Ask questions, share training workflows, or brainstorm ideas in GitHub Discussions.
