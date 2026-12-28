@@ -34,7 +34,8 @@
 
 ### Option 1: Windows Download (No Setup Required)
 1. Download **`SpartanMetrics-win-x64.zip`** from the [Latest Release](https://github.com/cnaustin/SpartanMetrics/releases/latest) page.
-2. Extract the `.zip` archive and double-click **`SpartanMetrics.exe`**. *(On Windows SmartScreen, click **More info → Run anyway**.)*
+2. Extract the `.zip` archive and double-click **`SpartanMetrics.exe`**.
+   * **First-time Windows SmartScreen prompt:** Because `SpartanMetrics.exe` is a newly compiled open-source executable without a paid commercial code-signing certificate, Windows Defender SmartScreen flags downloaded builds from an *"Unknown publisher"*. Click **More info → Run anyway** to unblock and launch the app (you only need to do this once per release).
 
 ### Option 2: Build from Source (.NET 11 SDK)
 ```powershell
