@@ -3,7 +3,7 @@
 [![Download Latest Release](https://img.shields.io/github/v/release/cnaustin/SpartanMetrics?style=for-the-badge&label=Download%20Latest%20Release&color=2ea44f&logo=github)](https://github.com/cnaustin/SpartanMetrics/releases/latest)
 [![Online Docs](https://img.shields.io/badge/Docs-GitHub_Pages-005A9C?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cnaustin.github.io/SpartanMetrics/)
 
-**SpartanMetrics** is a local-first Windows desktop endurance analytics, training planner, and race-pacing suite built on **.NET 11 (Windows Forms)**, **ScottPlot 5**, and **ClosedXML** by **Christina Austin** ([@cnaustin](https://github.com/cnaustin)). All data stays locally in `%AppData%\SpartanMetrics\`.
+**SpartanMetrics** is a local-first Windows desktop endurance analytics, training planner, and race-pacing suite built on **.NET 11 (Windows Forms)**, **ScottPlot 5**, and **ClosedXML**. All data stays locally in `%AppData%\SpartanMetrics\`.
 
 ---
 
