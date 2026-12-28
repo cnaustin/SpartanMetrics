@@ -53,7 +53,9 @@ Have an idea for a new endurance metric, file importer, chart, or pacing tool—
 
 ---
 
-## Author, Documentation & License
+## Author, Credits & License
 * **Author:** Created and maintained by **Christina Austin** ([@cnaustin](https://github.com/cnaustin))
+* **Supported Platforms & Ecosystems:** Garmin, Strava, Polar, Oura, Wahoo KICKR, Apple Watch, Zwift, and UltraSignup
+* **Core Technologies:** Built with **ScottPlot 5**, **ClosedXML**, **DocFX**, and **.NET 11 (Windows Forms)**
 * **Documentation & PDF Handbook:** [cnaustin.github.io/SpartanMetrics](https://cnaustin.github.io/SpartanMetrics/) (or press **`F1`** in-app)
 * **Architecture & Storage:** [`ARCHITECTURE.md`](ARCHITECTURE.md) | **License:** [`LICENSE`](LICENSE)
