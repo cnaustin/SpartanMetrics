@@ -4,6 +4,17 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 
 ---
 
+## [v1.5.0] - 12/28/2026
+
+### Added
+- **195 World Country Themes Grouped by Continent:** Organized **Themes → Country** alphabetically into **Africa**, **Asia**, **Europe** (with EU flag), **North America**, **Oceania**, and **South America**, each with Light/Dark palettes and lazy-loaded 28×28 GDI+ flag icons.
+- **All 50 U.S. State Themes:** Added all 50 U.S. states (Alabama through Wyoming) under **Themes → State** with custom GDI+ flag icons and Light/Dark palettes, including a dedicated 4-color Arizona state flag theme.
+- **Expanded Operating System & SBC Themes:** Added **Raspberry Pi OS**, **Arduino UNO Q**, **NVIDIA Jetson**, **BeagleBone / BeagleBoard OS**, **Orange / Banana / Radxa**, and **ASUS Tinker Board** under **Themes → Operating System**.
+
+### Changed & Improved
+- **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
+- **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
+
 ## - 12/27/2026
 
 ### Added
@@ -15,6 +26,17 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 * **DocFX Documentation Updates:** Updated `planning-and-recovery.md` and `menu-reference.md` with worked examples and GPX Course Pacing & Fueling Solver instructions.
 
 ---
+
+## [v1.5.0] - 12/28/2026
+
+### Added
+- **195 World Country Themes Grouped by Continent:** Organized **Themes → Country** alphabetically into **Africa**, **Asia**, **Europe** (with EU flag), **North America**, **Oceania**, and **South America**, each with Light/Dark palettes and lazy-loaded 28×28 GDI+ flag icons.
+- **All 50 U.S. State Themes:** Added all 50 U.S. states (Alabama through Wyoming) under **Themes → State** with custom GDI+ flag icons and Light/Dark palettes, including a dedicated 4-color Arizona state flag theme.
+- **Expanded Operating System & SBC Themes:** Added **Raspberry Pi OS**, **Arduino UNO Q**, **NVIDIA Jetson**, **BeagleBone / BeagleBoard OS**, **Orange / Banana / Radxa**, and **ASUS Tinker Board** under **Themes → Operating System**.
+
+### Changed & Improved
+- **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
+- **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
 
 ## - 12/25/2026
 
@@ -30,6 +52,17 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 
 ---
 
+## [v1.5.0] - 12/28/2026
+
+### Added
+- **195 World Country Themes Grouped by Continent:** Organized **Themes → Country** alphabetically into **Africa**, **Asia**, **Europe** (with EU flag), **North America**, **Oceania**, and **South America**, each with Light/Dark palettes and lazy-loaded 28×28 GDI+ flag icons.
+- **All 50 U.S. State Themes:** Added all 50 U.S. states (Alabama through Wyoming) under **Themes → State** with custom GDI+ flag icons and Light/Dark palettes, including a dedicated 4-color Arizona state flag theme.
+- **Expanded Operating System & SBC Themes:** Added **Raspberry Pi OS**, **Arduino UNO Q**, **NVIDIA Jetson**, **BeagleBone / BeagleBoard OS**, **Orange / Banana / Radxa**, and **ASUS Tinker Board** under **Themes → Operating System**.
+
+### Changed & Improved
+- **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
+- **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
+
 ## - 12/24/2026
 
 ### Added
@@ -38,6 +71,17 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 * **UI & Documentation Upgrades:** Custom 32x32 window title bar, uniform 28x28 menu icons, updated About dialog, printable Handbook PDF (`SpartanMetrics.pdf`) with clickable TOC and Mermaid architecture diagrams, interactive Send Feedback page, and live GitHub Pages documentation portal.
 
 ---
+
+## [v1.5.0] - 12/28/2026
+
+### Added
+- **195 World Country Themes Grouped by Continent:** Organized **Themes → Country** alphabetically into **Africa**, **Asia**, **Europe** (with EU flag), **North America**, **Oceania**, and **South America**, each with Light/Dark palettes and lazy-loaded 28×28 GDI+ flag icons.
+- **All 50 U.S. State Themes:** Added all 50 U.S. states (Alabama through Wyoming) under **Themes → State** with custom GDI+ flag icons and Light/Dark palettes, including a dedicated 4-color Arizona state flag theme.
+- **Expanded Operating System & SBC Themes:** Added **Raspberry Pi OS**, **Arduino UNO Q**, **NVIDIA Jetson**, **BeagleBone / BeagleBoard OS**, **Orange / Banana / Radxa**, and **ASUS Tinker Board** under **Themes → Operating System**.
+
+### Changed & Improved
+- **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
+- **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
 
 ## - 12/23/2026
 
@@ -49,23 +93,7 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 
 ---
 
-## - 12/23/2026
-
-### Added
-* Initial self-contained Windows (`win-x64`) desktop release featuring Garmin `.FIT` / API & Strava sync, cross-source deduplication, `Fitness_Form` PMC chart (`CTL` / `ATL` / `TSB`), `PR Medals` tab, interactive ScottPlot 5 charts, multi-sheet ClosedXML Excel export, and local JSON storage in `%AppData%\SpartanMetrics\`.
-
-## - 2026-12-28
-
-### Added
-- **195 World Country Themes Grouped by Continent:** Added all 195 sovereign countries under **Themes → Country** organized alphabetically across **Africa**, **Asia**, **Europe** (with EU flag), **North America**, **Oceania**, and **South America**, each with Light/Dark palettes and lazy-loaded 28×28 GDI+ flag icons.
-- **All 50 U.S. State Themes:** Added all 50 U.S. states (Alabama–Wyoming) under **Themes → State** with custom GDI+ flag icons and Light/Dark palettes (including a 4-color Arizona flag palette).
-- **Expanded Operating System & SBC Themes:** Added **Raspberry Pi OS**, **Arduino UNO Q**, **NVIDIA Jetson**, **BeagleBone / BeagleBoard OS**, **Orange / Banana / Radxa**, and **ASUS Tinker Board** under **Themes → Operating System**.
-
-### Changed & Improved
-- **UI & Menu Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and added a custom ThemedToolStripRenderer.
-- **Faster Startup:** Deferred flag icon rendering to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync off the UI thread for sub-100ms launch times.
-
-## - 2026-12-28
+## [v1.5.0] - 12/28/2026
 
 ### Added
 - **195 World Country Themes Grouped by Continent:** Organized **Themes → Country** alphabetically into **Africa**, **Asia**, **Europe** (with EU flag), **North America**, **Oceania**, and **South America**, each with Light/Dark palettes and lazy-loaded 28×28 GDI+ flag icons.
@@ -75,3 +103,8 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 ### Changed & Improved
 - **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
 - **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
+
+## - 12/23/2026
+
+### Added
+* Initial self-contained Windows (`win-x64`) desktop release featuring Garmin `.FIT` / API & Strava sync, cross-source deduplication, `Fitness_Form` PMC chart (`CTL` / `ATL` / `TSB`), `PR Medals` tab, interactive ScottPlot 5 charts, multi-sheet ClosedXML Excel export, and local JSON storage in `%AppData%\SpartanMetrics\`.
