@@ -48,8 +48,8 @@ dotnet run --project SpartanMetrics
 ## Feedback, Bug Reports & Feature Requests
 
 Have an idea for a new endurance metric, file importer, chart, or pacing tool—or ran into a bug?
-* **Suggest a Feature or Share Feedback:** Start a thread in [GitHub Discussions](https://github.com/cnaustin/SpartanMetrics/discussions) or open a [Feature Request](https://github.com/cnaustin/SpartanMetrics/issues/new?labels=enhancement).
-* **Report a Bug:** Submit steps to reproduce on the [Issues](https://github.com/cnaustin/SpartanMetrics/issues) page.
+* **Suggest a Feature or Share Feedback:** Open a [Feature Request](https://github.com/cnaustin/SpartanMetrics/issues/new?template=feature_request.md) or browse open threads on the [Issues](https://github.com/cnaustin/SpartanMetrics/issues) page.
+* **Report a Bug:** Submit steps to reproduce via a [Bug Report](https://github.com/cnaustin/SpartanMetrics/issues/new?template=bug_report.md).
 
 ---
 
