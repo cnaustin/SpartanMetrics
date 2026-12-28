@@ -105,16 +105,63 @@ namespace SpartanMetrics {
             dataMenu.DropDownItems.Add(new ToolStripMenuItem("&Aerobic Decoupling && 80/20 Polarized Audit...", CreateMenuIcon("importPolar"), (s, e) => { using var f = new PolarizedAndDecouplingForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); }));
             dataMenu.DropDownItems.Add(new ToolStripMenuItem("&Future Taper PMC Simulator && ACWR Guardrails...", CreateTaperIcon(), (s, e) => { using var f = new TaperAndAcwrForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); }));
             var themesMenu = new ToolStripMenuItem("&Themes", CreateMenuIcon("themesHeader"));
-            menuThemeDefault = new ToolStripMenuItem("&Default (Windows)", CreateMenuIcon("themeDefault"), (s, e) => SelectTheme(AppTheme.Default)); menuThemeMacOs=new("Apple (&macOS)",OsThemes.CreateIcon(AppTheme.MacOs),(s,e)=>SelectTheme(AppTheme.MacOs)); menuThemeLinux=new("&Linux (Ubuntu)",OsThemes.CreateIcon(AppTheme.Linux),(s,e)=>SelectTheme(AppTheme.Linux));
-            menuThemeDolphins = new ToolStripMenuItem("&Miami Dolphins", CreateMenuIcon("themeDolphins"), (s, e) => SelectTheme(AppTheme.MiamiDolphins));
-            menuThemeCardinals = new ToolStripMenuItem("&Arizona Cardinals", CreateMenuIcon("themeCardinals"), (s, e) => SelectTheme(AppTheme.ArizonaCardinals));
-            menuThemePatriots = new ToolStripMenuItem("&New England Patriots", CreateMenuIcon("themePatriots"), (s, e) => SelectTheme(AppTheme.NewEnglandPatriots));
-            menuThemeAek = new ToolStripMenuItem("A&EK Athens F.C.", CreateMenuIcon("themeAek"), (s, e) => SelectTheme(AppTheme.AekAthens));
-            menuThemeUsa = new ToolStripMenuItem("&USA", CreateCompactFlagIcon(true), (s, e) => SelectTheme(AppTheme.Usa));
-            menuThemeGreece = new ToolStripMenuItem("&Greece", CreateCompactFlagIcon(false), (s, e) => SelectTheme(AppTheme.Greece));
-            menuThemeSpartathlon = new ToolStripMenuItem("&Spartathlon", CreateMenuIcon("themeSpartathlon"), (s, e) => SelectTheme(AppTheme.Spartathlon));
-            menuThemeGarmin=new("&Garmin",SourceThemes.CreateIcon(AppTheme.Garmin),(s,e)=>SelectTheme(AppTheme.Garmin));menuThemeStrava=new("&Strava",SourceThemes.CreateIcon(AppTheme.Strava),(s,e)=>SelectTheme(AppTheme.Strava));menuThemeWahoo=new("&Wahoo KICKR",SourceThemes.CreateIcon(AppTheme.WahooKickr),(s,e)=>SelectTheme(AppTheme.WahooKickr));menuThemeApple=new("&Apple Fitness",SourceThemes.CreateIcon(AppTheme.Apple),(s,e)=>SelectTheme(AppTheme.Apple));menuThemeZwift=new("&Zwift",SourceThemes.CreateIcon(AppTheme.Zwift),(s,e)=>SelectTheme(AppTheme.Zwift));menuThemePolar=new("&Polar Flow",SourceThemes.CreateIcon(AppTheme.Polar),(s,e)=>SelectTheme(AppTheme.Polar));menuThemeOura=new("&Oura Ring",SourceThemes.CreateIcon(AppTheme.Oura),(s,e)=>SelectTheme(AppTheme.Oura));menuThemeCustom=new("&Custom Theme...",CustomThemeManager.CreateIcon(),(s,e)=>{using var d=new CustomThemeDialog();if(d.ShowDialog(this)==DialogResult.OK){menuThemeCustom.Image=CustomThemeManager.CreateIcon();SelectTheme(AppTheme.Custom);}});
-            foreach(var m in new ToolStripItem[]{menuThemeDefault,menuThemeMacOs,menuThemeLinux,new ToolStripSeparator(),menuThemeDolphins,menuThemeCardinals,menuThemePatriots,menuThemeAek,new ToolStripSeparator(),menuThemeUsa,menuThemeGreece,menuThemeSpartathlon,new ToolStripSeparator(),menuThemeGarmin,menuThemeStrava,menuThemeWahoo,menuThemeApple,menuThemeZwift,menuThemePolar,menuThemeOura,new ToolStripSeparator(),menuThemeCustom})themesMenu.DropDownItems.Add(m);
+            menuThemeDefault = new("&Windows", CreateMenuIcon("themeDefault"), (s, e) => SelectTheme(AppTheme.Default)) { Tag = AppTheme.Default };
+            menuThemeMacOs = new("&Apple", OsThemes.CreateIcon(AppTheme.MacOs), (s, e) => SelectTheme(AppTheme.MacOs)) { Tag = AppTheme.MacOs };
+            menuThemeLinux = new("&Linux", OsThemes.CreateIcon(AppTheme.Linux), (s, e) => SelectTheme(AppTheme.Linux)) { Tag = AppTheme.Linux };
+            menuThemeDolphins = new("&Miami Dolphins", CreateMenuIcon("themeDolphins"), (s, e) => SelectTheme(AppTheme.MiamiDolphins)) { Tag = AppTheme.MiamiDolphins };
+            menuThemeCardinals = new("&Arizona Cardinals", CreateMenuIcon("themeCardinals"), (s, e) => SelectTheme(AppTheme.ArizonaCardinals)) { Tag = AppTheme.ArizonaCardinals };
+            menuThemePatriots = new("&New England Patriots", CreateMenuIcon("themePatriots"), (s, e) => SelectTheme(AppTheme.NewEnglandPatriots)) { Tag = AppTheme.NewEnglandPatriots };
+            menuThemeAek = new("A&EK Athens F.C.", CreateMenuIcon("themeAek"), (s, e) => SelectTheme(AppTheme.AekAthens)) { Tag = AppTheme.AekAthens };
+            menuThemeUsa = new("USA", CreateCompactFlagIcon(true), (s, e) => SelectTheme(AppTheme.Usa)) { Tag = AppTheme.Usa };
+            menuThemeGreece = new("Greece", CreateCompactFlagIcon(false), (s, e) => SelectTheme(AppTheme.Greece)) { Tag = AppTheme.Greece };
+            menuThemeSpartathlon = new("&Spartathlon", CreateMenuIcon("themeSpartathlon"), (s, e) => SelectTheme(AppTheme.Spartathlon)) { Tag = AppTheme.Spartathlon };
+            menuThemeGarmin = new("&Garmin", SourceThemes.CreateIcon(AppTheme.Garmin), (s, e) => SelectTheme(AppTheme.Garmin)) { Tag = AppTheme.Garmin };
+            menuThemeStrava = new("&Strava", SourceThemes.CreateIcon(AppTheme.Strava), (s, e) => SelectTheme(AppTheme.Strava)) { Tag = AppTheme.Strava };
+            menuThemeWahoo = new("&Wahoo KICKR", SourceThemes.CreateIcon(AppTheme.WahooKickr), (s, e) => SelectTheme(AppTheme.WahooKickr)) { Tag = AppTheme.WahooKickr };
+            menuThemeApple = new("&Apple Fitness", SourceThemes.CreateIcon(AppTheme.Apple), (s, e) => SelectTheme(AppTheme.Apple)) { Tag = AppTheme.Apple };
+            menuThemeZwift = new("&Zwift", SourceThemes.CreateIcon(AppTheme.Zwift), (s, e) => SelectTheme(AppTheme.Zwift)) { Tag = AppTheme.Zwift };
+            menuThemePolar = new("&Polar Flow", SourceThemes.CreateIcon(AppTheme.Polar), (s, e) => SelectTheme(AppTheme.Polar)) { Tag = AppTheme.Polar };
+            menuThemeOura = new("&Oura Ring", SourceThemes.CreateIcon(AppTheme.Oura), (s, e) => SelectTheme(AppTheme.Oura)) { Tag = AppTheme.Oura };
+            menuThemeCustom = new("&Custom Theme...", CustomThemeManager.CreateIcon(), (s, e) => { using var d = new CustomThemeDialog(); if (d.ShowDialog(this) == DialogResult.OK) { menuThemeCustom.Image = CustomThemeManager.CreateIcon(); SelectTheme(AppTheme.Custom); } }) { Tag = AppTheme.Custom };
+
+            var osMenu = new ToolStripMenuItem("&Operating System", CreateMenuIcon("themeDefault")); var menuThemeRpi = new ToolStripMenuItem("&Raspberry Pi OS", OsThemes.CreateRaspberryPiIcon(), (s, e) => SelectTheme(AppTheme.RaspberryPi)) { Tag = AppTheme.RaspberryPi }; var menuThemeArduino = new ToolStripMenuItem("&Arduino UNO Q", OsThemes.CreateArduinoIcon(), (s, e) => SelectTheme(AppTheme.ArduinoUnoQ)) { Tag = AppTheme.ArduinoUnoQ }; var menuThemeJetson = new ToolStripMenuItem("NVIDIA &Jetson", OsThemes.CreateSbcIcon(AppTheme.NvidiaJetson), (s, e) => SelectTheme(AppTheme.NvidiaJetson)) { Tag = AppTheme.NvidiaJetson };
+            var menuThemeBeagle = new ToolStripMenuItem("&BeagleBone / BeagleBoard OS", OsThemes.CreateSbcIcon(AppTheme.BeagleBoard), (s, e) => SelectTheme(AppTheme.BeagleBoard)) { Tag = AppTheme.BeagleBoard };
+            var menuThemeArmbian = new ToolStripMenuItem("&Orange / Banana / Radxa", OsThemes.CreateSbcIcon(AppTheme.Armbian), (s, e) => SelectTheme(AppTheme.Armbian)) { Tag = AppTheme.Armbian };
+            var menuThemeTinker = new ToolStripMenuItem("ASUS &Tinker Board", OsThemes.CreateSbcIcon(AppTheme.AsusTinker), (s, e) => SelectTheme(AppTheme.AsusTinker)) { Tag = AppTheme.AsusTinker };
+            osMenu.DropDownItems.AddRange(new ToolStripItem[] { menuThemeDefault, menuThemeMacOs, menuThemeLinux, new ToolStripSeparator(), menuThemeRpi, menuThemeArduino, menuThemeJetson, menuThemeBeagle, menuThemeArmbian, menuThemeTinker });
+            var teamMenu = new ToolStripMenuItem("&Team", CreateMenuIcon("racesHeader")); teamMenu.DropDownItems.AddRange(new ToolStripItem[] { menuThemeDolphins, menuThemeCardinals, menuThemePatriots, menuThemeAek });
+            var countryMenu = new ToolStripMenuItem("&Country", CreateCompactFlagIcon(true));
+            foreach (var cont in new[] { ("Africa", AppTheme.CountryKenya), ("Asia", AppTheme.CountryJapan), ("Europe", AppTheme.Greece), ("North America", AppTheme.Usa), ("Oceania", AppTheme.CountryAustralia), ("South America", AppTheme.CountryBrazil) }) {
+                var cSub = new ToolStripMenuItem(cont.Item1, cont.Item2 == AppTheme.Usa ? CreateCompactFlagIcon(true) : (cont.Item1 == "Europe" ? WorldFlagRenderer.CreateEuFlagIcon() : StateAndCountryThemes.CreateFlagIcon(cont.Item2)));
+                var items = new List<ToolStripMenuItem>();
+                if (cont.Item1 == "North America") items.Add(menuThemeUsa);
+                if (cont.Item1 == "Europe") items.Add(menuThemeGreece);
+                foreach (var c in StateAndCountryThemes.GetContinentCountries(cont.Item1)) {
+                    var t = c.Theme;
+                    items.Add(new ToolStripMenuItem(c.Name, null, (s, e) => SelectTheme(t)) { Tag = t });
+                }
+                foreach (var it in items.OrderBy(x => x.Text, StringComparer.OrdinalIgnoreCase)) cSub.DropDownItems.Add(it);
+                cSub.DropDownOpening += (_, _) => {
+                    foreach (ToolStripItem sub in cSub.DropDownItems) {
+                        if (sub is ToolStripMenuItem mi && mi.Image == null && mi.Tag is AppTheme th)
+                            mi.Image = StateAndCountryThemes.CreateFlagIcon(th);
+                    }
+                };
+                countryMenu.DropDownItems.Add(cSub);
+            }
+            var stateMenu = new ToolStripMenuItem("&State", StateAndCountryThemes.CreateFlagIcon(AppTheme.StateArizona));
+            foreach (var st in StateAndCountryThemes.GetStatesAlphabetical()) {
+                var t = st.Theme;
+                stateMenu.DropDownItems.Add(new ToolStripMenuItem(st.Name, null, (s, e) => SelectTheme(t)) { Tag = t });
+            }
+            stateMenu.DropDownOpening += (_, _) => {
+                foreach (ToolStripItem sub in stateMenu.DropDownItems) {
+                    if (sub is ToolStripMenuItem mi && mi.Image == null && mi.Tag is AppTheme th)
+                        mi.Image = StateAndCountryThemes.CreateFlagIcon(th);
+                }
+            };
+            var appsMenu = new ToolStripMenuItem("&Apps && Devices", CreateMenuIcon("dataHeader")); appsMenu.DropDownItems.AddRange(new ToolStripItem[] { menuThemeGarmin, menuThemeStrava, menuThemeWahoo, menuThemeApple, menuThemeZwift, menuThemePolar, menuThemeOura });
+            themesMenu.DropDownItems.AddRange(new ToolStripItem[] { osMenu, teamMenu, countryMenu, stateMenu, appsMenu, new ToolStripSeparator(), menuThemeSpartathlon, new ToolStripSeparator(), menuThemeCustom });
 
  
 
@@ -165,9 +212,7 @@ namespace SpartanMetrics {
             helpMenu.DropDownItems.Add(docsItem);
             helpMenu.DropDownItems.Add(aerobicTeGuideItem);
             // 5. About Menu & Right-Aligned Status Badges
-            var aboutMenu = new ToolStripMenuItem("&About", CreateMenuIcon("aboutHeader")) { ImageScaling = ToolStripItemImageScaling.None };
-            var aboutAppItem = new ToolStripMenuItem("&About SpartanMetrics", CreateMenuIcon("aboutApp"), menuAbout_Click) { ImageScaling = ToolStripItemImageScaling.None };
-            aboutMenu.DropDownItems.Add(aboutAppItem);
+            var aboutMenu = new ToolStripMenuItem("&About", CreateMenuIcon("aboutHeader"), menuAbout_Click) { ImageScaling = ToolStripItemImageScaling.None };
             lblActiveThemeBadge = new ToolStripLabel {
                 Alignment = ToolStripItemAlignment.Right,
                 Font = new Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold),
@@ -985,7 +1030,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
                 Size = new Size(rightW, 22),
                 ForeColor = palette.MutedFg
             };
-            var lblDescription = new Label { Text = "All-in-one endurance performance workspace unifying workouts, GPS routes, and recovery biometrics across wearables and training apps \u2014 with PMC load modeling, readiness scoring, PR medals, injury tracking, digests, and adaptive race plans.", Font = new Font("Segoe UI", 8.5f), Location = new Point(rightX, 142), Size = new Size(rightW + 14, 78), ForeColor = palette.TextFg }; Controls.Add(lblDescription); var pnlDivider = new Panel {
+            var lblDescription = new Label { Text = "All-in-one endurance workspace unifying workouts, GPX/FIT/TCX routes, and recovery biometrics across apps — with 3D route playback, elevation analytics, GPX export, PMC load modeling, readiness, PR medals, and race plans.", Font = new Font("Segoe UI", 8.5f), Location = new Point(rightX, 142), Size = new Size(rightW + 14, 78), ForeColor = palette.TextFg }; Controls.Add(lblDescription); var pnlDivider = new Panel {
                 Location = new Point(rightX, 226),
                 Size = new Size(rightW, 1),
                 BackColor = borderCol
@@ -998,7 +1043,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
                 ForeColor = palette.MutedFg
             };
             var lblStack = new Label {
-                Text = "Garmin \u2022 Strava \u2022 Apple \u2022 Oura \u2022 Zwift \u2022 Wahoo \u2022 Polar",
+                Text = "Garmin \u00B7 Strava \u00B7 Apple \u00B7 Oura \u00B7 Zwift \u00B7 Wahoo \u00B7 Polar \u00B7 GPX",
                 Font = new Font("Segoe UI", 8.75f),
                 Location = new Point(rightX, 256),
                 Size = new Size(rightW + 24, 34),
@@ -1047,12 +1092,12 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         FormBorderStyle = FormBorderStyle.None;
         Height += 40;
         foreach (Control c in Controls) c.Top += 40;
-        var aBar = new Panel { Location = new Point(1, 1), Size = new Size(ClientSize.Width - 2, 42), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, BackColor = Color.FromArgb(248, 250, 252) };
+        var aBar = new Panel { Location = new Point(1, 1), Size = new Size(ClientSize.Width - 2, 42), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, BackColor = palette.HeaderBg };
         var aLogo = new PictureBox { Size = new Size(30, 30), Location = new Point(12, 6), SizeMode = PictureBoxSizeMode.Zoom, Image = this.Icon?.ToBitmap() };
-        var aTitle = new Label { Text = "About SpartanMetrics", AutoSize = false, Location = new Point(50, 0), Height = 42, Width = 360, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), ForeColor = Color.FromArgb(15, 23, 42) };
-        var aClose = new Button { Text = "?", Size = new Size(44, 41), Location = new Point(aBar.Width - 44, 0), Anchor = AnchorStyles.Top | AnchorStyles.Right, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 11f), ForeColor = Color.FromArgb(71, 85, 105), BackColor = Color.Transparent, TabStop = false };
+        var aTitle = new Label { Text = "About SpartanMetrics", AutoSize = false, Location = new Point(50, 0), Height = 42, Width = 360, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), ForeColor = palette.PanelTextFg };
+        var aClose = new Button { Text = "?", Size = new Size(44, 41), Location = new Point(aBar.Width - 44, 0), Anchor = AnchorStyles.Top | AnchorStyles.Right, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 11f), ForeColor = palette.PanelTextFg, BackColor = Color.Transparent, TabStop = false };
         aClose.FlatAppearance.BorderSize = 0; aClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(232, 17, 35);
-        aClose.MouseEnter += (_, _) => aClose.ForeColor = Color.White; aClose.MouseLeave += (_, _) => aClose.ForeColor = Color.FromArgb(71, 85, 105);
+        aClose.MouseEnter += (_, _) => aClose.ForeColor = Color.White; aClose.MouseLeave += (_, _) => aClose.ForeColor = palette.PanelTextFg;
         aClose.Click += (_, _) => Close();
         aBar.Width = ClientSize.Width - 2; aBar.Paint += (_, e) => { using var sep = new Pen(Color.FromArgb(226, 232, 240)); e.Graphics.DrawLine(sep, 0, aBar.Height - 1, aBar.Width, aBar.Height - 1); };
         aBar.Controls.AddRange(new Control[] { aLogo, aTitle, aClose });

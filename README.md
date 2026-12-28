@@ -59,3 +59,14 @@ Have an idea for a new endurance metric, file importer, chart, or pacing tool—
 * **Core Technologies:** Built with **ScottPlot 5**, **ClosedXML**, **DocFX**, and **.NET 11 (Windows Forms)**
 * **Documentation & PDF Handbook:** [cnaustin.github.io/SpartanMetrics](https://cnaustin.github.io/SpartanMetrics/) (or press **`F1`** in-app)
 * **Architecture & Storage:** [`ARCHITECTURE.md`](ARCHITECTURE.md) | **License:** [`LICENSE`](LICENSE)
+---
+
+## What's New in v1.2.0 (December 2026)
+
+- **195 World Country Themes Grouped by Continent:** Browse **Themes → Country** organized alphabetically under **Africa**, **Asia**, **Europe** (with EU flag), **North America**, **Oceania**, and **South America**, each with Light/Dark palettes and lazy-loaded 28×28 GDI+ flag icons.
+- **All 50 U.S. State Themes:** Select any U.S. state (Alabama through Wyoming) under **Themes → State** with custom GDI+ state flag icons and tailored Light/Dark palettes (including a 4-color Arizona flag theme).
+- **Expanded Operating System & SBC Themes:** Added **Raspberry Pi OS**, **Arduino UNO Q**, **NVIDIA Jetson**, **BeagleBone / BeagleBoard OS**, **Orange / Banana / Radxa**, and **ASUS Tinker Board** under **Themes → Operating System**.
+- **UI, GPX & Startup Enhancements:**
+  - Direct-click **About** menu item with updated **GPX / FIT / TCX** route and 3D playback summary.
+  - Dynamic active theme icon in the top-right status badge (Theme: ...) and custom ThemedToolStripRenderer menu highlights.
+  - Embedded Spartan helmet application icon and asynchronous background cache/sync loading for sub-100ms startup.

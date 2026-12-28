@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        MainForm.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -234,16 +234,16 @@ namespace SpartanMetrics {
                 RefreshSportDropdown();
                 ApplyDatePreset(cmbDatePreset.SelectedItem?.ToString() ?? "This Week");
                 ApplyFilters();
-                try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); }
+                _ = Task.Run(async () => { try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); } });
                 return;
             }
             activeFitFolder = LoadFolderPreference();
             if(!string.IsNullOrEmpty(activeFitFolder) && Directory.Exists(activeFitFolder)) {
                 await LoadWorkoutsAsync(activeFitFolder, isStartup: true);
-                try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); }
+                _ = Task.Run(async () => { try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); } });
             }
             else if(!string.IsNullOrWhiteSpace(GarminApiClient.LoadSavedApiKey())) {
-                try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); }
+                _ = Task.Run(async () => { try { await SyncNewGarminActivitiesSilentlyAsync(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Startup Garmin sync skipped: {ex.Message}"); } });
             }
             else {
                 PromptForDefaultFitFolder(
@@ -447,15 +447,22 @@ namespace SpartanMetrics {
             Color menuBarTextFg = darkMenuText ? Color.FromArgb(36, 53, 75) : palette.PanelTextFg;
             mainMenuStrip.ForeColor = menuBarTextFg;
             lblActiveThemeBadge.Text = $"Theme: {palette.DisplayName}";
+            lblActiveThemeBadge.Image?.Dispose();
+            lblActiveThemeBadge.Image = theme switch {
+                AppTheme.Default => CreateMenuIcon("themeDefault"), AppTheme.MiamiDolphins => CreateMenuIcon("themeDolphins"), AppTheme.ArizonaCardinals => CreateMenuIcon("themeCardinals"), AppTheme.NewEnglandPatriots => CreateMenuIcon("themePatriots"), AppTheme.AekAthens => CreateMenuIcon("themeAek"), AppTheme.Spartathlon => CreateMenuIcon("themeSpartathlon"), AppTheme.Usa => CreateCompactFlagIcon(true),
+                AppTheme.Greece => CreateCompactFlagIcon(false),
+                AppTheme.MacOs or AppTheme.Linux => OsThemes.CreateIcon(theme),
+                AppTheme.RaspberryPi => OsThemes.CreateRaspberryPiIcon(20),
+                AppTheme.ArduinoUnoQ => OsThemes.CreateArduinoIcon(20),
+                AppTheme.NvidiaJetson or AppTheme.BeagleBoard or AppTheme.Armbian or AppTheme.AsusTinker => OsThemes.CreateSbcIcon(theme, 20),
+                AppTheme.Garmin or AppTheme.Strava or AppTheme.WahooKickr or AppTheme.Apple or AppTheme.Zwift or AppTheme.Polar or AppTheme.Oura => SourceThemes.CreateIcon(theme),
+                AppTheme.Custom => CustomThemeManager.CreateIcon(),
+                _ => StateAndCountryThemes.CreateFlagIcon(theme, 22)
+            };
             lblActiveThemeBadge.ForeColor = menuBarTextFg;
             foreach(ToolStripItem item in mainMenuStrip.Items) {
                 item.ForeColor = menuBarTextFg;
-                if(item is ToolStripMenuItem topItem) {
-                    foreach(ToolStripItem subItem in topItem.DropDownItems) {
-                        subItem.BackColor = palette.ControlBg;
-                        subItem.ForeColor = palette.TextFg;
-                    }
-                }
+                if(item is ToolStripMenuItem topItem) { void Sync(ToolStripMenuItem p) { foreach(ToolStripItem s in p.DropDownItems) { s.BackColor = palette.ControlBg; s.ForeColor = palette.TextFg; if(s is ToolStripMenuItem n) { if(n.Tag is AppTheme th) n.Checked = th == theme; Sync(n); } } } Sync(topItem); }
             }
             // Style top filter toolbar
             pnlTop.BackColor = palette.PanelBg;
