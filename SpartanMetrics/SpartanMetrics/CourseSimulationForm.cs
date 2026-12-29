@@ -1,4 +1,4 @@
-// =============================================================================
+ï»¿// =============================================================================
 // File: CourseSimulationForm.cs
 // Author: Christina Austin
 // Date: 12/27/2026
@@ -13,9 +13,13 @@ using System.IO;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-    /// <summary>Interactive dialog for simulating pacing and aid-station fueling on any GPX route.</summary>
+    /// <summary>
+    /// Interactive dialog for simulating pacing and aid-station fueling on any GPX route.
+    /// </summary>
     public partial class CourseSimulationForm : Form {
-        /// <summary>Initializes a new instance of the <see cref="CourseSimulationForm"/> class.</summary>
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CourseSimulationForm"/> class.
+        /// </summary>
         /// <param name="useImperial">True to display distances in miles and elevations in feet; false for metric.</param>
         /// <param name="headerBg">Active theme header background color.</param>
         /// <param name="surfaceBg">Active theme primary surface background color.</param>
@@ -40,7 +44,9 @@ namespace SpartanMetrics {
                 LoadGpxFromFile(initialGpxPath);
         }
 
-        /// <summary>Creates a window icon matching the GPX Course Pacing menu item graphic.</summary>
+        /// <summary>
+        /// Creates a window icon matching the GPX Course Pacing menu item graphic.
+        /// </summary>
         /// <returns>An <see cref="Icon"/> featuring the blue mountain range and red course pin.</returns>
         private static Icon CreateCourseSolverIcon() {
             using Bitmap bmp = new Bitmap(32, 32);
@@ -54,7 +60,9 @@ namespace SpartanMetrics {
             return Icon.FromHandle(bmp.GetHicon());
         }
 
-        /// <summary>Loads and parses a GPX file from disk, updates toolbar state, and executes an initial simulation.</summary>
+        /// <summary>
+        /// Loads and parses a GPX file from disk, updates toolbar state, and executes an initial simulation.
+        /// </summary>
         /// <param name="filePath">Full file path to the .gpx file.</param>
         public void LoadGpxFromFile(string filePath) {
             try {
@@ -67,14 +75,16 @@ namespace SpartanMetrics {
                 btnEnrichElevation.Enabled = true;
                 btnExportCsv.Enabled = true;
                 btnCopyWristband.Enabled = true;
-                picCourseProfile.Invalidate(); PopulateGrid(); lblCourseTitle.Text = $"{currentCourse.CourseName}  •  {currentCourse.Checkpoints.Count} Checkpoints  •  Enter goal time or pace to simulate";
+                picCourseProfile.Invalidate(); PopulateGrid(); lblCourseTitle.Text = $"{currentCourse.CourseName}  â€¢  {currentCourse.Checkpoints.Count} Checkpoints  â€¢  Enter goal time or pace to simulate";
             }
             catch (Exception ex) {
                 Cursor = Cursors.Default;
                 MessageBox.Show(this, $"Unable to parse GPX file:\n{ex.Message}", "GPX Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        /// <summary>Matches the loaded GPX course name or file stem against saved Target Races or updates Race Name directly.</summary>
+        /// <summary>
+        /// Matches the loaded GPX course name or file stem against saved Target Races or updates Race Name directly.
+        /// </summary>
         private void SyncRaceSelection(string courseName, string fileStem) {
             string cleanName = courseName.Replace(" (Merged)", "", StringComparison.OrdinalIgnoreCase).Replace("_Merged", "", StringComparison.OrdinalIgnoreCase).Trim();
             string firstWord = cleanName.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? cleanName;
@@ -90,7 +100,9 @@ namespace SpartanMetrics {
         }
 
 
-        /// <summary>Prompts the user to browse for a GPX file and loads it into the simulator.</summary>
+        /// <summary>
+        /// Prompts the user to browse for a GPX file and loads it into the simulator.
+        /// </summary>
         /// <param name="sender">The toolbar button raising the click event.</param>
         /// <param name="e">Event arguments.</param>
         private void BtnLoadGpx_Click(object? sender, EventArgs e) {
@@ -99,7 +111,9 @@ namespace SpartanMetrics {
                 LoadGpxFromFile(ofd.FileName);
         }
 
-        /// <summary>Queries online SRTM elevation data for the loaded 2D GPX course and re-runs the simulation.</summary>
+        /// <summary>
+        /// Queries online SRTM elevation data for the loaded 2D GPX course and re-runs the simulation.
+        /// </summary>
         /// <param name="sender">The toolbar button raising the click event.</param>
         /// <param name="e">Event arguments.</param>
         private async void BtnEnrichElevation_Click(object? sender, EventArgs e) {
@@ -121,7 +135,9 @@ namespace SpartanMetrics {
             }
         }
 
-        /// <summary>Executes the pacing and fueling simulation, synchronizing Target Finish Time and Target Pace.</summary>
+        /// <summary>
+        /// Executes the pacing and fueling simulation, synchronizing Target Finish Time and Target Pace.
+        /// </summary>
         /// <param name="solveFromGoalTime">True to solve Target Pace from Target Finish Time; false to solve Finish Time from Target Pace.</param>
         private void RunSimulation(bool solveFromGoalTime) {
             if (currentCourse == null || isUpdatingControls || (string.IsNullOrWhiteSpace(numTargetHours.Text) && string.IsNullOrWhiteSpace(numTargetMinutes.Text) && string.IsNullOrWhiteSpace(numPaceOrWatts.Text)))
@@ -170,7 +186,7 @@ namespace SpartanMetrics {
                 UpdateKpiCards();
                 PopulateGrid();
                 picCourseProfile.Invalidate();
-                lblCourseTitle.Text = $"{currentCourse.CourseName}  •  {currentCourse.Checkpoints.Count} Checkpoints  •  Simulated ({DateTime.Now:HH:mm:ss})";
+                lblCourseTitle.Text = $"{currentCourse.CourseName}  â€¢  {currentCourse.Checkpoints.Count} Checkpoints  â€¢  Simulated ({DateTime.Now:HH:mm:ss})";
             }
             finally {
                 isUpdatingControls = false;
@@ -178,6 +194,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 
 

@@ -1,14 +1,22 @@
 ﻿// Author: Christina Austin | Date: December 25, 2026
 using System; using System.Collections.Generic; using System.Linq;
 namespace SpartanMetrics {
-/// <summary>Computes Aerobic Decoupling (Pa:HR / Pw:HR drift) and Seiler 3-Zone Polarized training distribution.</summary>
+/// <summary>
+/// Computes Aerobic Decoupling (Pa:HR / Pw:HR drift) and Seiler 3-Zone Polarized training distribution.
+/// </summary>
 internal static class PolarizedAndDecouplingEngine {
-/// <summary>Represents aerobic durability and efficiency metrics for a single endurance session.</summary>
+/// <summary>
+/// Represents aerobic durability and efficiency metrics for a single endurance session.
+/// </summary>
 /// <param name="Date">Workout date.</param><param name="Sport">Sport name.</param><param name="DurationMin">Duration in minutes.</param><param name="AvgHr">Average heart rate.</param><param name="EfficiencyFactor">Output-to-HR Efficiency Factor.</param><param name="DecouplingPct">Estimated aerobic decoupling percentage.</param>
 public sealed record DecouplingSession(DateTime Date,string Sport,double DurationMin,int AvgHr,double EfficiencyFactor,double DecouplingPct);
-/// <summary>Encapsulates 3-zone intensity percentages, classification label, and endurance decoupling sessions.</summary>
+/// <summary>
+/// Encapsulates 3-zone intensity percentages, classification label, and endurance decoupling sessions.
+/// </summary>
 public sealed record AuditResult(double Z1Pct,double Z2Pct,double Z3Pct,string ModelLabel,double AvgDecouplingPct,List<DecouplingSession> Sessions);
-/// <summary>Analyzes Seiler 3-zone time distribution and endurance session decoupling over the selected window.</summary>
+/// <summary>
+/// Analyzes Seiler 3-zone time distribution and endurance session decoupling over the selected window.
+/// </summary>
 /// <param name="workouts">Workout collection.</param><param name="daysBack">Lookback days (0 for all-time).</param><returns>Computed audit result.</returns>
 public static AuditResult Analyze(IEnumerable<WorkoutSummary> workouts,int daysBack){
 var all=workouts.ToList();DateTime anchor=all.Count>0?all.Max(w=>w.Date):DateTime.Now;
@@ -25,3 +33,4 @@ foreach(var w in longRuns.Take(30)){double outMpm=w.AvgSpeedMph>0?w.AvgSpeedMph*
 double avgDrift=sessions.Count>0?Math.Round(sessions.Average(s=>s.DecouplingPct),1):0;
 return new AuditResult(p1,p2,p3,model,avgDrift,sessions);}
 }}
+

@@ -458,7 +458,9 @@ namespace SpartanMetrics {
         /// Sets a Desktop Window Manager (DWM) attribute to enable dark title bars when Dark Mode is active.
         /// 
         [DllImport("dwmapi.dll", PreserveSig = true)]
-        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>DwmSetWindowAttribute</c>.
+        /// </summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
         private readonly TextBox txtApiKey = new();
         private readonly Label lblStatus = new();
@@ -594,6 +596,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 
 

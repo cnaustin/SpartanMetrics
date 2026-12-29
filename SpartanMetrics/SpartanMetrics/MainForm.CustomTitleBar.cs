@@ -1,10 +1,14 @@
 ﻿using System; using System.Drawing; using System.Runtime.InteropServices; using System.Windows.Forms;
 namespace SpartanMetrics;
-/// <summary>Gets or executes <c>MainForm</c>.</summary>
+/// <summary>
+/// Gets or executes <c>MainForm</c>.
+/// </summary>
 public partial class MainForm {
     [DllImport("user32.dll")] private static extern bool ReleaseCapture();
     [DllImport("user32.dll")] private static extern nint SendMessage(nint hWnd, int msg, nint wParam, nint lParam);
-    /// <summary>Gets or executes <c>InitializeCustomTitleBar</c>.</summary>
+    /// <summary>
+    /// Gets or executes <c>InitializeCustomTitleBar</c>.
+    /// </summary>
     private void InitializeCustomTitleBar() {
         FormBorderStyle = FormBorderStyle.None;
         MaximizedBounds = Screen.FromHandle(Handle).WorkingArea;
@@ -27,5 +31,6 @@ public partial class MainForm {
         Controls.Add(bar); bar.SendToBack(); mainMenuStrip.ParentChanged += (_, _) => bar.SendToBack(); this.Layout += (_, _) => { if (Controls.GetChildIndex(bar) != Controls.Count - 1) bar.SendToBack(); };
     }
 }
+
 
 

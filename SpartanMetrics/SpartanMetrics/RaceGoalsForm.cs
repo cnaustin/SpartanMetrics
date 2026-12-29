@@ -59,7 +59,9 @@ namespace SpartanMetrics {
         /// <param name="lParam">Second message parameter.</param>
         /// <returns>The result of message processing.</returns>
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        /// <summary>Gets or executes <c>SendMessage</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>SendMessage</c>.
+        /// </summary>
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
         /// <summary>
@@ -71,7 +73,9 @@ namespace SpartanMetrics {
         /// <param name="pszSubIdList">Sub-ID list (pass empty string).</param>
         /// <returns>Zero if successful; otherwise an HRESULT error code.</returns>
         [DllImport("uxtheme.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
-        /// <summary>Gets or executes <c>SetWindowTheme</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>SetWindowTheme</c>.
+        /// </summary>
         private static extern int SetWindowTheme(IntPtr hwnd, string pszSubAppName, string pszSubIdList);
 
         private readonly WorkoutDataStore dataStore;
@@ -111,6 +115,7 @@ namespace SpartanMetrics {
         private readonly Label lblAnnualSwimStatus = new() { AutoSize = true, Anchor = AnchorStyles.Left, Padding = new Padding(6, 0, 6, 0) };
 
         private readonly DataGridView dgvRaces = new();
+        private readonly CheckBox chkShowPastRaces = new() { Text = "Show Past Races", AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(0, 2, 0, 4) };
         private readonly TextBox txtRaceName = new() { Width = 220, PlaceholderText = "e.g., Oceanside 70.3" };
         private readonly ComboBox cmbRaceSport = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 135 };
         private readonly Label lblFixedDiscipline = new() { Text = "Event Type:", AutoSize = true, Padding = new Padding(10, 6, 4, 0), Visible = false };
@@ -191,8 +196,8 @@ namespace SpartanMetrics {
             isMetric = useMetricUnits;
 
             Text = isMetric
-                ? "Race Countdown, Multi-Sport Pace Calculator & Distance Goals (Metric)"
-                : "Race Countdown, Multi-Sport Pace Calculator & Mileage Goals (Imperial)";
+                ? "Upcoming Races (Metric)"
+                : "Upcoming Races (Imperial)";
             Size = new Size(1310, 860);
             MinimumSize = new Size(1240, 800);
             StartPosition = FormStartPosition.CenterParent;
@@ -275,7 +280,7 @@ namespace SpartanMetrics {
                 RowCount = 4,
                 Padding = new Padding(14)
             };
-            mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 195));
+            mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 0));
             mainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 158));
             mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
@@ -333,7 +338,7 @@ namespace SpartanMetrics {
 
             // 2. Target Race Countdown Section
             var grpRaces = new GroupBox {
-                Text = "Upcoming Target Races (Click a row to edit, or enter details to add)",
+                Text = "Upcoming Races (Nearest First — View Only)",
                 Dock = DockStyle.Fill,
                 ForeColor = palette.TextFg,
                 BackColor = palette.CardBg,
@@ -480,13 +485,15 @@ namespace SpartanMetrics {
             : System.Drawing.Color.White;
             dgvRaces.EnableHeadersVisualStyles = false;
             dgvRaces.SelectionChanged += (s, e) => {
-                if(!isInitializing && dgvRaces.Focused)
+                if(editingRace != null)
                     LoadSelectedRaceIntoEditor();
             };
-            dgvRaces.CellClick += (s, e) => LoadSelectedRaceIntoEditor();
-            dgvRaces.CellDoubleClick += (s, e) => LoadSelectedRaceIntoEditor();
+            
+            
+            chkShowPastRaces.CheckedChanged += (s, e) => RefreshRacesGrid();
             grpRaces.Controls.Add(dgvRaces);
-            grpRaces.Controls.Add(inputRows);
+            grpRaces.Controls.Add(chkShowPastRaces);
+            
 
             // 3. Interactive Multi-Sport Pace Calculator Section (Blank until Paces button is clicked)
             var grpCalc = new GroupBox {
@@ -622,8 +629,7 @@ namespace SpartanMetrics {
             StyleActionButton(btnSave, 96);
             btnSave.Enabled = true;
             btnSave.Click += (s, e) => SaveAllChanges();
-            bottomBar.Controls.Add(btnClose);
-            bottomBar.Controls.Add(btnSave);
+            bottomBar.Controls.Add(btnClose); bottomBar.Controls.Add(btnSave); bottomBar.Controls.Add(FormHelpDialog.CreateHelpButton(this, palette, "Upcoming Races — Guide & Examples", "HOW TO USE UPCOMING RACES & PACE TARGETS", "1. VIEWING UPCOMING RACES & COUNTDOWNS\r\n• Displays all active target races sorted chronologically with Days Out, Total Distance, Goal Time, Required Target Pace, and Recommended Taper Start.\r\n• Use Races -> Add a Race... to add new events or edit distances and goal times.\r\n\r\n2. MULTI-SPORT & PACING SPLITS\r\n• Select any race row to inspect leg-by-leg splits (Swim /100 yd, Bike mph, Run /mi) and taper countdown milestones.\r\n\r\n3. WORKED EXAMPLES\r\n• Marathon Taper Check: When Days Out reaches 14–21 days before a marathon (e.g., ATY Marathon, 26.20 mi, Goal 3:45:00 = 8:35 /mi), begin reducing weekly volume while keeping race-pace strides sharp.\r\n• 100-Mile Ultra Pacing: For a 100.00 mi goal under 22:00:00, Required Target Pace shows 13:12 /mi overall (including aid-station stops)."));
             FormClosing += (s, e) => {
                 if(!hasUnsavedChanges)
                     return;
@@ -640,7 +646,7 @@ namespace SpartanMetrics {
                     SaveAllChanges();
                 }
             };
-            mainPanel.Controls.Add(grpGoals, 0, 0);
+            grpGoals.Visible = false; mainPanel.Controls.Add(grpGoals, 0, 0);
             mainPanel.Controls.Add(grpRaces, 0, 1);
             mainPanel.Controls.Add(grpCalc, 0, 2);
             mainPanel.Controls.Add(bottomBar, 0, 3);
@@ -788,11 +794,6 @@ namespace SpartanMetrics {
         /// (converted back to canonical miles) to disk.
         /// </summary>
         private void SaveAllChanges() {
-            if(editingRace != null)
-                UpdateSelectedRace(markDirtyAfter: false);
-            else
-                TryAddPendingRace(showWarningIfEmpty: false, markDirtyAfter: false);
-
             double distFactor = isMetric ? MilesToKm : 1.0;
             double swimFactor = isMetric ? MetersPerMile : YardsPerMile;
 
@@ -1172,7 +1173,7 @@ namespace SpartanMetrics {
             string swimPaceUnit = isMetric ? "/100m" : "/100yd";
             string runPaceUnit = isMetric ? "/km" : "/mi";
 
-            var rows = dataStore.TargetRaces
+            var rows = dataStore.TargetRaces.Where(r => chkShowPastRaces.Checked || r.RaceDate.Date >= DateTime.Today)
                 .OrderBy(r => r.RaceDate)
                 .Select(r => {
                     RacePlanSummary plan = DashboardLogic.CalculateRacePlan(r, DateTime.Today);
@@ -1376,3 +1377,10 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
+
+

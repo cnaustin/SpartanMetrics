@@ -8,7 +8,9 @@ using System.Windows.Forms;
 
 namespace SpartanMetrics
 {
-    /// <summary>Creates and manages the Peak Performance and PR Medals tab.</summary>
+    /// <summary>
+    /// Creates and manages the Peak Performance and PR Medals tab.
+    /// </summary>
     public sealed class PeakPerformanceTabBuilder
     {
         private static readonly string IgnoredFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpartanMetrics", "ignored_pr_medals.json");
@@ -20,7 +22,9 @@ namespace SpartanMetrics
         private bool lastIsMetric;
         private readonly Action<string>? onWorkoutSelected;
 
-        /// <summary>Initializes the PR Medals tab inside the target tab control.</summary>
+        /// <summary>
+        /// Initializes the PR Medals tab inside the target tab control.
+        /// </summary>
         /// <param name="targetTabControl">The parent tab control hosting the PR Medals tab.</param>
         /// <param name="workoutSelectedCallback">Optional callback invoked when a PR row is double-clicked.</param>
         public PeakPerformanceTabBuilder(TabControl targetTabControl, Action<string>? workoutSelectedCallback = null)
@@ -29,7 +33,9 @@ namespace SpartanMetrics
             BuildTab(targetTabControl);
         }
 
-        /// <summary>Applies the active light or dark theme colors to the PR Medals tab and controls.</summary>
+        /// <summary>
+        /// Applies the active light or dark theme colors to the PR Medals tab and controls.
+        /// </summary>
         /// <param name="panelBg">Panel background color.</param>
         /// <param name="gridBg">Grid background color.</param>
         /// <param name="textFg">Foreground text color.</param>
@@ -47,7 +53,9 @@ namespace SpartanMetrics
             dgvMedals.EnableHeadersVisualStyles = false; dgvMedals.ColumnHeadersDefaultCellStyle.BackColor = headerBg; dgvMedals.ColumnHeadersDefaultCellStyle.ForeColor = headerFg;
         }
 
-        /// <summary>Recomputes and refreshes the displayed personal record medals for the given workouts.</summary>
+        /// <summary>
+        /// Recomputes and refreshes the displayed personal record medals for the given workouts.
+        /// </summary>
         /// <param name="workouts">The filtered workout collection.</param>
         /// <param name="isMetricUnits">True for metric units; false for imperial.</param>
         public void RefreshMedals(IEnumerable<WorkoutSummary> workouts, bool isMetricUnits = false)
@@ -58,10 +66,14 @@ namespace SpartanMetrics
             ApplyFilters();
         }
 
-        /// <summary>Gets or executes <c>LoadIgnoredIds</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>LoadIgnoredIds</c>.
+        /// </summary>
         private static HashSet<string> LoadIgnoredIds() => File.Exists(IgnoredFile) ? (JsonSerializer.Deserialize<HashSet<string>>(File.ReadAllText(IgnoredFile)) ?? new()) : new();
 
-        /// <summary>Gets or executes <c>SaveIgnoredIds</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>SaveIgnoredIds</c>.
+        /// </summary>
         private static void SaveIgnoredIds(HashSet<string> ids)
         {
             string dir = Path.GetDirectoryName(IgnoredFile) ?? string.Empty;
@@ -69,7 +81,9 @@ namespace SpartanMetrics
             File.WriteAllText(IgnoredFile, JsonSerializer.Serialize(ids));
         }
 
-        /// <summary>Gets or executes <c>BuildTab</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>BuildTab</c>.
+        /// </summary>
         private void BuildTab(TabControl targetTabControl)
         {
             var tab = new TabPage("PR Medals") { Name = "tabPeakPerformanceMedals", Padding = new Padding(8) };
@@ -91,7 +105,9 @@ namespace SpartanMetrics
             tab.Controls.Add(dgvMedals); tab.Controls.Add(bar); targetTabControl.TabPages.Add(tab);
         }
 
-        /// <summary>Gets or executes <c>ApplyFilters</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>ApplyFilters</c>.
+        /// </summary>
         private void ApplyFilters()
         {
             string win = cmbWindowFilter.SelectedItem?.ToString() ?? "All Windows";
@@ -101,3 +117,4 @@ namespace SpartanMetrics
         }
     }
 }
+

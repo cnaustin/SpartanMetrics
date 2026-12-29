@@ -11,9 +11,13 @@ using System.Globalization;
 using System.Text;
 
 namespace SpartanMetrics {
-    /// <summary>Formats <see cref="CourseSimulationReport"/> data for crew CSV files and clipboard pace bands.</summary>
+    /// <summary>
+    /// Formats <see cref="CourseSimulationReport"/> data for crew CSV files and clipboard pace bands.
+    /// </summary>
     public static class CourseSimulationExporter {
-        /// <summary>Exports the leg-by-leg simulation report to CSV format.</summary>
+        /// <summary>
+        /// Exports the leg-by-leg simulation report to CSV format.
+        /// </summary>
         /// <param name="report">Completed simulation report.</param>
         /// <param name="useImperial">True for miles/feet/oz; false for metric.</param>
         /// <returns>CSV content string.</returns>
@@ -48,7 +52,9 @@ namespace SpartanMetrics {
             return sb.ToString();
         }
 
-        /// <summary>Formats a compact plain-text pace and fueling wristband summary for clipboard export.</summary>
+        /// <summary>
+        /// Formats a compact plain-text pace and fueling wristband summary for clipboard export.
+        /// </summary>
         /// <param name="report">Completed simulation report.</param>
         /// <param name="useImperial">True for miles; false for kilometers.</param>
         /// <returns>Formatted plain-text wristband summary.</returns>
@@ -67,25 +73,33 @@ namespace SpartanMetrics {
             return sb.ToString();
         }
 
-        /// <summary>Member: private static string FormatPace(double minPerUnit).</summary>
+        /// <summary>
+        /// Member: private static string FormatPace(double minPerUnit).
+        /// </summary>
         private static string FormatPace(double minPerUnit) {
             int totalSec = (int)Math.Round(minPerUnit * 60.0);
             return $"{totalSec / 60}:{totalSec % 60:D2}";
         }
 
-        /// <summary>Member: private static string FormatDuration(TimeSpan span).</summary>
+        /// <summary>
+        /// Member: private static string FormatDuration(TimeSpan span).
+        /// </summary>
         private static string FormatDuration(TimeSpan span) {
             return $"{(int)Math.Floor(span.TotalHours):D2}:{span.Minutes:D2}:{span.Seconds:D2}";
         }
 
-        /// <summary>Member: private static string FormatSignedSpan(TimeSpan span).</summary>
+        /// <summary>
+        /// Member: private static string FormatSignedSpan(TimeSpan span).
+        /// </summary>
         private static string FormatSignedSpan(TimeSpan span) {
             string sign = span >= TimeSpan.Zero ? "+" : "-";
             TimeSpan abs = span.Duration();
             return $"{sign}{(int)Math.Floor(abs.TotalHours):D2}:{abs.Minutes:D2}";
         }
 
-        /// <summary>Member: private static string EscapeCsv(string val).</summary>
+        /// <summary>
+        /// Member: private static string EscapeCsv(string val).
+        /// </summary>
         private static string EscapeCsv(string val) {
             if (string.IsNullOrEmpty(val))
                 return "";
@@ -93,3 +107,4 @@ namespace SpartanMetrics {
         }
     }
 }
+

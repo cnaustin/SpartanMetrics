@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -6,12 +6,16 @@ using System.Windows.Forms;
 
 namespace SpartanMetrics
 {
-    /// <summary>Dialog displaying Weekly or Monthly Training Digest reports.</summary>
+    /// <summary>
+    /// Dialog displaying Weekly or Monthly Training Digest reports.
+    /// </summary>
     public class TrainingDigestDialogForm : Form
     {
         private readonly ComboBox cmb = new();
         private readonly TextBox txt = new();
-    /// <summary>Initializes a new instance of TrainingDigestDialogForm.</summary>
+    /// <summary>
+    /// Initializes a new instance of TrainingDigestDialogForm.
+    /// </summary>
     public TrainingDigestDialogForm(IEnumerable<WorkoutSummary> w, IReadOnlyList<(DateTime Date, double Ctl, double Atl, double Tsb)> pmc, IReadOnlyList<DailyBiometricRecord> bio, IReadOnlyList<PainLogEntry> pain, bool metric)
         {
             Text = "SpartanMetrics - Weekly & Monthly Training Digest";
@@ -42,4 +46,5 @@ namespace SpartanMetrics
         }
     }
 }
+
 

@@ -1,4 +1,4 @@
-// =============================================================================
+﻿// =============================================================================
 // File: DemElevationEnricher.cs
 // Author: Christina Austin
 // Date: 12/27/2026
@@ -17,15 +17,23 @@ using System.Threading;
 using System.Threading.Tasks;
 
 namespace SpartanMetrics {
-    /// <summary>Fetches and caches Digital Elevation Model (DEM) altitudes for 2D GPX files.</summary>
+    /// <summary>
+    /// Fetches and caches Digital Elevation Model (DEM) altitudes for 2D GPX files.
+    /// </summary>
     public static class DemElevationEnricher {
-        /// <summary>Shared HTTP client configured for DEM elevation lookups.</summary>
+        /// <summary>
+        /// Shared HTTP client configured for DEM elevation lookups.
+        /// </summary>
         private static readonly HttpClient SharedHttpClient = CreateClient();
 
-        /// <summary>Gets the last error message if a DEM lookup fails.</summary>
+        /// <summary>
+        /// Gets the last error message if a DEM lookup fails.
+        /// </summary>
         public static string LastErrorMessage { get; private set; } = string.Empty;
 
-        /// <summary>Creates an HttpClient with a valid User-Agent header.</summary>
+        /// <summary>
+        /// Creates an HttpClient with a valid User-Agent header.
+        /// </summary>
         /// <returns>Configured <see cref="HttpClient"/>.</returns>
         private static HttpClient CreateClient() {
             HttpClient client = new HttpClient(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5), MaxConnectionsPerServer = 6 }) { Timeout = TimeSpan.FromSeconds(15) };
@@ -33,7 +41,9 @@ namespace SpartanMetrics {
             return client;
         }
 
-        /// <summary>Populates elevation values on a parsed GPX course using cached or remote SRTM data.</summary>
+        /// <summary>
+        /// Populates elevation values on a parsed GPX course using cached or remote SRTM data.
+        /// </summary>
         /// <param name="course">The parsed GPX course to enrich.</param>
         /// <param name="cancellationToken">Optional cancellation token.</param>
         /// <returns>True if elevation data was successfully applied; otherwise false.</returns>
@@ -73,7 +83,9 @@ namespace SpartanMetrics {
                 return false;
             }
         }
-        /// <summary>Fetches a single batch of DEM altitudes from Open-Meteo.</summary>
+        /// <summary>
+        /// Fetches a single batch of DEM altitudes from Open-Meteo.
+        /// </summary>
         private static async Task<double[]?> FetchBatchAsync(ParsedGpxCourse course, List<int> batch, CancellationToken token) {
             string lats = string.Join(",", batch.Select(i => course.TrackPoints[i].Latitude.ToString("F5", CultureInfo.InvariantCulture)));
             string lons = string.Join(",", batch.Select(i => course.TrackPoints[i].Longitude.ToString("F5", CultureInfo.InvariantCulture)));
@@ -85,7 +97,9 @@ namespace SpartanMetrics {
         }
 
 
-        /// <summary>Attempts to load previously cached SRTM elevations from disk.</summary>
+        /// <summary>
+        /// Attempts to load previously cached SRTM elevations from disk.
+        /// </summary>
         /// <param name="course">Target GPX course.</param>
         /// <param name="cachePath">Local cache file path.</param>
         /// <param name="token">Cancellation token.</param>
@@ -112,7 +126,9 @@ namespace SpartanMetrics {
             }
         }
 
-        /// <summary>Selects evenly spaced trackpoint indices for batch DEM elevation lookup.</summary>
+        /// <summary>
+        /// Selects evenly spaced trackpoint indices for batch DEM elevation lookup.
+        /// </summary>
         /// <param name="totalPoints">Total trackpoint count.</param>
         /// <param name="targetSamples">Maximum sample count to request.</param>
         /// <returns>Ordered list of trackpoint indices.</returns>
@@ -127,7 +143,9 @@ namespace SpartanMetrics {
             return indices;
         }
 
-        /// <summary>Linearly interpolates sampled DEM altitudes across intermediate trackpoints.</summary>
+        /// <summary>
+        /// Linearly interpolates sampled DEM altitudes across intermediate trackpoints.
+        /// </summary>
         /// <param name="course">Target GPX course.</param>
         /// <param name="sampleIndices">Sampled trackpoint indices.</param>
         /// <param name="sampledElevations">Retrieved altitudes in meters.</param>
@@ -146,7 +164,9 @@ namespace SpartanMetrics {
             }
         }
 
-        /// <summary>Updates checkpoint altitudes from enriched trackpoint elevations.</summary>
+        /// <summary>
+        /// Updates checkpoint altitudes from enriched trackpoint elevations.
+        /// </summary>
         /// <param name="course">Target GPX course.</param>
         private static void SyncCheckpointElevations(ParsedGpxCourse course) {
             foreach (CourseCheckpoint cp in course.Checkpoints) {
@@ -155,7 +175,9 @@ namespace SpartanMetrics {
             }
         }
 
-        /// <summary>Replaces invalid file system characters in a cache file name.</summary>
+        /// <summary>
+        /// Replaces invalid file system characters in a cache file name.
+        /// </summary>
         /// <param name="name">Raw file name.</param>
         /// <returns>Sanitized file name safe for Windows paths.</returns>
         private static string SanitizeFileName(string name) {
@@ -165,5 +187,6 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 

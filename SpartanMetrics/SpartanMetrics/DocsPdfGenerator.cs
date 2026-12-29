@@ -1,8 +1,12 @@
 ﻿using System; using System.Collections.Generic; using System.IO; using System.Net; using System.Text; using System.Text.RegularExpressions; using System.Threading; using System.Threading.Tasks; using System.Windows.Forms; using Microsoft.Web.WebView2.Core; using Microsoft.Web.WebView2.WinForms;
 namespace SpartanMetrics;
-/// <summary>Builds the combined SpartanMetrics documentation handbook PDF.</summary>
+/// <summary>
+/// Builds the combined SpartanMetrics documentation handbook PDF.
+/// </summary>
 public static class DocsPdfGenerator {
-/// <summary>Combines DocFX HTML pages into a single PDF with clickable TOC links and rendered Mermaid diagrams.</summary>
+/// <summary>
+/// Combines DocFX HTML pages into a single PDF with clickable TOC links and rendered Mermaid diagrams.
+/// </summary>
 public static int BuildHandbookPdf(string siteDir, string outputPdfPath) {
 string fullSite = Path.GetFullPath(siteDir), fullPdf = Path.GetFullPath(outputPdfPath);
 Directory.CreateDirectory(Path.GetDirectoryName(fullPdf)!);
@@ -38,6 +42,7 @@ var t = new Thread(() => { try { using var f = new Form { ShowInTaskbar = false,
 t.SetApartmentState(ApartmentState.STA); t.Start(); done.Wait(); File.Delete(tmp); if (err != null) throw err;
 return Regex.Matches(File.ReadAllText(fullPdf, Encoding.Latin1), @"/Type\s*/Page\b").Count;
 } }
+
 
 
 

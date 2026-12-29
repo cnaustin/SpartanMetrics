@@ -11,9 +11,13 @@ using System.Drawing;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-    /// <summary>Top bar and KPI strip layout partial for <see cref="CourseSimulationForm"/>.</summary>
+    /// <summary>
+    /// Top bar and KPI strip layout partial for <see cref="CourseSimulationForm"/>.
+    /// </summary>
     public partial class CourseSimulationForm {
-        /// <summary>Initializes all top-level panels and controls on the form.</summary>
+        /// <summary>
+        /// Initializes all top-level panels and controls on the form.
+        /// </summary>
         private void InitializeUi() {
             Text = "GPX Course Pacing & Aid-Station Fueling Solver";
             ClientSize = new Size(1380, 840);
@@ -35,7 +39,9 @@ namespace SpartanMetrics {
             Controls.Add(topBar);
         }
 
-        /// <summary>Builds the top toolbar with left GPX actions and right-aligned Help/Export/Close buttons.</summary>
+        /// <summary>
+        /// Builds the top toolbar with left GPX actions and right-aligned Help/Export/Close buttons.
+        /// </summary>
         /// <returns>The configured toolbar <see cref="Panel"/>.</returns>
         private Panel BuildTopBar() {
             Panel topBar = new Panel { Dock = DockStyle.Top, Height = 52, BackColor = themeHeaderBg, Padding = new Padding(12, 8, 12, 8) };
@@ -89,7 +95,9 @@ namespace SpartanMetrics {
             return topBar;
         }
 
-        /// <summary>Builds the KPI summary cards strip.</summary>
+        /// <summary>
+        /// Builds the KPI summary cards strip.
+        /// </summary>
         /// <returns>The configured KPI <see cref="Panel"/>.</returns>
         private Panel BuildKpiStrip() {
             Panel strip = new Panel { Dock = DockStyle.Top, Height = 64, BackColor = themeSurfaceBg, Padding = new Padding(12, 6, 12, 6) };
@@ -100,7 +108,9 @@ namespace SpartanMetrics {
             return strip;
         }
 
-        /// <summary>Creates a styled toolbar button.</summary>
+        /// <summary>
+        /// Creates a styled toolbar button.
+        /// </summary>
         /// <param name="text">Button label text.</param>
         /// <param name="backColor">Button fill color.</param>
         /// <param name="width">Button width in pixels.</param>
@@ -109,7 +119,9 @@ namespace SpartanMetrics {
             return new Button { Text = text, Width = width, Height = 32, BackColor = backColor, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 8.8f, FontStyle.Bold), Cursor = Cursors.Hand, Margin = new Padding(4, 0, 0, 0) };
         }
 
-        /// <summary>Creates a styled KPI card label.</summary>
+        /// <summary>
+        /// Creates a styled KPI card label.
+        /// </summary>
         /// <param name="parent">Parent strip panel.</param>
         /// <param name="x">Horizontal offset in pixels.</param>
         /// <param name="width">Card width in pixels.</param>
@@ -122,4 +134,5 @@ namespace SpartanMetrics {
         }
     }
 }
+
 

@@ -12,7 +12,9 @@ namespace SpartanMetrics
         private ToolStripLabel lblReadinessBadge = new();
         private System.Windows.Forms.Label lblPmcRampStatus = new() { AutoSize = true, Font = new Font("Segoe UI", 9f, FontStyle.Bold) };
 
-        /// <summary>Adds the Analytics menu (Pain Body Map and Biometric JSON importer) and Readiness badge.</summary>
+        /// <summary>
+        /// Adds the Analytics menu (Pain Body Map and Biometric JSON importer) and Readiness badge.
+        /// </summary>
         private void InitializeAnalyticsMenuHooks()
         {
             if (prMedalsTabBuilder != null)
@@ -76,7 +78,9 @@ namespace SpartanMetrics
 
 
 
-       /// <summary>Refreshes the PR Medals tab and updates the top Readiness Score badge.</summary>
+       /// <summary>
+       /// Refreshes the PR Medals tab and updates the top Readiness Score badge.
+       /// </summary>
         private void ApplyAnalyticsTheme() { var bg = pnlTrainingLoadHeader.BackColor; var grid = dgvWorkouts.BackgroundColor; var fg = dgvWorkouts.DefaultCellStyle.ForeColor; var hdrBg = dgvWorkouts.ColumnHeadersDefaultCellStyle.BackColor; var hdrFg = dgvWorkouts.ColumnHeadersDefaultCellStyle.ForeColor; lblPmcRampStatus.ForeColor = fg; lblPmcRampStatus.BackColor = bg; lblReadinessBadge.ForeColor = mainMenuStrip.ForeColor; lblReadinessBadge.BackColor = mainMenuStrip.BackColor; prMedalsTabBuilder?.ApplyTheme(bg, grid, fg, hdrBg, hdrFg); } private void RefreshAnalyticsExtensions()
         {
             InitializeAnalyticsMenuHooks();
@@ -107,12 +111,16 @@ namespace SpartanMetrics
 
 
 
-        /// <summary>Selects and scrolls to the workout row matching the specified WorkoutKey.</summary>
+        /// <summary>
+        /// Selects and scrolls to the workout row matching the specified WorkoutKey.
+        /// </summary>
         /// <param name="workoutKey">The unique workout key.</param>
  
 
 
-       /// <summary>Gets or executes <c>SelectWorkoutByKey</c>.</summary>
+       /// <summary>
+       /// Gets or executes <c>SelectWorkoutByKey</c>.
+       /// </summary>
        private void SelectWorkoutByKey(string workoutKey)
         {
             for (int i = 0; i < filteredWorkouts.Count; i++)
@@ -139,6 +147,7 @@ namespace SpartanMetrics
 
    }
 }
+
 
 
 

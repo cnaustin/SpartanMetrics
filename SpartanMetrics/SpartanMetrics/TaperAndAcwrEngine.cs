@@ -1,15 +1,25 @@
 ﻿// Author: Christina Austin | Date: December 25, 2026
 using System; using System.Collections.Generic; using System.Linq;
 namespace SpartanMetrics {
-/// <summary>Computes current CTL/ATL/TSB/ACWR and projects future taper Performance Management Curves.</summary>
+/// <summary>
+/// Computes current CTL/ATL/TSB/ACWR and projects future taper Performance Management Curves.
+/// </summary>
 internal static class TaperAndAcwrEngine {
-/// <summary>Represents a single daily point on the projected PMC curve.</summary>
+/// <summary>
+/// Represents a single daily point on the projected PMC curve.
+/// </summary>
 public sealed record PmcPoint(DateTime Date,double Ctl,double Atl,double Tsb,bool IsFuture);
-/// <summary>Encapsulates current ACWR risk status, historical/projected points, and race-day readiness.</summary>
+/// <summary>
+/// Encapsulates current ACWR risk status, historical/projected points, and race-day readiness.
+/// </summary>
 public sealed record TaperProjection(double CurrentCtl,double CurrentAtl,double CurrentTsb,double Acwr,string AcwrStatus,double RaceDayCtl,double RaceDayTsb,string RaceVerdict,List<PmcPoint> Points);
-/// <summary>Gets or executes <c>EstimateTss</c>.</summary>
+/// <summary>
+/// Gets or executes <c>EstimateTss</c>.
+/// </summary>
 private static double EstimateTss(WorkoutSummary w){double h=Math.Max(0,w.Duration.TotalHours);double hrFactor=w.AvgHeartRate>80?Math.Pow(w.AvgHeartRate/152.0,2):0.75;return Math.Clamp(h*hrFactor*85.0,5.0,450.0);}
-/// <summary>Simulates CTL, ATL, TSB, and ACWR from historical workouts through a target race taper.</summary>
+/// <summary>
+/// Simulates CTL, ATL, TSB, and ACWR from historical workouts through a target race taper.
+/// </summary>
 /// <param name="workouts">Workout history.</param><param name="raceDate">Target race date.</param><param name="taperDays">Length of taper in days.</param><param name="taperVolumePct">Percentage of normal daily TSS maintained during taper.</param><returns>Complete taper projection.</returns>
 public static TaperProjection Simulate(IEnumerable<WorkoutSummary> workouts,DateTime raceDate,int taperDays,int taperVolumePct){
 var list=workouts.ToList();DateTime today=DateTime.Today;DateTime start=list.Count>0?list.Min(w=>w.Date.Date):today.AddDays(-60);if(start>today.AddDays(-42))start=today.AddDays(-42);
@@ -23,3 +33,4 @@ for(var d=today.AddDays(1);d<=end;d=d.AddDays(1)){double tss=d>=taperStart?baseD
 string verdict=ctl-atl>=10&&ctl-atl<=25?"Peak Race Window (+10 to +25 TSB)":ctl-atl>25?"Over-Tapered (> +25 TSB — Fresh but Losing Fitness)":"Under-Rested (< +10 TSB — Increase Taper Reduction)";
 return new TaperProjection(curCtl,curAtl,curTsb,acwr,acwrStat,ctl,ctl-atl,verdict,pts);}
 }}
+

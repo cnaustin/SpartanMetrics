@@ -11,9 +11,13 @@ using System.Collections.Generic;
 using System.Globalization;
 
 namespace SpartanMetrics {
-    /// <summary>Provides geospatial distance, smoothing, and interpolation helpers.</summary>
+    /// <summary>
+    /// Provides geospatial distance, smoothing, and interpolation helpers.
+    /// </summary>
     public static class CourseGeoMath {
-        /// <summary>Computes great-circle distance in kilometers between two coordinates.</summary>
+        /// <summary>
+        /// Computes great-circle distance in kilometers between two coordinates.
+        /// </summary>
         /// <param name="lat1">Origin latitude in degrees.</param>
         /// <param name="lon1">Origin longitude in degrees.</param>
         /// <param name="lat2">Destination latitude in degrees.</param>
@@ -29,7 +33,9 @@ namespace SpartanMetrics {
             return earthRadiusKm * 2.0 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1.0 - a));
         }
 
-        /// <summary>Populates cumulative distances across an ordered list of trackpoints.</summary>
+        /// <summary>
+        /// Populates cumulative distances across an ordered list of trackpoints.
+        /// </summary>
         /// <param name="pts">Ordered trackpoints.</param>
         public static void ComputeCumulativeDistances(List<CourseTrackPoint> pts) {
             pts[0].CumulativeDistanceKm = 0.0;
@@ -38,7 +44,9 @@ namespace SpartanMetrics {
                     + HaversineKm(pts[i - 1].Latitude, pts[i - 1].Longitude, pts[i].Latitude, pts[i].Longitude);
         }
 
-        /// <summary>Finds the index of the trackpoint closest to a given coordinate.</summary>
+        /// <summary>
+        /// Finds the index of the trackpoint closest to a given coordinate.
+        /// </summary>
         /// <param name="pts">Ordered trackpoints.</param>
         /// <param name="lat">Target latitude in degrees.</param>
         /// <param name="lon">Target longitude in degrees.</param>
@@ -56,7 +64,9 @@ namespace SpartanMetrics {
             return bestIdx;
         }
 
-        /// <summary>Interpolates a trackpoint at an exact cumulative distance along the route.</summary>
+        /// <summary>
+        /// Interpolates a trackpoint at an exact cumulative distance along the route.
+        /// </summary>
         /// <param name="pts">Ordered trackpoints.</param>
         /// <param name="targetKm">Target cumulative distance in kilometers.</param>
         /// <returns>An interpolated <see cref="CourseTrackPoint"/>.</returns>
@@ -83,7 +93,9 @@ namespace SpartanMetrics {
             };
         }
 
-        /// <summary>Parses a floating-point string accepting either period or comma decimal separators.</summary>
+        /// <summary>
+        /// Parses a floating-point string accepting either period or comma decimal separators.
+        /// </summary>
         /// <param name="raw">Raw numeric string.</param>
         /// <returns>Parsed double or 0.0 on failure.</returns>
         public static double ParseFlexibleDouble(string raw) {
@@ -94,3 +106,4 @@ namespace SpartanMetrics {
         }
     }
 }
+

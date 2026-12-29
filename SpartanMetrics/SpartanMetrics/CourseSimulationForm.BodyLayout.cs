@@ -11,9 +11,13 @@ using System.Drawing;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-    /// <summary>Parameter strip and split grid layout partial for <see cref="CourseSimulationForm"/>.</summary>
+    /// <summary>
+    /// Parameter strip and split grid layout partial for <see cref="CourseSimulationForm"/>.
+    /// </summary>
     public partial class CourseSimulationForm {
-        /// <summary>Builds the parameter configuration panel with spacious column spacing and live updates.</summary>
+        /// <summary>
+        /// Builds the parameter configuration panel with spacious column spacing and live updates.
+        /// </summary>
         /// <returns>The configured parameter <see cref="Panel"/>.</returns>
         private Panel BuildParameterPanel() {
             Panel p = new Panel { Dock = DockStyle.Top, Height = 118, BackColor = themeAltBg, Padding = new Padding(12, 6, 12, 6) };
@@ -94,7 +98,9 @@ namespace SpartanMetrics {
             return p;
         }
 
-        /// <summary>Builds the horizontal SplitContainer hosting the elevation chart and leg split grid.</summary>
+        /// <summary>
+        /// Builds the horizontal SplitContainer hosting the elevation chart and leg split grid.
+        /// </summary>
         /// <returns>The configured <see cref="SplitContainer"/>.</returns>
         private SplitContainer BuildMainSplitContainer() {
             SplitContainer split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, SplitterDistance = 240, BackColor = Color.FromArgb(40, 45, 56) };
@@ -122,7 +128,9 @@ namespace SpartanMetrics {
             return split;
         }
 
-        /// <summary>Creates and adds a high-contrast caption label to a parent container.</summary>
+        /// <summary>
+        /// Creates and adds a high-contrast caption label to a parent container.
+        /// </summary>
         /// <param name="parent">Parent control receiving the label.</param>
         /// <param name="text">Caption text.</param>
         /// <param name="x">Horizontal offset in pixels.</param>
@@ -134,7 +142,9 @@ namespace SpartanMetrics {
             return lbl;
         }
 
-        /// <summary>Creates and adds a styled numeric input control that commits typed values on focus leave.</summary>
+        /// <summary>
+        /// Creates and adds a styled numeric input control that commits typed values on focus leave.
+        /// </summary>
         /// <param name="parent">Parent control receiving the input.</param>
         /// <param name="x">Horizontal offset in pixels.</param>
         /// <param name="y">Vertical offset in pixels.</param>
@@ -154,6 +164,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 
 

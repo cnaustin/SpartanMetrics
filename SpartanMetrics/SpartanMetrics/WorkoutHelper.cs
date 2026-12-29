@@ -417,7 +417,9 @@ namespace SpartanMetrics {
     /// </summary>
     internal sealed class WorkoutNoteEditorForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
-        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>DwmSetWindowAttribute</c>.
+        /// </summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
         private readonly ComboBox cmbRpe = new();
         private readonly ComboBox cmbGear = new();
@@ -596,7 +598,9 @@ namespace SpartanMetrics {
     /// </summary>
     internal sealed class GearTrackerForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
-        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>DwmSetWindowAttribute</c>.
+        /// </summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
         private readonly WorkoutDataStore store;
@@ -928,7 +932,9 @@ namespace SpartanMetrics {
             /// <param name="attrSize">The size, in bytes, of the attribute value being set via the &lt;paramref name="attrValue"/> parameter.</param>
             /// <returns>If the function succeeds, it returns <c>0</c> (<c>S_OK</c>); otherwise, it returns an <c>HRESULT</c> error code.</returns>
             [DllImport("dwmapi.dll", PreserveSig = true)]
-            /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
+            /// <summary>
+            /// Gets or executes <c>DwmSetWindowAttribute</c>.
+            /// </summary>
             private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
             /// <summary>
@@ -1026,6 +1032,7 @@ namespace SpartanMetrics {
             }
         }
     }
+
 
 
 

@@ -32,6 +32,9 @@ namespace SpartanMetrics {
     public partial class MainForm {
         private ScottPlot.Plottables.Marker? gpsHoverMarker;
         private int lastHoveredTrackIndex = -1;
+        private ComboBox? cmbMapTerrain;
+        private bool isMapTilesActive;
+        private CancellationTokenSource? mapTileCts;
 
         /// <summary>
         /// Applies modern flat styling, row height, and header padding to a <see cref="DataGridView"/>.
@@ -236,6 +239,31 @@ namespace SpartanMetrics {
         /// <summary>
         /// Configures the columns for the lap-by-lap splits <see cref="DataGridView"/>.
         /// </summary>
+        /// <summary>Initializes the Map Terrain selector dropdown above the GPS Route plot.</summary>
+        private void EnsureMapTerrainToolbar() { if(cmbMapTerrain != null) return; var pal = ThemePalette.Get(currentTheme, isDarkMode); var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, BackColor = pal.CardBg, Padding = new Padding(8, 5, 8, 4), WrapContents = false }; bar.Controls.Add(new System.Windows.Forms.Label { Text = "Map:", AutoSize = true, ForeColor = pal.TextFg, Padding = new Padding(0, 4, 4, 0) }); cmbMapTerrain = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 148 }; cmbMapTerrain.Items.AddRange(new object[] { "Plain (No Map)", "Street Map", "Satellite", "Topo / Terrain", "Trail & Cycling", "Dark Mode" }); cmbMapTerrain.SelectedIndex = 0; cmbMapTerrain.SelectedIndexChanged += (s, e) => { if(currentSelectedWorkout != null && currentSelectedDetails != null) RenderGpsAndElevation(currentSelectedWorkout, currentSelectedDetails.TrackPoints); }; Button MkBtn(string t, int w) { var b = new Button { Text = t, Width = w, Height = 24, FlatStyle = FlatStyle.Flat, BackColor = pal.SecondaryAccent, ForeColor = System.Drawing.Color.White, Cursor = Cursors.Hand, Margin = new Padding(4, 0, 0, 0) }; b.FlatAppearance.BorderSize = 0; return b; } var btnPopoutMap = MkBtn("Open in New Window", 142); btnPopoutMap.Click += (s, e) => OpenGpsRouteWindow(); bar.Controls.Add(cmbMapTerrain); bar.Controls.Add(btnPopoutMap);  splitGps.Panel1.Controls.Add(bar); plotGpsMap.BringToFront(); }
+        /// <summary>
+        /// Opens the active GPS Route and map terrain in a full-size standalone window without the elevation profile.
+        /// </summary>
+        private void OpenGpsRouteWindow() {
+            if(currentSelectedWorkout == null || currentSelectedDetails == null) return;
+            var pal = ThemePalette.Get(currentTheme, isDarkMode);
+            var wa = Screen.FromControl(this).WorkingArea;
+            var dlg = new Form { Text = $"GPS Route — {currentSelectedWorkout.Sport} ({currentSelectedWorkout.Date:MM/dd/yyyy})", Size = new Size((int)(wa.Width * 0.85), (int)(wa.Height * 0.85)), StartPosition = FormStartPosition.Manual, BackColor = pal.FormBg, ForeColor = pal.TextFg, Icon = this.Icon };
+            var mapCtrl = new InteractiveMapControl(pal, showZoomPill: true) { Dock = DockStyle.Fill };
+            var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, BackColor = pal.CardBg, Padding = new Padding(8, 5, 8, 4) };
+            var cmb = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 165 };
+            cmb.Items.AddRange(new object[] { "Plain (No Map)", "Street Map", "Satellite", "Topo / Terrain", "Trail & Cycling", "Dark Mode" });
+            cmb.SelectedIndex = Math.Max(1, cmbMapTerrain?.SelectedIndex ?? 1);
+            cmb.SelectedIndexChanged += (s, e) => mapCtrl.SetLayer((MapTerrainLayer)Math.Max(0, cmb.SelectedIndex));
+            bar.Controls.Add(new System.Windows.Forms.Label { Text = "Map Terrain:", AutoSize = true, ForeColor = pal.TextFg, Padding = new Padding(0, 4, 4, 0) });
+            bar.Controls.Add(cmb);
+            dlg.Controls.Add(mapCtrl); dlg.Controls.Add(bar);
+            dlg.Shown += (s, e) => {
+                dlg.Location = new Point(this.Left + (this.Width - dlg.Width) / 2, this.Top + (this.Height - dlg.Height) / 2);
+                mapCtrl.SetRoute(currentSelectedDetails.TrackPoints.Select(p => (p.Longitude, p.Latitude)), (MapTerrainLayer)Math.Max(0, cmb.SelectedIndex), pal);
+            };
+            dlg.Show(this);
+        }
         private void ConfigureLapsGrid() {
             dgvLaps.AutoGenerateColumns = false;
             dgvLaps.Columns.Clear();
@@ -313,9 +341,7 @@ namespace SpartanMetrics {
                     details = await GarminApiClient.FetchWorkoutDetailsInMemoryAsync(apiKey, selectedWorkout.GarminActivityId, token);
                 }
             }
-            catch(OperationCanceledException) {
-                return;
-            }
+            catch(OperationCanceledException) { return; } catch(Exception ex) { if(!token.IsCancellationRequested) { plotGpsMap.Plot.Clear(); plotGpsMap.Plot.Title($"Garmin telemetry unavailable ({ex.Message})"); StylePlot(plotGpsMap, currentTheme, isDarkMode); } return; }
 
             if(token.IsCancellationRequested)
                 return;
@@ -350,7 +376,9 @@ namespace SpartanMetrics {
         /// 
         /// The selected  being displayed.
         /// The ordered list of  trackpoints for the workout.
-        private void RenderGpsAndElevation(WorkoutSummary workout, GpsPointList points) {
+        private async void RenderGpsAndElevation(WorkoutSummary workout, GpsPointList points) {
+            EnsureMapTerrainToolbar(); mapTileCts?.Cancel(); mapTileCts = new CancellationTokenSource(); var tileToken = mapTileCts.Token;
+            var layer = (MapTerrainLayer)(cmbMapTerrain?.SelectedIndex ?? 0); isMapTilesActive = layer != MapTerrainLayer.Plain; 
             plotGpsMap.Plot.Clear();
             plotGpsMap.Plot.Legend.ManualItems.Clear();
             foreach(var panel in plotGpsMap.Plot.Axes.GetPanels().OfType<ScottPlot.Panels.LegendPanel>().ToList())
@@ -359,8 +387,8 @@ namespace SpartanMetrics {
             gpsHoverMarker = null;
             lastHoveredTrackIndex = -1;
             if(points.Count > 1) {
-                var lons = points.Select(p => p.Longitude).ToArray();
-                var lats = points.Select(p => p.Latitude).ToArray();
+                var projected = isMapTilesActive ? points.Select(p => MapTileRenderer.LonLatToMercator(p.Longitude, p.Latitude)).ToArray() : points.Select(p => (X: p.Longitude, Y: p.Latitude)).ToArray(); var lons = projected.Select(p => p.X).ToArray();
+                var lats = projected.Select(p => p.Y).ToArray();
                 var miles = points.Select(p => p.CumulativeMiles).ToArray();
                 var alts = points.Select(p => p.AltitudeFeet).ToArray();
                 // Batch contiguous trackpoint segments that share the same heart-rate zone color
@@ -434,6 +462,28 @@ namespace SpartanMetrics {
             plotElevation.Plot.Axes.AutoScale();
             StylePlot(plotGpsMap, currentTheme, isDarkMode);
             StylePlot(plotElevation, currentTheme, isDarkMode);
+            if(points.Count > 1) {
+                var pAll = isMapTilesActive ? points.Select(p => MapTileRenderer.LonLatToMercator(p.Longitude, p.Latitude)).ToArray() : points.Select(p => (X: p.Longitude, Y: p.Latitude)).ToArray();
+                double minX = pAll.Min(p => p.X), maxX = pAll.Max(p => p.X), minY = pAll.Min(p => p.Y), maxY = pAll.Max(p => p.Y);
+                double cx = (minX + maxX) / 2.0, cy = (minY + maxY) / 2.0;
+                double spanX = Math.Max(isMapTilesActive ? 60 : 0.0005, (maxX - minX) * 1.15);
+                double spanY = Math.Max(isMapTilesActive ? 60 : 0.0005, (maxY - minY) * 1.15);
+                double dpi = Math.Max(1.0, plotGpsMap.DeviceDpi / 96.0);
+                double dataW = (plotGpsMap.Plot.LastRender.DataRect.Width > 50 ? plotGpsMap.Plot.LastRender.DataRect.Width : Math.Max(200, plotGpsMap.Width - 110)) * dpi;
+                double dataH = (plotGpsMap.Plot.LastRender.DataRect.Height > 50 ? plotGpsMap.Plot.LastRender.DataRect.Height : Math.Max(120, plotGpsMap.Height - 95)) * dpi;
+                double aspect = Math.Max(0.4, dataW / dataH);
+                if(spanX / spanY < aspect) spanX = spanY * aspect; else spanY = spanX / aspect;
+                plotGpsMap.Plot.Axes.SetLimits(cx - spanX / 2.0, cx + spanX / 2.0, cy - spanY / 2.0, cy + spanY / 2.0);
+            }
+            else { plotGpsMap.Plot.Axes.AutoScale(); }
+            if(isMapTilesActive && points.Count > 1) { await MapTileRenderer.ApplyTileBackgroundAsync(plotGpsMap.Plot, layer, points.Min(p => p.Longitude), points.Max(p => p.Longitude), points.Min(p => p.Latitude), points.Max(p => p.Latitude), tileToken, 0); }
+            plotGpsMap.Plot.Axes.Bottom.TickLabelStyle.IsVisible = true;
+            plotGpsMap.Plot.Axes.Left.TickLabelStyle.IsVisible = true;
+            var bx = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{v / 20037508.342789244 * 180.0:F4}" : $"{v:F4}" };
+            var ly = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{180.0 / Math.PI * (2.0 * Math.Atan(Math.Exp(v / 20037508.342789244 * Math.PI)) - Math.PI / 2.0):F4}" : $"{v:F4}" };
+            plotGpsMap.Plot.Axes.Bottom.TickGenerator = bx;
+            plotGpsMap.Plot.Axes.Left.TickGenerator = ly;
+            plotGpsMap.Refresh();
         }
         /// 
         /// Updates the synced GPS route marker and displays mile, elevation, heart rate, and pace on mouse hover.
@@ -461,9 +511,15 @@ namespace SpartanMetrics {
             lastHoveredTrackIndex = nearestIdx;
             GpsPoint pt = pts.ElementAt(nearestIdx);
             if(gpsHoverMarker != null) {
-                gpsHoverMarker.Position = new Coordinates(pt.Longitude, pt.Latitude);
+                var hp = isMapTilesActive ? MapTileRenderer.LonLatToMercator(pt.Longitude, pt.Latitude) : (X: pt.Longitude, Y: pt.Latitude); gpsHoverMarker.Position = new Coordinates(hp.X, hp.Y);
                 gpsHoverMarker.IsVisible = true;
-                plotGpsMap.Refresh();
+                plotGpsMap.Plot.Axes.Bottom.TickLabelStyle.IsVisible = true;
+            plotGpsMap.Plot.Axes.Left.TickLabelStyle.IsVisible = true;
+            var bx = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{v / 20037508.342789244 * 180.0:F4}" : $"{v:F4}" };
+            var ly = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{180.0 / Math.PI * (2.0 * Math.Atan(Math.Exp(v / 20037508.342789244 * Math.PI)) - Math.PI / 2.0):F4}" : $"{v:F4}" };
+            plotGpsMap.Plot.Axes.Bottom.TickGenerator = bx;
+            plotGpsMap.Plot.Axes.Left.TickGenerator = ly;
+            plotGpsMap.Refresh();
             }
             string paceText = pt.PaceMinPerMile > 0 && pt.PaceMinPerMile < 60
             ? $"{(int)pt.PaceMinPerMile}:{(int)((pt.PaceMinPerMile % 1) * 60):D2}/mi"
@@ -473,6 +529,43 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

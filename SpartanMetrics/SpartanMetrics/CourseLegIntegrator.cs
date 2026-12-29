@@ -9,9 +9,13 @@
 using System;
 
 namespace SpartanMetrics {
-    /// <summary>Integrates moving duration and elevation gain/loss across a course leg.</summary>
+    /// <summary>
+    /// Integrates moving duration and elevation gain/loss across a course leg.
+    /// </summary>
     public static class CourseLegIntegrator {
-        /// <summary>Integrates segment moving time, ascent, and descent between two distances.</summary>
+        /// <summary>
+        /// Integrates segment moving time, ascent, and descent between two distances.
+        /// </summary>
         /// <param name="course">Parsed GPX course.</param>
         /// <param name="parameters">Simulation parameters.</param>
         /// <param name="legStartKm">Leg start distance in km.</param>
@@ -71,3 +75,4 @@ namespace SpartanMetrics {
         }
     }
 }
+

@@ -1,7 +1,9 @@
 ﻿// Author: Christina Austin | Date: December 25, 2026
 using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Drawing2D; using System.IO; using System.Windows.Forms;
 namespace SpartanMetrics {
-/// <summary>Theme-aware dialog for building structured interval workouts and exporting to Garmin, Zwift, and Wahoo.</summary>
+/// <summary>
+/// Theme-aware dialog for building structured interval workouts and exporting to Garmin, Zwift, and Wahoo.
+/// </summary>
 internal sealed class StructuredWorkoutBuilderForm : Form {
 private readonly List<StructuredWorkoutEngine.WorkoutStep> steps=new(){new(StructuredWorkoutEngine.StepKind.Warmup,"Warmup",10,65),new(StructuredWorkoutEngine.StepKind.Intervals,"VO2 Max Repeats",4,108,5,3,55),new(StructuredWorkoutEngine.StepKind.Cooldown,"Cooldown",8,55)};
 private readonly TextBox txtTitle=new(){Text="Spartan VO2 Max 5x4m",Width=200};private readonly ComboBox cmbSport=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=85};
@@ -11,7 +13,9 @@ private readonly Panel pnlBar=new(){Dock=DockStyle.Bottom,Height=74};
 private readonly Button btnFit=new(){Text="Export Garmin (.fit)",Width=145,Height=32,FlatStyle=FlatStyle.Flat};
 private readonly Button btnZwo=new(){Text="Export Zwift (.zwo)",Width=140,Height=32,FlatStyle=FlatStyle.Flat};
 private readonly Button btnMrc=new(){Text="Export Wahoo (.mrc)",Width=145,Height=32,FlatStyle = FlatStyle.Flat}; private readonly Button btnClose=new(){Text="Close",Width=90,Height=32,FlatStyle=FlatStyle.Flat,DialogResult=DialogResult.Cancel};
-/// <summary>Initializes a new instance of the <see cref="StructuredWorkoutBuilderForm"/> class.</summary>
+/// <summary>
+/// Initializes a new instance of the <see cref="StructuredWorkoutBuilderForm"/> class.
+/// </summary>
 /// <param name="pal">Active theme palette.</param>
 public StructuredWorkoutBuilderForm(ThemePalette? pal=null){
 pal??=ThemePalette.Get(AppTheme.Default,false);Text="Structured Interval Workout Builder";Size=new Size(720,510);StartPosition=FormStartPosition.CenterParent;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;BackColor=pal.FormBg;ForeColor=pal.TextFg;
@@ -37,9 +41,12 @@ btnMrc.Click+=(s,e)=>{using var sd=new SaveFileDialog{Filter="Wahoo / TrainerRoa
 bot.Controls.AddRange(new Control[]{btnFit,btnZwo,btnMrc,btnClose});
 pnlBar.BackColor=pal.FormBg;pnlBar.Paint+=(s,e)=>{var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;var(tot,_)=StructuredWorkoutEngine.ComputeMetrics(steps);if(tot<=0)return;using var gp=new Pen(pal.GridColor,1f){DashStyle=DashStyle.Dot};g.DrawLine(gp,14,22,pnlBar.Width-14,22);g.DrawLine(gp,14,44,pnlBar.Width-14,44);float x=14,w=pnlBar.Width-28;foreach(var st in steps){int reps=st.Kind==StructuredWorkoutEngine.StepKind.Intervals?st.Repeats:1;for(int r=0;r<reps;r++){float sw=(float)(st.Minutes/tot)*w;Color c=st.PctFtp>=105?Color.FromArgb(220,38,38):st.PctFtp>=90?Color.FromArgb(245,158,11):st.PctFtp>=75?Color.FromArgb(16,185,129):Color.FromArgb(56,189,248);int bh=Math.Clamp((int)(st.PctFtp*0.46),12,56);using var br=new SolidBrush(c);g.FillRectangle(br,x,pnlBar.Height-bh-8,Math.Max(2,sw-1.5f),bh);x+=sw;if(st.Kind==StructuredWorkoutEngine.StepKind.Intervals&&st.OffMinutes>0){float rw=(float)(st.OffMinutes/tot)*w;using var rbr=new SolidBrush(Color.FromArgb(120,148,163,184));g.FillRectangle(rbr,x,pnlBar.Height-22,Math.Max(2,rw-1.5f),14);x+=rw;}}}};
 Controls.Add(lstSteps);Controls.Add(addBar);Controls.Add(top);Controls.Add(hdr);Controls.Add(pnlBar);Controls.Add(bot);RefreshSteps();}
-/// <summary>Refreshes the step list, summary metrics, and interval profile preview.</summary>
+/// <summary>
+/// Refreshes the step list, summary metrics, and interval profile preview.
+/// </summary>
 private void RefreshSteps(){lstSteps.Items.Clear();string unit=cmbSport.Text=="Swim"?"% CSS":(cmbSport.Text=="Run"?"% Pace":"% FTP");foreach(var s in steps)lstSteps.Items.Add(s.Kind==StructuredWorkoutEngine.StepKind.Intervals?$"{s.Name}:  {s.Repeats}× ({s.Minutes}m @ {s.PctFtp}{unit}  /  {s.OffMinutes}m @ {s.OffPctFtp}{unit})":$"{s.Name}:  {s.Minutes}m @ {s.PctFtp}{unit}");var(m,t)=StructuredWorkoutEngine.ComputeMetrics(steps);lblSummary.Text=$"   Total: {m:0} min  •  Est. TSS: {t:0}";pnlBar.Invalidate();}
 }}
+
 
 
 

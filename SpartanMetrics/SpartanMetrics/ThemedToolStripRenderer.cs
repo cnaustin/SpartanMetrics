@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        ThemedToolStripRenderer.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -11,19 +11,27 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-    /// <summary>Renders menu bars, dropdowns, hover highlights, and checked badges using the active <see cref="ThemePalette"/>.</summary>
+    /// <summary>
+    /// Renders menu bars, dropdowns, hover highlights, and checked badges using the active <see cref="ThemePalette"/>.
+    /// </summary>
     internal sealed class ThemedToolStripRenderer : ToolStripProfessionalRenderer {
-        /// <summary>Active theme palette used for menu colors.</summary>
+        /// <summary>
+        /// Active theme palette used for menu colors.
+        /// </summary>
         private readonly ThemePalette palette;
 
-        /// <summary>Initializes a new instance of <see cref="ThemedToolStripRenderer"/> with the specified palette.</summary>
+        /// <summary>
+        /// Initializes a new instance of <see cref="ThemedToolStripRenderer"/> with the specified palette.
+        /// </summary>
         /// <param name="palette">The active <see cref="ThemePalette"/>.</param>
         public ThemedToolStripRenderer(ThemePalette palette) : base(new ThemedColorTable(palette)) {
             this.palette = palette;
             this.RoundedEdges = false;
         }
 
-        /// <summary>Renders the selection/hover background for menu items without harsh system-blue borders.</summary>
+        /// <summary>
+        /// Renders the selection/hover background for menu items without harsh system-blue borders.
+        /// </summary>
         /// <param name="e">Event arguments containing graphics surface and item bounds.</param>
         protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e) {
             if (!e.Item.Selected && !e.Item.Pressed) {
@@ -42,7 +50,9 @@ namespace SpartanMetrics {
             e.Graphics.DrawRectangle(pen, rect);
         }
 
-        /// <summary>Renders a themed pill highlight behind checked menu item icons instead of the default system-blue square.</summary>
+        /// <summary>
+        /// Renders a themed pill highlight behind checked menu item icons instead of the default system-blue square.
+        /// </summary>
         /// <param name="e">Event arguments containing graphics surface and image bounds.</param>
         protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e) {
             Rectangle box = new(e.ImageRectangle.X - 2, e.ImageRectangle.Y - 2, e.ImageRectangle.Width + 4, e.ImageRectangle.Height + 4);
@@ -53,12 +63,18 @@ namespace SpartanMetrics {
             e.Graphics.DrawRectangle(pen, box);
         }
 
-        /// <summary>Provides themed colors for <see cref="ToolStripProfessionalRenderer"/>.</summary>
+        /// <summary>
+        /// Provides themed colors for <see cref="ToolStripProfessionalRenderer"/>.
+        /// </summary>
         private sealed class ThemedColorTable : ProfessionalColorTable {
-            /// <summary>Active theme palette.</summary>
+            /// <summary>
+            /// Active theme palette.
+            /// </summary>
             private readonly ThemePalette p;
 
-            /// <summary>Initializes a new instance of <see cref="ThemedColorTable"/>.</summary>
+            /// <summary>
+            /// Initializes a new instance of <see cref="ThemedColorTable"/>.
+            /// </summary>
             /// <param name="palette">The active <see cref="ThemePalette"/>.</param>
             public ThemedColorTable(ThemePalette palette) => p = palette;
 

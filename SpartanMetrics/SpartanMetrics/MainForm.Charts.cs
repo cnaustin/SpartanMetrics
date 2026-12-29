@@ -31,6 +31,9 @@ namespace SpartanMetrics {
     public partial class MainForm {
         private WorkoutSummary? lastHoveredDistanceWorkout;
         private WorkoutSummary? lastHoveredHrWorkout;
+        private TabPage tabTimeChart = new();
+        private ScottPlot.WinForms.FormsPlot plotTimeChart = new();
+        private WorkoutSummary? lastHoveredTimeWorkout;
         private TabPage tabTrainingLoad = new();
         private ScottPlot.WinForms.FormsPlot plotTrainingLoad = new();
         private Panel pnlTrainingLoadHeader = new();
@@ -64,7 +67,11 @@ namespace SpartanMetrics {
             plotTrainingLoad.Dock = DockStyle.Fill;
             tabTrainingLoad.Controls.Add(plotTrainingLoad);
             tabTrainingLoad.Controls.Add(pnlTrainingLoadHeader);
-            tabCharts.TabPages.Insert(2, tabTrainingLoad);
+            tabTimeChart.Text = "Time Bar Chart";
+            plotTimeChart.Dock = DockStyle.Fill;
+            tabTimeChart.Controls.Add(plotTimeChart);
+            tabCharts.TabPages.Insert(1, tabTimeChart);
+            tabCharts.TabPages.Insert(3, tabTrainingLoad);
 
             tabCharts.SizeMode = TabSizeMode.Normal;
             tabCharts.Padding = new Point(14, 4);
@@ -79,6 +86,8 @@ namespace SpartanMetrics {
         private void WireChartHoverEvents() {
             plotElevation.MouseMove += plotElevation_MouseMove;
             plotDistance.MouseMove += plotDistance_MouseMove;
+            plotTimeChart.MouseMove += plotTimeChart_MouseMove;
+            plotTimeChart.MouseLeave += (s, e) => { lastHoveredTimeWorkout = null; plotTimeChart.Plot.Title("Workout Duration (Minutes) by Sport — Bar Chart"); plotTimeChart.Refresh(); };
             plotHrPace.MouseMove += plotHrPace_MouseMove;
             plotDistance.MouseLeave += plotDistance_MouseLeave;
             plotHrPace.MouseLeave += plotHrPace_MouseLeave;
@@ -300,7 +309,9 @@ namespace SpartanMetrics {
                 _ => workout.DistanceMiles
             };
         }
-        /// <summary>Gets or executes <c>ConfigureWeeklyAxisAndShading</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>ConfigureWeeklyAxisAndShading</c>.
+        /// </summary>
         private static void ConfigureWeeklyAxisAndShading(
         ScottPlot.WinForms.FormsPlot plotControl,
         DateReadOnlyList dates,
@@ -588,6 +599,8 @@ namespace SpartanMetrics {
             plotWeekly.Plot.Axes.SetLimitsX(-0.5, Math.Max(0.5, allWeeks.Count - 0.5));
             plotWeekly.Plot.Axes.SetLimitsY(0, double.NaN);
             FitWeeklyShadingHeight(plotWeekly);
+            RenderTimeBarChart(chrono, allWeeks, weekCounts, pastelBorder, targetLabels, showAllWeeks);
+            StylePlot(plotTimeChart, currentTheme, isDarkMode);
             StylePlot(plotDistance, currentTheme, isDarkMode);
             StylePlot(plotHrPace, currentTheme, isDarkMode);
             StylePlot(plotSportPie, currentTheme, isDarkMode);
@@ -679,15 +692,39 @@ namespace SpartanMetrics {
             $"{nearest.Date:MMM dd, yyyy}  |  Daily TSS: {nearest.DailyTss:F0}  |  Fitness: {nearest.CtlFitness:F1}  |  Fatigue: {nearest.AtlFatigue:F1}  |  Form: {nearest.TsbForm:+0.0;-0.0;0.0}");
             plotTrainingLoad.Refresh();
         }
+        /// <summary>
+        /// Displays workout duration details on hover in the Time Bar Chart.
+        /// </summary>
+        private void plotTimeChart_MouseMove(object? sender, MouseEventArgs e) {
+            if(plottedDistancePoints.Count == 0) return;
+            Coordinates coords = plotTimeChart.Plot.GetCoordinates(new Pixel(e.X, e.Y));
+            var nearest = plottedDistancePoints.MinBy(p => Math.Abs(p.X - coords.X)).Workout;
+            if(ReferenceEquals(nearest, lastHoveredTimeWorkout)) return;
+            lastHoveredTimeWorkout = nearest;
+            plotTimeChart.Plot.Title($"{nearest.Date:MM/dd/yyyy} | {nearest.Sport} | Time: {nearest.FormattedDuration} ({nearest.Duration.TotalMinutes:F1} min)");
+            plotTimeChart.Refresh();
+        }
+        /// <summary>
+        /// Renders the Workout Duration (Minutes) by Sport bar chart.
+        /// </summary>
+        private void RenderTimeBarChart(WorkoutList chrono, DateList allWeeks, Dictionary<DateTime, int> weekCounts, ScottPlot.Color border, int maxLabels, bool showAll) {
+            plotTimeChart.Plot.Clear(); plotTimeChart.Plot.Legend.ManualItems.Clear();
+            foreach(var p in plotTimeChart.Plot.Axes.GetPanels().OfType<ScottPlot.Panels.LegendPanel>().ToList()) plotTimeChart.Plot.Remove(p);
+            if(chrono.Count > 0) {
+                ConfigureWeeklyAxisAndShading(plotTimeChart, allWeeks, isDarkMode, maxLabels, "MM/dd/yy", showAll);
+                var bars = new BarList();
+                foreach(var pt in plottedDistancePoints) {
+                    int n = weekCounts[pt.Workout.Date.Date.AddDays(-((7 + (pt.Workout.Date.DayOfWeek - DayOfWeek.Monday)) % 7))];
+                    bars.Add(new ScottPlot.Bar { Position = pt.X, Value = Math.Round(pt.Workout.Duration.TotalMinutes, 1), Size = (0.80 / n) * 0.85, FillColor = GetSportColor(pt.Workout.Sport), LineColor = border, LineWidth = 0.75f });
+                }
+                plotTimeChart.Plot.Add.Bars(bars);
+                foreach(var grp in chrono.GroupBy(w => w.Sport.Replace(" V2", "", StringComparison.OrdinalIgnoreCase).Trim()).OrderBy(g => g.Key))
+                    plotTimeChart.Plot.Legend.ManualItems.Add(new ScottPlot.LegendItem { LabelText = grp.Key, FillColor = GetSportColor(grp.First().Sport) });
+                plotTimeChart.Plot.Legend.Orientation = ScottPlot.Orientation.Horizontal; plotTimeChart.Plot.ShowLegend(ScottPlot.Edge.Bottom);
+                plotTimeChart.Plot.Title("Workout Duration (Minutes) by Sport — Bar Chart"); plotTimeChart.Plot.YLabel("Duration (Minutes)");
+            }
+            plotTimeChart.Plot.Axes.AutoScale(); plotTimeChart.Plot.Axes.SetLimitsX(-0.5, Math.Max(0.5, allWeeks.Count - 0.5)); plotTimeChart.Plot.Axes.SetLimitsY(0, double.NaN); FitWeeklyShadingHeight(plotTimeChart);
+        }
     }
 }
-
-
-
-
-
-
-
-
-
 

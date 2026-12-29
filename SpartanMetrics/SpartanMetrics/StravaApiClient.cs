@@ -331,7 +331,9 @@ namespace SpartanMetrics {
     /// 
     internal sealed class StravaSyncDialogForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
-        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>DwmSetWindowAttribute</c>.
+        /// </summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
         private readonly WebView2 webView = new();
         private readonly Label lblStatus = new();
@@ -427,6 +429,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 
 

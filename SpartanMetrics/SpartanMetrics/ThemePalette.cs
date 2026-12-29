@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        ThemePalette.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -6,7 +6,7 @@
 // Description: Defines the AppTheme enumeration and ThemePalette color model
 //              providing Light and Dark palettes for Default Windows, Miami
 //              Dolphins, Arizona Cardinals, New England Patriots, AEK Athens
-//              F.C., USA, Greece, and Spartathlon, NordFrost, TokyoNight, CatppuccinMocha, GruvboxWarm, StravaEmber, GarminSapphire themes.
+//              F.C., USA, Greece, and Spartathlon themes.
 //
 // Revision History:
 // Date         Author            Description
@@ -23,7 +23,7 @@ namespace SpartanMetrics {
     /// <summary>
     /// Supported visual color themes for the SpartanMetrics dashboard.
     /// </summary>
-    internal enum AppTheme { Default, MacOs, Linux, RaspberryPi, ArduinoUnoQ, NvidiaJetson, BeagleBoard, Armbian, AsusTinker, MiamiDolphins, ArizonaCardinals, NewEnglandPatriots, AekAthens, Usa, Greece, Spartathlon, Garmin, Strava, WahooKickr, Apple, Zwift, Polar, Oura, Custom, StateAlabama, StateAlaska, StateArizona, StateArkansas, StateCalifornia, StateColorado, StateConnecticut, StateDelaware, StateFlorida, StateGeorgia, StateHawaii, StateIdaho, StateIllinois, StateIndiana, StateIowa, StateKansas, StateKentucky, StateLouisiana, StateMaine, StateMaryland, StateMassachusetts, StateMichigan, StateMinnesota, StateMississippi, StateMissouri, StateMontana, StateNebraska, StateNevada, StateNewHampshire, StateNewJersey, StateNewMexico, StateNewYork, StateNorthCarolina, StateNorthDakota, StateOhio, StateOklahoma, StateOregon, StatePennsylvania, StateRhodeIsland, StateSouthCarolina, StateSouthDakota, StateTennessee, StateTexas, StateUtah, StateVermont, StateVirginia, StateWashington, StateWestVirginia, StateWisconsin, StateWyoming, CountryAlgeria, CountryAngola, CountryBenin, CountryBotswana, CountryBurkinaFaso, CountryBurundi, CountryCaboVerde, CountryCameroon, CountryCentralAfricanRepublic, CountryChad, CountryComoros, CountryCongo, CountryCotedIvoire, CountryDemocraticRepublicoftheCongo, CountryDjibouti, CountryEgypt, CountryEquatorialGuinea, CountryEritrea, CountryEswatini, CountryEthiopia, CountryGabon, CountryGambia, CountryGhana, CountryGuinea, CountryGuineaBissau, CountryKenya, CountryLesotho, CountryLiberia, CountryLibya, CountryMadagascar, CountryMalawi, CountryMali, CountryMauritania, CountryMauritius, CountryMorocco, CountryMozambique, CountryNamibia, CountryNiger, CountryNigeria, CountryRwanda, CountrySaoTomeandPrincipe, CountrySenegal, CountrySeychelles, CountrySierraLeone, CountrySomalia, CountrySouthAfrica, CountrySouthSudan, CountrySudan, CountryTanzania, CountryTogo, CountryTunisia, CountryUganda, CountryZambia, CountryZimbabwe, CountryAfghanistan, CountryArmenia, CountryAzerbaijan, CountryBahrain, CountryBangladesh, CountryBhutan, CountryBrunei, CountryCambodia, CountryChina, CountryCyprus, CountryGeorgia, CountryIndia, CountryIndonesia, CountryIran, CountryIraq, CountryIsrael, CountryJapan, CountryJordan, CountryKazakhstan, CountryKuwait, CountryKyrgyzstan, CountryLaos, CountryLebanon, CountryMalaysia, CountryMaldives, CountryMongolia, CountryMyanmar, CountryNepal, CountryNorthKorea, CountryOman, CountryPakistan, CountryPalestine, CountryPhilippines, CountryQatar, CountrySaudiArabia, CountrySingapore, CountrySouthKorea, CountrySriLanka, CountrySyria, CountryTajikistan, CountryThailand, CountryTimorLeste, CountryTurkey, CountryTurkmenistan, CountryUnitedArabEmirates, CountryUzbekistan, CountryVietnam, CountryYemen, CountryAlbania, CountryAndorra, CountryAustria, CountryBelarus, CountryBelgium, CountryBosniaandHerzegovina, CountryBulgaria, CountryCroatia, CountryCzechia, CountryDenmark, CountryEstonia, CountryFinland, CountryFrance, CountryGermany, CountryHungary, CountryIceland, CountryIreland, CountryItaly, CountryKosovo, CountryLatvia, CountryLiechtenstein, CountryLithuania, CountryLuxembourg, CountryMalta, CountryMoldova, CountryMonaco, CountryMontenegro, CountryNetherlands, CountryNorthMacedonia, CountryNorway, CountryPoland, CountryPortugal, CountryRomania, CountryRussia, CountrySanMarino, CountrySerbia, CountrySlovakia, CountrySlovenia, CountrySpain, CountrySweden, CountrySwitzerland, CountryUkraine, CountryUnitedKingdom, CountryVaticanCity, CountryAntiguaandBarbuda, CountryBahamas, CountryBarbados, CountryBelize, CountryCanada, CountryCostaRica, CountryCuba, CountryDominica, CountryDominicanRepublic, CountryElSalvador, CountryGrenada, CountryGuatemala, CountryHaiti, CountryHonduras, CountryJamaica, CountryMexico, CountryNicaragua, CountryPanama, CountrySaintKittsandNevis, CountrySaintLucia, CountrySaintVincentandtheGrenadines, CountryTrinidadandTobago, CountryAustralia, CountryFiji, CountryKiribati, CountryMarshallIslands, CountryMicronesia, CountryNauru, CountryNewZealand, CountryPalau, CountryPapuaNewGuinea, CountrySamoa, CountrySolomonIslands, CountryTonga, CountryTuvalu, CountryVanuatu, CountryArgentina, CountryBolivia, CountryBrazil, CountryChile, CountryColombia, CountryEcuador, CountryGuyana, CountryParaguay, CountryPeru, CountrySuriname, CountryUruguay, CountryVenezuela }
+    internal enum AppTheme { Default, MacOs, Linux, RaspberryPi, ArduinoUnoQ, NvidiaJetson, BeagleBoard, Armbian, AsusTinker, MiamiDolphins, FloridaPanthers, InterMiamiCf, MiamiHeat, MiamiMarlins, CollegeAsu, CollegeBu, CollegeDuke, CollegeMit, CollegeNcState, CollegeNau, CollegeOklahoma, CollegePurdue, CollegeTexasTech, CollegeUcla, CollegeArizona, CollegeFlorida, CollegeMiami, CollegeVermont, CollegeWyoming, ArizonaCardinals, NewEnglandPatriots, AekAthens, Usa, Greece, Spartathlon, Garmin, Strava, WahooKickr, Apple, Zwift, Polar, Oura, Custom, StateAlabama, StateAlaska, StateArizona, StateArkansas, StateCalifornia, StateColorado, StateConnecticut, StateDelaware, StateFlorida, StateGeorgia, StateHawaii, StateIdaho, StateIllinois, StateIndiana, StateIowa, StateKansas, StateKentucky, StateLouisiana, StateMaine, StateMaryland, StateMassachusetts, StateMichigan, StateMinnesota, StateMississippi, StateMissouri, StateMontana, StateNebraska, StateNevada, StateNewHampshire, StateNewJersey, StateNewMexico, StateNewYork, StateNorthCarolina, StateNorthDakota, StateOhio, StateOklahoma, StateOregon, StatePennsylvania, StateRhodeIsland, StateSouthCarolina, StateSouthDakota, StateTennessee, StateTexas, StateUtah, StateVermont, StateVirginia, StateWashington, StateWestVirginia, StateWisconsin, StateWyoming, CountryAlgeria, CountryAngola, CountryBenin, CountryBotswana, CountryBurkinaFaso, CountryBurundi, CountryCaboVerde, CountryCameroon, CountryCentralAfricanRepublic, CountryChad, CountryComoros, CountryCongo, CountryCotedIvoire, CountryDemocraticRepublicoftheCongo, CountryDjibouti, CountryEgypt, CountryEquatorialGuinea, CountryEritrea, CountryEswatini, CountryEthiopia, CountryGabon, CountryGambia, CountryGhana, CountryGuinea, CountryGuineaBissau, CountryKenya, CountryLesotho, CountryLiberia, CountryLibya, CountryMadagascar, CountryMalawi, CountryMali, CountryMauritania, CountryMauritius, CountryMorocco, CountryMozambique, CountryNamibia, CountryNiger, CountryNigeria, CountryRwanda, CountrySaoTomeandPrincipe, CountrySenegal, CountrySeychelles, CountrySierraLeone, CountrySomalia, CountrySouthAfrica, CountrySouthSudan, CountrySudan, CountryTanzania, CountryTogo, CountryTunisia, CountryUganda, CountryZambia, CountryZimbabwe, CountryAfghanistan, CountryArmenia, CountryAzerbaijan, CountryBahrain, CountryBangladesh, CountryBhutan, CountryBrunei, CountryCambodia, CountryChina, CountryCyprus, CountryGeorgia, CountryIndia, CountryIndonesia, CountryIran, CountryIraq, CountryIsrael, CountryJapan, CountryJordan, CountryKazakhstan, CountryKuwait, CountryKyrgyzstan, CountryLaos, CountryLebanon, CountryMalaysia, CountryMaldives, CountryMongolia, CountryMyanmar, CountryNepal, CountryNorthKorea, CountryOman, CountryPakistan, CountryPalestine, CountryPhilippines, CountryQatar, CountrySaudiArabia, CountrySingapore, CountrySouthKorea, CountrySriLanka, CountrySyria, CountryTajikistan, CountryThailand, CountryTimorLeste, CountryTurkey, CountryTurkmenistan, CountryUnitedArabEmirates, CountryUzbekistan, CountryVietnam, CountryYemen, CountryAlbania, CountryAndorra, CountryAustria, CountryBelarus, CountryBelgium, CountryBosniaandHerzegovina, CountryBulgaria, CountryCroatia, CountryCzechia, CountryDenmark, CountryEstonia, CountryFinland, CountryFrance, CountryGermany, CountryHungary, CountryIceland, CountryIreland, CountryItaly, CountryKosovo, CountryLatvia, CountryLiechtenstein, CountryLithuania, CountryLuxembourg, CountryMalta, CountryMoldova, CountryMonaco, CountryMontenegro, CountryNetherlands, CountryNorthMacedonia, CountryNorway, CountryPoland, CountryPortugal, CountryRomania, CountryRussia, CountrySanMarino, CountrySerbia, CountrySlovakia, CountrySlovenia, CountrySpain, CountrySweden, CountrySwitzerland, CountryUkraine, CountryUnitedKingdom, CountryVaticanCity, CountryAntiguaandBarbuda, CountryBahamas, CountryBarbados, CountryBelize, CountryCanada, CountryCostaRica, CountryCuba, CountryDominica, CountryDominicanRepublic, CountryElSalvador, CountryGrenada, CountryGuatemala, CountryHaiti, CountryHonduras, CountryJamaica, CountryMexico, CountryNicaragua, CountryPanama, CountrySaintKittsandNevis, CountrySaintLucia, CountrySaintVincentandtheGrenadines, CountryTrinidadandTobago, CountryAustralia, CountryFiji, CountryKiribati, CountryMarshallIslands, CountryMicronesia, CountryNauru, CountryNewZealand, CountryPalau, CountryPapuaNewGuinea, CountrySamoa, CountrySolomonIslands, CountryTonga, CountryTuvalu, CountryVanuatu, CountryArgentina, CountryBolivia, CountryBrazil, CountryChile, CountryColombia, CountryEcuador, CountryGuyana, CountryParaguay, CountryPeru, CountrySuriname, CountryUruguay, CountryVenezuela }
 
     /// <summary>
     /// Encapsulates all color values for an <see cref="AppTheme"/> in either Light Mode or Dark Mode.
@@ -212,6 +212,7 @@ namespace SpartanMetrics {
         /// <param name="isDarkMode"><see langword="true"/> for the theme's Dark Mode palette; <see langword="false"/> for Light Mode.</param>
         /// <returns>A populated <see cref="ThemePalette"/> matching the requested theme and mode.</returns>
         public static ThemePalette Get(AppTheme theme, bool isDarkMode) {
+            if (SouthFloridaTeamThemes.TryGetPalette(theme, isDarkMode) is { } teamPal) return teamPal;
             return (theme, isDarkMode) switch {
                 // --- DEFAULT (Standard Windows Light & Dark System Colors) ---
                 (AppTheme.Default, false) => new ThemePalette {
@@ -598,9 +599,9 @@ namespace SpartanMetrics {
                     PlotLegendFontHex = "#F2F8FF",
                     PlotLegendOutlineHex = "#2E8EF0"
                 },
-                // --- Spartathlon, NordFrost, TokyoNight, CatppuccinMocha, GruvboxWarm, StravaEmber, GarminSapphire ---
+                // --- Spartathlon ---
                 (AppTheme.Spartathlon, false) => new ThemePalette {
-                    DisplayName = "Spartathlon, NordFrost, TokyoNight, CatppuccinMocha, GruvboxWarm, StravaEmber, GarminSapphire (Light)",
+                    DisplayName = "Spartathlon (Light)",
                     UseDarkTitleBar = false,
                     WhiteSelectionText = true,
                     FormBg = Color.FromArgb(244, 247, 251),
@@ -627,7 +628,7 @@ namespace SpartanMetrics {
                     PlotLegendOutlineHex = "#4B678A"
                 },
                 (AppTheme.Spartathlon, true) => new ThemePalette {
-                    DisplayName = "Spartathlon, NordFrost, TokyoNight, CatppuccinMocha, GruvboxWarm, StravaEmber, GarminSapphire (Dark)",
+                    DisplayName = "Spartathlon (Dark)",
                     UseDarkTitleBar = true,
                     WhiteSelectionText = false,
                     FormBg = Color.FromArgb(52, 73, 99),
@@ -659,6 +660,11 @@ namespace SpartanMetrics {
 
 }
 }
+
+
+
+
+
 
 
 

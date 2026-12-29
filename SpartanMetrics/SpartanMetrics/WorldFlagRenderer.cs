@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        WorldFlagRenderer.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -11,9 +11,13 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 
 namespace SpartanMetrics {
-    /// <summary>Builds <see cref="ThemePalette"/> definitions and 28x28 GDI+ flag icons for states and countries.</summary>
+    /// <summary>
+    /// Builds <see cref="ThemePalette"/> definitions and 28x28 GDI+ flag icons for states and countries.
+    /// </summary>
     internal static class WorldFlagRenderer {
-        /// <summary>Creates a Light or Dark <see cref="ThemePalette"/> from primary and secondary colors.</summary>
+        /// <summary>
+        /// Creates a Light or Dark <see cref="ThemePalette"/> from primary and secondary colors.
+        /// </summary>
         public static ThemePalette BuildPalette(string name, Color p1, Color p2, bool dark) {
             Color Blend(Color a, Color b, float t) => Color.FromArgb((int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t));
             string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
@@ -24,7 +28,9 @@ namespace SpartanMetrics {
             return new ThemePalette { DisplayName = $"{name} ({(dark ? "Dark" : "Light")})", UseDarkTitleBar = dark, WhiteSelectionText = true, FormBg = bg, PanelBg = dark ? Blend(Color.FromArgb(24, 30, 42), p1, 0.45f) : p1, MenuBg = dark ? p1 : p2, PanelTextFg = Color.White, ControlBg = ctl, CardBg = card, AltRowBg = dark ? Blend(Color.FromArgb(22, 27, 36), p1, 0.15f) : Blend(Color.FromArgb(238, 243, 250), p1, 0.08f), TextFg = fg, MutedFg = dark ? Blend(Color.FromArgb(190, 205, 225), p1, 0.35f) : p1, GridColor = grd, HeaderBg = dark ? Blend(Color.FromArgb(20, 25, 35), p1, 0.50f) : p2, SelectionBg = acc, PrimaryAccent = acc, SecondaryAccent = p2, MenuHoverBg = dark ? Blend(Color.FromArgb(44, 52, 68), p1, 0.28f) : Blend(Color.FromArgb(228, 236, 248), p1, 0.14f), PlotFigureHex = Hex(bg), PlotDataHex = Hex(card), PlotAxisHex = Hex(acc), PlotGridHex = Hex(grd), PlotLegendBgHex = Hex(ctl), PlotLegendFontHex = Hex(fg), PlotLegendOutlineHex = Hex(acc) };
         }
 
-        /// <summary>Renders a 28x28 flag bitmap using the specified layout code and colors.</summary>
+        /// <summary>
+        /// Renders a 28x28 flag bitmap using the specified layout code and colors.
+        /// </summary>
         public static Bitmap Render(string style, Color c1, Color c2, Color c3, int size = 28) {
             var bmp = new Bitmap(size, size);
             using var g = Graphics.FromImage(bmp); g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -67,13 +73,24 @@ namespace SpartanMetrics {
                 case "wy": using (var rp = new Pen(b2, 2.5f)) g.DrawRectangle(rp, x + 1, y + 1, w - 2, h - 2); g.FillEllipse(Brushes.White, x + 8, y + 6, 6, 4); break;
                 case "mn": g.FillRectangle(b2, x + 9, y, 13, h); g.FillEllipse(Brushes.White, x + 3, y + 6, 4, 4); break;
                 case "cs": g.FillRectangle(Brushes.White, x, y + 5, w, 6); g.FillRectangle(b2, x, y, 10, 11); g.FillEllipse(b3, x + 3, y + 4, 4, 4); break;
+                                case "ar": g.FillPolygon(b3, new[] { new Point(x+11,y+1), new Point(x+20,y+8), new Point(x+11,y+15), new Point(x+2,y+8) }); g.FillPolygon(Brushes.White, new[] { new Point(x+11,y+3), new Point(x+18,y+8), new Point(x+11,y+13), new Point(x+4,y+8) }); g.FillEllipse(b1, x+9, y+6, 4, 4); break;
+                case "ms": g.FillRectangle(b3, x+5, y, 12, h); g.FillRectangle(b2, x+4, y, 1, h); g.FillRectangle(b2, x+17, y, 1, h); g.FillEllipse(Brushes.White, x+8, y+5, 6, 6); g.FillEllipse(b2, x+10, y+7, 2, 2); break;
+                case "nc": g.FillRectangle(b1, x, y, 7, h); g.FillRectangle(b2, x+7, y, 15, 8); g.FillRectangle(Brushes.White, x+7, y+8, 15, 8); g.FillEllipse(Brushes.White, x+2, y+6, 4, 4); break;
+                case "ia": g.FillRectangle(Brushes.White, x+6, y, 10, h); g.FillRectangle(b2, x+16, y, 6, h); g.FillEllipse(b3, x+9, y+5, 4, 4); break;
+                case "mo": g.FillRectangle(Brushes.White, x, y+5, w, 6); g.FillRectangle(b3, x, y+11, w, 5); g.FillEllipse(b3, x+8, y+5, 6, 6); g.FillEllipse(Brushes.White, x+9, y+6, 4, 4); break;
+                case "ut": g.FillRectangle(Brushes.White, x, y+5, w, 6); g.FillRectangle(b3, x, y+11, w, 5); g.FillPolygon(b1, new[] { new Point(x+11,y+3), new Point(x+15,y+7), new Point(x+13,y+12), new Point(x+9,y+12), new Point(x+7,y+7) }); g.FillEllipse(new SolidBrush(Color.FromArgb(255,184,28)), x+9, y+6, 4, 4); break;
+                case "sh": g.FillPolygon(Brushes.White, new[] { new Point(x+8,y+3), new Point(x+14,y+3), new Point(x+14,y+10), new Point(x+11,y+13), new Point(x+8,y+10) }); g.FillEllipse(b2, x+10, y+5, 2, 4); break;
+                case "tr": g.FillPolygon(Brushes.White, new[] { new Point(x+8,y+3), new Point(x+14,y+3), new Point(x+14,y+10), new Point(x+11,y+13), new Point(x+8,y+10) }); g.FillPolygon(b2, new[] { new Point(x+11,y+4), new Point(x+13,y+10), new Point(x+9,y+10) }); break;
+                case "bn": g.FillRectangle(Brushes.White, x+7, y+2, 8, 2); g.FillPolygon(b2, new[] { new Point(x+8,y+4), new Point(x+14,y+4), new Point(x+14,y+10), new Point(x+11,y+13), new Point(x+8,y+10) }); g.FillRectangle(Brushes.White, x+7, y+13, 8, 2); break;
                 default: g.FillEllipse(b2, x + 8, y + 5, 6, 6); g.FillEllipse(b3, x + 9, y + 6, 4, 4); break;
             }
             g.ResetClip(); using var pen = new Pen(Color.FromArgb(150, 120, 120, 120), 1f); g.DrawRectangle(pen, x, y, w, h);
             return bmp;
         }
     
-        /// <summary>Renders a 28x28 European Union (EU) flag icon with a ring of 12 gold stars on royal blue.</summary>
+        /// <summary>
+        /// Renders a 28x28 European Union (EU) flag icon with a ring of 12 gold stars on royal blue.
+        /// </summary>
         /// <param name="size">The square bitmap width and height in pixels (default 28).</param>
         /// <returns>A 28x28 <see cref="Bitmap"/> displaying the EU flag.</returns>
         public static Bitmap CreateEuFlagIcon(int size = 28) {
@@ -94,3 +111,4 @@ namespace SpartanMetrics {
         }
     }
 }
+

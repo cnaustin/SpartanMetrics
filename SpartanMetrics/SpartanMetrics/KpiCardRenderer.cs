@@ -3,11 +3,17 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 namespace SpartanMetrics {
-    /// <summary>Renders modern rounded KPI cards with soft drop shadows, top gradient accents, and trend pills.</summary>
+    /// <summary>
+    /// Renders modern rounded KPI cards with soft drop shadows, top gradient accents, and trend pills.
+    /// </summary>
     internal static class KpiCardRenderer {
-        /// <summary>Gets or executes <c>RoundRect</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>RoundRect</c>.
+        /// </summary>
         private static GraphicsPath RoundRect(RectangleF r, float rad) { float d = rad * 2; var p = new GraphicsPath(); p.AddArc(r.X, r.Y, d, d, 180, 90); p.AddArc(r.Right - d, r.Y, d, d, 270, 90); p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90); p.AddArc(r.X, r.Bottom - d, d, d, 90, 90); p.CloseFigure(); return p; }
-        /// <summary>Gets or executes <c>PaintCard</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>PaintCard</c>.
+        /// </summary>
         public static void PaintCard(Panel card, PaintEventArgs e, Color accent, ThemePalette pal, string? trendText, bool? isPositive) {
             var g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -38,7 +44,9 @@ namespace SpartanMetrics {
                 g.DrawString(trendText, fn, tb, px + 7, py + 2);
             }
         }
-        /// <summary>Gets or executes <c>static</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>static</c>.
+        /// </summary>
         public static (string Text, bool? Positive) FormatDelta(double cur, double prev, bool lowerIsBetter = false) {
             if(prev <= 0.0001)
                 return cur > 0 ? ("▲ New", true) : ("• 0%", null);
@@ -51,3 +59,4 @@ namespace SpartanMetrics {
         }
     }
 }
+

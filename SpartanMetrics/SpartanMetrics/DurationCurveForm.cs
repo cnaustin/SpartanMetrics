@@ -1,12 +1,16 @@
 ﻿// Author: Christina Austin | Date: December 25, 2026
 using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Drawing2D; using System.Linq; using System.Windows.Forms;
 namespace SpartanMetrics {
-/// <summary>Displays Mean Maximal Pace/Power Duration Curves, Critical Pace/eFTP, and D'/W' metrics.</summary>
+/// <summary>
+/// Displays Mean Maximal Pace/Power Duration Curves, Critical Pace/eFTP, and D'/W' metrics.
+/// </summary>
 internal sealed class DurationCurveForm : Form {
 private readonly List<WorkoutSummary> workouts;private readonly ThemePalette pal;private readonly ComboBox cmbSport=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=110};
 private readonly Label lblStat1=new(){AutoSize=true,Font=new Font("Segoe UI Semibold",10f,FontStyle.Bold)};private readonly Label lblStat2=new(){AutoSize=true,Font=new Font("Segoe UI Semibold",10f,FontStyle.Bold)};private readonly Panel pnlChart=new(){Dock=DockStyle.Fill};
 private DurationCurveEngine.CurveResult? res;
-/// <summary>Initializes a new instance of the <see cref="DurationCurveForm"/> class.</summary>
+/// <summary>
+/// Initializes a new instance of the <see cref="DurationCurveForm"/> class.
+/// </summary>
 /// <param name="data">Workout collection to analyze.</param><param name="palette">Active theme palette.</param>
 public DurationCurveForm(IEnumerable<WorkoutSummary> data,ThemePalette? palette=null){
 workouts=data.ToList();pal=palette??ThemePalette.Get(AppTheme.Default,false);
@@ -24,9 +28,12 @@ DrawSeries(res.AllTime,Color.FromArgb(234,179,8),true);DrawSeries(res.Days90,Col
 for(int i=0;i<DurationCurveEngine.Buckets.Length;i++){float x=L+(W*i)/(float)(DurationCurveEngine.Buckets.Length-1);g.DrawString(DurationCurveEngine.Buckets[i].Label,fn,fb,x-10,T+H+10);}
 g.DrawString("— All-Time PR (Gold)    — 90 Days (Green)    — 30 Days (Blue)",fn,fb,L,10);};
 var bot=new Panel{Dock=DockStyle.Bottom,Height=48,BackColor=pal.CardBg};var btnClose=new Button{Text="Close",Width=96,Height=30,BackColor=pal.PrimaryAccent,ForeColor=Color.White,FlatStyle=FlatStyle.Flat,Font=new Font("Segoe UI Semibold",9.5f,FontStyle.Bold),DialogResult=DialogResult.Cancel,Location=new Point(658,9)};btnClose.FlatAppearance.BorderSize=0;bot.Controls.Add(btnClose);CancelButton=btnClose;Controls.Add(pnlChart);Controls.Add(bar);Controls.Add(hdr);Controls.Add(bot);Recalc();}
-/// <summary>Recalculates the duration curve and threshold summary metrics for the selected sport.</summary>
+/// <summary>
+/// Recalculates the duration curve and threshold summary metrics for the selected sport.
+/// </summary>
 private void Recalc(){var sp=(DurationCurveEngine.CurveSport)cmbSport.SelectedIndex;bool cyc=sp==DurationCurveEngine.CurveSport.Cycling,sw=sp==DurationCurveEngine.CurveSport.Swimming;res=DurationCurveEngine.Compute(workouts,sp);lblStat1.Text=cyc?$"    eFTP: {res.EstFtpWatts} W   •   Critical Power: {res.CriticalSpeedMph:0} W":sw?$"    Critical Swim Speed (CSS): {DurationCurveEngine.FormatPace(res.CriticalSpeedMph,true)}":$"    Critical Pace: {DurationCurveEngine.FormatPace(res.CriticalSpeedMph)} ({res.CriticalSpeedMph:0.0} mph)";lblStat2.Text=cyc?$"   •   W' Reserve: {res.DPrimeMeters/1000.0:0.0} kJ":$"   •   D' Reserve: {res.DPrimeMeters:0} m";pnlChart.Invalidate();}
 }}
+
 
 
 

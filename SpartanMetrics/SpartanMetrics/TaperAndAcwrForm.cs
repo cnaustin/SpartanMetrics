@@ -1,14 +1,18 @@
 ﻿// Author: Christina Austin | Date: December 25, 2026
 using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Drawing2D; using System.Linq; using System.Windows.Forms;
 namespace SpartanMetrics {
-/// <summary>Theme-aware Future Taper PMC Simulator and ACWR Injury Guardrail dialog.</summary>
+/// <summary>
+/// Theme-aware Future Taper PMC Simulator and ACWR Injury Guardrail dialog.
+/// </summary>
 internal sealed class TaperAndAcwrForm : Form {
 private readonly List<WorkoutSummary> workouts;private readonly ThemePalette pal;
 private readonly DateTimePicker dtpRace=new(){Format=DateTimePickerFormat.Short,Width=105,Value=DateTime.Today.AddDays(28)};
 private readonly NumericUpDown numTaperDays=new(){Minimum=3,Maximum=28,Value=14,Width=48};private readonly NumericUpDown numTaperPct=new(){Minimum=20,Maximum=90,Value=55,Width=52};
 private readonly Label lblAcwr=new(){AutoSize=true,Font=new Font("Segoe UI Semibold",9.5f,FontStyle.Bold)};private readonly Label lblRace=new(){AutoSize=true,Font=new Font("Segoe UI Semibold",9.5f,FontStyle.Bold)};
 private readonly Panel pnlChart=new(){Dock=DockStyle.Fill};private TaperAndAcwrEngine.TaperProjection? proj;
-/// <summary>Initializes a new instance of the <see cref="TaperAndAcwrForm"/> class.</summary>
+/// <summary>
+/// Initializes a new instance of the <see cref="TaperAndAcwrForm"/> class.
+/// </summary>
 public TaperAndAcwrForm(IEnumerable<WorkoutSummary> data,ThemePalette? palette=null){
 workouts=data.ToList();pal=palette??ThemePalette.Get(AppTheme.Default,false);
 Text="Future Taper PMC Simulator & ACWR Injury Guardrails";Size=new Size(800,540);StartPosition=FormStartPosition.CenterParent;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;BackColor=pal.FormBg;ForeColor=pal.TextFg;
@@ -30,7 +34,10 @@ int todayIdx=proj.Points.FindLastIndex(p=>!p.IsFuture);if(todayIdx>0){float tx=L
 g.DrawString("TSS/Form",fn,fb,6,8);g.DrawString("— Fitness CTL (Blue)   — Fatigue ATL (Red)   — Form TSB (Green)   [Shaded: +10 to +25 Race Peak]",fn,fb,L,8);};
 var bot=new Panel{Dock=DockStyle.Bottom,Height=48,BackColor=pal.CardBg};var btnClose=new Button{Text="Close",Width=96,Height=30,BackColor=pal.PrimaryAccent,ForeColor=Color.White,FlatStyle=FlatStyle.Flat,Font=new Font("Segoe UI Semibold",9.5f,FontStyle.Bold),DialogResult=DialogResult.Cancel,Location=new Point(678,9)};btnClose.FlatAppearance.BorderSize=0;bot.Controls.Add(btnClose);CancelButton=btnClose;
 Controls.Add(pnlChart);Controls.Add(info);Controls.Add(ctrl);Controls.Add(hdr);Controls.Add(bot);Recalc();}
-/// <summary>Recalculates ACWR and future taper projection curves.</summary>
+/// <summary>
+/// Recalculates ACWR and future taper projection curves.
+/// </summary>
 private void Recalc(){proj=TaperAndAcwrEngine.Simulate(workouts,dtpRace.Value,(int)numTaperDays.Value,(int)numTaperPct.Value);lblAcwr.Text=$"Current Load: CTL {proj.CurrentCtl:0.0} • ATL {proj.CurrentAtl:0.0} • TSB {proj.CurrentTsb:+0.0;-0.0;0.0}   |   ACWR: {proj.Acwr:0.00} ({proj.AcwrStatus})";lblRace.Text=$"Projected Race Day ({dtpRace.Value:yyyy-MM-dd}): CTL {proj.RaceDayCtl:0.0} • Form (TSB) {proj.RaceDayTsb:+0.0;-0.0;0.0}   →   {proj.RaceVerdict}";pnlChart.Invalidate();}
 }}
+
 

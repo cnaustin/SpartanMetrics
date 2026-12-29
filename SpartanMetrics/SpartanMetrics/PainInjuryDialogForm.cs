@@ -8,7 +8,9 @@ using System.Windows.Forms;
 
 namespace SpartanMetrics
 {
-    /// <summary>Dialog window for logging and reviewing anatomical soreness and injury entries.</summary>
+    /// <summary>
+    /// Dialog window for logging and reviewing anatomical soreness and injury entries.
+    /// </summary>
     public class PainInjuryDialogForm : Form
     {
         private static readonly string PainLogFilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpartanMetrics", "pain_injury_log.json");
@@ -20,10 +22,14 @@ namespace SpartanMetrics
         private readonly TextBox txtNotes = new();
         private readonly DataGridView dgvHistory = new();
 
-        /// <summary>Gets the active list of logged anatomical pain entries.</summary>
+        /// <summary>
+        /// Gets the active list of logged anatomical pain entries.
+        /// </summary>
         public List<PainLogEntry> Entries { get; private set; }
 
-        /// <summary>Initializes the Pain and Injury Body Map dialog and loads saved entries.</summary>
+        /// <summary>
+        /// Initializes the Pain and Injury Body Map dialog and loads saved entries.
+        /// </summary>
         public PainInjuryDialogForm()
         {
             Entries = LoadPainEntries();
@@ -31,7 +37,9 @@ namespace SpartanMetrics
             RefreshView();
         }
 
-        /// <summary>Loads persisted anatomical pain entries ordered by most recent date.</summary>
+        /// <summary>
+        /// Loads persisted anatomical pain entries ordered by most recent date.
+        /// </summary>
         /// <returns>A list of logged pain entries.</returns>
         public static List<PainLogEntry> LoadPainEntries()
         {
@@ -40,7 +48,9 @@ namespace SpartanMetrics
             return list.OrderByDescending(e => e.Date).ToList();
         }
 
-        /// <summary>Gets or executes <c>SavePainEntries</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>SavePainEntries</c>.
+        /// </summary>
         private static void SavePainEntries(IEnumerable<PainLogEntry> entries)
         {
             string dir = Path.GetDirectoryName(PainLogFilePath) ?? string.Empty;
@@ -48,7 +58,9 @@ namespace SpartanMetrics
             File.WriteAllText(PainLogFilePath, JsonSerializer.Serialize(entries.OrderByDescending(e => e.Date).ToList(), new JsonSerializerOptions { WriteIndented = true }));
         }
 
-        /// <summary>Gets or executes <c>BuildLayout</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>BuildLayout</c>.
+        /// </summary>
         private void BuildLayout()
         {
             Text = "SpartanMetrics - Pain & Injury Body Map";
@@ -94,7 +106,9 @@ namespace SpartanMetrics
             Controls.Add(dgvHistory);
         }
 
-        /// <summary>Gets or executes <c>RefreshView</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>RefreshView</c>.
+        /// </summary>
         private void RefreshView()
         {
             dgvHistory.DataSource = null;
@@ -104,3 +118,4 @@ namespace SpartanMetrics
         }
     }
 }
+

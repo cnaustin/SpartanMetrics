@@ -9,9 +9,13 @@
 using System;
 
 namespace SpartanMetrics {
-    /// <summary>Computes segment speeds and environmental temperatures for endurance courses.</summary>
+    /// <summary>
+    /// Computes segment speeds and environmental temperatures for endurance courses.
+    /// </summary>
     public static class CourseSegmentPhysics {
-        /// <summary>Calculates effective moving speed in km/h for a single track segment.</summary>
+        /// <summary>
+        /// Calculates effective moving speed in km/h for a single track segment.
+        /// </summary>
         /// <param name="p">Simulation parameters.</param>
         /// <param name="gradient">Segment slope ratio (rise/run).</param>
         /// <param name="progressFraction">Normalized course progress from 0.0 to 1.0.</param>
@@ -58,7 +62,9 @@ namespace SpartanMetrics {
             return Math.Clamp(v * 3.6, 4.0, 85.0);
         }
 
-        /// <summary>Estimates ambient air temperature in Celsius using a diurnal curve and altitude lapse rate.</summary>
+        /// <summary>
+        /// Estimates ambient air temperature in Celsius using a diurnal curve and altitude lapse rate.
+        /// </summary>
         /// <param name="p">Simulation parameters.</param>
         /// <param name="hourOfDay">Local hour of day (0.0 to 24.0).</param>
         /// <param name="elevationMeters">Altitude in meters.</param>
@@ -73,3 +79,4 @@ namespace SpartanMetrics {
         }
     }
 }
+

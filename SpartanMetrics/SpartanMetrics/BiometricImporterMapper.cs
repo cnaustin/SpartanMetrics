@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File: BiometricImporterMapper.cs
 // Author: Christina Austin
 // Date: December 24, 2026
@@ -26,7 +26,9 @@ namespace SpartanMetrics {
         /// Loads all persisted <see cref="DailyBiometricRecord"/> entries from local disk.
         /// </summary>
         /// <returns>A chronologically sorted list of saved daily biometric records.</returns>
-                /// <summary>Builds fallback daily biometric baselines from easy aerobic workouts when no wearable JSON is imported.</summary>
+                /// <summary>
+                /// Builds fallback daily biometric baselines from easy aerobic workouts when no wearable JSON is imported.
+                /// </summary>
         public static List<DailyBiometricRecord> BuildFallbackFromWorkouts(IEnumerable<WorkoutSummary> workouts)
         {
             if (workouts == null)
@@ -35,7 +37,9 @@ namespace SpartanMetrics {
                 .Select(g => new DailyBiometricRecord { Date = g.Key, RestingHeartRate = Math.Clamp(g.Min(w => w.AvgHeartRate) * 0.45, 42.0, 75.0) }).ToList();
         }
 
-        /// <summary>Loads persisted biometric recovery records from local storage.</summary>
+        /// <summary>
+        /// Loads persisted biometric recovery records from local storage.
+        /// </summary>
         public static List<DailyBiometricRecord> LoadBiometricHistory() {
             if(!File.Exists(BiometricsFilePath))
                 return new List<DailyBiometricRecord>();
@@ -151,4 +155,5 @@ namespace SpartanMetrics {
         }
     }
 }
+
 

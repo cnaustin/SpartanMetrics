@@ -14,9 +14,13 @@ using System.Linq;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-    /// <summary>Elevation profile chart rendering partial for <see cref="CourseSimulationForm"/>.</summary>
+    /// <summary>
+    /// Elevation profile chart rendering partial for <see cref="CourseSimulationForm"/>.
+    /// </summary>
     public partial class CourseSimulationForm {
-        /// <summary>Renders the elevation area curve, checkpoint callouts, and hover crosshair.</summary>
+        /// <summary>
+        /// Renders the elevation area curve, checkpoint callouts, and hover crosshair.
+        /// </summary>
         /// <param name="sender">The PictureBox surface raising the paint event.</param>
         /// <param name="e">Paint event arguments providing the GDI+ graphics context.</param>
         private void PicCourseProfile_Paint(object? sender, PaintEventArgs e) {
@@ -43,7 +47,9 @@ namespace SpartanMetrics {
             DrawHoverCrosshair(g, plot, maxDist, minEle, eleSpan);
         }
 
-        /// <summary>Draws horizontal altitude and vertical distance reference grid lines.</summary>
+        /// <summary>
+        /// Draws horizontal altitude and vertical distance reference grid lines.
+        /// </summary>
         /// <param name="g">Active GDI+ graphics context.</param>
         /// <param name="plot">Inner chart bounding rectangle.</param>
         /// <param name="maxDist">Total course distance in kilometers.</param>
@@ -69,7 +75,9 @@ namespace SpartanMetrics {
             }
         }
 
-        /// <summary>Renders the shaded elevation area polygon and top contour line.</summary>
+        /// <summary>
+        /// Renders the shaded elevation area polygon and top contour line.
+        /// </summary>
         /// <param name="g">Active GDI+ graphics context.</param>
         /// <param name="plot">Inner chart bounding rectangle.</param>
         /// <param name="maxDist">Total course distance in kilometers.</param>
@@ -92,7 +100,9 @@ namespace SpartanMetrics {
             g.DrawLines(linePen, poly.Skip(1).Take(poly.Count - 2).ToArray());
         }
 
-        /// <summary>Draws vertical dashed callouts for major crew, medical, and finish checkpoints.</summary>
+        /// <summary>
+        /// Draws vertical dashed callouts for major crew, medical, and finish checkpoints.
+        /// </summary>
         /// <param name="g">Active GDI+ graphics context.</param>
         /// <param name="plot">Inner chart bounding rectangle.</param>
         /// <param name="maxDist">Total course distance in kilometers.</param>
@@ -122,7 +132,9 @@ namespace SpartanMetrics {
             }
         }
 
-        /// <summary>Draws the vertical crosshair and live distance/elevation/grade readout under the cursor.</summary>
+        /// <summary>
+        /// Draws the vertical crosshair and live distance/elevation/grade readout under the cursor.
+        /// </summary>
         /// <param name="g">Active GDI+ graphics context.</param>
         /// <param name="plot">Inner chart bounding rectangle.</param>
         /// <param name="maxDist">Total course distance in kilometers.</param>
@@ -147,7 +159,9 @@ namespace SpartanMetrics {
             using Brush tipBrush = new SolidBrush(themeForeColor); g.DrawString(tip, Font, tipBrush, plot.Left + 8, 5);
         }
 
-        /// <summary>Updates the hovered trackpoint index as the pointer moves across the elevation profile.</summary>
+        /// <summary>
+        /// Updates the hovered trackpoint index as the pointer moves across the elevation profile.
+        /// </summary>
         /// <param name="sender">The PictureBox surface raising the mouse move event.</param>
         /// <param name="e">Mouse event arguments containing pointer coordinates.</param>
         private void PicCourseProfile_MouseMove(object? sender, MouseEventArgs e) {
@@ -164,6 +178,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 
 

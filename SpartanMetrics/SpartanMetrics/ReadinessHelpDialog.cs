@@ -1,8 +1,12 @@
 ﻿using System.Drawing; using System.Windows.Forms;
 namespace SpartanMetrics {
-/// <summary>Modern styled dialog explaining the Daily Readiness Score and color zones.</summary>
+/// <summary>
+/// Modern styled dialog explaining the Daily Readiness Score and color zones.
+/// </summary>
 internal static class ReadinessHelpDialog {
-/// <summary>Gets or executes <c>Show</c>.</summary>
+/// <summary>
+/// Gets or executes <c>Show</c>.
+/// </summary>
 public static void Show(IWin32Window owner){
 using var dlg=new Form{Text="Daily Readiness Score",Size=new Size(470,385),FormBorderStyle=FormBorderStyle.FixedDialog,StartPosition=FormStartPosition.CenterParent,MaximizeBox=false,MinimizeBox=false,BackColor=Color.White};
 var hdr=new Panel{Dock=DockStyle.Top,Height=54,BackColor=Color.FromArgb(18,36,58),Padding=new Padding(16,12,16,10)};
@@ -16,3 +20,4 @@ Zone(190,Color.FromArgb(220,38,38),"0–44 · Red (Recover)","High fatigue; prio
 var ok=new Button{Text="Got It",Width=96,Height=32,BackColor=Color.FromArgb(0,120,215),ForeColor=Color.White,FlatStyle=FlatStyle.Flat,Font=new Font("Segoe UI Semibold",9.5f,FontStyle.Bold),DialogResult=DialogResult.OK,Location=new Point(340,256)};ok.FlatAppearance.BorderSize=0;body.Controls.Add(ok);
 dlg.Controls.Add(body);dlg.Controls.Add(hdr);dlg.AcceptButton=ok;dlg.ShowDialog(owner);}
 }}
+

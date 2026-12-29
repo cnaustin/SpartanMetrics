@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        MainForm.MenusAndImports.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -109,6 +109,10 @@ namespace SpartanMetrics {
             menuThemeMacOs = new("&Apple", OsThemes.CreateIcon(AppTheme.MacOs), (s, e) => SelectTheme(AppTheme.MacOs)) { Tag = AppTheme.MacOs };
             menuThemeLinux = new("&Linux", OsThemes.CreateIcon(AppTheme.Linux), (s, e) => SelectTheme(AppTheme.Linux)) { Tag = AppTheme.Linux };
             menuThemeDolphins = new("&Miami Dolphins", CreateMenuIcon("themeDolphins"), (s, e) => SelectTheme(AppTheme.MiamiDolphins)) { Tag = AppTheme.MiamiDolphins };
+            menuThemePanthers = new("&Florida Panthers", CreateMenuIcon("themePanthers"), (s, e) => SelectTheme(AppTheme.FloridaPanthers)) { Tag = AppTheme.FloridaPanthers };
+            menuThemeInterMiami = new("&Inter Miami CF", CreateMenuIcon("themeInterMiami"), (s, e) => SelectTheme(AppTheme.InterMiamiCf)) { Tag = AppTheme.InterMiamiCf };
+            menuThemeHeat = new("Miami &Heat", CreateMenuIcon("themeHeat"), (s, e) => SelectTheme(AppTheme.MiamiHeat)) { Tag = AppTheme.MiamiHeat };
+            menuThemeMarlins = new("Miami Ma&rlins", CreateMenuIcon("themeMarlins"), (s, e) => SelectTheme(AppTheme.MiamiMarlins)) { Tag = AppTheme.MiamiMarlins };
             menuThemeCardinals = new("&Arizona Cardinals", CreateMenuIcon("themeCardinals"), (s, e) => SelectTheme(AppTheme.ArizonaCardinals)) { Tag = AppTheme.ArizonaCardinals };
             menuThemePatriots = new("&New England Patriots", CreateMenuIcon("themePatriots"), (s, e) => SelectTheme(AppTheme.NewEnglandPatriots)) { Tag = AppTheme.NewEnglandPatriots };
             menuThemeAek = new("A&EK Athens F.C.", CreateMenuIcon("themeAek"), (s, e) => SelectTheme(AppTheme.AekAthens)) { Tag = AppTheme.AekAthens };
@@ -129,7 +133,7 @@ namespace SpartanMetrics {
             var menuThemeArmbian = new ToolStripMenuItem("&Orange / Banana / Radxa", OsThemes.CreateSbcIcon(AppTheme.Armbian), (s, e) => SelectTheme(AppTheme.Armbian)) { Tag = AppTheme.Armbian };
             var menuThemeTinker = new ToolStripMenuItem("ASUS &Tinker Board", OsThemes.CreateSbcIcon(AppTheme.AsusTinker), (s, e) => SelectTheme(AppTheme.AsusTinker)) { Tag = AppTheme.AsusTinker };
             osMenu.DropDownItems.AddRange(new ToolStripItem[] { menuThemeDefault, menuThemeMacOs, menuThemeLinux, new ToolStripSeparator(), menuThemeRpi, menuThemeArduino, menuThemeJetson, menuThemeBeagle, menuThemeArmbian, menuThemeTinker });
-            var teamMenu = new ToolStripMenuItem("&Team", CreateMenuIcon("racesHeader")); teamMenu.DropDownItems.AddRange(new ToolStripItem[] { menuThemeDolphins, menuThemeCardinals, menuThemePatriots, menuThemeAek });
+            var teamMenu = new ToolStripMenuItem("&Team", CreateMenuIcon("racesHeader")); teamMenu.DropDownItems.AddRange(new ToolStripItem[] { menuThemeAek, menuThemeCardinals, menuThemePanthers, menuThemeInterMiami, menuThemeDolphins, menuThemeHeat, menuThemeMarlins, menuThemePatriots });
             var countryMenu = new ToolStripMenuItem("&Country", CreateCompactFlagIcon(true));
             foreach (var cont in new[] { ("Africa", AppTheme.CountryKenya), ("Asia", AppTheme.CountryJapan), ("Europe", AppTheme.Greece), ("North America", AppTheme.Usa), ("Oceania", AppTheme.CountryAustralia), ("South America", AppTheme.CountryBrazil) }) {
                 var cSub = new ToolStripMenuItem(cont.Item1, cont.Item2 == AppTheme.Usa ? CreateCompactFlagIcon(true) : (cont.Item1 == "Europe" ? WorldFlagRenderer.CreateEuFlagIcon() : StateAndCountryThemes.CreateFlagIcon(cont.Item2)));
@@ -150,18 +154,22 @@ namespace SpartanMetrics {
                 countryMenu.DropDownItems.Add(cSub);
             }
             var stateMenu = new ToolStripMenuItem("&State", StateAndCountryThemes.CreateFlagIcon(AppTheme.StateArizona));
-            foreach (var st in StateAndCountryThemes.GetStatesAlphabetical()) {
-                var t = st.Theme;
-                stateMenu.DropDownItems.Add(new ToolStripMenuItem(st.Name, null, (s, e) => SelectTheme(t)) { Tag = t });
-            }
-            stateMenu.DropDownOpening += (_, _) => {
-                foreach (ToolStripItem sub in stateMenu.DropDownItems) {
-                    if (sub is ToolStripMenuItem mi && mi.Image == null && mi.Tag is AppTheme th)
-                        mi.Image = StateAndCountryThemes.CreateFlagIcon(th);
+            foreach (var (regName, regIcon) in new[] { ("Northeast", AppTheme.StateNewYork), ("Midwest", AppTheme.StateOhio), ("South", AppTheme.StateTexas), ("West", AppTheme.StateArizona) }) {
+                var rSub = new ToolStripMenuItem(regName, StateAndCountryThemes.CreateFlagIcon(regIcon));
+                foreach (var st in StateAndCountryThemes.GetStatesByRegion(regName)) {
+                    var t = st.Theme;
+                    rSub.DropDownItems.Add(new ToolStripMenuItem(st.Name, null, (s, e) => SelectTheme(t)) { Tag = t });
                 }
-            };
+                rSub.DropDownOpening += (_, _) => {
+                    foreach (ToolStripItem sub in rSub.DropDownItems) {
+                        if (sub is ToolStripMenuItem mi && mi.Image == null && mi.Tag is AppTheme th)
+                            mi.Image = StateAndCountryThemes.CreateFlagIcon(th);
+                    }
+                };
+                stateMenu.DropDownItems.Add(rSub);
+            }
             var appsMenu = new ToolStripMenuItem("&Apps && Devices", CreateMenuIcon("dataHeader")); appsMenu.DropDownItems.AddRange(new ToolStripItem[] { menuThemeGarmin, menuThemeStrava, menuThemeWahoo, menuThemeApple, menuThemeZwift, menuThemePolar, menuThemeOura });
-            themesMenu.DropDownItems.AddRange(new ToolStripItem[] { osMenu, teamMenu, countryMenu, stateMenu, appsMenu, new ToolStripSeparator(), menuThemeSpartathlon, new ToolStripSeparator(), menuThemeCustom });
+            var collegeMenu = new ToolStripMenuItem("&College", SouthFloridaTeamThemes.CreateIcon(AppTheme.CollegeAsu)); foreach(var col in SouthFloridaTeamThemes.GetCollegesAlphabetical()) { var ct = col.Theme; collegeMenu.DropDownItems.Add(new ToolStripMenuItem(col.Name, null, (s, e) => SelectTheme(ct)) { Tag = ct }); } collegeMenu.DropDownOpening += (_, _) => { foreach(ToolStripItem sub in collegeMenu.DropDownItems) if(sub is ToolStripMenuItem mi && mi.Image == null && mi.Tag is AppTheme th) mi.Image = SouthFloridaTeamThemes.CreateIcon(th); }; themesMenu.DropDownItems.AddRange(new ToolStripItem[] { osMenu, teamMenu, collegeMenu, countryMenu, stateMenu, appsMenu, new ToolStripSeparator(), menuThemeSpartathlon, new ToolStripSeparator(), menuThemeCustom });
 
  
 
@@ -178,9 +186,11 @@ namespace SpartanMetrics {
 
             // 3. Races Menu (Countdown, Pace Calculator, Mileage Goals, UltraSignup PRs & Live Summary)
             var racesMenu = new ToolStripMenuItem("&Races", CreateMenuIcon("racesHeader"));
-            var openRaceGoalsItem = new ToolStripMenuItem("Race Countdown, Pace Calculator && &Goals...", CreateMenuIcon("raceGoals"), (s, e) => OpenRaceGoalsDialog());
+            var addRaceItem = new ToolStripMenuItem("&Add a Race...", CreateAddRaceIcon(), (s, e) => { using var dlg = new AddRaceForm(WorkoutHelper.Load(), ThemePalette.Get(currentTheme, isDarkMode), isMetricUnits, Icon.FromHandle(CreateAddRaceIcon().GetHicon())); dlg.ShowDialog(this); });
+            var openRaceGoalsItem = new ToolStripMenuItem("&Upcoming Races...", CreateMenuIcon("raceGoals"), (s, e) => OpenRaceGoalsDialog());
             var openUltraSignupPrsItem = new ToolStripMenuItem("&UltraSignup Personal Records (PRs)...", CreateMenuIcon("ultraSignupPrs"), (s, e) => OpenUltraSignupPrDialog());
             var raceSummaryMenuItem = new ToolStripMenuItem("Next Race: None set") { Enabled = false };
+            racesMenu.DropDownItems.Add(addRaceItem);
             racesMenu.DropDownItems.Add(openRaceGoalsItem);
             racesMenu.DropDownItems.Add(openUltraSignupPrsItem);
             racesMenu.DropDownItems.Add(new ToolStripSeparator());
@@ -190,6 +200,7 @@ namespace SpartanMetrics {
             };
             // 3b. Training Menu (Weekly & Monthly Boards)
             var trainingMenu = new ToolStripMenuItem("&Training", CreateMenuIcon("fitness"));
+            var openGoalsItem = new ToolStripMenuItem("&Weekly && Annual Goals...", CreateGoalsIcon(), (s, e) => { using var dlg = new GoalsForm(WorkoutHelper.Load(), allWorkouts, ThemePalette.Get(currentTheme, isDarkMode), dtpStart.Value.Date, isMetricUnits, Icon.FromHandle(CreateGoalsIcon().GetHicon())); dlg.ShowDialog(this); });
             trainingMenu.DropDownItems.Add(new ToolStripMenuItem("&Weekly Training Plan...", CreateMenuIcon("weeklyPlan"), (s, e) => {
                 using var dlg = new WeeklyTrainingPlanForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode), dtpStart.Value.Date, isMetricUnits);
                 dlg.ShowDialog(this);
@@ -198,6 +209,9 @@ namespace SpartanMetrics {
                 using var dlg = new MonthlyTrainingPlanForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode), dtpStart.Value.Date, isMetricUnits);
                 dlg.ShowDialog(this);
             }));
+            trainingMenu.DropDownItems.Add(new ToolStripSeparator());
+            trainingMenu.DropDownItems.Add(openGoalsItem);
+            trainingMenu.DropDownItems.Add(new ToolStripSeparator());
             // 4. Help Menu
             var helpMenu = new ToolStripMenuItem("&Help", CreateMenuIcon("helpHeader")) { ImageScaling = ToolStripItemImageScaling.None };
             var fitnessFormGuideItem = new ToolStripMenuItem("&Fitness && Form (CTL/ATL/TSB) Guide...", CreateMenuIcon("fitness"), (s, e) => OpenFitnessAndFormDocs());
@@ -231,6 +245,17 @@ namespace SpartanMetrics {
             var dateFmtMenu=new ToolStripMenuItem("&Date Format",DateFormatManager.CreateMenuIcon());dateFmtMenu.DropDown.ImageScalingSize=new Size(28,28);dateFormatMenuItems=new ToolStripMenuItem[DateFormatManager.Options.Length];for(int i=0;i<DateFormatManager.Options.Length;i++){var opt=DateFormatManager.Options[i];bool chk=opt.Pattern==DateFormatManager.CurrentPattern;var mi=new ToolStripMenuItem(opt.Label,DateFormatManager.CreateOptionIcon(opt.Badge,chk),(s,e)=>SelectDateFormat(opt.Pattern)){Checked=chk,Tag=opt};dateFormatMenuItems[i]=mi;dateFmtMenu.DropDownItems.Add(mi);}mainMenuStrip.Items.Add(dateFmtMenu);
             mainMenuStrip.Items.Add(racesMenu);
             mainMenuStrip.Items.Add(trainingMenu);
+            // Reports Menu (Training Log, Health Status, Race Readiness, Volume, Gear & PRs)
+            var reportsMenu = new ToolStripMenuItem("&Reports", CreateReportsIcon());
+            void AddReportItem(string label, ReportCategory cat) => reportsMenu.DropDownItems.Add(new ToolStripMenuItem(label, CreateReportSubIcon(cat), (s, e) => { using var dlg = new ReportsForm(cat, filteredWorkouts, workoutDataStore, ThemePalette.Get(currentTheme, isDarkMode), isMetricUnits, dtpStart.Value.Date, dtpEnd.Value.Date, Icon.FromHandle(CreateReportSubIcon(cat).GetHicon())); dlg.ShowDialog(this); }));
+            AddReportItem("&Training Log...", ReportCategory.TrainingLog);
+            AddReportItem("&Health Status...", ReportCategory.HealthStatus);
+            reportsMenu.DropDownItems.Add(new ToolStripSeparator());
+            AddReportItem("&Race Readiness && Taper...", ReportCategory.RaceReadiness);
+            AddReportItem("&Volume && Intensity Distribution...", ReportCategory.VolumeDistribution);
+            AddReportItem("&Gear && Equipment Mileage...", ReportCategory.GearMileage);
+            AddReportItem("&Personal Records (PRs) Summary...", ReportCategory.PersonalRecords);
+            mainMenuStrip.Items.Add(reportsMenu);
             mainMenuStrip.Items.Add(helpMenu);
             mainMenuStrip.Items.Add(aboutMenu); foreach (ToolStripItem it in mainMenuStrip.Items) { it.ImageScaling = ToolStripItemImageScaling.None; if (it is ToolStripMenuItem mi && mi.DropDown is ToolStripDropDownMenu dd) { dd.ImageScalingSize = new Size(28, 28); foreach (ToolStripItem s in dd.Items) { s.ImageScaling = ToolStripItemImageScaling.None; if (s is ToolStripMenuItem sm && sm.DropDown is ToolStripDropDownMenu sdd) { sdd.ImageScalingSize = new Size(28, 28); foreach (ToolStripItem l in sdd.Items) l.ImageScaling = ToolStripItemImageScaling.None; } } } }
             mainMenuStrip.Items.Add(lblActiveUnitsBadge);
@@ -241,11 +266,15 @@ namespace SpartanMetrics {
             pnlTop.Dock = DockStyle.Top;
             mainMenuStrip.SendToBack();
         }
-        /// <summary>Loads a custom 16x16 menu icon or renders a procedural fallback icon.</summary>
+        /// <summary>
+        /// Loads a custom 16x16 menu icon or renders a procedural fallback icon.
+        /// </summary>
         /// <returns>A 16x16 Bitmap icon for the menu item.</returns>
     /// <param name="src">Source image.</param><param name="size">Target icon size.</param>
         private static Bitmap ScaleMenuBitmap(Image src, int size) { var bmp = new Bitmap(size, size); using var g = Graphics.FromImage(bmp); g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic; g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality; g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality; g.DrawImage(src, 0, 0, size, size); return bmp; }
-        /// <summary>Gets or executes <c>CreateTaperIcon</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>CreateTaperIcon</c>.
+        /// </summary>
         private static Bitmap CreateTaperIcon(){var b=new Bitmap(28,28);using var g=Graphics.FromImage(b);g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;using var bg=new SolidBrush(Color.FromArgb(15,118,110));g.FillEllipse(bg,2,2,24,24);using var band=new SolidBrush(Color.FromArgb(70,52,211,153));g.FillRectangle(band,5,7,18,6);using var pen=new Pen(Color.FromArgb(110,231,183),2.2f);g.DrawLines(pen,new[]{new Point(6,21),new Point(11,19),new Point(16,13),new Point(22,9)});using var star=new SolidBrush(Color.FromArgb(250,204,21));g.FillEllipse(star,19,7,5,5);return b;} private Bitmap CreateMenuIcon(string kind) {
             if(kind == "aboutApp")
                 return SpartanLogoRenderer.Render(64);
@@ -261,7 +290,7 @@ namespace SpartanMetrics {
                 "gear" => "shoe_bike_gear.png",
                 "bricks" => "bricks_stage_races.png",
                 "themesHeader" => "themes.png",
-                "themeDolphins" => "miami_dolphins.jpeg",
+                "themeDolphins" => "miami_dolphins.jpeg", "themePanthers" => "florida_panthers.png", "themeInterMiami" => "inter_miami_cf.png", "themeHeat" => "miami_heat.png", "themeMarlins" => "miami_marlins.png",
                 "themeCardinals" => "arizona_cardinals.png",
                 "themePatriots" => "new_england_patriots.png",
                 "themeDefault" => "theme_default.png", "themeAek" => "aek_athens.png",
@@ -296,7 +325,7 @@ namespace SpartanMetrics {
                 _ => null
             };
             if (exactFileName != null) { var loaded = LoadCustomMenuIconFile(exactFileName); if (loaded != null) return ScaleMenuBitmap(loaded, 28); }
-        if (kind == "themeSpartathlon") {
+        if (kind is "themePanthers" or "themeInterMiami" or "themeHeat" or "themeMarlins") return SouthFloridaTeamThemes.CreateIcon(kind switch { "themePanthers" => AppTheme.FloridaPanthers, "themeInterMiami" => AppTheme.InterMiamiCf, "themeHeat" => AppTheme.MiamiHeat, _ => AppTheme.MiamiMarlins }, 28); if (kind == "themeSpartathlon") {
                 Bitmap? spartathlonBmp = LoadSpartathlonMenuIcon();
                 if(spartathlonBmp != null)
                     return ScaleMenuBitmap(spartathlonBmp, 28);
@@ -332,7 +361,9 @@ namespace SpartanMetrics {
             }
             return bmp;
         }
-        /// <summary>Locates and scales a custom icon file into a 16x16 menu bitmap.</summary>
+        /// <summary>
+        /// Locates and scales a custom icon file into a 16x16 menu bitmap.
+        /// </summary>
         /// <param name="exactFileName">The exact filename inside the Icons directory.</param>
         /// <returns>A 16x16 Bitmap if the file exists; otherwise null.</returns>
         private static Bitmap? LoadCustomMenuIconFile(string exactFileName) {
@@ -408,6 +439,40 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// 
         /// Opens the modal Race Countdown, Multi-Sport Pace Calculator, and Mileage Goals dialog.
         /// 
+        /// <summary>
+        /// Creates a unique 28x28 calendar-and-plus icon for Add a Race.
+        /// </summary>
+                /// <summary>
+                /// Creates a unique 28x28 calendar-plus icon for Add a Race.
+                /// </summary>
+        private static Bitmap CreateAddRaceIcon() { var b = new Bitmap(28, 28); using var g = Graphics.FromImage(b); g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; g.FillRectangle(Brushes.White, 3, 5, 18, 18); using var hdr = new SolidBrush(Color.FromArgb(29, 78, 216)); g.FillRectangle(hdr, 3, 5, 18, 5); g.DrawRectangle(Pens.SlateGray, 3, 5, 18, 18); using var grn = new SolidBrush(Color.FromArgb(22, 163, 74)); g.FillEllipse(grn, 14, 14, 12, 12); using var wht = new Pen(Color.White, 2f); g.DrawLine(wht, 20, 17, 20, 23); g.DrawLine(wht, 17, 20, 23, 20); return b; }
+        /// <summary>
+        /// Creates a unique 28x28 progress-bars and star icon for Weekly &amp; Annual Goals.
+        /// </summary>
+        private static Bitmap CreateGoalsIcon() { var b = new Bitmap(28, 28); using var g = Graphics.FromImage(b); g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; using var b1 = new SolidBrush(Color.FromArgb(22, 163, 74)); using var b2 = new SolidBrush(Color.FromArgb(37, 99, 235)); using var b3 = new SolidBrush(Color.FromArgb(234, 88, 12)); g.FillRectangle(b1, 4, 15, 5, 9); g.FillRectangle(b2, 11, 10, 5, 14); g.FillRectangle(b3, 18, 5, 5, 19); return b; }
+        /// <summary>
+        /// Creates a unique 28x28 document-report icon for the Reports menu.
+        /// </summary>
+        private static Bitmap CreateReportsIcon() { var b = new Bitmap(28, 28); using var g = Graphics.FromImage(b); g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; g.FillRectangle(Brushes.White, 5, 3, 18, 22); g.DrawRectangle(Pens.SlateGray, 5, 3, 18, 22); using var p = new Pen(Color.FromArgb(37, 99, 235), 2f); g.DrawLine(p, 8, 9, 20, 9); g.DrawLine(p, 8, 14, 20, 14); g.DrawLine(p, 8, 19, 16, 19); return b; }
+        /// <summary>
+        /// Creates a unique 28x28 icon for each Reports submenu item.
+        /// </summary>
+        private static Bitmap CreateReportSubIcon(ReportCategory cat) {
+            var b = new Bitmap(28, 28); using var g = Graphics.FromImage(b); g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            var c = cat switch { ReportCategory.TrainingLog => Color.FromArgb(37, 99, 235), ReportCategory.HealthStatus => Color.FromArgb(220, 38, 38), ReportCategory.RaceReadiness => Color.FromArgb(22, 163, 74), ReportCategory.VolumeDistribution => Color.FromArgb(147, 51, 234), ReportCategory.GearMileage => Color.FromArgb(234, 88, 12), _ => Color.FromArgb(202, 138, 4) };
+            using var bg = new SolidBrush(c); g.FillEllipse(bg, 3, 3, 22, 22);
+            using var w = new Pen(Color.White, 2f);
+            if(cat == ReportCategory.TrainingLog) { g.DrawLine(w, 8, 20, 8, 13); g.DrawLine(w, 14, 20, 14, 8); g.DrawLine(w, 20, 20, 20, 11); }
+            else if(cat == ReportCategory.HealthStatus) { g.DrawLines(w, new[] { new Point(6, 15), new Point(11, 15), new Point(13, 9), new Point(16, 20), new Point(18, 15), new Point(22, 15) }); }
+            else if(cat == ReportCategory.RaceReadiness) { g.DrawEllipse(w, 8, 8, 12, 12); g.FillEllipse(Brushes.White, 12, 12, 4, 4); }
+            else if(cat == ReportCategory.VolumeDistribution) { g.DrawPie(w, 7, 7, 14, 14, 0, 250); }
+            else if(cat == ReportCategory.GearMileage) { g.DrawRectangle(w, 8, 11, 12, 8); g.DrawArc(w, 10, 7, 8, 8, 180, 180); }
+            else { g.DrawPolygon(w, new[] { new Point(14, 6), new Point(16, 12), new Point(22, 12), new Point(17, 16), new Point(19, 22), new Point(14, 18), new Point(9, 22), new Point(11, 16), new Point(6, 12), new Point(12, 12) }); }
+            return b;
+        }
+        /// <summary>
+        /// Executes the <see cref="OpenRaceGoalsDialog"/> operation.
+        /// </summary>
         private void OpenRaceGoalsDialog() {
             ThemePalette palette = ThemePalette.Get(currentTheme, isDarkMode);
             WorkoutDataStore store = WorkoutHelper.Load();
@@ -435,7 +500,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             .FirstOrDefault();
             return nextRace == null
             ? "Next Race: None set"
-            : $"Next Race: {nextRace.Name} ({nextRace.RaceDate:MM/dd/yyyy} — {(nextRace.RaceDate.Date - DateTime.Today).Days}d)";
+            : $"Next Race: {nextRace.Name} ({nextRace.RaceDate:MM/dd/yyyy} - {(nextRace.RaceDate.Date - DateTime.Today).Days}d)";
         }
         /// 
         /// Opens the DocFX Fitness &amp; Form (docs/charts-and-analytics.html) guide in the user's browser,
@@ -478,11 +543,11 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "\u2022 Heart-Rate Based (hrTSS): When heart rate is recorded, effort is computed using Heart Rate Reserve (TRIMP) normalized so 1 hour at lactate threshold equals 100 TSS.\n" +
             "\u2022 Duration Fallback: When heart rate is absent (pool swims, strength), TSS is estimated from duration (~50 TSS/hr for aerobic sports; ~35 TSS/hr for strength, walking, or yoga).\n\n" +
             "2. THE THREE TREND LINES (WITH 60-DAY WARM-UP)\n" +
-            "\u2022 Fitness — Chronic Training Load (CTL, Blue): 42-day rolling weighted average of daily TSS representing long-term aerobic conditioning.\n" +
-            "\u2022 Fatigue — Acute Training Load (ATL, Orange): 7-day rolling weighted average of daily TSS reflecting short-term strain.\n" +
-            "\u2022 Form — Training Stress Balance (TSB, Green): Fitness minus Fatigue (CTL - ATL), showing net freshness.\n\n" +
+            "\u2022 Fitness - Chronic Training Load (CTL, Blue): 42-day rolling weighted average of daily TSS representing long-term aerobic conditioning.\n" +
+            "\u2022 Fatigue - Acute Training Load (ATL, Orange): 7-day rolling weighted average of daily TSS reflecting short-term strain.\n" +
+            "\u2022 Form - Training Stress Balance (TSB, Green): Fitness minus Fatigue (CTL - ATL), showing net freshness.\n\n" +
             "3. INTERPRETING YOUR FORM (TSB) SCORE\n" +
-            "\u2022 +5 or higher (Fresh / Race Ready): Fatigue has cleared while fitness stays high — ideal for key races.\n" +
+            "\u2022 +5 or higher (Fresh / Race Ready): Fatigue has cleared while fitness stays high - ideal for key races.\n" +
             "\u2022 -10 to +5 (Optimal Training): Balanced load for steady, sustainable progress.\n" +
             "\u2022 -25 to -10 (Productive Overload): Normal during heavy build blocks and peak marathon/ultra weeks.\n" +
             "\u2022 Below -25 (High Fatigue / Taper Needed): Heavy accumulated strain; schedule extra recovery.\n\n" +
@@ -530,12 +595,12 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// 
         private void menuUserGuide_Click(object? sender, EventArgs e) {
             string guideText =
-            "1. CONNECTING GARMIN CONNECT (DIRECT API SYNC — NO LOCAL FILES)\n" +
-            "   \u2022 Step 1 — Create a Personal API Key: Open Data > Sync Garmin Connect\n" +
+            "1. CONNECTING GARMIN CONNECT (DIRECT API SYNC - NO LOCAL FILES)\n" +
+            "   \u2022 Step 1 - Create a Personal API Key: Open Data > Sync Garmin Connect\n" +
             "     (API)... and click the link to open Garmin Connect Account Settings in\n" +
             "     your browser. Under Personal API Key, click Create Key, choose an\n" +
-            "     expiration (30–365 days), and copy the key.\n" +
-            "   \u2022 Step 2 — Initial Sync: Paste your key into SpartanMetrics and click\n" +
+            "     expiration (30â€“365 days), and copy the key.\n" +
+            "   \u2022 Step 2 - Initial Sync: Paste your key into SpartanMetrics and click\n" +
             "     Sync All Activities. Your full workout history loads into memory and\n" +
             "     caches locally in your Windows user profile.\n" +
             "   \u2022 Automatic Background Sync on Startup: You do NOT need to manually sync\n" +
@@ -550,20 +615,20 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "     Zwift (.FIT), Wahoo KICKR (.FIT), Apple Watch (HealthFit .FIT or\n" +
             "     export.xml), Oura Ring (.JSON), and Polar Flow (.TCX or .FIT).\n" +
             "   \u2022 Source Filter: Use the Source dropdown on the toolbar:\n" +
-            "       – All (Unique Entries Only) : Combines all 7 sources and removes\n" +
-            "         cross-platform duplicates within ±5 min while retaining the richest telemetry.\n" +
-            "       – All (Raw / Unfiltered) : Shows every imported record across all sources.\n\n" +
+            "       â€“ All (Unique Entries Only) : Combines all 7 sources and removes\n" +
+            "         cross-platform duplicates within Â±5 min while retaining the richest telemetry.\n" +
+            "       â€“ All (Raw / Unfiltered) : Shows every imported record across all sources.\n\n" +
             "3. WORKOUT NOTES, RPE, RACE TAGS & GEAR MILEAGE TRACKER\n" +
             "   \u2022 Logging Subjective Context: Double-click any workout row (or click\n" +
-            "     Data > Edit Selected Workout Notes / RPE...) to log RPE (1–10), Weather,\n" +
-            "     Nutrition/Fuel, Session Notes, Gear, and the ★ Race / Key Workout flag.\n" +
+            "     Data > Edit Selected Workout Notes / RPE...) to log RPE (1â€“10), Weather,\n" +
+            "     Nutrition/Fuel, Session Notes, Gear, and the â˜… Race / Key Workout flag.\n" +
             "   \u2022 Shoe & Bike Mileage Alerts: Open Data > Shoe & Bike Gear Mileage\n" +
             "     Tracker... to add, edit, or retire shoes and bikes. SpartanMetrics sums\n" +
-            "     lifetime miles and flags gear with a ⚠ warning once it hits your limit.\n\n" +
+            "     lifetime miles and flags gear with a âš  warning once it hits your limit.\n\n" +
             "4. MULTI-SPORT BRICKS & STAGE RACES\n" +
             "   \u2022 Bricks & Stage Races: Open Data > Multi-Sport Bricks & Stage Races... to\n" +
             "     automatically group back-to-back workouts (<= 45 min transition) and\n" +
-            "     consecutive days flagged as ★ Race / Key Workout.\n\n" +
+            "     consecutive days flagged as â˜… Race / Key Workout.\n\n" +
             "5. CHARTS, GPS / ELEVATION & EXCEL (.XLSX) EXPORTS\n" +
             "   \u2022 Continuous Weekly Charts: Distance, Heart Rate, and Weekly Stacked\n" +
             "     charts align to a Monday-to-Monday calendar grid so rest weeks and\n" +
@@ -574,11 +639,11 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "6. THEMES, LIGHT/DARK MODE & SHORTCUTS\n" +
             "   \u2022 Themes Menu: Choose Default (Windows), Miami Dolphins, Arizona\n" +
             "     Cardinals, New England Patriots, AEK Athens F.C., USA, Greece, or\n" +
-            "     Spartathlon—each with Light Mode and Dark Mode (toolbar checkbox).\n" +
+            "     Spartathlon-each with Light Mode and Dark Mode (toolbar checkbox).\n" +
             "   \u2022 Press F1 anytime to open this User Guide.";
             using var dlg = new InfoDialogForm(
-            "SpartanMetrics — Complete User's Guide",
-            "SpartanMetrics User’s Guide",
+            "SpartanMetrics - Complete User's Guide",
+            "SpartanMetrics Userâ€™s Guide",
             guideText,
             this.Icon,
             currentTheme,
@@ -588,25 +653,25 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             dlg.ShowDialog(this);
         }
         /// 
-        /// Opens the custom reference dialog explaining Garmin's 0.0–5.0 Aerobic Training Effect scale.
+        /// Opens the custom reference dialog explaining Garmin's 0.0â€“5.0 Aerobic Training Effect scale.
         /// 
         private void menuAerobicTe_Click(object? sender, EventArgs e) {
             string teText =
-            "Garmin's Aerobic Training Effect (0.0 – 5.0) measures how a single session\n" +
+            "Garmin's Aerobic Training Effect (0.0 â€“ 5.0) measures how a single session\n" +
             "impacts your aerobic endurance and cardiovascular capacity:\n\n" +
-            "\u2022  0.0 – 0.9  |  No Benefit\n" +
+            "\u2022  0.0 â€“ 0.9  |  No Benefit\n" +
             "    Minimal aerobic stimulus; short casual walk or brief warm-up.\n\n" +
-            "\u2022  1.0 – 1.9  |  Minor\n" +
+            "\u2022  1.0 â€“ 1.9  |  Minor\n" +
             "    Easy recovery effort that promotes blood flow without fatigue.\n\n" +
-            "\u2022  2.0 – 2.9  |  Maintaining\n" +
+            "\u2022  2.0 â€“ 2.9  |  Maintaining\n" +
             "    Sustains your existing aerobic base fitness.\n\n" +
-            "\u2022  3.0 – 3.9  |  Improving\n" +
+            "\u2022  3.0 â€“ 3.9  |  Improving\n" +
             "    Productive training stimulus that builds endurance.\n\n" +
-            "\u2022  4.0 – 4.9  |  Highly Improving\n" +
+            "\u2022  4.0 â€“ 4.9  |  Highly Improving\n" +
             "    Major aerobic overload; requires extra recovery afterward.\n\n" +
             "\u2022  5.0        |  Overreaching\n" +
             "    Maximum physiological strain; use sparingly.";
-            using var dlg = new InfoDialogForm("Aerobic Training Effect Reference", "Understanding Aerobic TE (0.0 – 5.0)", teText, this.Icon, currentTheme, isDarkMode);
+            using var dlg = new InfoDialogForm("Aerobic Training Effect Reference", "Understanding Aerobic TE (0.0 â€“ 5.0)", teText, this.Icon, currentTheme, isDarkMode);
             dlg.ShowDialog(this);
         }
         /// 
@@ -960,7 +1025,9 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
     /// 
     internal sealed class AboutForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
-        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>DwmSetWindowAttribute</c>.
+        /// </summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
         private readonly Image? portraitImage;
         /// 
@@ -1030,7 +1097,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
                 Size = new Size(rightW, 22),
                 ForeColor = palette.MutedFg
             };
-            var lblDescription = new Label { Text = "All-in-one endurance workspace unifying workouts, GPX/FIT/TCX routes, and recovery biometrics across apps — with 3D route playback, elevation analytics, GPX export, PMC load modeling, readiness, PR medals, and race plans.", Font = new Font("Segoe UI", 8.5f), Location = new Point(rightX, 142), Size = new Size(rightW + 14, 78), ForeColor = palette.TextFg }; Controls.Add(lblDescription); var pnlDivider = new Panel {
+            var lblDescription = new Label { Text = "All-in-one endurance workspace unifying workouts, GPX/FIT/TCX routes, and recovery biometrics across apps - with 3D route playback, elevation analytics, GPX export, PMC load modeling, readiness, PR medals, and race plans.", Font = new Font("Segoe UI", 8.5f), Location = new Point(rightX, 142), Size = new Size(rightW + 14, 78), ForeColor = palette.TextFg }; Controls.Add(lblDescription); var pnlDivider = new Panel {
                 Location = new Point(rightX, 226),
                 Size = new Size(rightW, 1),
                 BackColor = borderCol
@@ -1156,7 +1223,9 @@ Path.Combine(projectRoot, "SpartanMetrics")
     /// 
     internal sealed class InfoDialogForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
-        /// <summary>Gets or executes <c>DwmSetWindowAttribute</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>DwmSetWindowAttribute</c>.
+        /// </summary>
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
         /// 
         /// Initializes a new instance of the  class.
@@ -1245,39 +1314,90 @@ Path.Combine(projectRoot, "SpartanMetrics")
         /// Initializes a new instance of the  class.
         /// 
         public ThemedMenuColorTable(AppTheme activeTheme, bool darkMode) => palette = ThemePalette.Get(activeTheme, darkMode);
-        /// <summary>Gets or executes <c>MenuStripGradientBegin</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuStripGradientBegin</c>.
+        /// </summary>
         public override Color MenuStripGradientBegin => palette.MenuBg;
-        /// <summary>Gets or executes <c>MenuStripGradientEnd</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuStripGradientEnd</c>.
+        /// </summary>
         public override Color MenuStripGradientEnd => palette.MenuBg;
-        /// <summary>Gets or executes <c>ToolStripDropDownBackground</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>ToolStripDropDownBackground</c>.
+        /// </summary>
         public override Color ToolStripDropDownBackground => palette.ControlBg;
-        /// <summary>Gets or executes <c>ImageMarginGradientBegin</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>ImageMarginGradientBegin</c>.
+        /// </summary>
         public override Color ImageMarginGradientBegin => palette.ControlBg;
-        /// <summary>Gets or executes <c>ImageMarginGradientMiddle</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>ImageMarginGradientMiddle</c>.
+        /// </summary>
         public override Color ImageMarginGradientMiddle => palette.ControlBg;
-        /// <summary>Gets or executes <c>ImageMarginGradientEnd</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>ImageMarginGradientEnd</c>.
+        /// </summary>
         public override Color ImageMarginGradientEnd => palette.ControlBg;
-        /// <summary>Gets or executes <c>MenuBorder</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuBorder</c>.
+        /// </summary>
         public override Color MenuBorder => palette.GridColor;
-        /// <summary>Gets or executes <c>MenuItemBorder</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuItemBorder</c>.
+        /// </summary>
         public override Color MenuItemBorder => palette.PrimaryAccent;
-        /// <summary>Gets or executes <c>MenuItemSelected</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuItemSelected</c>.
+        /// </summary>
         public override Color MenuItemSelected => palette.MenuHoverBg;
-        /// <summary>Gets or executes <c>MenuItemSelectedGradientBegin</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuItemSelectedGradientBegin</c>.
+        /// </summary>
         public override Color MenuItemSelectedGradientBegin => palette.MenuHoverBg;
-        /// <summary>Gets or executes <c>MenuItemSelectedGradientEnd</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuItemSelectedGradientEnd</c>.
+        /// </summary>
         public override Color MenuItemSelectedGradientEnd => palette.MenuHoverBg;
-        /// <summary>Gets or executes <c>MenuItemPressedGradientBegin</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuItemPressedGradientBegin</c>.
+        /// </summary>
         public override Color MenuItemPressedGradientBegin => palette.PrimaryAccent;
-        /// <summary>Gets or executes <c>MenuItemPressedGradientEnd</c>.</summary>
+        /// <summary>
+        /// Gets or executes <c>MenuItemPressedGradientEnd</c>.
+        /// </summary>
         public override Color MenuItemPressedGradientEnd => palette.PrimaryAccent;
-/// <summary>Gets or executes <c>CreateCompactFlagIcon</c>.</summary>
+/// <summary>
+/// Gets or executes <c>CreateCompactFlagIcon</c>.
+/// </summary>
 private static Bitmap CreateCompactFlagIcon(bool usa){var b=new Bitmap(28,28);using var g=Graphics.FromImage(b);g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;int x=3,y=6,w=22,h=16;using var wht=new SolidBrush(Color.White);g.FillRectangle(wht,x,y,w,h);if(usa){using var red=new SolidBrush(Color.FromArgb(178,34,52));for(int i=0;i<7;i+=2)g.FillRectangle(red,x,y+i*h/7f,w,h/7f+0.5f);using var blu=new SolidBrush(Color.FromArgb(60,59,110));g.FillRectangle(blu,x,y,w*0.45f,h*0.56f);}else{using var blu=new SolidBrush(Color.FromArgb(13,94,175));for(int i=0;i<9;i+=2)g.FillRectangle(blu,x,y+i*h/9f,w,h/9f+0.5f);g.FillRectangle(blu,x,y,9,9);g.FillRectangle(wht,x+3.6f,y,1.8f,9);g.FillRectangle(wht,x,y+3.6f,9,1.8f);}using var pen=new Pen(Color.FromArgb(150,120,120,120),1f);g.DrawRectangle(pen,x,y,w,h);return b;
 }
 
 }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

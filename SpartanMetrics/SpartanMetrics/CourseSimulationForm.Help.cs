@@ -12,9 +12,13 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-    /// <summary>Help dialog partial for <see cref="CourseSimulationForm"/>.</summary>
+    /// <summary>
+    /// Help dialog partial for <see cref="CourseSimulationForm"/>.
+    /// </summary>
     public partial class CourseSimulationForm {
-        /// <summary>Displays a color-coded, illustrated user guide with worked examples for all solver controls.</summary>
+        /// <summary>
+        /// Displays a color-coded, illustrated user guide with worked examples for all solver controls.
+        /// </summary>
         /// <param name="sender">The Help button raising the click event.</param>
         /// <param name="e">Event arguments.</param>
         private void BtnHelp_Click(object? sender, EventArgs e) {
@@ -79,7 +83,9 @@ namespace SpartanMetrics {
             dlg.ShowDialog(this);
         }
 
-        /// <summary>Renders a crisp GDI+ vector illustration for each step card in the Help dialog.</summary>
+        /// <summary>
+        /// Renders a crisp GDI+ vector illustration for each step card in the Help dialog.
+        /// </summary>
         /// <param name="stepIndex">Zero-based icon identifier (0 = banner, 1–5 = step cards).</param>
         /// <param name="accent">Primary stroke and fill color.</param>
         /// <returns>Rendered <see cref="Bitmap"/> icon.</returns>
@@ -126,3 +132,4 @@ namespace SpartanMetrics {
         }
     }
 }
+

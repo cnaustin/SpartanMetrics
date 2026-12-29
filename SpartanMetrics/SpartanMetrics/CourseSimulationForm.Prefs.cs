@@ -10,9 +10,13 @@ using System;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-    /// <summary>Preference persistence and blank-initial-state partial for <see cref="CourseSimulationForm"/>.</summary>
+    /// <summary>
+    /// Preference persistence and blank-initial-state partial for <see cref="CourseSimulationForm"/>.
+    /// </summary>
     public partial class CourseSimulationForm {
-        /// <summary>Clears the visible text of all numeric input controls so fields start blank.</summary>
+        /// <summary>
+        /// Clears the visible text of all numeric input controls so fields start blank.
+        /// </summary>
         private void BlankAllNumericFields() {
             isUpdatingControls = true;
             try {
@@ -30,7 +34,10 @@ namespace SpartanMetrics {
             finally { isUpdatingControls = false; }
         }
 
-        /// <summary>Blanks all numeric fields on startup.</summary>
+        /// <summary>
+        /// Blanks all numeric fields on startup.
+        /// </summary>
         private void ApplyInitialBlankOrSavedPrefs() { BlankAllNumericFields(); }
     }
 }
+

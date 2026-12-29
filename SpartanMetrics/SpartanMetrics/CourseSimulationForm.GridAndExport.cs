@@ -15,9 +15,13 @@ using System.Text;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-    /// <summary>KPI updates, grid rendering, and export partial for <see cref="CourseSimulationForm"/>.</summary>
+    /// <summary>
+    /// KPI updates, grid rendering, and export partial for <see cref="CourseSimulationForm"/>.
+    /// </summary>
     public partial class CourseSimulationForm {
-        /// <summary>Refreshes the four top-level KPI summary cards with aggregate simulation totals.</summary>
+        /// <summary>
+        /// Refreshes the four top-level KPI summary cards with aggregate simulation totals.
+        /// </summary>
         private void UpdateKpiCards() {
             if (currentReport == null || currentCourse == null)
                 return;
@@ -38,7 +42,9 @@ namespace SpartanMetrics {
             lblKpiFuelTotals.Text = $"CARBS: {currentReport.TotalCarbsGrams:F0} g  |  SODIUM: {currentReport.TotalSodiumMg:F0} mg\nTotal Fluid: {fluid:F1} {(useImperialUnits ? "oz" : "L")}";
         }
 
-        /// <summary>Populates the checkpoint split grid with leg-by-leg pacing, arrival clock, and fueling values.</summary>
+        /// <summary>
+        /// Populates the checkpoint split grid with leg-by-leg pacing, arrival clock, and fueling values.
+        /// </summary>
         private void PopulateGrid() {
             if (currentCourse == null)
                 return;
@@ -96,7 +102,9 @@ namespace SpartanMetrics {
             dgvSplits.ResumeLayout();
         }
 
-        /// <summary>Opens a save dialog and writes the simulated crew pacing and fueling table to CSV.</summary>
+        /// <summary>
+        /// Opens a save dialog and writes the simulated crew pacing and fueling table to CSV.
+        /// </summary>
         /// <param name="sender">The toolbar button raising the click event.</param>
         /// <param name="e">Event arguments.</param>
         private void BtnExportCsv_Click(object? sender, EventArgs e) {
@@ -107,7 +115,9 @@ namespace SpartanMetrics {
                 File.WriteAllText(sfd.FileName, CourseSimulationExporter.ExportToCsv(currentReport, useImperialUnits), Encoding.UTF8);
         }
 
-        /// <summary>Copies a compact plain-text race pace and fueling band to the system clipboard.</summary>
+        /// <summary>
+        /// Copies a compact plain-text race pace and fueling band to the system clipboard.
+        /// </summary>
         /// <param name="sender">The toolbar button raising the click event.</param>
         /// <param name="e">Event arguments.</param>
         private void BtnCopyWristband_Click(object? sender, EventArgs e) {
@@ -117,7 +127,9 @@ namespace SpartanMetrics {
             }
         }
 
-        /// <summary>Updates pace/wattage input bounds and labels when switching between Running/Ultra and Cycling.</summary>
+        /// <summary>
+        /// Updates pace/wattage input bounds and labels when switching between Running/Ultra and Cycling.
+        /// </summary>
         private void UpdateSportModeLabels() {
             bool isCycling = cmbRaceName.SelectedItem is TargetRaceEntry tr && tr.Sport.Contains("Cycl", StringComparison.OrdinalIgnoreCase);
             lblPaceOrWatts.Text = isCycling ? "Target Power (Watts):" : (useImperialUnits ? "Target Pace (min/mi):" : "Target Pace (min/km):");
@@ -128,6 +140,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 
 

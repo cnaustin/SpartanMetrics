@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        WeeklyPlanManager.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -133,7 +133,7 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
-        /// Matches deduplicated Garmin and Strava workouts in the active Monday�Sunday week to scheduled
+        /// Matches deduplicated Garmin and Strava workouts in the active Monday–Sunday week to scheduled
         /// plan entries on the same date and activity (supporting multiple workouts per day without double-counting).
         /// </summary>
         /// <param name="allEntries">All stored training plan entries.</param>

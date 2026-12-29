@@ -1,4 +1,4 @@
-// =============================================================================
+﻿// =============================================================================
 // File: GpxCourseParser.cs
 // Author: Christina Austin
 // Date: 12/27/2026
@@ -12,9 +12,13 @@ using System.Linq;
 using System.Xml.Linq;
 
 namespace SpartanMetrics {
-    /// <summary>Parses arbitrary GPX files into normalized trackpoints, gradients, and checkpoints.</summary>
+    /// <summary>
+    /// Parses arbitrary GPX files into normalized trackpoints, gradients, and checkpoints.
+    /// </summary>
     public static class GpxCourseParser {
-        /// <summary>Parses a GPX file containing tracks or routes and optional waypoints.</summary>
+        /// <summary>
+        /// Parses a GPX file containing tracks or routes and optional waypoints.
+        /// </summary>
         /// <param name="gpxFilePath">Full path to the .gpx file.</param>
         /// <param name="autoSplitIntervalKm">Fallback split interval in km when no waypoints exist.</param>
         /// <returns>A populated <see cref="ParsedGpxCourse"/> instance.</returns>
@@ -74,7 +78,9 @@ namespace SpartanMetrics {
             return course;
         }
 
-        /// <summary>Smooths elevation noise and updates point gradients and total ascent/descent metrics.</summary>
+        /// <summary>
+        /// Smooths elevation noise and updates point gradients and total ascent/descent metrics.
+        /// </summary>
         /// <param name="course">The course whose elevation metrics should be recalculated.</param>
         public static void RecalculateElevationMetrics(ParsedGpxCourse course) {
             List<CourseTrackPoint> pts = course.TrackPoints;
@@ -120,5 +126,6 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 

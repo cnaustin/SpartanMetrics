@@ -11,7 +11,9 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace SpartanMetrics {
-    /// <summary>Simulates pacing splits and hourly fueling requirements across any GPX course.</summary>
+    /// <summary>
+    /// Simulates pacing splits and hourly fueling requirements across any GPX course.
+    /// </summary>
     public static class CoursePhysicsAndFuelingSolver {
         /// <summary>
         /// Solves for the required flat pace or cycling wattage needed to finish within a target elapsed duration,
@@ -51,7 +53,9 @@ namespace SpartanMetrics {
             return SimulateCourse(course, parameters);
         }
 
-        /// <summary>Runs a full course simulation across all parsed or auto-generated checkpoints.</summary>
+        /// <summary>
+        /// Runs a full course simulation across all parsed or auto-generated checkpoints.
+        /// </summary>
         /// <param name="course">Parsed GPX course geometry and checkpoints.</param>
         /// <param name="parameters">Athlete pacing, fatigue, environment, and fueling settings.</param>
         /// <returns>A complete <see cref="CourseSimulationReport"/>.</returns>
@@ -136,7 +140,9 @@ namespace SpartanMetrics {
             return report;
         }
 
-        /// <summary>Ensures start and finish checkpoints exist at the route endpoints.</summary>
+        /// <summary>
+        /// Ensures start and finish checkpoints exist at the route endpoints.
+        /// </summary>
         /// <param name="course">The parsed GPX course.</param>
         /// <returns>Ordered list of checkpoints bounded by Start and Finish.</returns>
         private static List<CourseCheckpoint> EnsureEndpoints(ParsedGpxCourse course) {
@@ -166,4 +172,5 @@ namespace SpartanMetrics {
         }
     }
 }
+
 

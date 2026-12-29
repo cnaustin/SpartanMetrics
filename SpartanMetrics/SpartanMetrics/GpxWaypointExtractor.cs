@@ -13,9 +13,13 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
 namespace SpartanMetrics {
-    /// <summary>Extracts GPX waypoints or generates uniform course checkpoints.</summary>
+    /// <summary>
+    /// Extracts GPX waypoints or generates uniform course checkpoints.
+    /// </summary>
     public static class GpxWaypointExtractor {
-        /// <summary>Snaps GPX waypoint elements onto the parsed course track.</summary>
+        /// <summary>
+        /// Snaps GPX waypoint elements onto the parsed course track.
+        /// </summary>
         /// <param name="wptElements">XML waypoint elements from the GPX document.</param>
         /// <param name="ns">XML namespace of the GPX root.</param>
         /// <param name="course">Parsed GPX course containing trackpoints.</param>
@@ -57,7 +61,9 @@ namespace SpartanMetrics {
             return list.OrderBy(c => c.DistanceKm).ToList();
         }
 
-        /// <summary>Generates evenly spaced checkpoints when a GPX file has no waypoints.</summary>
+        /// <summary>
+        /// Generates evenly spaced checkpoints when a GPX file has no waypoints.
+        /// </summary>
         /// <param name="course">Parsed GPX course.</param>
         /// <param name="intervalKm">Split interval in kilometers.</param>
         /// <returns>Ordered list of uniform <see cref="CourseCheckpoint"/> instances.</returns>
@@ -100,7 +106,9 @@ namespace SpartanMetrics {
             return list;
         }
 
-        /// <summary>Member: private static CourseCheckpointCategory ClassifyCheckpoint(int idx, int total, double distKm, double totalKm, string sym, string desc).</summary>
+        /// <summary>
+        /// Member: private static CourseCheckpointCategory ClassifyCheckpoint(int idx, int total, double distKm, double totalKm, string sym, string desc).
+        /// </summary>
         private static CourseCheckpointCategory ClassifyCheckpoint(int idx, int total, double distKm, double totalKm, string sym, string desc) {
             if (idx == 0 && distKm < 0.5)
                 return CourseCheckpointCategory.Start;
@@ -115,3 +123,4 @@ namespace SpartanMetrics {
         }
     }
 }
+
