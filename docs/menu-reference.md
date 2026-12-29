@@ -54,3 +54,7 @@ This reference documents every top-level menu and submenu item in SpartanMetrics
 ## 8. About Menu
 - **About SpartanMetrics:** Displays version details, system description, author credits, and direct documentation links.
 
+
+### v1.5.1 Theme & Help Additions
+- **Themes Menu**: Organized U.S. States into regional submenus (**Northeast**, **Midwest**, **South**, **West**) with cached state flags, alongside **4 South Florida Pro Teams** (Florida Panthers, Inter Miami CF, Miami Heat, Miami Marlins) and **15 College Teams**.
+- **In-Form Help (F1)**: Press F1 or click ? in **Reports**, **Add Race**, **Race Goals**, and **Goals** for worked examples and field guidance.
