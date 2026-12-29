@@ -1,0 +1,53 @@
+﻿name: Build & Publish Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build and attach asset to (e.g., v1.5.2)'
+        required: true
+        default: 'v1.5.2'
+
+permissions:
+  contents: write
+
+jobs:
+  build-win-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+          dotnet-quality: preview
+
+      - name: Publish self-contained win-x64 single-file executable
+        run: |
+          dotnet publish "SpartanMetrics\SpartanMetrics\SpartanMetrics.csproj" `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -o publish\SpartanMetrics-win-x64
+
+      - name: Package SpartanMetrics-win-x64.zip
+        run: |
+          Compress-Archive -Path "publish\SpartanMetrics-win-x64\*" -DestinationPath "SpartanMetrics-win-x64.zip" -Force
+
+      - name: Upload SpartanMetrics-win-x64.zip to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ inputs.tag || github.ref_name }}
+        run: |
+          gh release create "$env:TAG_NAME" "SpartanMetrics-win-x64.zip" --title "SpartanMetrics $env:TAG_NAME" --generate-notes 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release upload "$env:TAG_NAME" "SpartanMetrics-win-x64.zip" --clobber
+          }
