@@ -22,3 +22,8 @@ description: Step-by-step guide to Training and Analytics menu tools
 - **Multi-Sport & Fixed-Time Races**: Configure multi-sport leg splits, Fixed Time duration targets, and past-race filters in **Add Race**, or inspect targets safely in the read-only **Race Goals** view.
 - **Interactive 6-Layer Map Viewer**: Inspect GPX routes across **Plain**, **Street Map**, **Satellite**, **Topo / Terrain**, **Trail & Cycling**, and **Dark Mode** layers with offline caching (TelemetryCacheHelper), a floating zoom pill, and pop-out window support.
 - **CTL / ATL / TSB & Wellness Import**: Track chronic/acute training load and import Garmin Wellness JSON files directly from **Health Status** inside **Reports**.
+
+### v1.5.1 Planning, Maps & Telemetry Updates
+- **Multi-Sport & Fixed-Time Races**: Configure multi-sport leg splits, Fixed Time duration targets, and past-race filters in **Add Race**, or inspect targets safely in the read-only **Race Goals** view.
+- **Interactive 6-Layer Map Viewer**: Inspect GPX routes across **Plain**, **Street Map**, **Satellite**, **Topo / Terrain**, **Trail & Cycling**, and **Dark Mode** layers with offline caching (TelemetryCacheHelper), a floating zoom pill, and pop-out window support.
+- **CTL / ATL / TSB & Wellness Import**: Track chronic/acute training load and import Garmin Wellness JSON files directly from **Health Status** inside **Reports**.
