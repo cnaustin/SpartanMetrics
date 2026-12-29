@@ -62,6 +62,14 @@ Have an idea for a new endurance metric, file importer, chart, or pacing tool-or
 * **Architecture & Storage:** [`ARCHITECTURE.md`](ARCHITECTURE.md) | **License:** [`LICENSE`](LICENSE)
 ---
 
+## What's New in v1.5.2 (December 29, 2026)
+
+- **Unified Sync & Import Dialogs Across All Connected Platforms:** Upgraded **Oura Ring** (`Sync Oura Ring (API Token)...` via Oura Cloud v2 API + `Import Oura Ring (.JSON File)...`), **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch** (`HealthFit .FIT` / `export.xml`), **Polar Flow**, **Garmin (`Load Garmin .FIT Folder...`)**, and **Strava (`Import Strava Export`)** to open consistent, theme-aware Step 1 / Step 2 card dialogs with File Explorer pickers before importing.
+- **Matching Dialog Icons & Distinct Import Badges:** Updated all device dialogs to display their matching platform icons in the title bar, rendered the true Oura `O` mark, and added a gold download arrow badge (`CreateImportIcon`) on local file/folder import items to distinguish them from cloud sync items at a glance.
+- **Auto-Sized `? Help` / `F1` Guides with Working Examples:** Added top-right `? Help` buttons and `F1` shortcuts across every device sync and import screen—including step-by-step instructions, cloud-vs-local comparisons (plus Apple Health's on-device export guide), and concrete **Working Examples**—with automatic dialog height sizing in `FormHelpDialog`.
+- **Reorganized `Apps & Devices`, `Training`, and `Analytics` Menus:** Promoted all 7 connected platforms directly into `Apps & Devices` grouped cleanly with separators, gated developer sample-data tools behind `#if DEBUG`, moved workout notes, gear mileage, bricks/stage races, and the structured workout builder into `Training`, and moved physiological modeling tools (`Duration Curve`, `Aerobic Decoupling & 80/20 Audit`, `Future Taper PMC & ACWR`) into `Analytics`.
+- **Dark Mode Elevation & Menu Contrast Fixes:** Brightened the elevation profile curve and shaded fill (`#BAE6FD`) when Dark Mode is enabled for clear readability against dark canvases, and computed menu bar text contrast directly from `MenuBg` luminance so menu titles remain crisp in both Light and Dark modes across every theme.
+
 ## What's New in v1.5.1 (December 29, 2026)
 
 - **Multi-Sport & Fixed-Time Race Planner (`Races - Add a Race...`):** Added multi-sport leg fields (*Triathlon*, *Duathlon*, *Aquabike*), *Fixed Time* mode with *Time (H)* spinner, *Show Past Races* filter, and unsaved-changes confirmation.
