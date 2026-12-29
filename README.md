@@ -21,7 +21,9 @@
 
 | Version | Date | Key Additions |
 | :--- | :--- | :--- |
-| **`v1.4.0` (Current)** | 12/27/2026 | GPX Course Pacing & Aid-Station Fueling Solver (DEM elevation, CP extraction, thermal/fatigue physics, Crew CSV, Pace Band). |
+| **v1.5.1 (Current)** | 12/29/2026 | Multi-sport & Fixed-Time Race Planner, view-only Upcoming Races, 52-week Goals auto-sync, 6-view Reports Suite, Time Bar Chart, 6-layer Interactive Maps, Offline Telemetry Cache, regional State submenus, South Florida Pro & 15 College themes, and `? Help` / `F1` guides. |
+| **v1.5.0** | 12/28/2026 | 195 World Country themes grouped by continent, all 50 U.S. State themes, expanded OS & SBC themes, dynamic status bar theme badge, and async sub-100ms startup. |
+| **v1.4.0** | 12/27/2026 | GPX Course Pacing & Aid-Station Fueling Solver (DEM elevation, CP extraction, thermal/fatigue physics, Crew CSV, Pace Band). |
 | **`v1.3.0`** | 12/25/2026 | Structured Interval Workout Builder (`.fit`/`.zwo`/`.mrc`), Duration Curve (`CS`/`CSS`/`eFTP`), 80/20 & Decoupling Audit, Taper/ACWR Simulator, OS/Source themes & Custom Theme Builder. |
 | **`v1.2.0`** | 12/24/2026 | Zwift, Wahoo, Apple Watch, Oura & Polar imports; Pain Body Map; Biometrics JSON; Digest Reports; Plan Templates; Heat/Fueling Planner; custom title bar & printable PDF handbook. |
 | **`v1.1.0`** | 12/23/2026 | Live search, sortable columns & Tag badges, Imperial/Metric unit sync, Muted Nordic chart palette, drag-and-drop/copy-paste plans, Excel `TOTAL` rows & DocFX API docs. |
@@ -66,6 +68,15 @@ Have an idea for a new endurance metric, file importer, chart, or pacing toolâ�
 - **Multi-Sport & Fixed-Time Race Planner (`Races â†’ Add a Race...`):** Added multi-sport leg fields (*Triathlon*, *Duathlon*, *Aquabike*), *Fixed Time* mode with *Time (H)* spinner, *Show Past Races* filter, and unsaved-changes confirmation.
 - **View-Only Upcoming Races (`Races â†’ Upcoming Races...`):** Streamlined `RaceGoalsForm` into a clean race schedule, countdown, target pace, and taper summary.
 - **Weekly & Annual Goals Auto-Sync (`Training â†’ Weekly & Annual Goals...`):** Added `GoalsForm` with live progress bars and `Weekly Ã— 52 â†” Annual Ã· 52` sync.
+- **Reports Suite & Time Bar Chart:** Added `ReportsForm` with **6 CSV-exportable reports** (*Training Log* + daily stacked bar chart, *Health Status* + Garmin Wellness JSON import, *Race Readiness & Taper*, *Volume & Intensity*, *Gear Mileage*, *PRs Summary*) and a **Time Bar Chart** tab.
+- **Interactive Maps & Offline Telemetry Cache:** Added **6 map layers** (*Plain*, *Street Map*, *Satellite*, *Topo / Terrain*, *Trail & Cycling*, *Dark Mode*) with parallel tile fetching, **Open in New Window** viewer with floating zoom pill, and `TelemetryCacheHelper` offline fallback.
+- **Regional State Submenus, Pro/College Themes & `? Help`:** Grouped 50 U.S. States under **Northeast**, **Midwest**, **South**, and **West** with cached official flags; added **4 South Florida Pro Teams** and **15 College themes** with cached official logos; and added `? Help` / `F1` guides.
+
+## What's New in v1.5.1 (December 29, 2026)
+
+- **Multi-Sport & Fixed-Time Race Planner (`Races → Add a Race...`):** Added multi-sport leg fields (*Triathlon*, *Duathlon*, *Aquabike*), *Fixed Time* mode with *Time (H)* spinner, *Show Past Races* filter, and unsaved-changes confirmation.
+- **View-Only Upcoming Races (`Races → Upcoming Races...`):** Streamlined `RaceGoalsForm` into a clean race schedule, countdown, target pace, and taper summary.
+- **Weekly & Annual Goals Auto-Sync (`Training → Weekly & Annual Goals...`):** Added `GoalsForm` with live progress bars and `Weekly × 52 ↔ Annual ÷ 52` sync.
 - **Reports Suite & Time Bar Chart:** Added `ReportsForm` with **6 CSV-exportable reports** (*Training Log* + daily stacked bar chart, *Health Status* + Garmin Wellness JSON import, *Race Readiness & Taper*, *Volume & Intensity*, *Gear Mileage*, *PRs Summary*) and a **Time Bar Chart** tab.
 - **Interactive Maps & Offline Telemetry Cache:** Added **6 map layers** (*Plain*, *Street Map*, *Satellite*, *Topo / Terrain*, *Trail & Cycling*, *Dark Mode*) with parallel tile fetching, **Open in New Window** viewer with floating zoom pill, and `TelemetryCacheHelper` offline fallback.
 - **Regional State Submenus, Pro/College Themes & `? Help`:** Grouped 50 U.S. States under **Northeast**, **Midwest**, **South**, and **West** with cached official flags; added **4 South Florida Pro Teams** and **15 College themes** with cached official logos; and added `? Help` / `F1` guides.
