@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        MainForm.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -449,8 +449,8 @@ namespace SpartanMetrics {
             // Style MenuStrip and active theme badge
             mainMenuStrip.Renderer = new ToolStripProfessionalRenderer(new ThemedMenuColorTable(theme, darkMode));
             mainMenuStrip.BackColor = palette.MenuBg;
-            bool darkMenuText = (theme == AppTheme.AekAthens && darkMode) || (theme == AppTheme.Spartathlon && darkMode);
-            Color menuBarTextFg = darkMenuText ? Color.FromArgb(36, 53, 75) : palette.PanelTextFg;
+            double menuLuminance = (0.299 * palette.MenuBg.R) + (0.587 * palette.MenuBg.G) + (0.114 * palette.MenuBg.B);
+            Color menuBarTextFg = menuLuminance >= 150.0 ? Color.FromArgb(36, 53, 75) : Color.White;
             mainMenuStrip.ForeColor = menuBarTextFg;
             lblActiveThemeBadge.Text = $"Theme: {palette.DisplayName}";
             lblActiveThemeBadge.Image?.Dispose();

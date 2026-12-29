@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        MainForm.MenusAndImports.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -54,20 +54,15 @@ namespace SpartanMetrics {
 
             // Additional Multi-Source Importers (Zwift, Wahoo KICKR, Apple Watch, Oura, Polar)
             var importMultiSourceMenu = new ToolStripMenuItem("Import &Additional Sources...", CreateMenuIcon("importAdditional"));
-            var importZwiftItem = new ToolStripMenuItem("&Zwift (Auto-Detect Documents\\Zwift\\Activities or Folder)...", CreateMenuIcon("importZwift"), (s, e) => ImportFitSourceFromFolder("Zwift", GetDefaultZwiftActivitiesFolder()));
-            var importWahooItem = new ToolStripMenuItem("&Wahoo KICKR / ELEMNT (.FIT Folder)...", CreateMenuIcon("importWahoo"), (s, e) => ImportFitSourceFromFolder("Wahoo KICKR", string.Empty));
-            var importAppleWatchItem = new ToolStripMenuItem("&Apple Watch (HealthFit .FIT or export.xml)...", CreateMenuIcon("importAppleWatch"), (s, e) => ImportAppleWatchData());
-            var importOuraItem = new ToolStripMenuItem("&Oura Ring (Workout JSON File)...", CreateMenuIcon("importOura"), (s, e) => ImportOuraData());
-            var importPolarItem = new ToolStripMenuItem("&Polar Flow (.TCX or .FIT File)...", CreateMenuIcon("importPolar"), (s, e) => ImportPolarData());
+            var syncZwiftItem = new ToolStripMenuItem("Sync &Zwift (Web Portal)...", SourceThemes.CreateIcon(AppTheme.Zwift), (s, e) => SyncZwiftWeb()); var importZwiftItem = new ToolStripMenuItem("Load Zwift .&FIT Folder...", SourceThemes.CreateImportIcon(AppTheme.Zwift), (s, e) => LoadZwiftFolder());
+            var syncWahooItem = new ToolStripMenuItem("Sync &Wahoo Cloud (Web Portal)...", SourceThemes.CreateIcon(AppTheme.WahooKickr), (s, e) => SyncWahooWeb()); var importWahooItem = new ToolStripMenuItem("Load Wahoo KICKR / ELEMNT (.&FIT Folder)...", SourceThemes.CreateImportIcon(AppTheme.WahooKickr), (s, e) => LoadWahooFolder());
+            var importAppleWatchItem = new ToolStripMenuItem("Import &Apple Watch (HealthFit .FIT / export.xml)...", SourceThemes.CreateImportIcon(AppTheme.Apple), (s, e) => ImportAppleWatchData());
+            var syncOuraApiItem = new ToolStripMenuItem("Sync &Oura Ring (API Token)...", SourceThemes.CreateIcon(AppTheme.Oura), (s, e) => SyncOuraApi()); var importOuraItem = new ToolStripMenuItem("Import Oura Ring (.&JSON File)...", SourceThemes.CreateImportIcon(AppTheme.Oura), (s, e) => ImportOuraData());
+            var syncPolarItem = new ToolStripMenuItem("Sync &Polar Flow (Web Portal)...", SourceThemes.CreateIcon(AppTheme.Polar), (s, e) => SyncPolarWeb()); var importPolarItem = new ToolStripMenuItem("Import Polar Flow (.&TCX / .FIT File)...", SourceThemes.CreateImportIcon(AppTheme.Polar), (s, e) => ImportPolarData());
             var generateSamplesItem = new ToolStripMenuItem("Generate &Sample Test Files on Desktop (Dev Test)", CreateMenuIcon("generateSamples"), (s, e) => GenerateOfflineTestFixtures());
             var clearAdditionalItem = new ToolStripMenuItem("Clear Imported Additional Sources", CreateMenuIcon("clearAdditional"), (s, e) => ClearCachedAdditionalSources()); var buildWorkoutItem = new ToolStripMenuItem("&Structured Workout Builder (.FIT / .ZWO / .MRC)...", CreateMenuIcon("importZwift"), (s, e) => { using var f = new StructuredWorkoutBuilderForm(ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); });
 
-            importMultiSourceMenu.DropDownItems.Add(importZwiftItem);
-            importMultiSourceMenu.DropDownItems.Add(importWahooItem);
-            importMultiSourceMenu.DropDownItems.Add(importAppleWatchItem);
-            importMultiSourceMenu.DropDownItems.Add(importOuraItem);
-            importMultiSourceMenu.DropDownItems.Add(importPolarItem);
-            importMultiSourceMenu.DropDownItems.Add(new ToolStripSeparator());
+            importMultiSourceMenu.Text = "&Sample Data && Clear Sources...";
             importMultiSourceMenu.DropDownItems.Add(generateSamplesItem);
             importMultiSourceMenu.DropDownItems.Add(clearAdditionalItem);
 
@@ -78,32 +73,22 @@ namespace SpartanMetrics {
             dataMenu.DropDownItems.Add(importStravaArchiveItem);
             dataMenu.DropDownItems.Add(clearStravaItem);
             dataMenu.DropDownItems.Add(new ToolStripSeparator());
-            dataMenu.DropDownItems.Add(importMultiSourceMenu);
+            dataMenu.DropDownItems.Add(syncOuraApiItem);
+            dataMenu.DropDownItems.Add(importOuraItem);
             dataMenu.DropDownItems.Add(new ToolStripSeparator());
-            dataMenu.DropDownItems.Add(new ToolStripMenuItem("&Edit Selected Workout Notes / RPE...", CreateMenuIcon("editNotes"), (s, e) => {
-                if(dgvWorkouts.CurrentRow != null && dgvWorkouts.CurrentRow.Index >= 0)
-                    dgvWorkouts_CellDoubleClick(dgvWorkouts, new DataGridViewCellEventArgs(0, dgvWorkouts.CurrentRow.Index));
-            }));
-            dataMenu.DropDownItems.Add(new ToolStripMenuItem("Shoe & Bike &Gear Mileage Tracker...", CreateMenuIcon("gear"), (s, e) => {
-                using var gearDlg = new GearTrackerForm(workoutDataStore, allWorkouts, this.Icon, currentTheme, isDarkMode);
-                gearDlg.ShowDialog(this);
-                dgvWorkouts.Invalidate();
-            }));
-            dataMenu.DropDownItems.Add(new ToolStripMenuItem("Multi-Sport &Bricks && Stage Races...", CreateMenuIcon("bricks"), (s, e) => {
-                var grouped = WorkoutHelper.DetectBricksAndStages(filteredWorkouts, workoutDataStore);
-                if(grouped.Count == 0) {
-                    MessageBox.Show(this, "No back-to-back Brick sessions (<=45 min gap) or multi-day Race/Key stage blocks were found in the active filter.", "Bricks & Stage Races", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
-                }
-                using var groupDlg = new BrickAndStageSummaryForm(grouped, this.Icon, currentTheme, isDarkMode);
-                groupDlg.ShowDialog(this);
-            }));
-
+            dataMenu.DropDownItems.Add(syncZwiftItem);
+            dataMenu.DropDownItems.Add(importZwiftItem);
+            dataMenu.DropDownItems.Add(new ToolStripSeparator());
+            dataMenu.DropDownItems.Add(syncWahooItem);
+            dataMenu.DropDownItems.Add(importWahooItem);
+            dataMenu.DropDownItems.Add(new ToolStripSeparator());
+            dataMenu.DropDownItems.Add(importAppleWatchItem);
+            dataMenu.DropDownItems.Add(new ToolStripSeparator());
+            dataMenu.DropDownItems.Add(syncPolarItem);
+            dataMenu.DropDownItems.Add(importPolarItem);
+            dataMenu.DropDownItems.Add(new ToolStripSeparator());
+            dataMenu.DropDownItems.Add(importMultiSourceMenu);
             // 2. Themes Menu
-            dataMenu.DropDownItems.Add(buildWorkoutItem);
-            dataMenu.DropDownItems.Add(new ToolStripMenuItem("&Duration Curve && Critical Pace / eFTP...", CreateMenuIcon("importStrava"), (s, e) => { using var f = new DurationCurveForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); }));
-            dataMenu.DropDownItems.Add(new ToolStripMenuItem("&Aerobic Decoupling && 80/20 Polarized Audit...", CreateMenuIcon("importPolar"), (s, e) => { using var f = new PolarizedAndDecouplingForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); }));
-            dataMenu.DropDownItems.Add(new ToolStripMenuItem("&Future Taper PMC Simulator && ACWR Guardrails...", CreateTaperIcon(), (s, e) => { using var f = new TaperAndAcwrForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); }));
             var themesMenu = new ToolStripMenuItem("&Themes", CreateMenuIcon("themesHeader"));
             menuThemeDefault = new("&Windows", CreateMenuIcon("themeDefault"), (s, e) => SelectTheme(AppTheme.Default)) { Tag = AppTheme.Default };
             menuThemeMacOs = new("&Apple", OsThemes.CreateIcon(AppTheme.MacOs), (s, e) => SelectTheme(AppTheme.MacOs)) { Tag = AppTheme.MacOs };
@@ -212,6 +197,27 @@ namespace SpartanMetrics {
             trainingMenu.DropDownItems.Add(new ToolStripSeparator());
             trainingMenu.DropDownItems.Add(openGoalsItem);
             trainingMenu.DropDownItems.Add(new ToolStripSeparator());
+            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("&Edit Selected Workout Notes / RPE...", CreateMenuIcon("editNotes"), (s, e) => {
+                if(dgvWorkouts.CurrentRow != null && dgvWorkouts.CurrentRow.Index >= 0)
+                    dgvWorkouts_CellDoubleClick(dgvWorkouts, new DataGridViewCellEventArgs(0, dgvWorkouts.CurrentRow.Index));
+            }));
+            trainingMenu.DropDownItems.Add(new ToolStripSeparator());
+            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("Shoe & Bike &Gear Mileage Tracker...", CreateMenuIcon("gear"), (s, e) => {
+                using var gearDlg = new GearTrackerForm(workoutDataStore, allWorkouts, this.Icon, currentTheme, isDarkMode);
+                gearDlg.ShowDialog(this);
+                dgvWorkouts.Invalidate();
+            }));
+            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("Multi-Sport &Bricks && Stage Races...", CreateMenuIcon("bricks"), (s, e) => {
+                var grouped = WorkoutHelper.DetectBricksAndStages(filteredWorkouts, workoutDataStore);
+                if(grouped.Count == 0) {
+                    MessageBox.Show(this, "No back-to-back Brick sessions (<=45 min gap) or multi-day Race/Key stage blocks were found in the active filter.", "Bricks & Stage Races", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                using var groupDlg = new BrickAndStageSummaryForm(grouped, this.Icon, currentTheme, isDarkMode);
+                groupDlg.ShowDialog(this);
+            }));
+            trainingMenu.DropDownItems.Add(new ToolStripSeparator());
+            trainingMenu.DropDownItems.Add(buildWorkoutItem);
             // 4. Help Menu
             var helpMenu = new ToolStripMenuItem("&Help", CreateMenuIcon("helpHeader")) { ImageScaling = ToolStripItemImageScaling.None };
             var fitnessFormGuideItem = new ToolStripMenuItem("&Fitness && Form (CTL/ATL/TSB) Guide...", CreateMenuIcon("fitness"), (s, e) => OpenFitnessAndFormDocs());
@@ -599,7 +605,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "   \u2022 Step 1 - Create a Personal API Key: Open Data > Sync Garmin Connect\n" +
             "     (API)... and click the link to open Garmin Connect Account Settings in\n" +
             "     your browser. Under Personal API Key, click Create Key, choose an\n" +
-            "     expiration (30â€“365 days), and copy the key.\n" +
+            "     expiration (30–365 days), and copy the key.\n" +
             "   \u2022 Step 2 - Initial Sync: Paste your key into SpartanMetrics and click\n" +
             "     Sync All Activities. Your full workout history loads into memory and\n" +
             "     caches locally in your Windows user profile.\n" +
@@ -615,20 +621,20 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "     Zwift (.FIT), Wahoo KICKR (.FIT), Apple Watch (HealthFit .FIT or\n" +
             "     export.xml), Oura Ring (.JSON), and Polar Flow (.TCX or .FIT).\n" +
             "   \u2022 Source Filter: Use the Source dropdown on the toolbar:\n" +
-            "       â€“ All (Unique Entries Only) : Combines all 7 sources and removes\n" +
-            "         cross-platform duplicates within Â±5 min while retaining the richest telemetry.\n" +
-            "       â€“ All (Raw / Unfiltered) : Shows every imported record across all sources.\n\n" +
+            "       – All (Unique Entries Only) : Combines all 7 sources and removes\n" +
+            "         cross-platform duplicates within ±5 min while retaining the richest telemetry.\n" +
+            "       – All (Raw / Unfiltered) : Shows every imported record across all sources.\n\n" +
             "3. WORKOUT NOTES, RPE, RACE TAGS & GEAR MILEAGE TRACKER\n" +
             "   \u2022 Logging Subjective Context: Double-click any workout row (or click\n" +
-            "     Data > Edit Selected Workout Notes / RPE...) to log RPE (1â€“10), Weather,\n" +
-            "     Nutrition/Fuel, Session Notes, Gear, and the â˜… Race / Key Workout flag.\n" +
+            "     Data > Edit Selected Workout Notes / RPE...) to log RPE (1–10), Weather,\n" +
+            "     Nutrition/Fuel, Session Notes, Gear, and the ★ Race / Key Workout flag.\n" +
             "   \u2022 Shoe & Bike Mileage Alerts: Open Data > Shoe & Bike Gear Mileage\n" +
             "     Tracker... to add, edit, or retire shoes and bikes. SpartanMetrics sums\n" +
-            "     lifetime miles and flags gear with a âš  warning once it hits your limit.\n\n" +
+            "     lifetime miles and flags gear with a ⚠ warning once it hits your limit.\n\n" +
             "4. MULTI-SPORT BRICKS & STAGE RACES\n" +
             "   \u2022 Bricks & Stage Races: Open Data > Multi-Sport Bricks & Stage Races... to\n" +
             "     automatically group back-to-back workouts (<= 45 min transition) and\n" +
-            "     consecutive days flagged as â˜… Race / Key Workout.\n\n" +
+            "     consecutive days flagged as ★ Race / Key Workout.\n\n" +
             "5. CHARTS, GPS / ELEVATION & EXCEL (.XLSX) EXPORTS\n" +
             "   \u2022 Continuous Weekly Charts: Distance, Heart Rate, and Weekly Stacked\n" +
             "     charts align to a Monday-to-Monday calendar grid so rest weeks and\n" +
@@ -643,7 +649,7 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             "   \u2022 Press F1 anytime to open this User Guide.";
             using var dlg = new InfoDialogForm(
             "SpartanMetrics - Complete User's Guide",
-            "SpartanMetrics Userâ€™s Guide",
+            "SpartanMetrics User’s Guide",
             guideText,
             this.Icon,
             currentTheme,
@@ -653,25 +659,25 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
             dlg.ShowDialog(this);
         }
         /// 
-        /// Opens the custom reference dialog explaining Garmin's 0.0â€“5.0 Aerobic Training Effect scale.
+        /// Opens the custom reference dialog explaining Garmin's 0.0–5.0 Aerobic Training Effect scale.
         /// 
         private void menuAerobicTe_Click(object? sender, EventArgs e) {
             string teText =
-            "Garmin's Aerobic Training Effect (0.0 â€“ 5.0) measures how a single session\n" +
+            "Garmin's Aerobic Training Effect (0.0 – 5.0) measures how a single session\n" +
             "impacts your aerobic endurance and cardiovascular capacity:\n\n" +
-            "\u2022  0.0 â€“ 0.9  |  No Benefit\n" +
+            "\u2022  0.0 – 0.9  |  No Benefit\n" +
             "    Minimal aerobic stimulus; short casual walk or brief warm-up.\n\n" +
-            "\u2022  1.0 â€“ 1.9  |  Minor\n" +
+            "\u2022  1.0 – 1.9  |  Minor\n" +
             "    Easy recovery effort that promotes blood flow without fatigue.\n\n" +
-            "\u2022  2.0 â€“ 2.9  |  Maintaining\n" +
+            "\u2022  2.0 – 2.9  |  Maintaining\n" +
             "    Sustains your existing aerobic base fitness.\n\n" +
-            "\u2022  3.0 â€“ 3.9  |  Improving\n" +
+            "\u2022  3.0 – 3.9  |  Improving\n" +
             "    Productive training stimulus that builds endurance.\n\n" +
-            "\u2022  4.0 â€“ 4.9  |  Highly Improving\n" +
+            "\u2022  4.0 – 4.9  |  Highly Improving\n" +
             "    Major aerobic overload; requires extra recovery afterward.\n\n" +
             "\u2022  5.0        |  Overreaching\n" +
             "    Maximum physiological strain; use sparingly.";
-            using var dlg = new InfoDialogForm("Aerobic Training Effect Reference", "Understanding Aerobic TE (0.0 â€“ 5.0)", teText, this.Icon, currentTheme, isDarkMode);
+            using var dlg = new InfoDialogForm("Aerobic Training Effect Reference", "Understanding Aerobic TE (0.0 – 5.0)", teText, this.Icon, currentTheme, isDarkMode);
             dlg.ShowDialog(this);
         }
         /// 
@@ -714,7 +720,9 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// persists the full merged Garmin workout set to the local cache, and refreshes the dashboard.
         /// 
         private void SyncGarminConnectApi() {
-            using var syncDlg = new GarminSyncDialogForm(this.Icon, currentTheme, isDarkMode);
+            using Bitmap garminBmp = CreateMenuIcon("syncGarmin");
+            using Icon garminIcon = Icon.FromHandle(garminBmp.GetHicon());
+            using var syncDlg = new GarminSyncDialogForm(garminIcon, currentTheme, isDarkMode);
             if(syncDlg.ShowDialog(this) != DialogResult.OK)
                 return;
             int addedCount = 0;
@@ -737,27 +745,10 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// 
         /// Optional introductory message shown before opening the folder picker.
         private async void PromptForDefaultFitFolder(string? introMessage = null) {
-            if(!string.IsNullOrEmpty(introMessage)) {
-                MessageBox.Show(
-                this,
-                introMessage,
-                "Select Default Garmin .FIT Folder",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-            }
-            using var folderDialog = new FolderBrowserDialog {
-                Description = "Select your default folder containing Garmin .FIT workout files",
-                UseDescriptionForTitle = true
-            };
-            string initialDir = !string.IsNullOrEmpty(activeFitFolder) && Directory.Exists(activeFitFolder)
-            ? activeFitFolder
-            : Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            folderDialog.SelectedPath = initialDir + Path.DirectorySeparatorChar;
-            if(folderDialog.ShowDialog(this) != DialogResult.OK)
-                return;
-            activeFitFolder = folderDialog.SelectedPath;
-            SaveFolderPreference(activeFitFolder);
-            await LoadWorkoutsAsync(activeFitFolder, isStartup: false);
+            using Bitmap bmp = CreateMenuIcon("loadGarminFolder"); using Icon ico = Icon.FromHandle(bmp.GetHicon());
+            using var dlg = new LoadGarminFitFolderForm(ico, activeFitFolder, introMessage, currentTheme, isDarkMode);
+            if(dlg.ShowDialog(this) != DialogResult.OK) return;
+            activeFitFolder = dlg.SelectedFolderPath; SaveFolderPreference(activeFitFolder); await LoadWorkoutsAsync(activeFitFolder, isStartup: false);
         }
         /// 
         /// Prompts the user to choose a folder containing Garmin FIT files and updates the saved default folder.
@@ -833,7 +824,9 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// caches them locally, and refreshes the dashboard.
         /// 
         private void SyncStravaApi() {
-            using var syncDlg = new StravaSyncDialogForm(this.Icon, currentTheme, isDarkMode);
+            using Bitmap stravaBmp = CreateMenuIcon("syncStrava");
+            using Icon stravaIcon = Icon.FromHandle(stravaBmp.GetHicon());
+            using var syncDlg = new StravaSyncDialogForm(stravaIcon, currentTheme, isDarkMode);
             if(syncDlg.ShowDialog(this) != DialogResult.OK)
                 return;
             int addedCount = MergeStravaList(syncDlg.SyncedWorkouts);
@@ -864,13 +857,33 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// merges unique workouts, caches them, and refreshes the dashboard.
         /// 
         private void ImportStravaArchiveFile() {
-            using var openDialog = new OpenFileDialog {
-                Title = "Select Strava Export Archive (.zip) or activities.csv",
-                Filter = "Strava Export (*.zip;*.csv)|*.zip;*.csv|ZIP Archive (*.zip)|*.zip|CSV File (*.csv)|*.csv|All Files (*.*)|*.*"
-            };
-            if(openDialog.ShowDialog(this) != DialogResult.OK)
+            using Bitmap stravaBmp = CreateMenuIcon("importStrava");
+            using Icon stravaIcon = Icon.FromHandle(stravaBmp.GetHicon());
+            using var dlg = new DeviceLocalImportForm(
+                "Import Strava Export (.ZIP / .CSV)",
+                "Select a Strava bulk export archive (.zip) or activities.csv file saved on your computer to import activities and embedded .FIT/.GPX routes without duplicates.",
+                false,
+                "",
+                "Strava Export (*.zip;*.csv)|*.zip;*.csv|ZIP Archive (*.zip)|*.zip|CSV File (*.csv)|*.csv|All Files (*.*)|*.*",
+                "WHAT THIS SCREEN DOES\r\n" +
+                "� Imports your complete Strava workout history from a Strava bulk export .zip archive or activities.csv file.\r\n" +
+                "� Automatically extracts embedded .fit, .fit.gz, and .gpx route files inside the .zip archive and deduplicates against existing Strava workouts.\r\n\r\n" +
+                "STEP-BY-STEP INSTRUCTIONS\r\n" +
+                "1. On Strava.com, go to Settings > My Account > Download or Delete Your Account > Get Started > Request Your Archive.\r\n" +
+                "2. Download the export .zip file from your email, click 'Browse File(s)...' here, select the .zip (or extracted activities.csv), and click 'Import Workouts'.\r\n\r\n" +
+                "WORKING EXAMPLE\r\n" +
+                "� Scenario: You download export_12345678.zip from Strava to C:\\Users\\cnaus\\Downloads.\r\n" +
+                "� Action: Click 'Browse File(s)...', select export_12345678.zip, and click 'Import Workouts'.\r\n" +
+                "� Result: SpartanMetrics parses all summary activities and GPS tracks inside the archive, skips duplicates, and caches them locally.\r\n\r\n" +
+                "WEB LOGIN SYNC VS. BULK ARCHIVE IMPORT\r\n" +
+                "� Sync Strava (Web Login)...: Signs in via browser session to sync recent activities without requesting an archive.\r\n" +
+                "� Import Strava Export (.ZIP / .CSV)...: Imports a full offline Strava account archive .zip or activities.csv file.",
+                stravaIcon,
+                currentTheme,
+                isDarkMode);
+            if(dlg.ShowDialog(this) != DialogResult.OK)
                 return;
-            WorkoutList imported = StravaArchiveImporter.ImportFromFile(openDialog.FileName);
+            WorkoutList imported = StravaArchiveImporter.ImportFromFile(dlg.SelectedPaths[0]);
             if(imported.Count == 0) {
                 MessageBox.Show(this, "No activities were found in the selected Strava export file.", "Strava Import", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -925,66 +938,19 @@ Path.Combine(projectRoot, "SpartanMetrics", "spartathlon_icon.png")
         /// 
         /// Imports Apple Watch workouts from HealthFit .FIT files or an Apple Health export.xml file.
         /// 
-        private void ImportAppleWatchData() {
-            using var dialog = new OpenFileDialog {
-                Title = "Select Apple Health export.xml or HealthFit .FIT file(s)",
-                Filter = "Apple Watch Files (*.fit;*.xml)|*.fit;*.xml|FIT Files (*.fit)|*.fit|Apple Health XML (*.xml)|*.xml|All Files (*.*)|*.*",
-                Multiselect = true
-            };
-            if(dialog.ShowDialog(this) != DialogResult.OK)
-                return;
-            WorkoutList imported = new();
-            foreach(string file in dialog.FileNames) {
-                if(file.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
-                    imported.AddRange(MultiSourceImporter.ParseAppleHealthXml(File.ReadAllText(file)));
-                else {
-                    WorkoutSummary? fitRecord = MultiSourceImporter.ImportSingleFitFile(file, "Apple Watch");
-                    if(fitRecord != null)
-                        imported.Add(fitRecord);
-                }
-            }
-            int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Apple Watch", imported);
-            ReloadAllSourcesAndRefresh($"Imported {added} new Apple Watch workout(s).");
-        }
-        /// 
-        /// Imports Oura Ring workouts from a local JSON export file.
-        /// 
-        private void ImportOuraData() {
-            using var dialog = new OpenFileDialog {
-                Title = "Select Oura Ring Workout JSON File",
-                Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*"
-            };
-            if(dialog.ShowDialog(this) != DialogResult.OK)
-                return;
-            string json = File.ReadAllText(dialog.FileName);
-            WorkoutList imported = MultiSourceImporter.ParseOuraWorkoutsJson(json);
-            int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Oura", imported);
-            ReloadAllSourcesAndRefresh($"Imported {added} new Oura workout(s).");
-        }
+        private void SyncZwiftWeb() { using Bitmap b = SourceThemes.CreateIcon(AppTheme.Zwift); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new DeviceWebSyncForm("Zwift", "https://zwift.com", "Zwift FIT Files (*.fit)|*.fit", "� Open https://zwift.com, download your Watopia ride .fit file, and select it to merge into SpartanMetrics.", ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; WorkoutList imp = new(); foreach(var p in d.SelectedPaths) { var r = MultiSourceImporter.ImportSingleFitFile(p, "Zwift"); if(r != null) imp.Add(r); } int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Zwift", imp); ReloadAllSourcesAndRefresh($"Synced {added} new Zwift workout(s)."); }
+        private void LoadZwiftFolder() { using Bitmap b = SourceThemes.CreateImportIcon(AppTheme.Zwift); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new DeviceLocalImportForm("Load Zwift .FIT Folder", "SpartanMetrics auto-detects Documents\\Zwift\\Activities or lets you browse any local Zwift .FIT folder.", true, GetDefaultZwiftActivitiesFolder(), "", "WHAT THIS SCREEN DOES\r\n� Scans your local Zwift Activities folder for .FIT rides and runs.\r\n\r\nWORKING EXAMPLE\r\n� Keep the default Documents\\Zwift\\Activities path and click 'Import Workouts' to load all indoor rides without duplicates.", ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Zwift", MultiSourceImporter.ImportFitFolder(d.SelectedPaths[0], "Zwift")); ReloadAllSourcesAndRefresh($"Imported {added} new Zwift workout(s)."); }
+        private void SyncWahooWeb() { using Bitmap b = SourceThemes.CreateIcon(AppTheme.WahooKickr); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new DeviceWebSyncForm("Wahoo KICKR", "https://wahooligan.com", "Wahoo FIT Files (*.fit)|*.fit", "� Export your KICKR trainer session as .FIT from the Wahoo app and select it here.", ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; WorkoutList imp = new(); foreach(var p in d.SelectedPaths) { var r = MultiSourceImporter.ImportSingleFitFile(p, "Wahoo KICKR"); if(r != null) imp.Add(r); } int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Wahoo KICKR", imp); ReloadAllSourcesAndRefresh($"Synced {added} new Wahoo KICKR workout(s)."); }
+        private void LoadWahooFolder() { using Bitmap b = SourceThemes.CreateImportIcon(AppTheme.WahooKickr); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new DeviceLocalImportForm("Load Wahoo KICKR / ELEMNT (.FIT Folder)", "Select a local folder containing Wahoo KICKR or ELEMNT .FIT workout files.", true, "", "", "WHAT THIS SCREEN DOES\r\n� Imports power, cadence, heart rate, and GPS telemetry from Wahoo .FIT files.\r\n\r\nWORKING EXAMPLE\r\n� Browse to C:\\Users\\cnaus\\Documents\\WahooFit and click 'Import Workouts'.", ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Wahoo KICKR", MultiSourceImporter.ImportFitFolder(d.SelectedPaths[0], "Wahoo KICKR")); ReloadAllSourcesAndRefresh($"Imported {added} new Wahoo KICKR workout(s)."); }
+        private void ImportAppleWatchData() { using Bitmap b = SourceThemes.CreateImportIcon(AppTheme.Apple); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new DeviceLocalImportForm("Import Apple Watch (HealthFit .FIT / export.xml)", "Apple Health has no web portal�export from your iPhone via Apple Health (export.xml) or HealthFit (.FIT) and select below.", false, "", "Apple Watch Files (*.fit;*.xml)|*.fit;*.xml|FIT Files (*.fit)|*.fit|Apple Health XML (*.xml)|*.xml", "WHY APPLE WATCH USES FILE IMPORT (NO WEB PORTAL)\r\n� Apple does not provide a web dashboard on iCloud.com or a public web API for Apple Health/Fitness workouts�all HealthKit data is encrypted on your iPhone.\r\n\r\nTWO WAYS TO EXPORT FROM IPHONE\r\n1. Apple Health (export.xml): Open Health on iPhone > tap your Profile picture > Export All Health Data, unzip the archive, and select export.xml.\r\n2. HealthFit App (.FIT): Use HealthFit on iPhone to auto-export workouts as .FIT files (with full GPS routes & elevation) to iCloud Drive or OneDrive.\r\n\r\nWORKING EXAMPLE\r\n� Select your extracted export.xml or HealthFit .fit files and click 'Import Workouts' to merge them into SpartanMetrics without duplicates.", ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; WorkoutList imp = new(); foreach(var file in d.SelectedPaths) { if(file.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)) imp.AddRange(MultiSourceImporter.ParseAppleHealthXml(File.ReadAllText(file))); else { var r = MultiSourceImporter.ImportSingleFitFile(file, "Apple Watch"); if(r != null) imp.Add(r); } } int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Apple Watch", imp); ReloadAllSourcesAndRefresh($"Imported {added} new Apple Watch workout(s)."); }
+        private void SyncPolarWeb() { using Bitmap b = SourceThemes.CreateIcon(AppTheme.Polar); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new DeviceWebSyncForm("Polar Flow", "https://polar.com", "Polar Files (*.tcx;*.fit)|*.tcx;*.fit", "� Sign in to https://polar.com, export a session as .TCX or .FIT, and select it here.", ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; WorkoutList imp = new(); foreach(var file in d.SelectedPaths) { if(file.EndsWith(".tcx", StringComparison.OrdinalIgnoreCase)) imp.AddRange(MultiSourceImporter.ParsePolarTcxXml(File.ReadAllText(file))); else { var r = MultiSourceImporter.ImportSingleFitFile(file, "Polar"); if(r != null) imp.Add(r); } } int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Polar", imp); ReloadAllSourcesAndRefresh($"Synced {added} new Polar workout(s)."); }
+        
+        private void ImportPolarData() { using Bitmap b = SourceThemes.CreateImportIcon(AppTheme.Polar); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new DeviceLocalImportForm("Import Polar Flow (.TCX / .FIT File)", "Select one or more Polar Flow .TCX or .FIT workout files saved on your computer.", false, "", "Polar Workout Files (*.tcx;*.fit)|*.tcx;*.fit|TCX Files (*.tcx)|*.tcx|FIT Files (*.fit)|*.fit", "WHAT THIS SCREEN DOES\r\n� Imports Polar Flow .TCX and .FIT sessions with GPS, lap, and heart rate data.\r\n\r\nWORKING EXAMPLE\r\n� Select your downloaded Polar .tcx files and click 'Import Workouts' to merge them into SpartanMetrics.", ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; WorkoutList imp = new(); foreach(var file in d.SelectedPaths) { if(file.EndsWith(".tcx", StringComparison.OrdinalIgnoreCase)) imp.AddRange(MultiSourceImporter.ParsePolarTcxXml(File.ReadAllText(file))); else { var r = MultiSourceImporter.ImportSingleFitFile(file, "Polar"); if(r != null) imp.Add(r); } } int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Polar", imp); ReloadAllSourcesAndRefresh($"Imported {added} new Polar workout(s)."); }
+        private void SyncOuraApi() { using Bitmap b = SourceThemes.CreateIcon(AppTheme.Oura); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new OuraSyncDialogForm(ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Oura", d.SyncedWorkouts); ReloadAllSourcesAndRefresh($"Synced {d.SyncedWorkouts.Count} Oura workout(s) ({added} new)."); } private void ImportOuraData() { using Bitmap b = SourceThemes.CreateImportIcon(AppTheme.Oura); using Icon ico = Icon.FromHandle(b.GetHicon()); using var d = new DeviceLocalImportForm("Import Oura Ring (.JSON File)", "Select a local Oura Ring workout .JSON export file saved on your computer to merge sessions without duplicates.", false, "", "Oura JSON Files (*.json)|*.json|All Files (*.*)|*.*", "WHAT THIS SCREEN DOES\r\n� Imports Oura Ring workout sessions from a local .json file on your PC.\r\n\r\nSTEP-BY-STEP INSTRUCTIONS\r\n1. Click 'Browse File(s)...' to open File Explorer.\r\n2. Select your Oura workout .json file and click 'Import Workouts'.\r\n\r\nWORKING EXAMPLE\r\n� Browse to C:\\Users\\cnaus\\Downloads\\oura_workouts.json and click 'Import Workouts'. SpartanMetrics parses all workouts and skips duplicates.", ico, currentTheme, isDarkMode); if(d.ShowDialog(this) != DialogResult.OK) return; WorkoutList imp = MultiSourceImporter.ParseOuraWorkoutsJson(File.ReadAllText(d.SelectedPaths[0])); int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Oura", imp); ReloadAllSourcesAndRefresh($"Imported {added} new Oura workout(s)."); }
         /// 
         /// Imports Polar Flow workouts from .TCX or .FIT export files.
         /// 
-        private void ImportPolarData() {
-            using var dialog = new OpenFileDialog {
-                Title = "Select Polar Flow .TCX or .FIT Workout File(s)",
-                Filter = "Polar Workout Files (*.tcx;*.fit)|*.tcx;*.fit|TCX Files (*.tcx)|*.tcx|FIT Files (*.fit)|*.fit|All Files (*.*)|*.*",
-                Multiselect = true
-            };
-            if(dialog.ShowDialog(this) != DialogResult.OK)
-                return;
-            WorkoutList imported = new();
-            foreach(string file in dialog.FileNames) {
-                if(file.EndsWith(".tcx", StringComparison.OrdinalIgnoreCase))
-                    imported.AddRange(MultiSourceImporter.ParsePolarTcxXml(File.ReadAllText(file)));
-                else {
-                    WorkoutSummary? fitRecord = MultiSourceImporter.ImportSingleFitFile(file, "Polar");
-                    if(fitRecord != null)
-                        imported.Add(fitRecord);
-                }
-            }
-            int added = MultiSourceStorageHelper.MergeAndSaveSourceWorkouts("Polar", imported);
-            ReloadAllSourcesAndRefresh($"Imported {added} new Polar workout(s).");
-        }
+        
         /// 
         /// Generates synthetic sample files for Zwift, Wahoo, Apple Watch, Oura, and Polar on the Desktop.
         /// 
@@ -1375,7 +1341,6 @@ private static Bitmap CreateCompactFlagIcon(bool usa){var b=new Bitmap(28,28);us
 }
 
 }
-
 
 
 

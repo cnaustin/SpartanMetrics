@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        FormHelpDialog.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -41,7 +41,8 @@ namespace SpartanMetrics {
         /// <param name="banner">The uppercase header banner text.</param>
         /// <param name="body">The multi-line instructions and worked examples text.</param>
         public static void Show(Form owner, ThemePalette palette, string title, string banner, string body) {
-            using var hd = new Form { Text = title, Size = new Size(650, 520), StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, BackColor = palette.FormBg, ForeColor = palette.TextFg };
+            body = body.Replace("\r\n", "\n").Replace("\n", "\r\n");
+            using var hd = new Form { Text = title, Size = new Size(650, Math.Clamp(165 + (TextRenderer.MeasureText(body, new Font("Segoe UI", 9.5f), new Size(590, 0), TextFormatFlags.WordBreak).Height), 280, 540)), StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, BackColor = palette.FormBg, ForeColor = palette.TextFg };
             var hTop = new Panel { Dock = DockStyle.Top, Height = 44, BackColor = palette.HeaderBg };
             hTop.Controls.Add(new Label { Text = banner, ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 10f, FontStyle.Bold), Location = new Point(14, 12), AutoSize = true });
             var tb = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, BorderStyle = BorderStyle.None, BackColor = palette.CardBg, ForeColor = palette.TextFg, Font = new Font("Segoe UI", 9.5f), Text = body };

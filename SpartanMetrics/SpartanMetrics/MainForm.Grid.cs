@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File:        MainForm.Grid.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -158,18 +158,18 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
-        /// Displays a crisp white sort arrow (▲ or ▼) in the sorted column header text
+        /// Displays a crisp white sort arrow (? or ?) in the sorted column header text
         /// so it remains clearly visible on dark and team-colored headers.
         /// </summary>
         private void UpdateSortGlyphs() {
             foreach(DataGridViewColumn col in dgvWorkouts.Columns) {
                 col.HeaderCell.SortGlyphDirection = SortOrder.None;
                 string baseTitle = (col.HeaderText ?? string.Empty)
-                    .Replace(" ▲", string.Empty)
-                    .Replace(" ▼", string.Empty);
+                    .Replace(" ?", string.Empty)
+                    .Replace(" ?", string.Empty);
 
                 col.HeaderText = col.Name == activeSortColumn
-                    ? baseTitle + (sortAscending ? " ▲" : " ▼")
+                    ? baseTitle + (sortAscending ? " ?" : " ?")
                     : baseTitle;
             }
         }
@@ -191,7 +191,7 @@ namespace SpartanMetrics {
                 string key = WorkoutHelper.BuildWorkoutKey(tagWorkout);
                 if(workoutDataStore.NotesByKey.TryGetValue(key, out WorkoutNoteEntry? note)) {
                     bool hasDetails = !string.IsNullOrWhiteSpace(note.Notes) || !string.IsNullOrWhiteSpace(note.GearName) || note.Rpe > 0;
-                    e.Value = note.IsRaceOrKeyWorkout ? (hasDetails ? "★ 📝" : "★") : (hasDetails ? "📝" : string.Empty);
+                    e.Value = note.IsRaceOrKeyWorkout ? (hasDetails ? "? ??" : "?") : (hasDetails ? "??" : string.Empty);
                     e.CellStyle.ForeColor = System.Drawing.Color.Goldenrod;
                     e.CellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
                 }
@@ -248,7 +248,7 @@ namespace SpartanMetrics {
             if(currentSelectedWorkout == null || currentSelectedDetails == null) return;
             var pal = ThemePalette.Get(currentTheme, isDarkMode);
             var wa = Screen.FromControl(this).WorkingArea;
-            var dlg = new Form { Text = $"GPS Route — {currentSelectedWorkout.Sport} ({currentSelectedWorkout.Date:MM/dd/yyyy})", Size = new Size((int)(wa.Width * 0.85), (int)(wa.Height * 0.85)), StartPosition = FormStartPosition.Manual, BackColor = pal.FormBg, ForeColor = pal.TextFg, Icon = this.Icon };
+            var dlg = new Form { Text = $"GPS Route � {currentSelectedWorkout.Sport} ({currentSelectedWorkout.Date:MM/dd/yyyy})", Size = new Size((int)(wa.Width * 0.85), (int)(wa.Height * 0.85)), StartPosition = FormStartPosition.Manual, BackColor = pal.FormBg, ForeColor = pal.TextFg, Icon = this.Icon };
             var mapCtrl = new InteractiveMapControl(pal, showZoomPill: true) { Dock = DockStyle.Fill };
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, BackColor = pal.CardBg, Padding = new Padding(8, 5, 8, 4) };
             var cmb = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 165 };
@@ -439,18 +439,18 @@ namespace SpartanMetrics {
                 plotGpsMap.Plot.Legend.ManualItems.Add(new ScottPlot.LegendItem { LabelText = "175+ bpm", FillColor = ScottPlot.Colors.Crimson });
                 plotGpsMap.Plot.Legend.Orientation = ScottPlot.Orientation.Horizontal;
                 plotGpsMap.Plot.ShowLegend(ScottPlot.Edge.Bottom);
-                plotGpsMap.Plot.Title($"GPS Route (HR Zones) — {workout.Sport} ({workout.Date:MM/dd/yyyy})");
-                plotGpsMap.Plot.XLabel("Longitude (°)");
-                plotGpsMap.Plot.YLabel("Latitude (°)");
+                plotGpsMap.Plot.Title($"GPS Route (HR Zones) � {workout.Sport} ({workout.Date:MM/dd/yyyy})");
+                plotGpsMap.Plot.XLabel("Longitude (�)");
+                plotGpsMap.Plot.YLabel("Latitude (�)");
                 // Render elevation profile line with shaded area beneath
                 var elevLine = plotElevation.Plot.Add.ScatterLine(miles, alts);
-                elevLine.Color = ScottPlot.Colors.DodgerBlue;
+                ScottPlot.Color elevBaseColor = isDarkMode ? ScottPlot.Color.FromHex("#BAE6FD") : ScottPlot.Colors.DodgerBlue; elevLine.Color = elevBaseColor;
                 elevLine.LineWidth = 2.0f;
                 double minAlt = alts.Min();
                 var baseline = Enumerable.Repeat(minAlt, alts.Length).ToArray();
                 var elevFill = plotElevation.Plot.Add.FillY(miles, alts, baseline);
-                elevFill.FillColor = ScottPlot.Colors.DodgerBlue.WithAlpha(0.25);
-                plotElevation.Plot.Title($"Elevation Profile (+{workout.TotalAscentFeet:N0} ft) — Hover to Inspect");
+                elevFill.FillColor = elevBaseColor.WithAlpha(isDarkMode ? 0.55 : 0.25);
+                plotElevation.Plot.Title($"Elevation Profile (+{workout.TotalAscentFeet:N0} ft) � Hover to Inspect");
                 plotElevation.Plot.XLabel("Distance (Miles)");
                 plotElevation.Plot.YLabel("Elevation (ft)");
             }

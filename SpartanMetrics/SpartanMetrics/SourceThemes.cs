@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Drawing.Drawing2D;
 
 namespace SpartanMetrics {
@@ -37,5 +37,22 @@ namespace SpartanMetrics {
         /// <summary>
         /// Renders a 28x28 dual-color swatch icon for each source theme.
         /// </summary>
-        public static Bitmap CreateIcon(AppTheme t,int s=28){var b=new Bitmap(s,s);using var g=Graphics.FromImage(b);g.SmoothingMode=SmoothingMode.AntiAlias;if(t==AppTheme.Garmin){using var br=new SolidBrush(Color.FromArgb(0,124,195));g.FillPolygon(br,new Point[]{new(14,4),new(4,23),new(24,23)});}else if(t==AppTheme.Strava){using var bg=new SolidBrush(Color.FromArgb(252,76,2));g.FillEllipse(bg,2,2,24,24);using var w=new Pen(Color.White,2.6f);g.DrawLines(w,new Point[]{new(8,18),new(13,8),new(18,18)});g.DrawLines(w,new Point[]{new(13,16),new(16,21),new(19,16)});}else if(t==AppTheme.WahooKickr){using var bg=new SolidBrush(Color.FromArgb(0,163,224));g.FillEllipse(bg,2,2,24,24);using var w=new Pen(Color.White,2.5f);g.DrawLines(w,new Point[]{new(6,10),new(10,19),new(14,12),new(18,19),new(22,10)});}else if(t==AppTheme.Apple){using var bg=new SolidBrush(Color.FromArgb(20,20,22));g.FillEllipse(bg,2,2,24,24);using var r1=new Pen(Color.FromArgb(250,17,79),2.3f);g.DrawEllipse(r1,5,5,18,18);using var r2=new Pen(Color.FromArgb(166,255,0),2.3f);g.DrawEllipse(r2,8,8,12,12);using var r3=new Pen(Color.FromArgb(0,245,234),2.3f);g.DrawEllipse(r3,11,11,6,6);}else if(t==AppTheme.Zwift){using var bg=new SolidBrush(Color.FromArgb(252,103,25));g.FillEllipse(bg,2,2,24,24);using var w=new Pen(Color.White,2.6f);g.DrawLines(w,new Point[]{new(8,9),new(20,9),new(8,19),new(20,19)});}else if(t==AppTheme.Polar){using var bg=new SolidBrush(Color.FromArgb(211,0,36));g.FillEllipse(bg,2,2,24,24);using var w=new Pen(Color.White,2.5f);g.DrawLine(w,10,20,10,8);g.DrawArc(w,10,8,9,7,270,180);}else{using var bg=new SolidBrush(Color.FromArgb(28,27,26));g.FillEllipse(bg,2,2,24,24);using var ring=new Pen(Color.FromArgb(212,184,134),2.8f);g.DrawEllipse(ring,7,7,14,14);}return b;}}}
+        /// <summary>
+        /// Renders a 28x28 source icon with a bottom-right import arrow badge for local file imports.
+        /// </summary>
+        /// <param name="t">The <see cref="AppTheme"/> source platform.</param>
+        /// <param name="s">The icon width and height in pixels.</param>
+        /// <returns>A <see cref="Bitmap"/> displaying the source mark with an import badge.</returns>
+        public static Bitmap CreateImportIcon(AppTheme t, int s = 28) {
+            var b = CreateIcon(t, s);
+            using var g = Graphics.FromImage(b);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            using var badgeBg = new SolidBrush(Color.FromArgb(212, 160, 56));
+            g.FillEllipse(badgeBg, 14, 14, 13, 13);
+            using var pen = new Pen(Color.FromArgb(24, 24, 27), 2.0f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
+            g.DrawLine(pen, 20.5f, 17f, 20.5f, 23f);
+            g.DrawLines(pen, new PointF[] { new(18f, 21f), new(20.5f, 23.5f), new(23f, 21f) });
+            return b;
+        }
+        public static Bitmap CreateIcon(AppTheme t,int s=28){var b=new Bitmap(s,s);using var g=Graphics.FromImage(b);g.SmoothingMode=SmoothingMode.AntiAlias;if(t==AppTheme.Garmin){using var br=new SolidBrush(Color.FromArgb(0,124,195));g.FillPolygon(br,new Point[]{new(14,4),new(4,23),new(24,23)});}else if(t==AppTheme.Strava){using var bg=new SolidBrush(Color.FromArgb(252,76,2));g.FillEllipse(bg,2,2,24,24);using var w=new Pen(Color.White,2.6f);g.DrawLines(w,new Point[]{new(8,18),new(13,8),new(18,18)});g.DrawLines(w,new Point[]{new(13,16),new(16,21),new(19,16)});}else if(t==AppTheme.WahooKickr){using var bg=new SolidBrush(Color.FromArgb(0,163,224));g.FillEllipse(bg,2,2,24,24);using var w=new Pen(Color.White,2.5f);g.DrawLines(w,new Point[]{new(6,10),new(10,19),new(14,12),new(18,19),new(22,10)});}else if(t==AppTheme.Apple){using var bg=new SolidBrush(Color.FromArgb(20,20,22));g.FillEllipse(bg,2,2,24,24);using var r1=new Pen(Color.FromArgb(250,17,79),2.3f);g.DrawEllipse(r1,5,5,18,18);using var r2=new Pen(Color.FromArgb(166,255,0),2.3f);g.DrawEllipse(r2,8,8,12,12);using var r3=new Pen(Color.FromArgb(0,245,234),2.3f);g.DrawEllipse(r3,11,11,6,6);}else if(t==AppTheme.Zwift){using var bg=new SolidBrush(Color.FromArgb(252,103,25));g.FillEllipse(bg,2,2,24,24);using var w=new Pen(Color.White,2.6f);g.DrawLines(w,new Point[]{new(8,9),new(20,9),new(8,19),new(20,19)});}else if(t==AppTheme.Polar){using var bg=new SolidBrush(Color.FromArgb(211,0,36));g.FillEllipse(bg,2,2,24,24);using var w=new Pen(Color.White,2.5f);g.DrawLine(w,10,20,10,8);g.DrawArc(w,10,8,9,7,270,180);}else{using var bg=new SolidBrush(Color.FromArgb(24,24,27));g.FillEllipse(bg,2,2,24,24);using var mark=new Pen(Color.White,2.3f){StartCap=LineCap.Round,EndCap=LineCap.Round};g.DrawLine(mark,9,7,19,7);g.DrawEllipse(mark,8,10,12,12);}return b;}}}
 

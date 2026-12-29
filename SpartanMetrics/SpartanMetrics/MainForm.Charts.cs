@@ -1,4 +1,4 @@
-ï»¿// ============================================================================
+// ============================================================================
 // File:        MainForm.Charts.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -87,7 +87,7 @@ namespace SpartanMetrics {
             plotElevation.MouseMove += plotElevation_MouseMove;
             plotDistance.MouseMove += plotDistance_MouseMove;
             plotTimeChart.MouseMove += plotTimeChart_MouseMove;
-            plotTimeChart.MouseLeave += (s, e) => { lastHoveredTimeWorkout = null; plotTimeChart.Plot.Title("Workout Duration (Minutes) by Sport â€” Bar Chart"); plotTimeChart.Refresh(); };
+            plotTimeChart.MouseLeave += (s, e) => { lastHoveredTimeWorkout = null; plotTimeChart.Plot.Title("Workout Duration (Minutes) by Sport — Bar Chart"); plotTimeChart.Refresh(); };
             plotHrPace.MouseMove += plotHrPace_MouseMove;
             plotDistance.MouseLeave += plotDistance_MouseLeave;
             plotHrPace.MouseLeave += plotHrPace_MouseLeave;
@@ -185,6 +185,11 @@ namespace SpartanMetrics {
         private void StylePlot(ScottPlot.WinForms.FormsPlot plotControl, AppTheme theme, bool darkMode) {
             ThemePalette palette = ThemePalette.Get(theme, darkMode);
             var plot = plotControl.Plot;
+            if (plotControl == plotElevation) {
+                ScottPlot.Color elevColor = darkMode ? ScottPlot.Color.FromHex("#BAE6FD") : ScottPlot.Colors.DodgerBlue;
+                foreach (var sc in plot.GetPlottables<ScottPlot.Plottables.Scatter>()) sc.Color = elevColor;
+                foreach (var fy in plot.GetPlottables<ScottPlot.Plottables.FillY>()) fy.FillColor = elevColor.WithAlpha(darkMode ? 0.55 : 0.25);
+            }
             plot.Benchmark.IsVisible = false;
             plot.FigureBackground.Color = ScottPlot.Color.FromHex(palette.PlotFigureHex);
             plot.DataBackground.Color = ScottPlot.Color.FromHex(palette.PlotDataHex);
@@ -205,7 +210,7 @@ namespace SpartanMetrics {
             lastHoveredDistanceWorkout = null;
             string selectedMetric = cmbChartMetric.SelectedItem?.ToString() ?? "Distance (Miles)";
             string selectedStyle = cmbChartStyle.SelectedItem?.ToString() ?? "Bar Chart";
-            plotDistance.Plot.Title($"Workout {selectedMetric} by Sport â€” {selectedStyle}");
+            plotDistance.Plot.Title($"Workout {selectedMetric} by Sport — {selectedStyle}");
             plotDistance.Refresh();
         }
 
@@ -482,7 +487,7 @@ namespace SpartanMetrics {
                 }
                 plotDistance.Plot.Legend.Orientation = ScottPlot.Orientation.Horizontal;
                 plotDistance.Plot.ShowLegend(ScottPlot.Edge.Bottom);
-                plotDistance.Plot.Title($"Workout {selectedMetric} by Sport â€” {selectedStyle}");
+                plotDistance.Plot.Title($"Workout {selectedMetric} by Sport — {selectedStyle}");
                 plotDistance.Plot.YLabel(selectedMetric);
             }
             plotDistance.Plot.Axes.AutoScale();
@@ -721,7 +726,7 @@ namespace SpartanMetrics {
                 foreach(var grp in chrono.GroupBy(w => w.Sport.Replace(" V2", "", StringComparison.OrdinalIgnoreCase).Trim()).OrderBy(g => g.Key))
                     plotTimeChart.Plot.Legend.ManualItems.Add(new ScottPlot.LegendItem { LabelText = grp.Key, FillColor = GetSportColor(grp.First().Sport) });
                 plotTimeChart.Plot.Legend.Orientation = ScottPlot.Orientation.Horizontal; plotTimeChart.Plot.ShowLegend(ScottPlot.Edge.Bottom);
-                plotTimeChart.Plot.Title("Workout Duration (Minutes) by Sport â€” Bar Chart"); plotTimeChart.Plot.YLabel("Duration (Minutes)");
+                plotTimeChart.Plot.Title("Workout Duration (Minutes) by Sport — Bar Chart"); plotTimeChart.Plot.YLabel("Duration (Minutes)");
             }
             plotTimeChart.Plot.Axes.AutoScale(); plotTimeChart.Plot.Axes.SetLimitsX(-0.5, Math.Max(0.5, allWeeks.Count - 0.5)); plotTimeChart.Plot.Axes.SetLimitsY(0, double.NaN); FitWeeklyShadingHeight(plotTimeChart);
         }

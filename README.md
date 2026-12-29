@@ -19,7 +19,8 @@
 
 | Version | Date | Key Additions |
 | :--- | :--- | :--- |
-| **v1.5.1 (Current)** | 12/29/2026 | Multi-sport & Fixed-Time Race Planner, view-only Upcoming Races, 52-week Goals auto-sync, 6-view Reports Suite, Time Bar Chart, 6-layer Interactive Maps, Offline Telemetry Cache, regional State submenus, South Florida Pro & 15 College themes, and `? Help` / `F1` guides. |
+| **v1.5.2 (Current)** | 12/29/2026 | Unified Sync & Import dialogs for all 7 devices, distinct Sync/Import icons, auto-sized ? Help guides with Working Examples, reorganized Training/Analytics menus, and Dark Mode elevation & menu contrast fixes. |
+| **v1.5.1** | 12/29/2026 | Multi-sport & Fixed-Time Race Planner, view-only Upcoming Races, 52-week Goals auto-sync, 6-view Reports Suite, Time Bar Chart, 6-layer Interactive Maps, Offline Telemetry Cache, regional State submenus, South Florida Pro & 15 College themes, and `? Help` / `F1` guides. |
 | **v1.5.0** | 12/28/2026 | 195 World Country themes grouped by continent, all 50 U.S. State themes, expanded OS & SBC themes, dynamic status bar theme badge, and async sub-100ms startup. |
 | **v1.4.0** | 12/27/2026 | GPX Course Pacing & Aid-Station Fueling Solver (DEM elevation, CP extraction, thermal/fatigue physics, Crew CSV, Pace Band). |
 | **`v1.3.0`** | 12/25/2026 | Structured Interval Workout Builder (`.fit`/`.zwo`/`.mrc`), Duration Curve (`CS`/`CSS`/`eFTP`), 80/20 & Decoupling Audit, Taper/ACWR Simulator, OS/Source themes & Custom Theme Builder. |

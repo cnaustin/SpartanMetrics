@@ -1,4 +1,4 @@
-﻿// File: MainForm.AnalyticsHooks.cs | Author: Christina Austin | Date: 2026-12-24
+// File: MainForm.AnalyticsHooks.cs | Author: Christina Austin | Date: 2026-12-24
 using System;
 using System.Drawing;
 using System.Linq;
@@ -28,6 +28,10 @@ namespace SpartanMetrics
  SelectWorkoutByKey);
 
             var menu = new ToolStripMenuItem("Analytics", CreateMenuIcon("analyticsHeader"));
+            menu.DropDownItems.Add(new ToolStripSeparator());
+            menu.DropDownItems.Add(new ToolStripMenuItem("&Duration Curve && Critical Pace / eFTP...", CreateMenuIcon("importStrava"), (s, e) => { using var f = new DurationCurveForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); }));
+            menu.DropDownItems.Add(new ToolStripMenuItem("&Aerobic Decoupling && 80/20 Polarized Audit...", CreateMenuIcon("importPolar"), (s, e) => { using var f = new PolarizedAndDecouplingForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); }));
+            menu.DropDownItems.Add(new ToolStripMenuItem("&Future Taper PMC Simulator && ACWR Guardrails...", CreateTaperIcon(), (s, e) => { using var f = new TaperAndAcwrForm(allWorkouts, ThemePalette.Get(currentTheme, isDarkMode)); f.ShowDialog(this); }));
             var itemPain = new ToolStripMenuItem("Pain && Injury Body Map...", CreateMenuIcon("painBodyMap"));
             itemPain.Click += (_, _) => { using var dlg = new PainInjuryDialogForm(); dlg.ShowDialog(this); UpdateCharts(); };
 
