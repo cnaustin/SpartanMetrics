@@ -1,4 +1,4 @@
-﻿# SpartanMetrics
+# SpartanMetrics
 
 [![Download Latest Release](https://img.shields.io/github/v/release/cnaustin/SpartanMetrics?style=for-the-badge&label=Download%20Latest%20Release&color=2ea44f&logo=github)](https://github.com/cnaustin/SpartanMetrics/releases/latest)
 [![Online Docs](https://img.shields.io/badge/Docs-GitHub_Pages-005A9C?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cnaustin.github.io/SpartanMetrics/)
