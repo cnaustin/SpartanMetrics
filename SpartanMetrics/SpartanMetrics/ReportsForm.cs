@@ -56,7 +56,7 @@ namespace SpartanMetrics {
             Size = initialReport == ReportCategory.TrainingLog ? new Size(Math.Min(1540, (int)(wa.Width * 0.92)), Math.Min(920, (int)(wa.Height * 0.90))) : new Size(1240, 660);
             MinimumSize = new Size(1060, 520); StartPosition = FormStartPosition.CenterParent;
             BackColor = palette.FormBg; ForeColor = palette.TextFg;
-            BuildLayout();
+            BuildLayout(); FormHelpDialog.ApplyToForm(this);
             cmbReport.SelectedIndex = (int)initialReport;
         }
     }

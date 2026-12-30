@@ -1,4 +1,4 @@
-ï»¿// =============================================================================
+// =============================================================================
 // File: CourseSimulationForm.BodyLayout.cs
 // Author: Christina Austin
 // Date: 12/27/2026
@@ -68,11 +68,11 @@ namespace SpartanMetrics {
             numMajorStopMin = AddNumeric(p, 565, 28, 120, 0m, 120m, 4.0m, 1, 0.5m);
             numMajorStopMin.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: lastSolvedFromGoalTime);
 
-            AddLabel(p, "Day Peak Temp (Â°C):", 565, 62);
+            AddLabel(p, "Day Peak Temp (°C):", 565, 62);
             numDayTempC = AddNumeric(p, 565, 82, 120, -10m, 48m, 26.0m, 1, 1.0m);
             numDayTempC.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: lastSolvedFromGoalTime);
 
-            AddLabel(p, "Night Low Temp (Â°C):", 725, 8);
+            AddLabel(p, "Night Low Temp (°C):", 725, 8);
             numNightTempC = AddNumeric(p, 725, 28, 115, -20m, 35m, 10.0m, 1, 1.0m);
             numNightTempC.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: lastSolvedFromGoalTime);
 
@@ -92,7 +92,7 @@ namespace SpartanMetrics {
             numSodiumPerHr = AddNumeric(p, 1015, 28, 120, 100m, 2000m, 650.0m, 0, 50m);
             numSodiumPerHr.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: lastSolvedFromGoalTime);
 
-            chkMajorCheckpointsOnly = new CheckBox { Text = "Major Crew/Medical Only", Location = new Point(1015, 80), Size = new Size(230, 24), ForeColor = themeForeColor, Font = new Font("Segoe UI", 9.0f, FontStyle.Bold) };
+            chkMajorCheckpointsOnly = new CheckBox { Text = "Major Crew/Medical Only", Location = new Point(1015, 80), Size = new Size(230, 24), ForeColor = themeAltBg.GetBrightness() < 0.45f ? Color.White : Color.FromArgb(24, 32, 48), Font = new Font("Segoe UI", 9.0f, FontStyle.Bold) };
             chkMajorCheckpointsOnly.CheckedChanged += (s, e) => PopulateGrid();
             p.Controls.Add(chkMajorCheckpointsOnly);
             return p;
@@ -124,6 +124,7 @@ namespace SpartanMetrics {
             dgvSplits.DefaultCellStyle.SelectionBackColor = Color.FromArgb(52, 96, 158);
             dgvSplits.DefaultCellStyle.SelectionForeColor = Color.White;
             dgvSplits.AlternatingRowsDefaultCellStyle.BackColor = themeAltBg;
+            dgvSplits.AlternatingRowsDefaultCellStyle.ForeColor = themeAltBg.GetBrightness() < 0.45f ? Color.White : Color.FromArgb(24, 32, 48);
             split.Panel2.Controls.Add(dgvSplits);
             return split;
         }
@@ -137,7 +138,7 @@ namespace SpartanMetrics {
         /// <param name="y">Vertical offset in pixels.</param>
         /// <returns>The created <see cref="Label"/>.</returns>
         private Label AddLabel(Control parent, string text, int x, int y) {
-            Label lbl = new Label { Text = text, Location = new Point(x, y), AutoSize = true, ForeColor = themeForeColor, Font = new Font("Segoe UI", 8.8f, FontStyle.Bold) };
+            Label lbl = new Label { Text = text, Location = new Point(x, y), AutoSize = true, ForeColor = themeAltBg.GetBrightness() < 0.45f ? Color.White : Color.FromArgb(24, 32, 48), Font = new Font("Segoe UI", 8.8f, FontStyle.Bold) };
             parent.Controls.Add(lbl);
             return lbl;
         }

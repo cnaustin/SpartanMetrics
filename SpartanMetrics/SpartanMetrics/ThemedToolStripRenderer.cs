@@ -64,6 +64,18 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
+        /// Ensures menu item text always maintains high contrast against the active bar or dropdown background.
+        /// </summary>
+        /// <param name="e">Event arguments containing text and graphics context.</param>
+        protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e) {
+            if (e.Item.IsOnDropDown) {
+                double lum = (0.299 * palette.ControlBg.R) + (0.587 * palette.ControlBg.G) + (0.114 * palette.ControlBg.B);
+                e.TextColor = lum >= 145.0 ? Color.FromArgb(24, 34, 48) : Color.White;
+            }
+            base.OnRenderItemText(e);
+        }
+
+        /// <summary>
         /// Provides themed colors for <see cref="ToolStripProfessionalRenderer"/>.
         /// </summary>
         private sealed class ThemedColorTable : ProfessionalColorTable {
@@ -99,3 +111,4 @@ namespace SpartanMetrics {
         }
     }
 }
+

@@ -195,11 +195,11 @@ namespace SpartanMetrics {
             referenceDate = (selectedReferenceDate ?? DateTime.Today).Date;
             isMetric = useMetricUnits;
 
-            Text = isMetric
-                ? "Upcoming Races (Metric)"
-                : "Upcoming Races (Imperial)";
-            Size = new Size(1310, 860);
-            MinimumSize = new Size(1240, 800);
+            Text = "Upcoming Races";
+            Size = new Size(1310, 440);
+            MinimumSize = new Size(1240, 380);
+            ShowIcon = true;
+            this.Icon = CreateRaceWindowIcon();
             StartPosition = FormStartPosition.CenterParent;
             FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = true;
@@ -273,6 +273,40 @@ namespace SpartanMetrics {
         /// Builds and aligns the Mileage Goals (Run, Bike, Swim in yards), Upcoming Target Races,
         /// Pace Calculator (with the Paces button), and Save/Close sections.
         /// </summary>
+                [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+
+        /// <summary>
+        /// Configures the native window title bar appearance to match the active theme when the handle is created.
+        /// </summary>
+        /// <param name="e">An <see cref="EventArgs"/> containing the event data.</param>
+        protected override void OnHandleCreated(EventArgs e) {
+            base.OnHandleCreated(e);
+            int d = palette.UseDarkTitleBar ? 1 : 0;
+            DwmSetWindowAttribute(Handle, 20, ref d, 4);
+        }
+
+        /// <summary>
+        /// Renders a 32x32 gold trophy and checkered racing flag icon for the dialog title bar.
+        /// </summary>
+        /// <returns>A 32x32 <see cref="Icon"/> depicting a championship trophy and checkered flag.</returns>
+        private static Icon CreateRaceWindowIcon() {
+            using var bmp = new Bitmap(32, 32);
+            using var g = Graphics.FromImage(bmp);
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using var bg = new SolidBrush(Color.FromArgb(165, 24, 38));
+            g.FillRoundedRectangle(bg, new Rectangle(1, 1, 30, 30), new Size(6, 6));
+            using var gold = new SolidBrush(Color.FromArgb(255, 215, 0));
+            g.FillPolygon(gold, new[] { new Point(6, 7), new Point(18, 7), new Point(15, 18), new Point(9, 18) });
+            g.FillRectangle(gold, 11, 18, 2, 5);
+            g.FillRectangle(gold, 7, 23, 10, 3);
+            for(int row = 0; row < 3; row++)
+                for(int col = 0; col < 3; col++) {
+                    using var sq = new SolidBrush((row + col) % 2 == 0 ? Color.White : Color.Black);
+                    g.FillRectangle(sq, 19 + col * 3, 7 + row * 3, 3, 3);
+                }
+            return Icon.FromHandle(bmp.GetHicon());
+        }
         private void BuildLayout() {
             var mainPanel = new TableLayoutPanel {
                 Dock = DockStyle.Fill,
@@ -338,7 +372,7 @@ namespace SpartanMetrics {
 
             // 2. Target Race Countdown Section
             var grpRaces = new GroupBox {
-                Text = "Upcoming Races (Nearest First — View Only)",
+                Text = "Upcoming Races",
                 Dock = DockStyle.Fill,
                 ForeColor = palette.TextFg,
                 BackColor = palette.CardBg,
@@ -479,6 +513,8 @@ namespace SpartanMetrics {
             dgvRaces.BackgroundColor = palette.FormBg;
             dgvRaces.DefaultCellStyle.BackColor = palette.CardBg;
             dgvRaces.DefaultCellStyle.ForeColor = palette.TextFg;
+            dgvRaces.DefaultCellStyle.SelectionBackColor = palette.UseDarkTitleBar ? Color.FromArgb(55, 65, 85) : Color.FromArgb(254, 243, 199);
+            dgvRaces.DefaultCellStyle.SelectionForeColor = palette.UseDarkTitleBar ? Color.White : Color.FromArgb(30, 30, 35);
             dgvRaces.ColumnHeadersDefaultCellStyle.BackColor = palette.HeaderBg;
             dgvRaces.ColumnHeadersDefaultCellStyle.ForeColor = palette.HeaderBg.GetBrightness() > 0.6f
             ? System.Drawing.Color.FromArgb(24, 24, 24)
@@ -491,8 +527,49 @@ namespace SpartanMetrics {
             
             
             chkShowPastRaces.CheckedChanged += (s, e) => RefreshRacesGrid();
+                        var raceBanner = new Panel { Dock = DockStyle.Top, Height = 46, Margin = new Padding(0, 0, 0, 6) };
+            raceBanner.Paint += (s, e) => {
+                e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using var grad = new System.Drawing.Drawing2D.LinearGradientBrush(raceBanner.ClientRectangle, Color.FromArgb(165, 24, 38), Color.FromArgb(217, 119, 6), 10f);
+                e.Graphics.FillRectangle(grad, raceBanner.ClientRectangle);
+                using var goldPen = new Pen(Color.FromArgb(255, 215, 0), 1.8f);
+                e.Graphics.DrawRectangle(goldPen, 1, 1, raceBanner.Width - 3, raceBanner.Height - 3);
+                using var cup = new SolidBrush(Color.FromArgb(255, 215, 0));
+                e.Graphics.FillPolygon(cup, new[] { new Point(14, 10), new Point(28, 10), new Point(25, 23), new Point(17, 23) });
+                e.Graphics.DrawArc(goldPen, 11, 11, 5, 8, 90, 180);
+                e.Graphics.DrawArc(goldPen, 26, 11, 5, 8, 270, 180);
+                e.Graphics.FillRectangle(cup, 20, 23, 2, 6);
+                e.Graphics.FillRectangle(cup, 15, 29, 12, 3);
+                for(int row = 0; row < 3; row++)
+                    for(int col = 0; col < 4; col++) {
+                        using var sq = new SolidBrush((row + col) % 2 == 0 ? Color.White : Color.Black);
+                        e.Graphics.FillRectangle(sq, 32 + col * 4, 10 + row * 4, 4, 4);
+                    }
+                var next = dataStore.TargetRaces.Where(x => x.RaceDate.Date >= DateTime.Today).OrderBy(x => x.RaceDate).FirstOrDefault();
+                string headline = next != null
+                    ? $"NEXT RACE: {next.Name}  •  {(next.RaceDate.Date - DateTime.Today).Days} DAYS TO GO ({next.RaceDate:MM/dd/yyyy})"
+                    : "TARGET RACE COUNTDOWN & CHAMPIONSHIP SCHEDULE";
+                using var titleFont = new Font("Segoe UI", 10.5f, FontStyle.Bold);
+                using var goldBrush = new SolidBrush(Color.FromArgb(255, 230, 100));
+                e.Graphics.DrawString(headline, titleFont, goldBrush, 56, 13);
+            };
+            dgvRaces.RowTemplate.Height = 30;
+            dgvRaces.ColumnHeadersHeight = 32;
+            dgvRaces.AlternatingRowsDefaultCellStyle.BackColor = palette.AltRowBg;
+            dgvRaces.CellFormatting += (s, e) => {
+                if(e.RowIndex >= 0 && dgvRaces.Columns[e.ColumnIndex].Name == "Countdown" && e.Value is string txt) {
+                    e.CellStyle!.Font = new Font(dgvRaces.Font, FontStyle.Bold);
+                    if(txt.Contains("RACE DAY") || (int.TryParse(txt.Split(' ')[0], out int d) && d <= 14))
+                        e.CellStyle.ForeColor = Color.FromArgb(218, 54, 51);
+                    else if(int.TryParse(txt.Split(' ')[0], out int d2) && d2 <= 45)
+                        e.CellStyle.ForeColor = Color.FromArgb(217, 119, 6);
+                    else
+                        e.CellStyle.ForeColor = Color.FromArgb(46, 160, 67);
+                }
+            };
             grpRaces.Controls.Add(dgvRaces);
             grpRaces.Controls.Add(chkShowPastRaces);
+            grpRaces.Controls.Add(raceBanner);
             
 
             // 3. Interactive Multi-Sport Pace Calculator Section (Blank until Paces button is clicked)
@@ -508,11 +585,11 @@ namespace SpartanMetrics {
             double f = isMetric ? MilesToKm : 1.0;
 
             cmbCalcPreset.Items.AddRange(new object[] {
-                "Custom Run",
-                "Custom Bike",
-                "Custom Swim",
-                "Custom Triathlon",
-                "Custom Fixed Time",
+                "Run",
+                "Bike",
+                "Swim",
+                "Triathlon",
+                "Fixed Time",
                 $"Sprint Triathlon ({16.00 * f:F2} {u})",
                 $"Olympic Triathlon ({31.94 * f:F2} {u})",
                 $"Half Ironman 70.3 ({70.30 * f:F2} {u})",
@@ -528,7 +605,7 @@ namespace SpartanMetrics {
                 $"Spartathlon ({152.86 * f:F2} {u})",
                 $"Metric Century Ride ({62.14 * f:F2} {u})",
                 $"Century Ride ({100.00 * f:F2} {u})",
-                $"Open Water 5K Swim ({3.11 * f:F2} {u})"
+                "Open Water Swim"
             });
             cmbCalcPreset.SelectedIndex = 0;
             cmbCalcPreset.SelectedIndexChanged += (s, e) => {
@@ -629,7 +706,7 @@ namespace SpartanMetrics {
             StyleActionButton(btnSave, 96);
             btnSave.Enabled = true;
             btnSave.Click += (s, e) => SaveAllChanges();
-            bottomBar.Controls.Add(btnClose); bottomBar.Controls.Add(btnSave); bottomBar.Controls.Add(FormHelpDialog.CreateHelpButton(this, palette, "Upcoming Races — Guide & Examples", "HOW TO USE UPCOMING RACES & PACE TARGETS", "1. VIEWING UPCOMING RACES & COUNTDOWNS\r\n• Displays all active target races sorted chronologically with Days Out, Total Distance, Goal Time, Required Target Pace, and Recommended Taper Start.\r\n• Use Races -> Add a Race... to add new events or edit distances and goal times.\r\n\r\n2. MULTI-SPORT & PACING SPLITS\r\n• Select any race row to inspect leg-by-leg splits (Swim /100 yd, Bike mph, Run /mi) and taper countdown milestones.\r\n\r\n3. WORKED EXAMPLES\r\n• Marathon Taper Check: When Days Out reaches 14–21 days before a marathon (e.g., ATY Marathon, 26.20 mi, Goal 3:45:00 = 8:35 /mi), begin reducing weekly volume while keeping race-pace strides sharp.\r\n• 100-Mile Ultra Pacing: For a 100.00 mi goal under 22:00:00, Required Target Pace shows 13:12 /mi overall (including aid-station stops)."));
+            bottomBar.Controls.Add(btnClose); bottomBar.Controls.Add(btnSave); bottomBar.Controls.Add(FormHelpDialog.CreateHelpButton(this, palette, "Upcoming Races — Guide & Examples", "HOW TO USE UPCOMING RACES & PACE TARGETS", "1. VIEWING UPCOMING RACES & COUNTDOWNS\r\n• Displays all active target races sorted chronologically with Days Out, Total Distance, Goal Time, Required Target Pace, and Recommended Taper Start.\r\n• Use Races -> Add a Race... to add new events or edit distances and goal times.\r\n\r\n2. MULTI-SPORT & PACING SPLITS\r\n• Select any race row to inspect leg-by-leg splits (Swim /100 yd, Bike mph, Run /mi) and taper countdown milestones.\r\n\r\n3. EXAMPLES\r\n• Marathon Taper Check: When Days Out reaches 14–21 days before a marathon (e.g., ATY Marathon, 26.20 mi, Goal 3:45:00 = 8:35 /mi), begin reducing weekly volume while keeping race-pace strides sharp.\r\n• 100-Mile Ultra Pacing: For a 100.00 mi goal under 22:00:00, Required Target Pace shows 13:12 /mi overall (including aid-station stops)."));
             FormClosing += (s, e) => {
                 if(!hasUnsavedChanges)
                     return;
@@ -1220,10 +1297,18 @@ namespace SpartanMetrics {
             dgvRaces.DataSource = null;
             dgvRaces.DataSource = rows;
 
-            if(dgvRaces.Columns["Distance"] != null)
+                        if(dgvRaces.Columns["Distance"] != null)
                 dgvRaces.Columns["Distance"]!.FillWeight = 185f;
             if(dgvRaces.Columns["Race"] != null)
                 dgvRaces.Columns["Race"]!.FillWeight = 135f;
+
+            int visibleRows = Math.Max(1, rows.Count);
+            int gridContentHeight = dgvRaces.ColumnHeadersHeight + (visibleRows * 30) + 2;
+            int targetClientHeight = Math.Clamp(gridContentHeight + 345, 415, 920);
+            if(WindowState == FormWindowState.Normal && Math.Abs(ClientSize.Height - targetClientHeight) > 6) {
+                ClientSize = new Size(ClientSize.Width, targetClientHeight);
+                CenterToParent();
+            }
         }
 
         /// <summary>
@@ -1357,23 +1442,21 @@ namespace SpartanMetrics {
         /// <param name="width">The desired button width in pixels.</param>
         private void StyleActionButton(Button btn, int width) {
             btn.Width = width;
-            btn.Height = 28;
+            btn.Height = 30;
             btn.FlatStyle = FlatStyle.Flat;
             btn.Cursor = Cursors.Hand;
             btn.FlatAppearance.BorderSize = 1;
-
             if(palette.DisplayName == "Default (Light)") {
-                btn.BackColor = System.Drawing.SystemColors.ControlLight;
-                btn.ForeColor = System.Drawing.SystemColors.ControlText;
-                btn.FlatAppearance.BorderColor = System.Drawing.SystemColors.ControlDark;
+                btn.BackColor = SystemColors.ControlLight;
+                btn.ForeColor = SystemColors.ControlText;
+                btn.FlatAppearance.BorderColor = SystemColors.ControlDark;
             }
             else {
                 btn.BackColor = palette.SecondaryAccent;
-                btn.ForeColor = palette.SecondaryAccent.GetBrightness() > 0.65f
-                    ? System.Drawing.Color.FromArgb(20, 20, 20)
-                    : System.Drawing.Color.White;
+                btn.ForeColor = palette.SecondaryAccent.GetBrightness() > 0.65f ? Color.FromArgb(20, 20, 20) : Color.White;
                 btn.FlatAppearance.BorderColor = palette.GridColor;
             }
+            FormHelpDialog.StyleDialogButton(btn, palette);
         }
     }
 }

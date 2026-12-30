@@ -381,12 +381,12 @@ namespace SpartanMetrics {
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.BackColor = palette.ControlBg;
             btnCancel.ForeColor = palette.TextFg;
-            pnlBottom.Controls.Add(lblStatus);
-            pnlBottom.Controls.Add(btnSyncNow);
-            pnlBottom.Controls.Add(btnCancel);
+            pnlBottom.Controls.Add(lblStatus); FormHelpDialog.ApplyToForm(this);
+            pnlBottom.Controls.Add(btnSyncNow); FormHelpDialog.ApplyToForm(this);
+            pnlBottom.Controls.Add(btnCancel); FormHelpDialog.ApplyToForm(this);
             webView.Dock = DockStyle.Fill;
-            Controls.Add(webView);
-            Controls.Add(pnlBottom);
+            Controls.Add(webView); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(pnlBottom); FormHelpDialog.ApplyToForm(this);
             Shown += async (s, e) => await InitializeBrowserAsync();
         }
 

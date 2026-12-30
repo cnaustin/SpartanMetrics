@@ -178,8 +178,21 @@ namespace SpartanMetrics {
             btnClearCache.Text = "Clear Saved";
             btnClearCache.AutoSize = true;
             btnClearCache.Padding = new Padding(6, 3, 6, 3);
-            btnClearCache.Margin = new Padding(0, 3, 0, 3);
+            btnClearCache.Margin = new Padding(0, 3, 10, 3);
             btnClearCache.Click += (_, _) => ClearSavedCache();
+
+            string helpBody =
+                "1. FETCHING OFFICIAL ULTRASIGNUP RESULTS\r\n" +
+                "• Enter your First Name and Last Name, then click Fetch UltraSignup PRs to import your official race finishes and category PRs.\r\n" +
+                "• If multiple runners share your name, select your profile from the Runner Profile dropdown.\r\n\r\n" +
+                "2. BROWSER CAPTURE & DIRECT URL\r\n" +
+                "• Click Login / Capture via Browser... to sign into UltraSignup or capture results directly from your runner results page.\r\n" +
+                "• Paste a participant URL or ID into Participant URL / ID and click Open URL in Browser to verify official standings.\r\n\r\n" +
+                "3. EXAMPLES\r\n" +
+                "• Standard Distance & Timed PRs: Inspect the top table for your fastest official 50K, 50 Mile, 100K, 100 Mile, or furthest 6/12/24-hour fixed-time distance.\r\n" +
+                "• Race History Audit: Sort or review the bottom table to verify official finish times, overall/gender placements, and UltraSignup rank percentages.";
+            Button btnHelp = FormHelpDialog.CreateHelpButton(this, activePalette, "UltraSignup Official PRs — Guide & Examples", "HOW TO USE ULTRASIGNUP PERSONAL RECORDS", helpBody);
+            btnHelp.Margin = new Padding(0, 3, 0, 3);
 
             topPanel.Controls.AddRange(new Control[] {
                 lblFirst, txtFirstName,
@@ -188,8 +201,8 @@ namespace SpartanMetrics {
                 lblUrl, txtParticipantUrl, btnLoadUrl,
                 btnWebViewCapture,
                 lblProfile, cmbProfileFilter,
-                btnClearCache
-            });
+                btnClearCache, btnHelp
+            }); FormHelpDialog.ApplyToForm(this, activePalette);
 
             // Row 1: Status & Summary Strip
             var statusPanel = new TableLayoutPanel {
@@ -226,8 +239,8 @@ namespace SpartanMetrics {
             lblSummary.ForeColor = activePalette.TextFg;
             lblSummary.Font = new Font(Font, System.Drawing.FontStyle.Bold);
             lblSummary.Text = "0 Official Finishes | 0 PR Categories";
-            statusPanel.Controls.Add(lblStatus, 0, 0);
-            statusPanel.Controls.Add(lblSummary, 1, 0);
+            statusPanel.Controls.Add(lblStatus, 0, 0); FormHelpDialog.ApplyToForm(this);
+            statusPanel.Controls.Add(lblSummary, 1, 0); FormHelpDialog.ApplyToForm(this);
             // Row 2: Personal Records Summary Group
             var grpPrs = new GroupBox {
                 Text = "Official Personal Records (Fastest Finish per Distance / Furthest Fixed-Time Effort)",
@@ -237,7 +250,7 @@ namespace SpartanMetrics {
                 ForeColor = activePalette.TextFg
             };
             ConfigureGrid(dgvPrSummary);
-            grpPrs.Controls.Add(dgvPrSummary);
+            grpPrs.Controls.Add(dgvPrSummary); FormHelpDialog.ApplyToForm(this);
             // Row 3: All Official Finishes Group
             var grpHistory = new GroupBox {
                 Text = "All Official UltraSignup Finishes",
@@ -247,12 +260,12 @@ namespace SpartanMetrics {
                 ForeColor = activePalette.TextFg
             };
             ConfigureGrid(dgvRaceHistory);
-            grpHistory.Controls.Add(dgvRaceHistory);
-            rootLayout.Controls.Add(topPanel, 0, 0);
-            rootLayout.Controls.Add(statusPanel, 0, 1);
-            rootLayout.Controls.Add(grpPrs, 0, 2);
-            rootLayout.Controls.Add(grpHistory, 0, 3);
-            Controls.Add(rootLayout);
+            grpHistory.Controls.Add(dgvRaceHistory); FormHelpDialog.ApplyToForm(this);
+            rootLayout.Controls.Add(topPanel, 0, 0); FormHelpDialog.ApplyToForm(this);
+            rootLayout.Controls.Add(statusPanel, 0, 1); FormHelpDialog.ApplyToForm(this);
+            rootLayout.Controls.Add(grpPrs, 0, 2); FormHelpDialog.ApplyToForm(this);
+            rootLayout.Controls.Add(grpHistory, 0, 3); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(rootLayout); FormHelpDialog.ApplyToForm(this);
         }
         /// 
         /// Configures common read-only, full-row-select behavior for a .
@@ -295,7 +308,7 @@ namespace SpartanMetrics {
                 control.BackColor = activePalette.ControlBg;
                 control.ForeColor = activePalette.TextFg;
             }
-            else if(control is Button btn) {
+            else if(control is Button helpBtn && helpBtn.Text.Contains("Help")) { FormHelpDialog.StyleDialogButton(helpBtn, activePalette); } else if(control is Button btn) { if(btn.Text.Contains("Help")) { FormHelpDialog.StyleDialogButton(btn, activePalette); return; }
                 bool isPrimary = btn == btnSearch;
                 Color bg = isPrimary ? activePalette.PrimaryAccent : activePalette.SecondaryAccent;
                 btn.BackColor = bg;
@@ -696,13 +709,13 @@ namespace SpartanMetrics {
                 Close();
             };
 
-            bottomBar.Controls.Add(lblStatus);
-            bottomBar.Controls.Add(btnCapture);
-            bottomBar.Controls.Add(spacer);
-            bottomBar.Controls.Add(btnCancel);
+            bottomBar.Controls.Add(lblStatus); FormHelpDialog.ApplyToForm(this);
+            bottomBar.Controls.Add(btnCapture); FormHelpDialog.ApplyToForm(this);
+            bottomBar.Controls.Add(spacer); FormHelpDialog.ApplyToForm(this);
+            bottomBar.Controls.Add(btnCancel); FormHelpDialog.ApplyToForm(this);
             webView.Dock = DockStyle.Fill;
-            Controls.Add(webView);
-            Controls.Add(bottomBar);
+            Controls.Add(webView); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(bottomBar); FormHelpDialog.ApplyToForm(this);
             Load += async (s, e) => await InitializeBrowserAsync();
             HandleCreated += (s, e) => {
                 int useDarkMode = palette.UseDarkTitleBar ? 1 : 0;
@@ -798,6 +811,11 @@ namespace SpartanMetrics {
         }
     }
 }
+
+
+
+
+
 
 
 

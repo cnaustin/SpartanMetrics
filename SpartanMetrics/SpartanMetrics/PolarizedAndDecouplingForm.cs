@@ -30,8 +30,8 @@ namespace SpartanMetrics {
             hdr.Controls.Add(new Label { Text = "AEROBIC DECOUPLING (Pa:HR)  •  80/20 POLARIZED AUDIT", ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 10.5f, FontStyle.Bold), Location = new Point(16, 14), AutoSize = true });
             var btnHelp = new Button { Text = "? Help", Width = 76, Height = 28, BackColor = pal.PrimaryAccent, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI Semibold", 9f, FontStyle.Bold), Location = new Point(658, 10) };
             btnHelp.FlatAppearance.BorderSize = 0;
-            btnHelp.Click += (_, _) => { using var hd = new Form { Text = "Aerobic Decoupling & 80/20 Polarized — Complete Guide", Size = new Size(640, 540), StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, BackColor = pal.FormBg, ForeColor = pal.TextFg }; var hTop = new Panel { Dock = DockStyle.Top, Height = 44, BackColor = pal.HeaderBg }; hTop.Controls.Add(new Label { Text = "AEROBIC DECOUPLING (Pa:HR) & 80/20 POLARIZED GUIDE", ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 10f, FontStyle.Bold), Location = new Point(14, 12), AutoSize = true }); var tb = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, BorderStyle = BorderStyle.None, BackColor = pal.CardBg, ForeColor = pal.TextFg, Font = new Font("Segoe UI", 9.5f), Text = GetHelpText() }; var hBot = new Panel { Dock = DockStyle.Bottom, Height = 44, BackColor = pal.FormBg }; var ok = new Button { Text = "Got It", Width = 90, Height = 28, BackColor = pal.PrimaryAccent, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, DialogResult = DialogResult.OK, Location = new Point(522, 8) }; ok.FlatAppearance.BorderSize = 0; hBot.Controls.Add(ok); hd.Controls.Add(tb); hd.Controls.Add(hTop); hd.Controls.Add(hBot); hd.AcceptButton = ok; hd.Shown += (_, _) => { tb.SelectionLength = 0; ok.Focus(); }; hd.ShowDialog(this); };
-            hdr.Controls.Add(btnHelp);
+            btnHelp.Click += (_, _) => { using var hd = new Form { Text = "Aerobic Decoupling & 80/20 Polarized — Complete Guide", Size = new Size(640, 540), StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, BackColor = pal.FormBg, ForeColor = pal.TextFg }; var hTop = new Panel { Dock = DockStyle.Top, Height = 44, BackColor = pal.HeaderBg }; hTop.Controls.Add(new Label { Text = "AEROBIC DECOUPLING (Pa:HR) & 80/20 POLARIZED GUIDE", ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 10f, FontStyle.Bold), Location = new Point(14, 12), AutoSize = true }); var tb = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, BorderStyle = BorderStyle.None, BackColor = pal.CardBg, ForeColor = pal.TextFg, Font = new Font("Segoe UI", 9.5f), Text = GetHelpText() }; var hBot = new Panel { Dock = DockStyle.Bottom, Height = 44, BackColor = pal.FormBg }; var ok = new Button { Text = "Got It", Width = 90, Height = 28, BackColor = pal.PrimaryAccent, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, DialogResult = DialogResult.OK, Location = new Point(522, 8) }; ok.FlatAppearance.BorderSize = 0; hBot.Controls.Add(ok); FormHelpDialog.ApplyToForm(this); hd.Controls.Add(tb); FormHelpDialog.ApplyToForm(this); hd.Controls.Add(hTop); FormHelpDialog.ApplyToForm(this); hd.Controls.Add(hBot); FormHelpDialog.ApplyToForm(this); hd.AcceptButton = ok; hd.Shown += (_, _) => { tb.SelectionLength = 0; ok.Focus(); }; hd.ShowDialog(this); };
+            hdr.Controls.Add(btnHelp); FormHelpDialog.ApplyToForm(this);
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, BackColor = pal.CardBg, Padding = new Padding(14, 8, 14, 4) };
             cmbWin.Items.AddRange(new object[] { "Last 30 Days", "Last 90 Days", "All-Time" });
             cmbWin.SelectedIndex = 1;
@@ -44,13 +44,13 @@ namespace SpartanMetrics {
             var bot = new Panel { Dock = DockStyle.Bottom, Height = 48, BackColor = pal.CardBg };
             var btnClose = new Button { Text = "Close", Width = 96, Height = 30, BackColor = pal.PrimaryAccent, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI Semibold", 9.5f, FontStyle.Bold), DialogResult = DialogResult.Cancel, Location = new Point(638, 9) };
             btnClose.FlatAppearance.BorderSize = 0;
-            bot.Controls.Add(btnClose);
+            bot.Controls.Add(btnClose); FormHelpDialog.ApplyToForm(this);
             CancelButton = btnClose;
-            Controls.Add(lstDrift);
-            Controls.Add(pnlZones);
-            Controls.Add(bar);
-            Controls.Add(hdr);
-            Controls.Add(bot);
+            Controls.Add(lstDrift); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(pnlZones); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(bar); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(hdr); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(bot); FormHelpDialog.ApplyToForm(this);
             Recalc();
         }
         /// <summary>

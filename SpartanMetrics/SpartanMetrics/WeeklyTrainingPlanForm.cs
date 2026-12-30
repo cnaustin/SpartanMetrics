@@ -1,4 +1,4 @@
-ï»¿// ============================================================================
+// ============================================================================
 // File:        WeeklyTrainingPlanForm.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -27,7 +27,7 @@ using WorkoutList = System.Collections.Generic.List<SpartanMetrics.WorkoutSummar
 namespace SpartanMetrics {
 
     /// <summary>
-    /// Interactive 7-day Mondayâ€“Sunday training board allowing athletes to schedule multiple workouts
+    /// Interactive 7-day Monday–Sunday training board allowing athletes to schedule multiple workouts
     /// per day, drag-and-drop cards across days, copy/paste sessions, delete selected cards, and compare compliance.
     /// </summary>
     internal sealed class WeeklyTrainingPlanForm : Form {
@@ -42,6 +42,10 @@ namespace SpartanMetrics {
 
         private DateTime currentWeekMonday;
         private PlannedWorkoutEntry? selectedEntry;
+        private PlannedWorkoutEntry? rangeAnchorEntry;
+        [System.Runtime.InteropServices.DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int val, int size);
+        protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); int d = palette.UseDarkTitleBar ? 1 : 0; DwmSetWindowAttribute(Handle, 20, ref d, 4); }
+        private readonly HashSet<string> selectedEntryIds = new(StringComparer.OrdinalIgnoreCase);
         private PlannedWorkoutEntry? copiedEntry;
         private DayOfWeek activeTargetDay = DayOfWeek.Monday;
         private Point dragStartPoint = Point.Empty;
@@ -173,7 +177,7 @@ namespace SpartanMetrics {
                     MarkDirty();
                     return true;
                 }
-                if(keyData == Keys.Delete && selectedEntry != null) {
+                if(keyData == Keys.Delete && (selectedEntry != null || selectedEntryIds.Count > 0)) {
                     RemoveSelectedSession();
                     return true;
                 }
@@ -204,7 +208,7 @@ namespace SpartanMetrics {
                     e.SuppressKeyPress = true;
                     return;
                 }
-                if(e.KeyCode == Keys.Delete && selectedEntry != null && ActiveControl is not NumericUpDown) {
+                if(e.KeyCode == Keys.Delete && (selectedEntry != null || selectedEntryIds.Count > 0) && ActiveControl is not NumericUpDown) {
                     RemoveSelectedSession();
                     e.Handled = true;
                     return;
@@ -214,7 +218,7 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
-        /// Builds the top week-navigation toolbar, compliance summary strip, 7-column Monâ€“Sun calendar board
+        /// Builds the top week-navigation toolbar, compliance summary strip, 7-column Mon–Sun calendar board
         /// with drag-and-drop targets and Paste context menus, inline Planned/Completed session editor, and Save/Close bar.
         /// </summary>
         private void BuildLayout() {
@@ -223,7 +227,7 @@ namespace SpartanMetrics {
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 38));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 142));
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 46));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 54));
             var navBar = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
             var btnPrevWeek = new Button { Text = "< Prev Week" };
             StyleActionButton(btnPrevWeek, 96);
@@ -432,14 +436,14 @@ new Label { Text = "Plan Time (H:M:S):", AutoSize = true, Padding = new Padding(
             btnClearEditor.Click += (s, e) => { ClearEditor(DayOfWeek.Monday); UpdateCardSelectionHighlight(); };
             btnRemoveSession.Text = "Remove Selected";
             StyleActionButton(btnRemoveSession, 118);
-            btnRemoveSession.Enabled = false;
+            btnRemoveSession.Enabled = false; btnRemoveSession.Text = "Remove Selected"; selectedEntryIds.Clear();
             btnRemoveSession.Click += (s, e) => RemoveSelectedSession();
             var editRow2 = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
             editRow2.Controls.AddRange(new Control[] {
 lblDoneDist, numDoneDist,
 new Label { Text = "Done Time (H:M:S):", AutoSize = true, Padding = new Padding(8, 6, 3, 0) }, numDoneHours, numDoneMins, numDoneSecs,
 new Label { Text = "Status:", AutoSize = true, Padding = new Padding(8, 6, 3, 0) }, cmbStatus,
-new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearEditor, btnRemoveSession
+new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearEditor, btnRemoveSession, CreateTrashBinTarget()
 });
             editorRows.Controls.Add(editRow1, 0, 0);
             editorRows.Controls.Add(editRow2, 0, 1);
@@ -451,7 +455,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             btnSave.Text = "Save Plan";
             StyleActionButton(btnSave, 96);
             btnSave.Click += (s, e) => SavePlan();
-            bottomBar.Controls.AddRange(new Control[] { btnClose, btnSave });
+            bottomBar.Controls.AddRange(new Control[] { btnClose, btnSave, FormHelpDialog.CreateHelpButton(this, palette, "Weekly Training Plan — Guide & Examples", "HOW TO USE THE WEEKLY TRAINING PLAN", "1. SCHEDULING & MOVING WORKOUTS\r\n• Click + Add under any day column to schedule a workout session for any supported sport.\r\n• Drag and drop any workout card to a different day column to reschedule it.\r\n• Saved Target Races automatically appear as crimson-and-gold RACE DAY banners on their race date.\r\n\r\n2. MULTI-SELECT, TRASH BIN & COPY/PASTE\r\n• Shift+Click selects a range of workouts; Ctrl+Click toggles individual workout cards.\r\n• Drag one or more selected cards into the Trash Bin icon (or press Delete / click Remove) to delete them at once.\r\n• Press Ctrl+C to copy a selected workout and Ctrl+V (or right-click) to paste it onto another day.\r\n\r\n3. EXAMPLES\r\n• Week Roll-Forward: Click Copy Previous Week on Monday morning, then adjust key session volume or drag recovery days as needed.\r\n• Auto-Matching Completed Workouts: Click Auto-Match Completed to link imported Garmin/Strava activities to your planned sessions.") });
             FormClosing += (s, e) => {
                 if(!hasUnsavedChanges)
                     return;
@@ -505,7 +509,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             for(int d = 0; d < 7; d++) {
                 foreach(Control c in dayColumns[d].Controls) {
                     if(c is Panel card && card.Tag is PlannedWorkoutEntry item) {
-                        bool isSelected = selectedEntry != null && selectedEntry.Id == item.Id;
+                        bool isSelected = selectedEntryIds.Contains(item.Id) || (selectedEntry != null && selectedEntry.Id == item.Id);
                         Color statusColor = item.Status switch {
                             "Completed" => Color.FromArgb(46, 160, 67),
                             "Partial" => Color.FromArgb(219, 109, 40),
@@ -524,13 +528,43 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             }
         }
         /// 
-        /// Safely disposes old card controls and rebuilds all 7 Mondayâ€“Sunday day columns and weekly totals.
+        /// Safely disposes old card controls and rebuilds all 7 Monday–Sunday day columns and weekly totals.
         /// 
+                        /// <summary>Builds a flashy crimson-and-gold gradient banner card with a custom GDI+ trophy and checkered flag emblem for a saved target race.</summary>
+        private Panel CreateTargetRaceCard(TargetRaceEntry race, int width) {
+            Color gold = Color.FromArgb(255, 215, 0), crimson = Color.FromArgb(165, 24, 38);
+            var card = new Panel { Width = width, Height = 62, Margin = new Padding(0, 0, 0, 6), Padding = new Padding(4), BorderStyle = BorderStyle.FixedSingle };
+            card.Paint += (s, e) => {
+                e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using var grad = new System.Drawing.Drawing2D.LinearGradientBrush(card.ClientRectangle, crimson, Color.FromArgb(217, 119, 6), 15f);
+                e.Graphics.FillRectangle(grad, card.ClientRectangle);
+                using var border = new Pen(gold, 1.8f);
+                e.Graphics.DrawRectangle(border, 1, 1, card.Width - 3, card.Height - 3);
+                using var cup = new SolidBrush(gold);
+                using var cupPen = new Pen(gold, 1.6f);
+                e.Graphics.FillPolygon(cup, new[] { new Point(12, 14), new Point(26, 14), new Point(23, 27), new Point(15, 27) });
+                e.Graphics.DrawArc(cupPen, 9, 15, 5, 8, 90, 180);
+                e.Graphics.DrawArc(cupPen, 24, 15, 5, 8, 270, 180);
+                e.Graphics.FillRectangle(cup, 18, 27, 2, 6);
+                e.Graphics.FillRectangle(cup, 13, 33, 12, 3);
+                e.Graphics.DrawLine(Pens.White, 28, 12, 28, 36);
+                for(int r = 0; r < 3; r++) for(int c = 0; c < 4; c++) { using var b = new SolidBrush((r + c) % 2 == 0 ? Color.White : Color.Black); e.Graphics.FillRectangle(b, 29 + c * 3, 12 + r * 3, 3, 3); }
+            };
+            double dist = isMetric ? race.DistanceMiles * WeeklyPlanManager.MilesToKm : race.DistanceMiles;
+            string unit = isMetric ? "km" : "mi";
+            string goal = race.GoalDurationSeconds > 0 ? $" • Goal {TimeSpan.FromSeconds(race.GoalDurationSeconds):hh\\:mm\\:ss}" : string.Empty;
+            var lblTop = new Label { Text = $"RACE DAY: {(string.IsNullOrWhiteSpace(race.Name) ? "Target Race" : race.Name)}", Font = cardHeaderFont, ForeColor = gold, BackColor = Color.Transparent, Location = new Point(44, 7), Size = new Size(width - 50, 19), AutoEllipsis = true };
+            var lblSub = new Label { Text = $"{dist:F1} {unit}{goal}", Font = cardBodyFont, ForeColor = Color.White, BackColor = Color.Transparent, Location = new Point(44, 30), Size = new Size(width - 50, 18), AutoEllipsis = true };
+            cardToolTip.SetToolTip(card, $"{lblTop.Text}\n{lblSub.Text}");
+            card.Controls.AddRange(new Control[] { lblTop, lblSub });
+            return card;
+        }
         private void RefreshBoard() {
             if(IsDisposed)
                 return;
             DateTime weekSunday = currentWeekMonday.AddDays(6);
-            lblWeekRange.Text = $"Week of {currentWeekMonday:MM/dd/yyyy} â€“ {weekSunday:MM/dd/yyyy}";
+            lblWeekRange.Text = $"Week of {currentWeekMonday:MM/dd/yyyy} – {weekSunday:MM/dd/yyyy}";
+            var targetRaces = WorkoutHelper.Load().TargetRaces;
             var weekEntries = planEntries
             .Where(p => p.Date.Date >= currentWeekMonday && p.Date.Date <= weekSunday)
             .ToList();
@@ -545,6 +579,8 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                     old.Dispose();
                 }
                 int cardWidth = Math.Max(140, col.ClientSize.Width - 14);
+                foreach(TargetRaceEntry race in targetRaces.Where(r => r.RaceDate.Date == dayDate))
+                    col.Controls.Add(CreateTargetRaceCard(race, cardWidth));
                 foreach(PlannedWorkoutEntry item in weekEntries.Where(p => p.Date.Date == dayDate))
                     col.Controls.Add(CreateWorkoutCard(item, cardWidth));
                 var btnDayAdd = new Button { Text = $"+ Add ({dayDate:ddd})", Width = cardWidth, Height = 26, Margin = new Padding(0, 4, 0, 2) };
@@ -604,7 +640,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
         /// Builds a clickable, draggable workout card with right-click Copy/Duplicate/Delete menu.
         /// 
         private Panel CreateWorkoutCard(PlannedWorkoutEntry item, int width) {
-            bool isSelected = selectedEntry != null && selectedEntry.Id == item.Id;
+            bool isSelected = selectedEntryIds.Contains(item.Id) || (selectedEntry != null && selectedEntry.Id == item.Id);
             Color statusColor = item.Status switch {
                 "Completed" => Color.FromArgb(46, 160, 67),
                 "Partial" => Color.FromArgb(219, 109, 40),
@@ -626,7 +662,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             string displayActivity = NormalizeActivityLabel(item.Sport);
             string cleanFocus = string.IsNullOrWhiteSpace(item.Title)
             ? string.Empty
-            : string.Join(" â€¢ ", item.Title.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries).Select(line => line.Trim()));
+            : string.Join(" • ", item.Title.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries).Select(line => line.Trim()));
             string summaryText = string.IsNullOrEmpty(cleanFocus) ? item.WorkoutType : $"{item.WorkoutType}: {cleanFocus}";
             var stripe = new Panel { Dock = DockStyle.Left, Width = 4, BackColor = statusColor };
             var picSport = new PictureBox { Image = GetSportIcon(displayActivity), SizeMode = PictureBoxSizeMode.Zoom, Location = new Point(10, 4), Size = new Size(16, 16), BackColor = Color.Transparent };
@@ -635,7 +671,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             var lblPlan = new Label { Text = $"Plan: {FormatEntryMetrics(displayActivity, item.PlannedDistanceMiles, item.PlannedDurationSeconds)}", Font = cardBodyFont, ForeColor = textColor, Location = new Point(10, 44), Size = new Size(width - 16, 18), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, AutoEllipsis = true };
             var lblDone = new Label { Text = $"Done: {FormatEntryMetrics(displayActivity, item.CompletedDistanceMiles, item.CompletedDurationSeconds)}", Font = cardBodyFont, ForeColor = textColor, Location = new Point(10, 64), Size = new Size(width - 16, 18), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, AutoEllipsis = true };
             if(!string.IsNullOrWhiteSpace(item.Title)) {
-                string tipText = $"{displayActivity} â€” {item.WorkoutType}\n{item.Title.Trim()}";
+                string tipText = $"{displayActivity} — {item.WorkoutType}\n{item.Title.Trim()}";
                 foreach(Control c in new Control[] { card, picSport, lblTop, lblName, lblPlan, lblDone })
                     cardToolTip.SetToolTip(c, tipText);
             }
@@ -667,14 +703,13 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                 (Math.Abs(e.X - dragStartPoint.X) >= 5 || Math.Abs(e.Y - dragStartPoint.Y) >= 5)) {
                     var toDrag = dragCandidateEntry;
                     dragCandidateEntry = null;
-                    card.DoDragDrop(toDrag, DragDropEffects.Move);
+                    if(!selectedEntryIds.Contains(toDrag.Id)) { selectedEntryIds.Clear(); selectedEntryIds.Add(toDrag.Id); selectedEntry = toDrag; UpdateCardSelectionHighlight(); } card.DoDragDrop(toDrag, DragDropEffects.Move);
                 }
             }
             void OnMouseUp(object? s, MouseEventArgs e) {
                 dragCandidateEntry = null;
                 if(e.Button == MouseButtons.Left) {
-                    activeTargetDay = item.Date.DayOfWeek;
-                    LoadEntryIntoEditor(item, deferRefresh: false);
+                    activeTargetDay = item.Date.DayOfWeek; bool isShift = (Control.ModifierKeys & Keys.Shift) == Keys.Shift, isCtrl = (Control.ModifierKeys & Keys.Control) == Keys.Control; if(isShift || isCtrl) { if(isShift && rangeAnchorEntry != null) { var ordered = planEntries.Where(p => p.Date.Date >= currentWeekMonday && p.Date.Date <= currentWeekMonday.AddDays(6)).OrderBy(p => p.Date.Date).ToList(); int i1 = ordered.FindIndex(p => p.Id == rangeAnchorEntry.Id), i2 = ordered.FindIndex(p => p.Id == item.Id); if(i1 >= 0 && i2 >= 0) { if(!isCtrl) selectedEntryIds.Clear(); for(int k = Math.Min(i1, i2); k <= Math.Max(i1, i2); k++) selectedEntryIds.Add(ordered[k].Id); } } else { if(!selectedEntryIds.Add(item.Id)) selectedEntryIds.Remove(item.Id); rangeAnchorEntry = item; } selectedEntry = selectedEntryIds.Contains(item.Id) ? item : planEntries.FirstOrDefault(p => selectedEntryIds.Contains(p.Id)); btnUpdateSession.Enabled = selectedEntryIds.Count == 1 && selectedEntry != null; btnRemoveSession.Enabled = selectedEntryIds.Count > 0; btnRemoveSession.Text = selectedEntryIds.Count > 1 ? $"Remove ({selectedEntryIds.Count})" : "Remove Selected"; UpdateCardSelectionHighlight(); } else { rangeAnchorEntry = item; selectedEntryIds.Clear(); selectedEntryIds.Add(item.Id); LoadEntryIntoEditor(item, deferRefresh: false); }
                     this.ActiveControl = null;
                 }
             }
@@ -775,6 +810,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                 string normalizedActivity = NormalizeActivityLabel(entry.Sport);
                 int sportIdx = cmbSport.Items.IndexOf(normalizedActivity);
                 selectedEntry = entry;
+                rangeAnchorEntry = entry; selectedEntryIds.Clear(); selectedEntryIds.Add(entry.Id); btnRemoveSession.Text = "Remove Selected";
                 activeTargetDay = entry.Date.DayOfWeek;
                 cmbDayOfWeek.SelectedIndex = (7 + (entry.Date.DayOfWeek - DayOfWeek.Monday)) % 7;
                 cmbSport.SelectedIndex = sportIdx >= 0 ? sportIdx : 0;
@@ -872,13 +908,18 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
         }
 
         /// <summary>
-        /// Executes the RemoveSelectedSession operation.
+        /// Creates the borderless drag-and-drop Trash Bin target for deleting selected workout cards.
+        /// </summary>
+        /// <returns>A configured <see cref="Panel"/> drop target rendered with a classic trash bin icon.</returns>
+        private Panel CreateTrashBinTarget() { bool hover = false; var bin = new Panel { Width = 36, Height = 32, Margin = new Padding(10, 0, 0, 0), BackColor = Color.Transparent, AllowDrop = true, Cursor = Cursors.Hand }; bin.Paint += (s, e) => { e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; Color c = hover ? Color.FromArgb(218, 54, 51) : palette.TextFg; using var p = new Pen(c, 2f) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round, LineJoin = System.Drawing.Drawing2D.LineJoin.Round }; e.Graphics.DrawRectangle(p, 14, 3, 8, 3); e.Graphics.DrawRoundedRectangle(p, new Rectangle(7, 6, 22, 4), new Size(2, 2)); e.Graphics.DrawPolygon(p, new[] { new Point(9, 10), new Point(27, 10), new Point(25, 29), new Point(11, 29) }); e.Graphics.DrawLine(p, 14, 14, 14, 24); e.Graphics.DrawLine(p, 18, 14, 18, 24); e.Graphics.DrawLine(p, 22, 14, 22, 24); }; bin.DragEnter += (s, e) => { if(e.Data?.GetDataPresent(typeof(PlannedWorkoutEntry)) == true) { e.Effect = DragDropEffects.Move; hover = true; bin.Invalidate(); } }; bin.DragLeave += (s, e) => { hover = false; bin.Invalidate(); }; bin.DragDrop += (s, e) => { hover = false; bin.Invalidate(); if(e.Data?.GetData(typeof(PlannedWorkoutEntry)) is PlannedWorkoutEntry dropped) { if(!selectedEntryIds.Contains(dropped.Id)) { selectedEntryIds.Clear(); selectedEntryIds.Add(dropped.Id); selectedEntry = dropped; } RemoveSelectedSession(); } }; bin.Click += (s, e) => RemoveSelectedSession(); cardToolTip.SetToolTip(bin, "Drag selected workouts into the Trash Bin to delete"); return bin; }
+        /// <summary>
+        /// Removes all currently selected planned workout sessions and clears the editor.
         /// </summary>
         private void RemoveSelectedSession() {
-            if(selectedEntry == null)
-                return;
-            DayOfWeek removedDow = selectedEntry.Date.DayOfWeek;
-            planEntries.Remove(selectedEntry);
+            var toRemove = planEntries.Where(p => selectedEntryIds.Contains(p.Id) || (selectedEntry != null && p.Id == selectedEntry.Id)).ToList();
+                if(toRemove.Count == 0) return;
+                DayOfWeek removedDow = toRemove[0].Date.DayOfWeek;
+                foreach(var entry in toRemove) planEntries.Remove(entry);
             ClearEditor(removedDow);
             if(IsHandleCreated)
                 BeginInvoke(new Action(RefreshBoard));
@@ -913,7 +954,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             if(cmbStatus.Items.Count > 0)
                 cmbStatus.SelectedIndex = 0;
             btnUpdateSession.Enabled = false;
-            btnRemoveSession.Enabled = false;
+            btnRemoveSession.Enabled = false; btnRemoveSession.Text = "Remove Selected"; selectedEntryIds.Clear();
         }
 
         /// <summary>
@@ -948,7 +989,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
             }
             else {
                 string act = NormalizeActivityLabel(copiedEntry.Sport);
-                lblClipboardStatus.Text = $"Clipboard: {act} ({copiedEntry.WorkoutType}) â€” Ctrl+V to paste";
+                lblClipboardStatus.Text = $"Clipboard: {act} ({copiedEntry.WorkoutType}) — Ctrl+V to paste";
                 lblClipboardStatus.ForeColor = palette.PrimaryAccent;
             }
         }
@@ -960,7 +1001,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
         /// <param name="width">The width parameter.</param>
         private void StyleActionButton(Button btn, int width) {
             btn.Width = width;
-            btn.Height = 28;
+            btn.Height = 30;
             btn.FlatStyle = FlatStyle.Flat;
             btn.Cursor = Cursors.Hand;
             btn.FlatAppearance.BorderSize = 1;
@@ -974,6 +1015,7 @@ new Label { Text = " ", Width = 10 }, btnAddSession, btnUpdateSession, btnClearE
                 btn.ForeColor = palette.SecondaryAccent.GetBrightness() > 0.65f ? Color.FromArgb(20, 20, 20) : Color.White;
                 btn.FlatAppearance.BorderColor = palette.GridColor;
             }
+            FormHelpDialog.StyleDialogButton(btn, palette);
         }
     }
 }

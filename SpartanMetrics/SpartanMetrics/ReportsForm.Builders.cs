@@ -22,10 +22,10 @@ namespace SpartanMetrics {
         /// </summary>
         private void BuildLayout() {
             mainLayout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(12) };
-            mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+            mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 320));
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-            mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+            mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));
 
             cmbReport.Items.AddRange(new object[] { "Training Log", "Health Status", "Race Readiness & Taper", "Volume & Intensity Distribution", "Gear & Equipment Mileage", "Personal Records (PRs) Summary" });
             cmbReport.SelectedIndexChanged += (s, e) => RenderSelectedReport();

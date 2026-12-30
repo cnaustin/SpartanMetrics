@@ -33,7 +33,7 @@ namespace SpartanMetrics
         public PainInjuryDialogForm()
         {
             Entries = LoadPainEntries();
-            BuildLayout();
+            BuildLayout(); FormHelpDialog.ApplyToForm(this);
             RefreshView();
         }
 
@@ -70,27 +70,27 @@ namespace SpartanMetrics
             MaximizeBox = false;
             bodyMapControl.Location = new Point(16, 16);
             bodyMapControl.RegionSelected += r => lblSelectedRegion.Text = $"Selected Region: {r}";
-            Controls.Add(bodyMapControl);
+            Controls.Add(bodyMapControl); FormHelpDialog.ApplyToForm(this);
             int x = 275;
             lblSelectedRegion.Text = $"Selected Region: {bodyMapControl.SelectedRegion}";
             lblSelectedRegion.Font = new Font(Font, FontStyle.Bold);
             lblSelectedRegion.Location = new Point(x, 18);
             lblSelectedRegion.AutoSize = true;
-            Controls.Add(lblSelectedRegion);
+            Controls.Add(lblSelectedRegion); FormHelpDialog.ApplyToForm(this);
             Controls.Add(new System.Windows.Forms.Label { Text = "Date:", Location = new Point(x, 50), AutoSize = true });
             dtpLogDate.Format = DateTimePickerFormat.Short;
             dtpLogDate.Location = new Point(x + 75, 46);
             dtpLogDate.Width = 120;
-            Controls.Add(dtpLogDate);
+            Controls.Add(dtpLogDate); FormHelpDialog.ApplyToForm(this);
             Controls.Add(new System.Windows.Forms.Label { Text = "Severity:", Location = new Point(x + 215, 50), AutoSize = true });
             trkSeverity.Minimum = 1; trkSeverity.Maximum = 10; trkSeverity.Value = 3;
             trkSeverity.Location = new Point(x + 275, 44); trkSeverity.Width = 140;
             trkSeverity.ValueChanged += (_, _) => lblSeverityValue.Text = $"{trkSeverity.Value}/10";
             lblSeverityValue.Text = "3/10"; lblSeverityValue.Location = new Point(x + 422, 50); lblSeverityValue.AutoSize = true;
-            Controls.Add(trkSeverity); Controls.Add(lblSeverityValue);
+            Controls.Add(trkSeverity); FormHelpDialog.ApplyToForm(this); Controls.Add(lblSeverityValue); FormHelpDialog.ApplyToForm(this);
             Controls.Add(new System.Windows.Forms.Label { Text = "Notes:", Location = new Point(x, 86), AutoSize = true });
             txtNotes.Location = new Point(x + 75, 83); txtNotes.Width = 385;
-            Controls.Add(txtNotes);
+            Controls.Add(txtNotes); FormHelpDialog.ApplyToForm(this);
             var btnSave = new Button { Text = "Log Pain Entry", Location = new Point(x + 75, 118), Width = 120 };
             btnSave.Click += (_, _) => { Entries.Insert(0, new PainLogEntry { Date = dtpLogDate.Value.Date, BodyRegion = bodyMapControl.SelectedRegion, Severity = trkSeverity.Value, Notes = txtNotes.Text.Trim() }); SavePainEntries(Entries); txtNotes.Clear(); RefreshView(); };
             var btnDel = new Button { Text = "Delete Selected", Location = new Point(x + 203, 118), Width = 125 };
@@ -98,12 +98,12 @@ namespace SpartanMetrics
             var btnClose = new Button { Text = "Close", Location = new Point(x + 336, 118), Width = 100 };
             btnClose.Click += (_, _) => Close();
             CancelButton = btnClose;
-            Controls.AddRange(new Control[] { btnSave, btnDel, btnClose });
+            Controls.AddRange(new Control[] { btnSave, btnDel, btnClose }); FormHelpDialog.ApplyToForm(this);
             dgvHistory.Location = new Point(x, 156); dgvHistory.Size = new Size(470, 250);
             dgvHistory.ReadOnly = true; dgvHistory.AllowUserToAddRows = false;
             dgvHistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvHistory.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            Controls.Add(dgvHistory);
+            Controls.Add(dgvHistory); FormHelpDialog.ApplyToForm(this);
         }
 
         /// <summary>

@@ -1,4 +1,4 @@
-// ============================================================================
+ï»¿// ============================================================================
 // File:        GarminApiClient.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -211,7 +211,7 @@ namespace SpartanMetrics {
             const int limit = 100;
             while(true) {
                 token.ThrowIfCancellationRequested();
-                progress?.Report($"Fetching Garmin activities {start + 1} – {start + limit}...");
+                progress?.Report($"Fetching Garmin activities {start + 1} â€“ {start + limit}...");
                 using var request = new HttpRequestMessage(HttpMethod.Get, $"{ActivityListUrl}?start={start}&limit={limit}");
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer);
                 using var response = await SharedHttp.SendAsync(request, token);
@@ -502,8 +502,8 @@ namespace SpartanMetrics {
             var btnHelp = FormHelpDialog.CreateHelpButton(
                 this,
                 palette,
-                "Garmin Connect Sync — Help & Working Example",
-                "Garmin Connect (Personal API) — Direct In-Memory Sync Guide",
+                "Garmin Connect Sync â€” Help & Working Example",
+                "Garmin Connect (Personal API) â€” Direct In-Memory Sync Guide",
                 "STEP-BY-STEP INSTRUCTIONS\r\n" +
                 "--------------------------------------------------------------------\r\n" +
                 "1. Click 'Open Garmin Connect Account Settings to create a Personal API Key.' at the top of the dialog.\r\n\r\n" +
@@ -512,23 +512,23 @@ namespace SpartanMetrics {
                 "4. Click 'Sync All Activities' to fetch your activity list and stream new workouts into SpartanMetrics.\r\n\r\n" +
                 "WORKING EXAMPLE\r\n" +
                 "--------------------------------------------------------------------\r\n" +
-                "• Scenario: You finished a 15.82-mile morning run on your Garmin watch and synced it via Garmin Connect Mobile.\r\n\r\n" +
-                "• Action: Open Apps & Devices > Sync Garmin Connect (API)..., paste your Personal API Key, and click 'Sync All Activities'.\r\n\r\n" +
-                "• Result: SpartanMetrics fetches your activity history, skips workouts already cached by GarminActivityId, streams the new 15.82 mi run in memory, and displays:\r\n" +
+                "â€¢ Scenario: You finished a 15.82-mile morning run on your Garmin watch and synced it via Garmin Connect Mobile.\r\n\r\n" +
+                "â€¢ Action: Open Apps & Devices > Sync Garmin Connect (API)..., paste your Personal API Key, and click 'Sync All Activities'.\r\n\r\n" +
+                "â€¢ Result: SpartanMetrics fetches your activity history, skips workouts already cached by GarminActivityId, streams the new 15.82 mi run in memory, and displays:\r\n" +
                 "    \"Synced 142 Garmin workout(s) (1 new).\"\r\n" +
                 "  Selecting the row immediately renders the HR-zone GPS route and elevation profile without saving a .FIT file to disk.\r\n\r\n" +
                                 "CLOUD API SYNC VS. LOCAL .FIT FOLDER\r\n" +
                 "--------------------------------------------------------------------\r\n" +
-                "• Sync Garmin Connect (API)... (Cloud / Online): Pulls activities directly from Garmin Connect over HTTPS using a Personal API Key—no local .FIT files are saved to your PC.\r\n\r\n" +
-                "• Load Garmin .FIT Folder... (Local / Offline): Scans existing .FIT files stored on your hard drive or USB-connected watch (GARMIN\\Activity) and saves that folder as your default.\r\n\r\n" +
-                "• Using Both Together: SpartanMetrics deduplicates workouts automatically, so you can load historical .FIT archives from disk and use Cloud API Sync going forward.\r\n\r\n" +                "TROUBLESHOOTING\r\n" +
+                "â€¢ Sync Garmin Connect (API)... (Cloud / Online): Pulls activities directly from Garmin Connect over HTTPS using a Personal API Keyâ€”no local .FIT files are saved to your PC.\r\n\r\n" +
+                "â€¢ Load Garmin .FIT Folder... (Local / Offline): Scans existing .FIT files stored on your hard drive or USB-connected watch (GARMIN\\Activity) and saves that folder as your default.\r\n\r\n" +
+                "â€¢ Using Both Together: SpartanMetrics deduplicates workouts automatically, so you can load historical .FIT archives from disk and use Cloud API Sync going forward.\r\n\r\n" +                "TROUBLESHOOTING\r\n" +
                 "--------------------------------------------------------------------\r\n" +
-                "• 401 Unauthorized / Expired Key: Personal API Keys expire after your chosen window—generate a new key in Garmin Connect Account Settings and re-paste it.\r\n\r\n" +
-                "• Duplicate Prevention: Existing workouts matched by GarminActivityId are automatically skipped."
+                "â€¢ 401 Unauthorized / Expired Key: Personal API Keys expire after your chosen windowâ€”generate a new key in Garmin Connect Account Settings and re-paste it.\r\n\r\n" +
+                "â€¢ Duplicate Prevention: Existing workouts matched by GarminActivityId are automatically skipped."
             );
             btnHelp.Location = new Point(ClientSize.Width - btnHelp.Width - 16, 14);
             btnHelp.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Controls.Add(btnHelp);
+            Controls.Add(btnHelp); FormHelpDialog.ApplyToForm(this);
             btnHelp.BringToFront();
             var lnkGetKey = new LinkLabel {
                 Text = "Open Garmin Connect Account Settings to create a Personal API Key.",
@@ -594,7 +594,7 @@ namespace SpartanMetrics {
             CancelButton = btnCancel;
             Controls.AddRange(new Control[] {
                 lblInstructions, lnkGetKey, lblKey, txtApiKey, chkShowKey, lblStatus, btnSync, btnCancel
-            });
+            }); FormHelpDialog.ApplyToForm(this);
      }
 
         /// 

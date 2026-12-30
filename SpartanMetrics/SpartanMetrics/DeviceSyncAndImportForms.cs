@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -38,11 +38,11 @@ namespace SpartanMetrics {
                 DwmSetWindowAttribute(Handle, 20, ref darkVal, sizeof(int));
             }
 
-            var btnHelp = FormHelpDialog.CreateHelpButton(this, p, $"{device} Sync — Help & Working Example", $"{device} Cloud Sync Guide",
+            var btnHelp = FormHelpDialog.CreateHelpButton(this, p, $"{device} Sync â€” Help & Working Example", $"{device} Cloud Sync Guide",
                 $"STEP-BY-STEP INSTRUCTIONS\r\n1. Click 'Open {device} Web Portal' in Step 1 to sign in to your {device} account.\r\n2. Download your latest workout file(s) ({filter}).\r\n3. Click 'Select Downloaded File(s)...' to import them into SpartanMetrics.\r\n\r\n" +
-                $"WORKING EXAMPLE\r\n{example}\r\n\r\nCLOUD PORTAL SYNC VS. LOCAL FOLDER/FILE IMPORT\r\n• Sync {device} (Web Portal): Opens {url} so you can download and import your latest session.\r\n• Import/Load {device}: Directly imports files already saved on your computer.");
+                $"WORKING EXAMPLE\r\n{example}\r\n\r\nCLOUD PORTAL SYNC VS. LOCAL FOLDER/FILE IMPORT\r\nâ€¢ Sync {device} (Web Portal): Opens {url} so you can download and import your latest session.\r\nâ€¢ Import/Load {device}: Directly imports files already saved on your computer.");
             btnHelp.Location = new Point(444, 14);
-            Controls.Add(btnHelp);
+            Controls.Add(btnHelp); FormHelpDialog.ApplyToForm(this);
 
             Controls.Add(new Label {
                 Text = $"Download your latest {device} activity from the web portal and import it into SpartanMetrics.",
@@ -53,9 +53,9 @@ namespace SpartanMetrics {
 
             var cardBorder = new Panel { Location = new Point(20, 58), Size = new Size(500, 114), BackColor = p.GridColor, Padding = new Padding(1) };
             var card = new Panel { Dock = DockStyle.Fill, BackColor = p.CardBg };
-            cardBorder.Controls.Add(card);
+            cardBorder.Controls.Add(card); FormHelpDialog.ApplyToForm(this);
 
-            var lblStep1 = new Label { Text = "Step 1 — Open Web Portal & Download Activity:", Location = new Point(14, 12), AutoSize = true, Font = new Font(Font, FontStyle.Bold), ForeColor = p.TextFg };
+            var lblStep1 = new Label { Text = "Step 1 â€” Open Web Portal & Download Activity:", Location = new Point(14, 12), AutoSize = true, Font = new Font(Font, FontStyle.Bold), ForeColor = p.TextFg };
             var lnk = new LinkLabel {
                 Text = $"Open {device} Web Portal ({url})",
                 Location = new Point(14, 34),
@@ -67,13 +67,13 @@ namespace SpartanMetrics {
             lnk.LinkClicked += (_, _) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 
             var lblStep2 = new Label {
-                Text = "Step 2 — Click 'Select Downloaded File(s)...' below to stream your downloaded file(s) into SpartanMetrics without duplicates.",
+                Text = "Step 2 â€” Click 'Select Downloaded File(s)...' below to stream your downloaded file(s) into SpartanMetrics without duplicates.",
                 Location = new Point(14, 64),
                 Size = new Size(470, 36),
                 ForeColor = p.TextFg
             };
-            card.Controls.AddRange(new Control[] { lblStep1, lnk, lblStep2 });
-            Controls.Add(cardBorder);
+            card.Controls.AddRange(new Control[] { lblStep1, lnk, lblStep2 }); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(cardBorder); FormHelpDialog.ApplyToForm(this);
 
             var btnPick = new Button {
                 Text = "Select Downloaded File(s)...",
@@ -105,7 +105,7 @@ namespace SpartanMetrics {
             };
             btnCancel.FlatAppearance.BorderColor = p.GridColor;
 
-            Controls.AddRange(new Control[] { btnPick, btnCancel });
+            Controls.AddRange(new Control[] { btnPick, btnCancel }); FormHelpDialog.ApplyToForm(this);
             AcceptButton = btnPick;
             CancelButton = btnCancel;
             btnHelp.BringToFront();
@@ -145,18 +145,18 @@ namespace SpartanMetrics {
                 DwmSetWindowAttribute(Handle, 20, ref darkVal, sizeof(int));
             }
 
-            var btnHelp = FormHelpDialog.CreateHelpButton(this, p, $"{title} — Help & Working Example", $"{title} Guide", helpBody);
+            var btnHelp = FormHelpDialog.CreateHelpButton(this, p, $"{title} â€” Help & Working Example", $"{title} Guide", helpBody);
             btnHelp.Location = new Point(444, 14);
-            Controls.Add(btnHelp);
+            Controls.Add(btnHelp); FormHelpDialog.ApplyToForm(this);
 
             Controls.Add(new Label { Location = new Point(20, 14), Size = new Size(414, 48), Text = desc, ForeColor = p.TextFg });
 
             var cardBorder = new Panel { Location = new Point(20, 68), Size = new Size(500, 136), BackColor = p.GridColor, Padding = new Padding(1) };
             var card = new Panel { Dock = DockStyle.Fill, BackColor = p.CardBg };
-            cardBorder.Controls.Add(card);
+            cardBorder.Controls.Add(card); FormHelpDialog.ApplyToForm(this);
 
             var lblStep1 = new Label {
-                Text = folderMode ? "Step 1 — Choose Local Workout Folder:" : "Step 1 — Choose Local Workout File(s):",
+                Text = folderMode ? "Step 1 â€” Choose Local Workout Folder:" : "Step 1 â€” Choose Local Workout File(s):",
                 Location = new Point(14, 12),
                 AutoSize = true,
                 Font = new Font(Font, FontStyle.Bold),
@@ -175,8 +175,8 @@ namespace SpartanMetrics {
             btnBrowse.Click += (_, _) => Browse();
 
             lblStatus = new Label { Location = new Point(14, 74), Size = new Size(470, 48), ForeColor = p.TextFg };
-            card.Controls.AddRange(new Control[] { lblStep1, txtPath, btnBrowse, lblStatus });
-            Controls.Add(cardBorder);
+            card.Controls.AddRange(new Control[] { lblStep1, txtPath, btnBrowse, lblStatus }); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(cardBorder); FormHelpDialog.ApplyToForm(this);
 
             btnImport = new Button {
                 Text = "Import Workouts",
@@ -201,7 +201,7 @@ namespace SpartanMetrics {
             };
             btnCancel.FlatAppearance.BorderColor = p.GridColor;
 
-            Controls.AddRange(new Control[] { btnImport, btnCancel });
+            Controls.AddRange(new Control[] { btnImport, btnCancel }); FormHelpDialog.ApplyToForm(this);
             AcceptButton = btnImport;
             CancelButton = btnCancel;
             txtPath.TextChanged += (_, _) => ValidateInput();
@@ -227,16 +227,16 @@ namespace SpartanMetrics {
                 bool ok = Directory.Exists(v);
                 btnImport.Enabled = ok;
                 lblStatus.Text = ok
-                    ? $"Step 2 — Ready: Found {Directory.GetFiles(v, "*.fit", SearchOption.AllDirectories).Length:N0} .FIT file(s). Click 'Import Workouts' to merge without duplicates."
-                    : "Step 2 — Click 'Browse Folder...' to open File Explorer and select your .FIT directory.";
+                    ? $"Step 2 â€” Ready: Found {Directory.GetFiles(v, "*.fit", SearchOption.AllDirectories).Length:N0} .FIT file(s). Click 'Import Workouts' to merge without duplicates."
+                    : "Step 2 â€” Click 'Browse Folder...' to open File Explorer and select your .FIT directory.";
             }
             else {
                 var parts = v.Split(';', StringSplitOptions.RemoveEmptyEntries);
                 bool ok = parts.Length > 0 && Array.TrueForAll(parts, File.Exists);
                 btnImport.Enabled = ok;
                 lblStatus.Text = ok
-                    ? $"Step 2 — Ready: {parts.Length} workout file(s) selected. Click 'Import Workouts' to merge without duplicates."
-                    : "Step 2 — Click 'Browse File(s)...' to open File Explorer and select your workout file(s).";
+                    ? $"Step 2 â€” Ready: {parts.Length} workout file(s) selected. Click 'Import Workouts' to merge without duplicates."
+                    : "Step 2 â€” Click 'Browse File(s)...' to open File Explorer and select your workout file(s).";
             }
         }
 

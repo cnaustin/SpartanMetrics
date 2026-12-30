@@ -589,7 +589,7 @@ namespace SpartanMetrics {
             CancelButton = btnCancel;
 
             Controls.AddRange(new Control[] {lblHeader, lblRpe, cmbRpe, chkRaceFlag, lblGear, cmbGear, lblWeather, 
-                              txtWeather, lblNutrition, txtNutrition, lblNotes, txtNotes, btnSave, btnCancel});
+                              txtWeather, lblNutrition, txtNutrition, lblNotes, txtNotes, btnSave, btnCancel}); FormHelpDialog.ApplyToForm(this);
        }
     }
 
@@ -765,7 +765,7 @@ namespace SpartanMetrics {
                 dgvGear, lblName, txtGearName, lblCat, cmbCategory,
                 lblInit, numInitialMiles, lblAlert, numAlertMiles,
                 chkRetired, btnAdd, btnUpdate, btnClearForm, btnDelete, btnClose
-            });
+            }); FormHelpDialog.ApplyToForm(this);
             RefreshGearGrid();
         }
 
@@ -1028,7 +1028,7 @@ namespace SpartanMetrics {
                 };
 
                 // Add all controls to the dialog form
-                Controls.AddRange(new Control[] { lblInfo, dgvGroups, btnClose });
+                Controls.AddRange(new Control[] { lblInfo, dgvGroups, btnClose }); FormHelpDialog.ApplyToForm(this);
             }
         }
     }

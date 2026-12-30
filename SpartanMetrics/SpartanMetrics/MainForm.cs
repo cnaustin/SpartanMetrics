@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        MainForm.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -216,7 +216,9 @@ namespace SpartanMetrics {
         private void ApplyDarkTitleBar(bool dark) {
             if(IsHandleCreated) {
                 int useDark = dark ? 1 : 0;
+                int roundCorners = 2;
                 DwmSetWindowAttribute(this.Handle, DwmwaUseImmersiveDarkMode, ref useDark, sizeof(int));
+                DwmSetWindowAttribute(this.Handle, 33, ref roundCorners, sizeof(int));
             }
         }
         /// 
@@ -447,7 +449,7 @@ namespace SpartanMetrics {
             splitMain.BackColor = palette.GridColor;
             splitGps.BackColor = palette.GridColor;
             // Style MenuStrip and active theme badge
-            mainMenuStrip.Renderer = new ToolStripProfessionalRenderer(new ThemedMenuColorTable(theme, darkMode));
+            mainMenuStrip.Renderer = new ThemedToolStripRenderer(palette);
             mainMenuStrip.BackColor = palette.MenuBg;
             double menuLuminance = (0.299 * palette.MenuBg.R) + (0.587 * palette.MenuBg.G) + (0.114 * palette.MenuBg.B);
             Color menuBarTextFg = menuLuminance >= 150.0 ? Color.FromArgb(36, 53, 75) : Color.White;
@@ -967,6 +969,7 @@ namespace SpartanMetrics {
         }
     }
 }
+
 
 
 

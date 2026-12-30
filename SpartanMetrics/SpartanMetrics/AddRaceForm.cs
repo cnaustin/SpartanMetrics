@@ -44,7 +44,7 @@ namespace SpartanMetrics {
         public AddRaceForm(WorkoutDataStore store, ThemePalette activePalette, bool useMetric = false, Icon? windowIcon = null) {
             dataStore = store; palette = activePalette; isMetric = useMetric; Text = "Add a Race"; if(windowIcon != null) Icon = windowIcon;
             Size = new Size(1220, 420); MinimumSize = new Size(1120, 380); StartPosition = FormStartPosition.CenterParent; BackColor = palette.FormBg; ForeColor = palette.TextFg;
-            RaceGoalsForm.ConfigureMondayCalendar(dtpRaceDate); BuildLayout(); ClearEditor(); RefreshGrid(); hasUnsavedChanges = false;
+            RaceGoalsForm.ConfigureMondayCalendar(dtpRaceDate); BuildLayout(); FormHelpDialog.ApplyToForm(this); ClearEditor(); RefreshGrid(); hasUnsavedChanges = false;
         }
     }
 }

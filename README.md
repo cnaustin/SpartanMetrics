@@ -1,4 +1,4 @@
-# SpartanMetrics
+﻿# SpartanMetrics
 
 [![Download Latest Release](https://img.shields.io/github/v/release/cnaustin/SpartanMetrics?style=for-the-badge&label=Download%20Latest%20Release&color=2ea44f&logo=github)](https://github.com/cnaustin/SpartanMetrics/releases/latest)
 [![Online Docs](https://img.shields.io/badge/Docs-GitHub_Pages-005A9C?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cnaustin.github.io/SpartanMetrics/)
@@ -19,7 +19,8 @@
 
 | Version | Date | Key Additions |
 | :--- | :--- | :--- |
-| **v1.5.2 (Current)** | 12/29/2026 | Unified Sync & Import dialogs for all 7 devices, distinct Sync/Import icons, auto-sized ? Help guides with Working Examples, reorganized Training/Analytics menus, and Dark Mode elevation & menu contrast fixes. |
+| **v1.5.3 (Current)** | 12/29/2026 | Unified `FormHelpDialog` across every screen with theme-adaptive accents, framed cards, `EXAMPLES`, auto-fit height without scrollbars, 28x28 circular GPS watch `Apps & Devices` icon, high-contrast dropdown menus, and snug borderless `About` dialog. |
+| **v1.5.2** | 12/29/2026 | Unified Sync & Import dialogs for all 7 devices, distinct Sync/Import icons, auto-sized ? Help guides with Working Examples, reorganized Training/Analytics menus, and Dark Mode elevation & menu contrast fixes. |
 | **v1.5.1** | 12/29/2026 | Multi-sport & Fixed-Time Race Planner, view-only Upcoming Races, 52-week Goals auto-sync, 6-view Reports Suite, Time Bar Chart, 6-layer Interactive Maps, Offline Telemetry Cache, regional State submenus, South Florida Pro & 15 College themes, and `? Help` / `F1` guides. |
 | **v1.5.0** | 12/28/2026 | 195 World Country themes grouped by continent, all 50 U.S. State themes, expanded OS & SBC themes, dynamic status bar theme badge, and async sub-100ms startup. |
 | **v1.4.0** | 12/27/2026 | GPX Course Pacing & Aid-Station Fueling Solver (DEM elevation, CP extraction, thermal/fatigue physics, Crew CSV, Pace Band). |
@@ -62,11 +63,17 @@ Have an idea for a new endurance metric, file importer, chart, or pacing tool-or
 * **Architecture & Storage:** [`ARCHITECTURE.md`](ARCHITECTURE.md) | **License:** [`LICENSE`](LICENSE)
 ---
 
+## What's New in v1.5.3 (December 29, 2026)
+
+- **Unified Theme-Adaptive `FormHelpDialog` Across All Views:** Routed Reports, Fitness & Form, GPX Course Solver (with Imperial/Metric unit-aware examples), Weekly Training Plan (generalized across all supported sports), Understanding Aerobic TE, Weekly & Monthly Training Digest, Heat Strain & Race Fueling Planner, and UltraSignup Official PRs through `FormHelpDialog` with theme-matched accents, framed cards, `\u25C6` diamond bullets, `EXAMPLES` headings, and auto-sized height with no scrollbars.
+- **Modern Pill Action Buttons & High-Contrast Dark Mode UI:** Standardized rounded pill styling across Help, Save, Close, and GPX Solver action buttons, added luminance-aware dropdown menu text contrast in `ThemedToolStripRenderer`, and enhanced Dark Mode accent visibility.
+- **Custom 28×28 `Apps & Devices` GPS Smartwatch Icon & Snug `About` Dialog:** Replaced the generic grid icon with a circular GPS fitness watch + heart-rate pulse + wireless sync badge and tightened the borderless `About SpartanMetrics` layout.
+
 ## What's New in v1.5.2 (December 29, 2026)
 
 - **Unified Sync & Import Dialogs Across All Connected Platforms:** Upgraded **Oura Ring** (`Sync Oura Ring (API Token)...` via Oura Cloud v2 API + `Import Oura Ring (.JSON File)...`), **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch** (`HealthFit .FIT` / `export.xml`), **Polar Flow**, **Garmin (`Load Garmin .FIT Folder...`)**, and **Strava (`Import Strava Export`)** to open consistent, theme-aware Step 1 / Step 2 card dialogs with File Explorer pickers before importing.
 - **Matching Dialog Icons & Distinct Import Badges:** Updated all device dialogs to display their matching platform icons in the title bar, rendered the true Oura `O` mark, and added a gold download arrow badge (`CreateImportIcon`) on local file/folder import items to distinguish them from cloud sync items at a glance.
-- **Auto-Sized `? Help` / `F1` Guides with Working Examples:** Added top-right `? Help` buttons and `F1` shortcuts across every device sync and import screen�including step-by-step instructions, cloud-vs-local comparisons (plus Apple Health's on-device export guide), and concrete **Working Examples**�with automatic dialog height sizing in `FormHelpDialog`.
+- **Auto-Sized `? Help` / `F1` Guides with Working Examples:** Added top-right `? Help` buttons and `F1` shortcuts across every device sync and import screen—including step-by-step instructions, cloud-vs-local comparisons (plus Apple Health's on-device export guide), and concrete **Working Examples**—with automatic dialog height sizing in `FormHelpDialog`.
 - **Reorganized `Apps & Devices`, `Training`, and `Analytics` Menus:** Promoted all 7 connected platforms directly into `Apps & Devices` grouped cleanly with separators, gated developer sample-data tools behind `#if DEBUG`, moved workout notes, gear mileage, bricks/stage races, and the structured workout builder into `Training`, and moved physiological modeling tools (`Duration Curve`, `Aerobic Decoupling & 80/20 Audit`, `Future Taper PMC & ACWR`) into `Analytics`.
 - **Dark Mode Elevation & Menu Contrast Fixes:** Brightened the elevation profile curve and shaded fill (`#BAE6FD`) when Dark Mode is enabled for clear readability against dark canvases, and computed menu bar text contrast directly from `MenuBg` luminance so menu titles remain crisp in both Light and Dark modes across every theme.
 
@@ -89,3 +96,4 @@ Have an idea for a new endurance metric, file importer, chart, or pacing tool-or
   - Direct-click **About** menu item with updated **GPX / FIT / TCX** route and 3D playback summary.
   - Dynamic active theme icon in the top-right status badge (Theme: ...) and custom ThemedToolStripRenderer menu highlights.
   - Embedded Spartan helmet application icon and asynchronous background cache/sync loading for sub-100ms startup.
+
