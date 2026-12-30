@@ -4,6 +4,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 
 ---
 
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
+
 ## - 2026-12-29
 
 - **Unified Sync & Import Dialogs Across All Connected Platforms:** Upgraded **Oura Ring** (`Sync Oura Ring (API Token)...` via Oura Cloud v2 API + `Import Oura Ring (.JSON File)...`), **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch** (`HealthFit .FIT` / `export.xml`), **Polar Flow**, **Garmin (`Load Garmin .FIT Folder...`)**, and **Strava (`Import Strava Export`)** to open consistent, theme-aware Step 1 / Step 2 card dialogs with File Explorer pickers before importing.
@@ -21,6 +35,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 - **Interactive Maps & Offline Caching**: Added MapTileRenderer and InteractiveMapControl with 6 layers (Plain, Street Map, Satellite, Topo / Terrain, Trail & Cycling, Dark Mode), a floating zoom pill, an Open in New Window viewer, and TelemetryCacheHelper offline tile/telemetry caching.
 - **Themes & Regional State Submenus**: Added regional U.S. State submenus (Northeast, Midwest, South, West) with cached flag icons, 4 South Florida Pro Team themes (Florida Panthers, Inter Miami CF, Miami Heat, Miami Marlins), and 15 College themes with cached logos.
 - **Contextual Help Dialogs (F1)**: Added FormHelpDialog with ? Help buttons, F1 shortcuts, and worked examples across ReportsForm, AddRaceForm, RaceGoalsForm, and GoalsForm.
+
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
 
 ## - 2026-12-29
 
@@ -59,6 +87,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 - **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
 - **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
 
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
+
 ## - 2026-12-29
 
 - **Unified Sync & Import Dialogs Across All Connected Platforms:** Upgraded **Oura Ring** (`Sync Oura Ring (API Token)...` via Oura Cloud v2 API + `Import Oura Ring (.JSON File)...`), **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch** (`HealthFit .FIT` / `export.xml`), **Polar Flow**, **Garmin (`Load Garmin .FIT Folder...`)**, and **Strava (`Import Strava Export`)** to open consistent, theme-aware Step 1 / Step 2 card dialogs with File Explorer pickers before importing.
@@ -78,6 +120,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 * **DocFX Documentation Updates:** Updated `planning-and-recovery.md` and `menu-reference.md` with worked examples and GPX Course Pacing & Fueling Solver instructions.
 
 ---
+
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
 
 ## - 2026-12-29
 
@@ -101,6 +157,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 ### Changed & Improved
 - **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
 - **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
+
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
 
 ## - 2026-12-29
 
@@ -124,6 +194,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 
 ---
 
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
+
 ## - 2026-12-29
 
 - **Unified Sync & Import Dialogs Across All Connected Platforms:** Upgraded **Oura Ring** (`Sync Oura Ring (API Token)...` via Oura Cloud v2 API + `Import Oura Ring (.JSON File)...`), **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch** (`HealthFit .FIT` / `export.xml`), **Polar Flow**, **Garmin (`Load Garmin .FIT Folder...`)**, and **Strava (`Import Strava Export`)** to open consistent, theme-aware Step 1 / Step 2 card dialogs with File Explorer pickers before importing.
@@ -146,6 +230,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 ### Changed & Improved
 - **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
 - **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
+
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
 
 ## - 2026-12-29
 
@@ -164,6 +262,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 
 ---
 
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
+
 ## - 2026-12-29
 
 - **Unified Sync & Import Dialogs Across All Connected Platforms:** Upgraded **Oura Ring** (`Sync Oura Ring (API Token)...` via Oura Cloud v2 API + `Import Oura Ring (.JSON File)...`), **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch** (`HealthFit .FIT` / `export.xml`), **Polar Flow**, **Garmin (`Load Garmin .FIT Folder...`)**, and **Strava (`Import Strava Export`)** to open consistent, theme-aware Step 1 / Step 2 card dialogs with File Explorer pickers before importing.
@@ -186,6 +298,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 ### Changed & Improved
 - **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
 - **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
+
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
 
 ## - 2026-12-29
 
@@ -205,6 +331,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 
 ---
 
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
+
 ## - 2026-12-29
 
 - **Unified Sync & Import Dialogs Across All Connected Platforms:** Upgraded **Oura Ring** (`Sync Oura Ring (API Token)...` via Oura Cloud v2 API + `Import Oura Ring (.JSON File)...`), **Zwift**, **Wahoo KICKR / ELEMNT**, **Apple Watch** (`HealthFit .FIT` / `export.xml`), **Polar Flow**, **Garmin (`Load Garmin .FIT Folder...`)**, and **Strava (`Import Strava Export`)** to open consistent, theme-aware Step 1 / Step 2 card dialogs with File Explorer pickers before importing.
@@ -227,6 +367,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 ### Changed & Improved
 - **Menu & UI Polish:** Replaced the single-item **About** dropdown with a direct-click **About** menu button, updated the About summary for **GPX / FIT / TCX** routes and 3D playback, added a dynamic active theme icon to the top-right status badge, embedded the Spartan helmet application icon, and introduced a custom ThemedToolStripRenderer.
 - **Faster Startup:** Deferred flag icon generation to submenu DropDownOpening and moved cached workout/GPX loads and startup Garmin sync onto background threads for sub-100ms startup.
+
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
 
 ## - 2026-12-29
 
