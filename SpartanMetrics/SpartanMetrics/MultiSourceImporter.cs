@@ -46,13 +46,16 @@ namespace SpartanMetrics {
         /// <returns>A List of WorkoutSummary of parsed <see cref="WorkoutSummary"/> objects.</returns>
         public static List<WorkoutSummary> ImportFitFolder(string folderPath, string fallbackSource = "FIT Import") {
             List<WorkoutSummary> results = new();
+
             if(string.IsNullOrWhiteSpace(folderPath) || !Directory.Exists(folderPath))
                 return results;
 
             // Recursively scan all subdirectories for binary .FIT workout files
             string[] fitFiles = Directory.GetFiles(folderPath, "*.fit", SearchOption.AllDirectories);
+
             foreach(string filePath in fitFiles) {
                 WorkoutSummary? record = ImportSingleFitFile(filePath, fallbackSource);
+
                 if(record != null)
                     results.Add(record);
             }
@@ -97,8 +100,8 @@ namespace SpartanMetrics {
 
             string detectedSource = ResolveManufacturerSource(manufacturerId, filePath, fallbackSource);
             System.DateTime localStart = capturedSession.GetStartTime() != null
-                ? capturedSession.GetStartTime().GetDateTime().ToLocalTime()
-                : System.IO.File.GetCreationTime(filePath);
+            ? capturedSession.GetStartTime().GetDateTime().ToLocalTime()
+            : System.IO.File.GetCreationTime(filePath);
 
             double durationSec = capturedSession.GetTotalTimerTime() ?? capturedSession.GetTotalElapsedTime() ?? 0f;
             double distanceMeters = capturedSession.GetTotalDistance() ?? 0f;
@@ -143,23 +146,31 @@ namespace SpartanMetrics {
         public static string ResolveManufacturerSource(ushort manufacturerId, string filePath, string fallbackSource) {
             if(manufacturerId == Manufacturer.Zwift)
                 return "Zwift";
+
             if(manufacturerId == Manufacturer.WahooFitness)
                 return "Wahoo KICKR";
+
             if(manufacturerId == AppleManufacturerId)
                 return "Apple Watch";
+
             if(manufacturerId == Manufacturer.PolarElectro)
                 return "Polar";
+
             if(manufacturerId == Manufacturer.Garmin || manufacturerId == Manufacturer.Dynastream)
                 return "Garmin";
 
             // Fall back to matching platform keywords in the directory or file name
             string lowerPath = (filePath ?? string.Empty).ToLowerInvariant();
+
             if(lowerPath.Contains("zwift"))
                 return "Zwift";
+
             if(lowerPath.Contains("wahoo") || lowerPath.Contains("kickr"))
                 return "Wahoo KICKR";
+
             if(lowerPath.Contains("apple") || lowerPath.Contains("healthfit"))
                 return "Apple Watch";
+
             if(lowerPath.Contains("polar"))
                 return "Polar";
 
@@ -173,14 +184,15 @@ namespace SpartanMetrics {
         /// <returns>A List of WorkoutSummary of parsed Oura workout summaries.</returns>
         public static List<WorkoutSummary> ParseOuraWorkoutsJson(string jsonPayload) {
             List<WorkoutSummary> results = new();
+
             if(string.IsNullOrWhiteSpace(jsonPayload))
                 return results;
 
             using JsonDocument doc = JsonDocument.Parse(jsonPayload);
             JsonElement root = doc.RootElement;
             JsonElement dataArray = root.ValueKind == JsonValueKind.Array
-                ? root
-                : (root.TryGetProperty("data", out JsonElement dataProp) ? dataProp : default);
+            ? root
+            : (root.TryGetProperty("data", out JsonElement dataProp) ? dataProp : default);
 
             if(dataArray.ValueKind != JsonValueKind.Array)
                 return results;
@@ -193,6 +205,7 @@ namespace SpartanMetrics {
                     continue;
 
                 TimeSpan duration = TimeSpan.Zero;
+
                 if(item.TryGetProperty("end_datetime", out JsonElement endProp) &&
                     DateTimeOffset.TryParse(endProp.GetString(), out DateTimeOffset endDto))
                     duration = endDto > startDto ? endDto - startDto : TimeSpan.Zero;
@@ -223,23 +236,26 @@ namespace SpartanMetrics {
                     AerobicTrainingEffect = aerobicTe
                 });
             }
+
             return results;
         }
-        /// 
+
+        /// <summary>
         /// Fetches workouts from Oura Cloud API v2 using a Personal Access Token.
-        /// 
         /// Oura Personal Access Token bearer string.
         /// Inclusive start date for workout query.
         /// Inclusive end date for workout query.
         /// Optional  for offline unit testing.
         /// A task resolving to a List of WorkoutSummary of parsed Oura workout summaries.
+        /// </summary>
         public static async Task<List<WorkoutSummary>> FetchOuraWorkoutsAsync(
-        string personalAccessToken,
-        System.DateTime startDate,
-        System.DateTime endDate,
-        HttpMessageHandler? mockHandler = null) {
+            string personalAccessToken,
+            System.DateTime startDate,
+            System.DateTime endDate,
+            HttpMessageHandler? mockHandler = null) {
             if(string.IsNullOrWhiteSpace(personalAccessToken))
                 return new List<WorkoutSummary>();
+
             using HttpClient client = mockHandler != null ? new HttpClient(mockHandler, disposeHandler: false) : new HttpClient();
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", personalAccessToken.Trim());
             string ouraHost = string.Join(".", "api", "ouraring", "com");
@@ -259,6 +275,7 @@ namespace SpartanMetrics {
         /// <returns>A list of parsed Polar workout summaries.</returns>
         public static List<WorkoutSummary> ParsePolarTcxXml(string tcxXmlContent) {
             List<WorkoutSummary> results = new();
+
             if(string.IsNullOrWhiteSpace(tcxXmlContent))
                 return results;
 
@@ -267,6 +284,7 @@ namespace SpartanMetrics {
             foreach(XElement activity in doc.Descendants().Where(e => e.Name.LocalName == "Activity")) {
                 string sportAttr = activity.Attribute("Sport")?.Value ?? "Other";
                 string? idText = activity.Elements().FirstOrDefault(e => e.Name.LocalName == "Id")?.Value;
+
                 if(!DateTimeOffset.TryParse(idText, out DateTimeOffset startDto))
                     continue;
 
@@ -290,12 +308,14 @@ namespace SpartanMetrics {
                         totalCalories += lapCal;
 
                     XElement? avgHrVal = lap.Elements().FirstOrDefault(e => e.Name.LocalName == "AverageHeartRateBpm")?
-                        .Elements().FirstOrDefault(e => e.Name.LocalName == "Value");
+                    .Elements().FirstOrDefault(e => e.Name.LocalName == "Value");
+
                     if(avgHrVal != null && double.TryParse(avgHrVal!.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double hr))
                         lapAvgHrs.Add(hr);
 
                     XElement? maxHrVal = lap.Elements().FirstOrDefault(e => e.Name.LocalName == "MaximumHeartRateBpm")?
-                        .Elements().FirstOrDefault(e => e.Name.LocalName == "Value");
+                    .Elements().FirstOrDefault(e => e.Name.LocalName == "Value");
+
                     if(maxHrVal != null && double.TryParse(maxHrVal!.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double maxHr))
                         lapMaxHrs.Add(maxHr);
 
@@ -306,6 +326,7 @@ namespace SpartanMetrics {
                 // Compute positive elevation gain across TCX trackpoint altitudes
                 double ascentMeters = 0;
                 double? prevAlt = null;
+
                 foreach(XElement altElem in activity.Descendants().Where(e => e.Name.LocalName == "AltitudeMeters")) {
                     if(double.TryParse(altElem!.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double alt)) {
                         if(prevAlt.HasValue && alt > prevAlt!.Value)
@@ -321,8 +342,8 @@ namespace SpartanMetrics {
                 int maxHrResult = lapMaxHrs.Count > 0 ? (int)Math.Round(lapMaxHrs.Max()) : 0;
                 int rawCadence = lapCadences.Count > 0 ? (int)Math.Round(lapCadences.Average()) : 0;
                 int cadenceResult = sportName.Equals("Running", StringComparison.OrdinalIgnoreCase) && rawCadence > 0 && rawCadence < 120
-                    ? rawCadence * 2
-                    : rawCadence;
+                ? rawCadence * 2
+                : rawCadence;
 
                 results.Add(new WorkoutSummary {
                     Date = startDto.LocalDateTime,
@@ -343,19 +364,23 @@ namespace SpartanMetrics {
             return results;
         }
 
-        /// 
+        /// <summary>
         /// Parses Apple Health export.xml Workout nodes and MetadataEntry tags into normalized  items.
-        /// 
         /// Raw XML string from an Apple Health export.xml file.
         /// A List of WorkoutSummary of parsed Apple Watch workout summaries.
+        /// </summary>
         public static List<WorkoutSummary> ParseAppleHealthXml(string exportXmlContent) {
             List<WorkoutSummary> results = new();
+
             if(string.IsNullOrWhiteSpace(exportXmlContent))
                 return results;
+
             XDocument doc = XDocument.Parse(exportXmlContent);
+
             foreach(XElement workout in doc.Descendants("Workout")) {
                 string typeRaw = workout.Attribute("workoutActivityType")?.Value ?? "Workout";
                 string? startRaw = workout.Attribute("startDate")?.Value;
+
                 if(!DateTimeOffset.TryParse(startRaw, out DateTimeOffset startDto))
                     continue;
                 double.TryParse(workout.Attribute("duration")?.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double durationMin);
@@ -369,9 +394,9 @@ namespace SpartanMetrics {
                 var meta = workout.Elements("MetadataEntry")
                 .Where(m => m.Attribute("key") != null && m.Attribute("value") != null)
                 .ToDictionary(
-                m => m.Attribute("key")!.Value,
-                m => m.Attribute("value")!.Value,
-                StringComparer.OrdinalIgnoreCase);
+                    m => m.Attribute("key")!.Value,
+                    m => m.Attribute("value")!.Value,
+                    StringComparer.OrdinalIgnoreCase);
                 int avgHr = (int)Math.Round(ParseLeadingNumber(meta, "HKAverageHeartRate"));
                 int maxHr = (int)Math.Round(ParseLeadingNumber(meta, "HKMaximumHeartRate"));
                 int cadence = (int)Math.Round(ParseLeadingNumber(meta, "HKAverageCadence"));
@@ -400,39 +425,46 @@ namespace SpartanMetrics {
                     AerobicTrainingEffect = aerobicTe
                 });
             }
+
             return results;
         }
-        /// 
+
+        /// <summary>
         /// Safely extracts a numeric  value from a JSON object property.
-        /// 
         /// The parent .
         /// The JSON property key to read.
         /// The parsed  value, or 0.0 if absent or non-numeric.
+        /// </summary>
         private static double GetJsonDouble(JsonElement item, string propertyName) {
             if(item.TryGetProperty(propertyName, out JsonElement prop) && prop.ValueKind == JsonValueKind.Number)
                 return prop.GetDouble();
+
             return 0;
         }
-        /// 
+
+        /// <summary>
         /// Extracts the leading numeric value from an Apple Health metadata string (such as "154 bpm").
-        /// 
         /// Dictionary of Apple Health metadata key/value pairs.
         /// The metadata key to look up.
         /// The parsed leading numeric value, or 0.0 if missing or unparseable.
+        /// </summary>
         private static double ParseLeadingNumber(Dictionary<string, string> metadata, string key) {
             if(!metadata.TryGetValue(key, out string? raw) || string.IsNullOrWhiteSpace(raw))
                 return 0;
+
             string token = raw.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
             return double.TryParse(token, NumberStyles.Any, CultureInfo.InvariantCulture, out double val) ? val : 0;
         }
-        /// 
+
+        /// <summary>
         /// Maps a FIT  enum value to a normalized SpartanMetrics sport label.
-        /// 
         /// The nullable FIT sport enum.
         /// A normalized sport display string.
+        /// </summary>
         private static string MapFitSport(Sport? fitSport) {
             if(!fitSport.HasValue)
                 return "Other";
+
             return fitSport!.Value switch {
                 Sport.Running => "Running",
                 Sport.Cycling => "Cycling",
@@ -443,36 +475,35 @@ namespace SpartanMetrics {
                 _ => fitSport!.Value.ToString()
             };
         }
-        /// 
+
+        /// <summary>
         /// Normalizes raw activity strings from external platforms into canonical SpartanMetrics sport names.
-        /// 
         /// The raw activity or sport string.
         /// A normalized sport category name.
+        /// </summary>
         private static string NormalizeActivityLabel(string raw) {
             if(string.IsNullOrWhiteSpace(raw))
                 return "Other";
+
             string s = raw.Trim().ToLowerInvariant();
+
             if(s.Contains("run") || s.Contains("trail"))
                 return "Running";
+
             if(s.Contains("cycl") || s.Contains("bike") || s.Contains("ride") || s.Contains("spin"))
                 return "Cycling";
+
             if(s.Contains("swim"))
                 return "Swimming";
+
             if(s.Contains("walk") || s.Contains("hik"))
                 return "Walking";
+
             if(s.Contains("strength") || s.Contains("weight") || s.Contains("functional"))
                 return "Strength";
+
             return CultureInfo.InvariantCulture.TextInfo.ToTitleCase(s);
         }
     }
 }
-
-
-
-
-
-
-
-
-
 

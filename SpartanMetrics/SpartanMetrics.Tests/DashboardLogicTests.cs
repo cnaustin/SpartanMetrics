@@ -202,10 +202,11 @@ namespace SpartanMetrics.Tests {
             Assert.Contains("Strength Training", report);
             Assert.Contains("Avg HR: --", report);
         }
-        /// 
+
+        ///
         /// Verifies that  yields ~100 TSS for 1 hour at threshold HR
         /// and falls back cleanly to sport-weighted duration when heart rate is missing.
-        /// 
+        ///
         [Fact]
         public void EstimateWorkoutTss_ThresholdEffortAndFallback_ReturnsExpectedStress() {
             var thresholdRun = new WorkoutSummary {
@@ -227,10 +228,11 @@ namespace SpartanMetrics.Tests {
             };
             Assert.Equal(35.0, DashboardLogic.EstimateWorkoutTss(noHrStrength), 1);
         }
-        /// 
+
+        ///
         /// Verifies that  builds daily CTL, ATL, and TSB
         /// values where heavy training drives Form (TSB) negative and rest days recover Form back positive.
-        /// 
+        ///
         [Fact]
         public void CalculateTrainingLoadSeries_HeavyWeekFollowedByTaper_TracksFatigueAndRecovery() {
             DateTime start = new DateTime(2026, 12, 1);
@@ -238,11 +240,11 @@ namespace SpartanMetrics.Tests {
             // Simulate 7 consecutive hard training days (~150 TSS/day)
             for(int i = 0; i < 7; i++) {
                 workouts.Add(new WorkoutSummary {
-                    Source = "Garmin",
-                    Sport = "Running",
-                    Date = start.AddDays(i).AddHours(7),
-                    Duration = TimeSpan.FromMinutes(90),
-                    AvgHeartRate = 158
+                        Source = "Garmin",
+                        Sport = "Running",
+                        Date = start.AddDays(i).AddHours(7),
+                        Duration = TimeSpan.FromMinutes(90),
+                        AvgHeartRate = 158
                 });
             }
             // Query 14 days (7 hard days + 7 rest/taper days)
@@ -257,9 +259,10 @@ namespace SpartanMetrics.Tests {
             Assert.True(taperedDay.AtlFatigue < peakFatigueDay.AtlFatigue);
             Assert.True(taperedDay.TsbForm > peakFatigueDay.TsbForm);
         }
-        /// 
+
+        ///
         /// Verifies that  converts miles to kilometers and duration to minutes.
-        /// 
+        ///
         [Theory]
         [InlineData(10.0, 60, "Distance (Miles)", 10.0)]
         [InlineData(10.0, 60, "Distance (Kilometers)", 16.09)]
@@ -269,10 +272,11 @@ namespace SpartanMetrics.Tests {
             double actual = DashboardLogic.GetMetricValue(workout, metric);
             Assert.Equal(expected, actual, 2);
         }
-        /// 
+
+        ///
         /// Verifies that  returns the expected distinct hex color
         /// across all supported sport keywords (including " V2" suffixes) and unknown fallback sports.
-        /// 
+        ///
         [Theory]
         [InlineData("Swimming", "#1E88E5")]
         [InlineData("Cycling", "#FB8C00")]
@@ -290,10 +294,11 @@ namespace SpartanMetrics.Tests {
             ScottPlot.Color actual = DashboardLogic.GetSportColor(sport);
             Assert.Equal(ScottPlot.Color.FromHex(expectedHex), actual);
         }
-        /// 
+
+        ///
         /// Verifies that  maps every heart-rate threshold
         /// to its designated training zone color.
-        /// 
+        ///
         [Fact]
         public void GetHeartRateZoneColor_AllZoneThresholds_ReturnsExpectedColors() {
             Assert.Equal(ScottPlot.Colors.SteelBlue, DashboardLogic.GetHeartRateZoneColor(0));
@@ -303,9 +308,10 @@ namespace SpartanMetrics.Tests {
             Assert.Equal(ScottPlot.Colors.DarkOrange, DashboardLogic.GetHeartRateZoneColor(170));
             Assert.Equal(ScottPlot.Colors.Crimson, DashboardLogic.GetHeartRateZoneColor(182));
         }
-        /// 
+
+        ///
         /// Verifies that every  in both Light and Dark modes returns a complete .
-        /// 
+        ///
         [Theory]
         [InlineData("Default", false)]
         [InlineData("Default", true)]

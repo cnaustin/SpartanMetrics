@@ -20,10 +20,12 @@ namespace SpartanMetrics {
         /// Represents a U.S. state or world country theme entry.
         /// </summary>
         internal sealed record GeoDef(AppTheme Theme, string Name, string Group, Color P1, Color P2, string Style, Color F1, Color F2, Color F3);
+
         /// <summary>
         /// All parsed state and country definitions.
         /// </summary>
         private static readonly GeoDef[] Defs = Build();
+
         /// <summary>
         /// Lookup table keyed by <see cref="AppTheme"/>.
         /// </summary>
@@ -35,11 +37,13 @@ namespace SpartanMetrics {
         private static GeoDef[] Build() {
             var list = new List<GeoDef>();
             Color H(string s) => ColorTranslator.FromHtml("#" + s);
+
             void Add(string grp, string pfx, string raw) {
-                foreach (var item in raw.Split(',')) {
+                foreach(var item in raw.Split(',')) {
                     var p = item.Split('|');
                     var key = pfx + new string(p[0].Where(char.IsLetter).ToArray());
-                    if (Enum.TryParse<AppTheme>(key, out var th))
+
+                    if(Enum.TryParse<AppTheme>(key, out var th))
                         list.Add(new GeoDef(th, p[0], grp, H(p[1]), H(p[2]), p[3], H(p[4]), H(p[5]), H(p[6])));
                 }
             }
@@ -83,27 +87,62 @@ namespace SpartanMetrics {
         /// Gets the Light or Dark <see cref="ThemePalette"/> for a state or country theme.
         /// </summary>
         public static ThemePalette? TryGet(AppTheme theme, bool dark) {
-            if (theme == AppTheme.StateArizona) {
+            if(theme == AppTheme.StateArizona) {
                 return dark ? new ThemePalette {
-                    DisplayName = "Arizona (Dark)", UseDarkTitleBar = true, WhiteSelectionText = true,
-                    FormBg = Color.FromArgb(11, 26, 54), PanelBg = Color.FromArgb(0, 40, 104), MenuBg = Color.FromArgb(206, 17, 38),
-                    PanelTextFg = Color.White, ControlBg = Color.FromArgb(18, 38, 76), CardBg = Color.FromArgb(15, 32, 64),
-                    AltRowBg = Color.FromArgb(13, 29, 58), TextFg = Color.FromArgb(245, 247, 252), MutedFg = Color.FromArgb(253, 185, 19),
-                    GridColor = Color.FromArgb(36, 66, 120), HeaderBg = Color.FromArgb(0, 32, 84), SelectionBg = Color.FromArgb(206, 17, 38),
-                    PrimaryAccent = Color.FromArgb(206, 92, 23), SecondaryAccent = Color.FromArgb(253, 185, 19), MenuHoverBg = Color.FromArgb(26, 54, 106),
-                    PlotFigureHex = "#0B1A36", PlotDataHex = "#0F2040", PlotAxisHex = "#FDB913", PlotGridHex = "#244278",
-                    PlotLegendBgHex = "#12264C", PlotLegendFontHex = "#F5F7FC", PlotLegendOutlineHex = "#CE5C17"
+                    DisplayName = "Arizona (Dark)",
+                    UseDarkTitleBar = true,
+                    WhiteSelectionText = true,
+                    FormBg = Color.FromArgb(11, 26, 54),
+                    PanelBg = Color.FromArgb(0, 40, 104),
+                    MenuBg = Color.FromArgb(206, 17, 38),
+                    PanelTextFg = Color.White,
+                    ControlBg = Color.FromArgb(18, 38, 76),
+                    CardBg = Color.FromArgb(15, 32, 64),
+                    AltRowBg = Color.FromArgb(13, 29, 58),
+                    TextFg = Color.FromArgb(245, 247, 252),
+                    MutedFg = Color.FromArgb(253, 185, 19),
+                    GridColor = Color.FromArgb(36, 66, 120),
+                    HeaderBg = Color.FromArgb(0, 32, 84),
+                    SelectionBg = Color.FromArgb(206, 17, 38),
+                    PrimaryAccent = Color.FromArgb(206, 92, 23),
+                    SecondaryAccent = Color.FromArgb(253, 185, 19),
+                    MenuHoverBg = Color.FromArgb(26, 54, 106),
+                    PlotFigureHex = "#0B1A36",
+                    PlotDataHex = "#0F2040",
+                    PlotAxisHex = "#FDB913",
+                    PlotGridHex = "#244278",
+                    PlotLegendBgHex = "#12264C",
+                    PlotLegendFontHex = "#F5F7FC",
+                    PlotLegendOutlineHex = "#CE5C17"
                 } : new ThemePalette {
-                    DisplayName = "Arizona (Light)", UseDarkTitleBar = false, WhiteSelectionText = true,
-                    FormBg = Color.FromArgb(255, 249, 235), PanelBg = Color.FromArgb(206, 17, 38), MenuBg = Color.FromArgb(0, 40, 104),
-                    PanelTextFg = Color.White, ControlBg = Color.White, CardBg = Color.White,
-                    AltRowBg = Color.FromArgb(255, 240, 204), TextFg = Color.FromArgb(0, 32, 84), MutedFg = Color.FromArgb(206, 92, 23),
-                    GridColor = Color.FromArgb(236, 206, 148), HeaderBg = Color.FromArgb(0, 40, 104), SelectionBg = Color.FromArgb(0, 40, 104),
-                    PrimaryAccent = Color.FromArgb(0, 40, 104), SecondaryAccent = Color.FromArgb(206, 92, 23), MenuHoverBg = Color.FromArgb(255, 234, 186),
-                    PlotFigureHex = "#FFF9EB", PlotDataHex = "#FFFFFF", PlotAxisHex = "#CE1126", PlotGridHex = "#ECCE94",
-                    PlotLegendBgHex = "#FFFFFF", PlotLegendFontHex = "#002054", PlotLegendOutlineHex = "#FDB913"
+                    DisplayName = "Arizona (Light)",
+                    UseDarkTitleBar = false,
+                    WhiteSelectionText = true,
+                    FormBg = Color.FromArgb(255, 249, 235),
+                    PanelBg = Color.FromArgb(206, 17, 38),
+                    MenuBg = Color.FromArgb(0, 40, 104),
+                    PanelTextFg = Color.White,
+                    ControlBg = Color.White,
+                    CardBg = Color.White,
+                    AltRowBg = Color.FromArgb(255, 240, 204),
+                    TextFg = Color.FromArgb(0, 32, 84),
+                    MutedFg = Color.FromArgb(206, 92, 23),
+                    GridColor = Color.FromArgb(236, 206, 148),
+                    HeaderBg = Color.FromArgb(0, 40, 104),
+                    SelectionBg = Color.FromArgb(0, 40, 104),
+                    PrimaryAccent = Color.FromArgb(0, 40, 104),
+                    SecondaryAccent = Color.FromArgb(206, 92, 23),
+                    MenuHoverBg = Color.FromArgb(255, 234, 186),
+                    PlotFigureHex = "#FFF9EB",
+                    PlotDataHex = "#FFFFFF",
+                    PlotAxisHex = "#CE1126",
+                    PlotGridHex = "#ECCE94",
+                    PlotLegendBgHex = "#FFFFFF",
+                    PlotLegendFontHex = "#002054",
+                    PlotLegendOutlineHex = "#FDB913"
                 };
             }
+
             return Map.TryGetValue(theme, out var d) ? WorldFlagRenderer.BuildPalette(d.Name, d.P1, d.P2, dark) : null;
         }
 
@@ -112,11 +151,56 @@ namespace SpartanMetrics {
         /// </summary>
         private static readonly System.Net.Http.HttpClient FlagHttp = new() { Timeout = TimeSpan.FromSeconds(4) };
         private static readonly System.Collections.Generic.Dictionary<string, string> StatePostal = new(StringComparer.OrdinalIgnoreCase) {
-            ["Alabama"]="al",["Alaska"]="ak",["Arizona"]="az",["Arkansas"]="ar",["California"]="ca",["Colorado"]="co",["Connecticut"]="ct",["Delaware"]="de",["Florida"]="fl",["Georgia"]="ga",
-            ["Hawaii"]="hi",["Idaho"]="id",["Illinois"]="il",["Indiana"]="in",["Iowa"]="ia",["Kansas"]="ks",["Kentucky"]="ky",["Louisiana"]="la",["Maine"]="me",["Maryland"]="md",
-            ["Massachusetts"]="ma",["Michigan"]="mi",["Minnesota"]="mn",["Mississippi"]="ms",["Missouri"]="mo",["Montana"]="mt",["Nebraska"]="ne",["Nevada"]="nv",["New Hampshire"]="nh",["New Jersey"]="nj",
-            ["New Mexico"]="nm",["New York"]="ny",["North Carolina"]="nc",["North Dakota"]="nd",["Ohio"]="oh",["Oklahoma"]="ok",["Oregon"]="or",["Pennsylvania"]="pa",["Rhode Island"]="ri",["South Carolina"]="sc",
-            ["South Dakota"]="sd",["Tennessee"]="tn",["Texas"]="tx",["Utah"]="ut",["Vermont"]="vt",["Virginia"]="va",["Washington"]="wa",["West Virginia"]="wv",["Wisconsin"]="wi",["Wyoming"]="wy"
+            ["Alabama"] = "al",
+            ["Alaska"] = "ak",
+            ["Arizona"] = "az",
+            ["Arkansas"] = "ar",
+            ["California"] = "ca",
+            ["Colorado"] = "co",
+            ["Connecticut"] = "ct",
+            ["Delaware"] = "de",
+            ["Florida"] = "fl",
+            ["Georgia"] = "ga",
+            ["Hawaii"] = "hi",
+            ["Idaho"] = "id",
+            ["Illinois"] = "il",
+            ["Indiana"] = "in",
+            ["Iowa"] = "ia",
+            ["Kansas"] = "ks",
+            ["Kentucky"] = "ky",
+            ["Louisiana"] = "la",
+            ["Maine"] = "me",
+            ["Maryland"] = "md",
+            ["Massachusetts"] = "ma",
+            ["Michigan"] = "mi",
+            ["Minnesota"] = "mn",
+            ["Mississippi"] = "ms",
+            ["Missouri"] = "mo",
+            ["Montana"] = "mt",
+            ["Nebraska"] = "ne",
+            ["Nevada"] = "nv",
+            ["New Hampshire"] = "nh",
+            ["New Jersey"] = "nj",
+            ["New Mexico"] = "nm",
+            ["New York"] = "ny",
+            ["North Carolina"] = "nc",
+            ["North Dakota"] = "nd",
+            ["Ohio"] = "oh",
+            ["Oklahoma"] = "ok",
+            ["Oregon"] = "or",
+            ["Pennsylvania"] = "pa",
+            ["Rhode Island"] = "ri",
+            ["South Carolina"] = "sc",
+            ["South Dakota"] = "sd",
+            ["Tennessee"] = "tn",
+            ["Texas"] = "tx",
+            ["Utah"] = "ut",
+            ["Vermont"] = "vt",
+            ["Virginia"] = "va",
+            ["Washington"] = "wa",
+            ["West Virginia"] = "wv",
+            ["Wisconsin"] = "wi",
+            ["Wyoming"] = "wy"
         };
 
         /// <summary>
@@ -126,13 +210,17 @@ namespace SpartanMetrics {
         /// <param name="size">Icon dimensions in pixels.</param>
         /// <returns>A 28x28 <see cref="Bitmap"/> icon.</returns>
         public static Bitmap CreateFlagIcon(AppTheme theme, int size = 28) {
-            if (!Map.TryGetValue(theme, out var d)) return new Bitmap(size, size);
-            if (d.Group == "State" && StatePostal.TryGetValue(d.Name, out string? code)) {
+            if(!Map.TryGetValue(theme, out var d))
+                return new Bitmap(size, size);
+
+            if(d.Group == "State" && StatePostal.TryGetValue(d.Name, out string? code)) {
                 try {
                     string dir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpartanMetrics", "FlagCache");
                     string file = System.IO.Path.Combine(dir, $"us-{code}.png");
                     byte[] bytes;
-                    if (System.IO.File.Exists(file)) bytes = System.IO.File.ReadAllBytes(file);
+
+                    if(System.IO.File.Exists(file))
+                        bytes = System.IO.File.ReadAllBytes(file);
                     else {
                         string host = string.Join(".", "flagcdn", "com");
                         bytes = FlagHttp.GetByteArrayAsync($"https://{host}/w40/us-{code}.png").GetAwaiter().GetResult();
@@ -152,10 +240,9 @@ namespace SpartanMetrics {
                 }
                 catch { }
             }
+
             return WorldFlagRenderer.Render(d.Style, d.F1, d.F2, d.F3, size);
         }
     }
 }
-
-
 

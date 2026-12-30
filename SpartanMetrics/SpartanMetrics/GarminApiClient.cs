@@ -135,8 +135,8 @@ namespace SpartanMetrics {
             try {
                 Directory.CreateDirectory(AppDataDir);
                 var apiOnly = workouts
-                    .Where(w => w.Source == "Garmin" && !string.IsNullOrEmpty(w.GarminActivityId))
-                    .ToList();
+                .Where(w => w.Source == "Garmin" && !string.IsNullOrEmpty(w.GarminActivityId))
+                .ToList();
                 string json = JsonSerializer.Serialize(apiOnly, new JsonSerializerOptions { WriteIndented = true });
                 File.WriteAllText(GarminCachePath, json);
             }
@@ -163,6 +163,7 @@ namespace SpartanMetrics {
 
             using var response = await SharedHttp.SendAsync(request, token);
             string body = (await response.Content.ReadAsStringAsync(token)).Trim();
+
             if(!response.IsSuccessStatusCode)
                 throw new InvalidOperationException($"Garmin token request failed ({(int)response.StatusCode}): {body}");
 
@@ -172,15 +173,14 @@ namespace SpartanMetrics {
             if(body.StartsWith("{")) {
                 using var doc = JsonDocument.Parse(body);
                 accessToken = doc.RootElement.TryGetProperty("access_token", out var tokProp)
-                    ? tokProp.GetString() ?? string.Empty
-                    : string.Empty;
+                ? tokProp.GetString() ?? string.Empty
+                : string.Empty;
 
                 if(doc.RootElement.TryGetProperty("expires_in", out var expProp) && expProp.TryGetInt32(out int sec))
                     expiresIn = sec;
             }
-            else {
-                accessToken = body.Trim('"');
-            }
+
+            accessToken = body.Trim('"');
 
             if(string.IsNullOrWhiteSpace(accessToken))
                 throw new InvalidOperationException("Garmin token response did not include an access token.");
@@ -209,6 +209,7 @@ namespace SpartanMetrics {
             var results = new System.Collections.Generic.List<WorkoutSummary>();
             int start = 0;
             const int limit = 100;
+
             while(true) {
                 token.ThrowIfCancellationRequested();
                 progress?.Report($"Fetching Garmin activities {start + 1} – {start + limit}...");
@@ -216,22 +217,28 @@ namespace SpartanMetrics {
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer);
                 using var response = await SharedHttp.SendAsync(request, token);
                 string json = await response.Content.ReadAsStringAsync(token);
+
                 if(!response.IsSuccessStatusCode)
                     throw new InvalidOperationException($"Garmin activity fetch failed ({(int)response.StatusCode}): {json}");
                 using var doc = JsonDocument.Parse(json);
+
                 if(doc.RootElement.ValueKind != JsonValueKind.Array || doc.RootElement.GetArrayLength() == 0)
                     break;
                 int batchCount = 0;
+
                 foreach(JsonElement item in doc.RootElement.EnumerateArray()) {
                     batchCount++;
                     WorkoutSummary? summary = MapJsonActivity(item);
+
                     if(summary != null)
                         results.Add(summary);
                 }
+
                 if(batchCount < limit)
                     break;
                 start += limit;
             }
+
             return results.OrderByDescending(w => w.Date).ToList();
         }
 
@@ -260,11 +267,13 @@ namespace SpartanMetrics {
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer);
 
                 using var response = await SharedHttp.SendAsync(request, token);
+
                 if(!response.IsSuccessStatusCode)
                     break;
 
                 string json = await response.Content.ReadAsStringAsync(token);
                 using var doc = JsonDocument.Parse(json);
+
                 if(doc.RootElement.ValueKind != JsonValueKind.Array || doc.RootElement.GetArrayLength() == 0)
                     break;
 
@@ -274,6 +283,7 @@ namespace SpartanMetrics {
                 foreach(JsonElement item in doc.RootElement.EnumerateArray()) {
                     batchCount++;
                     WorkoutSummary? summary = MapJsonActivity(item);
+
                     if(summary == null)
                         continue;
 
@@ -317,10 +327,12 @@ namespace SpartanMetrics {
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer);
 
             using var response = await SharedHttp.SendAsync(request, token);
+
             if(!response.IsSuccessStatusCode)
                 return new WorkoutDetails();
 
             byte[] payload = await response.Content.ReadAsByteArrayAsync(token);
+
             if(payload.Length < 4)
                 return new WorkoutDetails();
 
@@ -328,6 +340,7 @@ namespace SpartanMetrics {
                 using var zipStream = new MemoryStream(payload);
                 using var archive = new ZipArchive(zipStream, ZipArchiveMode.Read);
                 var fitEntry = archive.Entries.FirstOrDefault(e => e.Name.EndsWith(".fit", StringComparison.OrdinalIgnoreCase));
+
                 if(fitEntry == null)
                     return new WorkoutDetails();
 
@@ -353,15 +366,20 @@ namespace SpartanMetrics {
             string activityId = item.TryGetProperty("activityId", out var idProp)
             ? idProp.ToString()
             : string.Empty;
+
             if(string.IsNullOrWhiteSpace(activityId))
                 return null;
+
             DateTime startLocal = DateTime.MinValue;
+
             if(item.TryGetProperty("startTimeLocal", out var timeProp) && timeProp.ValueKind == JsonValueKind.String)
                 DateTime.TryParse(timeProp.GetString(), out startLocal);
+
             string rawTypeKey = "Other";
+
             if(item.TryGetProperty("activityType", out var typeObj) &&
-            typeObj.ValueKind == JsonValueKind.Object &&
-            typeObj.TryGetProperty("typeKey", out var keyProp)) {
+                typeObj.ValueKind == JsonValueKind.Object &&
+                typeObj.TryGetProperty("typeKey", out var keyProp)) {
                 rawTypeKey = keyProp.GetString() ?? "Other";
             }
             string sportName = NormalizeApiSportName(rawTypeKey);
@@ -373,8 +391,10 @@ namespace SpartanMetrics {
             int avgHr = (int)Math.Round(GetDouble(item, "averageHR"));
             int maxHr = (int)Math.Round(GetDouble(item, "maxHR"));
             int cadence = (int)Math.Round(GetDouble(item, "averageRunningCadenceInStepsPerMinute"));
+
             if(cadence == 0)
                 cadence = (int)Math.Round(GetDouble(item, "averageBikingCadenceInRevPerMinute"));
+
             int ascentFeet = (int)Math.Round(GetDouble(item, "elevationGain") * 3.28084);
             int calories = (int)Math.Round(GetDouble(item, "calories"));
             double aerobicTe = Math.Round(GetDouble(item, "aerobicTrainingEffect"), 1);
@@ -412,15 +432,16 @@ namespace SpartanMetrics {
         private static double GetDouble(JsonElement item, string propertyName) {
             if(item.TryGetProperty(propertyName, out var prop) && prop.ValueKind == JsonValueKind.Number)
                 return prop.GetDouble();
+
             return 0;
         }
 
-        /// 
+        /// <summary>
         /// Converts Garmin Connect's snake_case typeKey values (such as trail_running or
         /// lap_swimming) into standard SpartanMetrics sport categories.
-        /// 
         /// The raw activity type key string returned by Garmin Connect.
         /// A normalized sport display name.
+        /// </summary>
         private static string NormalizeApiSportName(string typeKey) {
             // Strip Garmin's "_v2" / " v2" version suffixes before normalizing
             string cleanKey = System.Text.RegularExpressions.Regex.Replace(
@@ -430,22 +451,31 @@ namespace SpartanMetrics {
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase).Trim();
 
             string lower = cleanKey.ToLowerInvariant();
+
             if(lower.Contains("run"))
                 return "Running";
+
             if(lower.Contains("cycl") || lower.Contains("bik"))
                 return "Cycling";
+
             if(lower.Contains("swim"))
                 return "Swimming";
+
             if(lower.Contains("walk"))
                 return "Walking";
+
             if(lower.Contains("hik"))
                 return "Hiking";
+
             if(lower.Contains("strength"))
                 return "Strength Training";
+
             if(lower.Contains("ski") || lower.Contains("snowboard"))
                 return "Skiing / Snowboarding";
+
             if(lower.Contains("kayak") || lower.Contains("row") || lower.Contains("paddl"))
                 return "Kayaking / Paddling";
+
             return System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(cleanKey.Replace('_', ' '));
         }
     }
@@ -454,10 +484,11 @@ namespace SpartanMetrics {
     /// Provides a modal dialog window for authenticating and syncing workouts from Garmin Connect.
     /// </summary>
     internal sealed class GarminSyncDialogForm : Form {
-        /// 
+        /// <summary>
         /// Sets a Desktop Window Manager (DWM) attribute to enable dark title bars when Dark Mode is active.
-        /// 
+        /// </summary>
         [DllImport("dwmapi.dll", PreserveSig = true)]
+
         /// <summary>
         /// Gets or executes <c>DwmSetWindowAttribute</c>.
         /// </summary>
@@ -467,17 +498,17 @@ namespace SpartanMetrics {
         private readonly Button btnSync = new();
         private readonly Button btnCancel = new();
 
-        /// 
+        /// <summary>
         /// Gets the List of WorkoutSummary of  objects retrieved during the completed sync operation.
-        /// 
+        /// </summary>
         public System.Collections.Generic.List<WorkoutSummary> SyncedWorkouts { get; private set; } = new();
 
-        /// 
+        /// <summary>
         /// Initializes a new instance of the  class styled with the active dashboard theme.
-        /// 
         /// The application icon displayed in the dialog title bar.
         /// The active .
         /// True if Dark Mode is currently enabled; otherwise false.
+        /// </summary>
         public GarminSyncDialogForm(Icon? appIcon, AppTheme theme, bool darkMode) {
             ThemePalette palette = ThemePalette.Get(theme, darkMode);
             Text = "Sync Garmin Connect (Personal API)";
@@ -489,10 +520,12 @@ namespace SpartanMetrics {
             Icon = appIcon;
             BackColor = palette.FormBg;
             ForeColor = palette.TextFg;
+
             if(palette.UseDarkTitleBar) {
                 int darkVal = 1;
                 DwmSetWindowAttribute(Handle, 20, ref darkVal, sizeof(int));
             }
+
             var lblInstructions = new Label {
                 Text = "Paste your Garmin Connect Personal API Key below.",
                 Location = new Point(20, 46),
@@ -517,18 +550,19 @@ namespace SpartanMetrics {
                 "• Result: SpartanMetrics fetches your activity history, skips workouts already cached by GarminActivityId, streams the new 15.82 mi run in memory, and displays:\r\n" +
                 "    \"Synced 142 Garmin workout(s) (1 new).\"\r\n" +
                 "  Selecting the row immediately renders the HR-zone GPS route and elevation profile without saving a .FIT file to disk.\r\n\r\n" +
-                                "CLOUD API SYNC VS. LOCAL .FIT FOLDER\r\n" +
+                "CLOUD API SYNC VS. LOCAL .FIT FOLDER\r\n" +
                 "--------------------------------------------------------------------\r\n" +
                 "• Sync Garmin Connect (API)... (Cloud / Online): Pulls activities directly from Garmin Connect over HTTPS using a Personal API Key—no local .FIT files are saved to your PC.\r\n\r\n" +
                 "• Load Garmin .FIT Folder... (Local / Offline): Scans existing .FIT files stored on your hard drive or USB-connected watch (GARMIN\\Activity) and saves that folder as your default.\r\n\r\n" +
-                "• Using Both Together: SpartanMetrics deduplicates workouts automatically, so you can load historical .FIT archives from disk and use Cloud API Sync going forward.\r\n\r\n" +                "TROUBLESHOOTING\r\n" +
+                "• Using Both Together: SpartanMetrics deduplicates workouts automatically, so you can load historical .FIT archives from disk and use Cloud API Sync going forward.\r\n\r\n" + "TROUBLESHOOTING\r\n" +
                 "--------------------------------------------------------------------\r\n" +
                 "• 401 Unauthorized / Expired Key: Personal API Keys expire after your chosen window—generate a new key in Garmin Connect Account Settings and re-paste it.\r\n\r\n" +
                 "• Duplicate Prevention: Existing workouts matched by GarminActivityId are automatically skipped."
             );
             btnHelp.Location = new Point(ClientSize.Width - btnHelp.Width - 16, 14);
             btnHelp.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Controls.Add(btnHelp); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(btnHelp);
+            FormHelpDialog.ApplyToForm(this);
             btnHelp.BringToFront();
             var lnkGetKey = new LinkLabel {
                 Text = "Open Garmin Connect Account Settings to create a Personal API Key.",
@@ -537,8 +571,8 @@ namespace SpartanMetrics {
                 TabStop = true,
                 LinkBehavior = LinkBehavior.HoverUnderline,
                 LinkColor = (theme == AppTheme.AekAthens && !darkMode) || (theme == AppTheme.Spartathlon && darkMode)
-            ? palette.TextFg
-            : palette.PrimaryAccent,
+                ? palette.TextFg
+                : palette.PrimaryAccent,
                 ActiveLinkColor = Color.DodgerBlue
             };
             lnkGetKey.LinkArea = new LinkArea(0, lnkGetKey.Text.Length);
@@ -593,20 +627,23 @@ namespace SpartanMetrics {
             AcceptButton = btnSync;
             CancelButton = btnCancel;
             Controls.AddRange(new Control[] {
-                lblInstructions, lnkGetKey, lblKey, txtApiKey, chkShowKey, lblStatus, btnSync, btnCancel
-            }); FormHelpDialog.ApplyToForm(this);
-     }
+                    lblInstructions, lnkGetKey, lblKey, txtApiKey, chkShowKey, lblStatus, btnSync, btnCancel
+            });
+            FormHelpDialog.ApplyToForm(this);
+        }
 
-        /// 
+        /// <summary>
         /// Validates the entered API key, saves it locally, fetches all historical Garmin workouts,
         /// caches them to disk, and closes the dialog with .
-        /// 
+        /// </summary>
         private async Task RunSyncAsync() {
             string key = txtApiKey.Text.Trim();
+
             if(string.IsNullOrWhiteSpace(key)) {
                 MessageBox.Show(this, "Please paste your Garmin Personal API Key first.", "Missing API Key", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             btnSync.Enabled = false;
             txtApiKey.Enabled = false;
             var progress = new Progress<string>(msg => lblStatus.Text = msg);
@@ -627,10 +664,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
-
-
 

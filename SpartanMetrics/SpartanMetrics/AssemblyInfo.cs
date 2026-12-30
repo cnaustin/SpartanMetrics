@@ -10,7 +10,3 @@ using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("SpartanMetrics.Tests")]
 
-
-
-
-

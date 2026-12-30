@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File:        StateAndCountryThemes.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -27,9 +27,10 @@ namespace SpartanMetrics {
         private static GeoDef[] BuildDefs() {
             var list = new List<GeoDef>();
             void Add(string raw, bool isState, string pfx) {
-                foreach (var item in raw.Split(',')) {
+                foreach(var item in raw.Split(',')) {
                     var p = item.Split('|');
-                    if (Enum.TryParse<AppTheme>(pfx + p[0].Replace(" ", ""), out var th))
+
+                    if(Enum.TryParse<AppTheme>(pfx + p[0].Replace(" ", ""), out var th))
                         list.Add(new GeoDef(th, p[0], isState, ColorTranslator.FromHtml("#" + p[1]), ColorTranslator.FromHtml("#" + p[2]), p[3]));
                 }
             }
@@ -50,7 +51,8 @@ namespace SpartanMetrics {
         /// <param name="dark"><see langword="true"/> for Dark Mode; <see langword="false"/> for Light Mode.</param>
         /// <returns>A matching <see cref="ThemePalette"/> or <see langword="null"/>.</returns>
         public static ThemePalette? TryGet(AppTheme theme, bool dark) {
-            if (!Map.TryGetValue(theme, out var d)) return null;
+            if(!Map.TryGetValue(theme, out var d))
+                return null;
             Color Blend(Color a, Color b, float t) => Color.FromArgb((int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t));
             string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
             Color bg = dark ? Blend(Color.FromArgb(18, 22, 30), d.P1, 0.14f) : Blend(Color.FromArgb(247, 249, 253), d.P1, 0.05f);
@@ -59,25 +61,59 @@ namespace SpartanMetrics {
             Color fg = dark ? Color.FromArgb(242, 245, 250) : Blend(Color.FromArgb(20, 26, 36), d.P1, 0.15f), acc = dark ? Blend(d.P1, Color.White, 0.18f) : d.P1;
             return new ThemePalette { DisplayName = $"{d.Name} ({(dark ? "Dark" : "Light")})", UseDarkTitleBar = dark, WhiteSelectionText = true, FormBg = bg, PanelBg = dark ? Blend(Color.FromArgb(24, 30, 42), d.P1, 0.45f) : d.P1, MenuBg = dark ? d.P1 : d.P2, PanelTextFg = Color.White, ControlBg = ctl, CardBg = card, AltRowBg = dark ? Blend(Color.FromArgb(22, 27, 36), d.P1, 0.15f) : Blend(Color.FromArgb(238, 243, 250), d.P1, 0.08f), TextFg = fg, MutedFg = dark ? Blend(Color.FromArgb(190, 205, 225), d.P1, 0.35f) : d.P1, GridColor = grd, HeaderBg = dark ? Blend(Color.FromArgb(20, 25, 35), d.P1, 0.50f) : d.P2, SelectionBg = acc, PrimaryAccent = acc, SecondaryAccent = d.P2, MenuHoverBg = dark ? Blend(Color.FromArgb(44, 52, 68), d.P1, 0.28f) : Blend(Color.FromArgb(228, 236, 248), d.P1, 0.14f), PlotFigureHex = Hex(bg), PlotDataHex = Hex(card), PlotAxisHex = Hex(acc), PlotGridHex = Hex(grd), PlotLegendBgHex = Hex(ctl), PlotLegendFontHex = Hex(fg), PlotLegendOutlineHex = Hex(acc) };
         }
+
         /// <summary>Renders a 28x28 GDI+ flag icon for the specified state or country theme.</summary>
         /// <param name="theme">The <see cref="AppTheme"/> whose flag should be rendered.</param>
         /// <param name="size">The square bitmap size in pixels (default 28).</param>
         /// <returns>A 28x28 <see cref="Bitmap"/> displaying the flag.</returns>
         public static Bitmap CreateFlagIcon(AppTheme theme, int size = 28) {
             var bmp = new Bitmap(size, size);
-            if (!Map.TryGetValue(theme, out var d)) return bmp;
+
+            if(!Map.TryGetValue(theme, out var d))
+                return bmp;
             using var g = Graphics.FromImage(bmp); g.SmoothingMode = SmoothingMode.AntiAlias;
             int x = 3, y = 6, w = 22, h = 16; g.SetClip(new Rectangle(x, y, w, h));
             using var b1 = new SolidBrush(d.P1); using var b2 = new SolidBrush(d.P2);
             g.FillRectangle(b1, x, y, w, h);
-            if (d.Style is "h" or "co" or "tx") { g.FillRectangle(Brushes.White, x, y + 5, w, 6); g.FillRectangle(b2, x, y + 11, w, 5); }
-            else if (d.Style is "v" or "ca2") { g.FillRectangle(Brushes.White, x + 7, y, 8, h); g.FillRectangle(b2, x + 15, y, 7, h); }
-            else if (d.Style == "b") { g.FillRectangle(b2, x, y + 8, w, 8); }
-            else if (d.Style is "n" or "nw") { if (d.Style == "nw") g.FillRectangle(Brushes.White, x, y, w, h); var cb = d.Style == "nw" ? b1 : Brushes.White; g.FillRectangle(cb, x + 6, y, 3, h); g.FillRectangle(cb, x, y + 6, w, 3); }
-            else if (d.Style is "x" or "fl") { if (d.Style == "fl") g.FillRectangle(Brushes.White, x, y, w, h); using var pn = new Pen(d.Style == "fl" ? d.P1 : d.P2, 2.5f); g.DrawLine(pn, x, y, x + w, y + h); g.DrawLine(pn, x + w, y, x, y + h); }
-            else if (d.Style == "sw") { g.FillRectangle(Brushes.White, x + 9, y + 3, 4, 10); g.FillRectangle(Brushes.White, x + 6, y + 6, 10, 4); }
-            else if (d.Style == "uk") { using var wp = new Pen(Color.White, 2f); g.DrawLine(wp, x, y, x + w, y + h); g.DrawLine(wp, x + w, y, x, y + h); g.FillRectangle(Brushes.White, x + 9, y, 4, h); g.FillRectangle(Brushes.White, x, y + 6, w, 4); g.FillRectangle(b2, x + 10, y, 2, h); g.FillRectangle(b2, x, y + 7, w, 2); }
-            else if (d.Style is "ew" or "ca") { g.FillRectangle(Brushes.White, x, y, w, h); g.FillEllipse(b1, x + 8, y + 5, 6, 6); }
+
+            if(d.Style is "h" or "co" or "tx") {
+                g.FillRectangle(Brushes.White, x, y + 5, w, 6);
+                g.FillRectangle(b2, x, y + 11, w, 5);
+            }
+else if(d.Style is "v" or "ca2") {
+    g.FillRectangle(Brushes.White, x + 7, y, 8, h);
+    g.FillRectangle(b2, x + 15, y, 7, h);
+}
+            else if(d.Style == "b") { g.FillRectangle(b2, x, y + 8, w, 8); }
+else if(d.Style is "n" or "nw") {
+    if (d.Style == "nw") g.FillRectangle(Brushes.White, x, y, w, h);
+    var cb = d.Style == "nw" ? b1 : Brushes.White;
+    g.FillRectangle(cb, x + 6, y, 3, h);
+    g.FillRectangle(cb, x, y + 6, w, 3);
+}
+else if(d.Style is "x" or "fl") {
+    if (d.Style == "fl") g.FillRectangle(Brushes.White, x, y, w, h);
+    using var pn = new Pen(d.Style == "fl" ? d.P1 : d.P2, 2.5f);
+    g.DrawLine(pn, x, y, x + w, y + h);
+    g.DrawLine(pn, x + w, y, x, y + h);
+}
+else if(d.Style == "sw") {
+    g.FillRectangle(Brushes.White, x + 9, y + 3, 4, 10);
+    g.FillRectangle(Brushes.White, x + 6, y + 6, 10, 4);
+}
+else if(d.Style == "uk") {
+    using var wp = new Pen(Color.White, 2f);
+    g.DrawLine(wp, x, y, x + w, y + h);
+    g.DrawLine(wp, x + w, y, x, y + h);
+    g.FillRectangle(Brushes.White, x + 9, y, 4, h);
+    g.FillRectangle(Brushes.White, x, y + 6, w, 4);
+    g.FillRectangle(b2, x + 10, y, 2, h);
+    g.FillRectangle(b2, x, y + 7, w, 2);
+}
+else if(d.Style is "ew" or "ca") {
+    g.FillRectangle(Brushes.White, x, y, w, h);
+    g.FillEllipse(b1, x + 8, y + 5, 6, 6);
+}
             else { g.FillEllipse(b2, x + 8, y + 5, 6, 6); }
             g.ResetClip(); using var pen = new Pen(Color.FromArgb(150, 120, 120, 120), 1f); g.DrawRectangle(pen, x, y, w, h);
             return bmp;

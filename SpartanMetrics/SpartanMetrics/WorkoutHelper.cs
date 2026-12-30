@@ -34,7 +34,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the Rate of Perceived Exertion (RPE) score for the workout.
         /// </summary>
-        public int Rpe { get; set; }
+        public int Rpe {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the name of the gear or equipment (such as shoes or bike) used during the workout.
@@ -59,7 +61,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets a value indicating whether the workout was a race or key training session.
         /// </summary>
-        public bool IsRaceOrKeyWorkout { get; set; }
+        public bool IsRaceOrKeyWorkout {
+            get; set;
+        }
     }
 
     /// <summary>
@@ -85,12 +89,16 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the starting mileage logged on the gear prior to tracking in the application.
         /// </summary>
-        public double InitialMiles { get; set; }
+        public double InitialMiles {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets a value indicating whether the gear item has been retired from active use.
         /// </summary>
-        public bool IsRetired { get; set; }
+        public bool IsRetired {
+            get; set;
+        }
     }
 
     /// <summary>
@@ -124,6 +132,11 @@ namespace SpartanMetrics {
         public List<TargetRaceEntry> TargetRaces { get; set; } = new();
 
         /// <summary>
+        /// Gets or sets personal errands, appointments, and chores.
+        /// </summary>
+        public List<CalendarItemEntry> CalendarItems { get; set; } = new();
+
+        /// <summary>
         /// Gets or sets the athlete's target weekly cycling mileage goal in miles.
         /// </summary>
         public double WeeklyBikeGoal { get; set; } = 100.0;
@@ -142,6 +155,39 @@ namespace SpartanMetrics {
         /// Gets or sets the athlete's target annual swimming mileage goal in miles.
         /// </summary>
         public double AnnualSwimGoal { get; set; } = 100.0;
+
+        /// <summary>
+        /// Gets or sets the weekly walking mileage goal.
+        /// </summary>
+        public double WeeklyWalkGoal {
+            get; set;
+        }
+
+        /// <summary>
+        /// Gets or sets the annual walking mileage goal.
+        /// </summary>
+        public double AnnualWalkGoal {
+            get; set;
+        }
+
+        /// <summary>
+        /// Gets or sets the weekly hiking mileage goal.
+        /// </summary>
+        public double WeeklyHikeGoal {
+            get; set;
+        }
+
+        /// <summary>
+        /// Gets or sets the annual hiking mileage goal.
+        /// </summary>
+        public double AnnualHikeGoal {
+            get; set;
+        }
+
+        /// <summary>
+        /// Gets or sets the list of active goal disciplines displayed in GoalsForm.
+        /// </summary>
+        public List<string> ActiveGoalDisciplines { get; set; } = new();
     }
 
     /// <summary>
@@ -157,12 +203,16 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets the start date and time of the first segment in the group.
         /// </summary>
-        public DateTime StartDate { get; init; }
+        public DateTime StartDate {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the end date and time of the final segment in the group.
         /// </summary>
-        public DateTime EndDate { get; init; }
+        public DateTime EndDate {
+            get; init;
+        }
 
         /// <summary>
         /// Gets a formatted summary of the sport disciplines included in the group.
@@ -172,27 +222,37 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets the total number of individual workout segments in the group.
         /// </summary>
-        public int SegmentCount { get; init; }
+        public int SegmentCount {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the cumulative distance in miles across all segments in the group.
         /// </summary>
-        public double TotalMiles { get; init; }
+        public double TotalMiles {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the total active moving or elapsed workout duration across all segments.
         /// </summary>
-        public TimeSpan ActiveTime { get; init; }
+        public TimeSpan ActiveTime {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the total transition or rest gap duration between consecutive segments.
         /// </summary>
-        public TimeSpan TransitionOrGapTime { get; init; }
+        public TimeSpan TransitionOrGapTime {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the cumulative elevation gain in feet across all segments in the group.
         /// </summary>
-        public int TotalAscentFeet { get; init; }
+        public int TotalAscentFeet {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the collection of individual workout segments contained in the group.
@@ -223,7 +283,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the target finish duration in total seconds (0 if no time goal is set).
         /// </summary>
-        public double GoalDurationSeconds { get; set; }
+        public double GoalDurationSeconds {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the race discipline (for example, <c>"Running"</c>, <c>"Triathlon"</c>, <c>"Cycling"</c>, or <c>"Swimming"</c>).
@@ -233,23 +295,46 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the swim leg distance in miles for triathlon events.
         /// </summary>
-        public double SwimMiles { get; set; }
+        public double SwimMiles {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the cycling leg distance in miles for triathlon events.
         /// </summary>
-        public double BikeMiles { get; set; }
+        public double BikeMiles {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the run leg distance in miles for triathlon events.
         /// </summary>
-        public double RunMiles { get; set; }
+        public double RunMiles {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the underlying discipline (e.g., <c>"Run"</c>, <c>"Bike"</c>, <c>"Mountain Bike"</c>, or <c>"Swim"</c>)
         /// when <see cref="Sport"/> is set to <c>"Fixed Time"</c>.
         /// </summary>
         public string FixedTimeDiscipline { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Gets or sets the race venue city, state, or address.
+        /// </summary>
+        public string Location { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Gets or sets the athlete's starting address for travel distance and directions.
+        /// </summary>
+        public string FromAddress { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Gets or sets the driving distance in miles from <see cref="FromAddress"/> to <see cref="Location"/>.
+        /// </summary>
+        public double DistanceFromMiles {
+            get; set;
+        }
     }
 
     /// <summary>
@@ -302,12 +387,12 @@ namespace SpartanMetrics {
         /// </summary>
         public static double GetTotalGearMiles(WorkoutDataStore store, IEnumerable<WorkoutSummary> allWorkouts, GearItem gear) {
             double loggedMiles = allWorkouts
-                .Where(w => {
-                    string key = BuildWorkoutKey(w);
-                    return store.NotesByKey.TryGetValue(key, out var entry)
-                        && string.Equals(entry.GearName, gear.Name, StringComparison.OrdinalIgnoreCase);
-                })
-                .Sum(w => w.DistanceMiles);
+            .Where(w => {
+                string key = BuildWorkoutKey(w);
+                return store.NotesByKey.TryGetValue(key, out var entry)
+                && string.Equals(entry.GearName, gear.Name, StringComparison.OrdinalIgnoreCase);
+            })
+            .Sum(w => w.DistanceMiles);
 
             return Math.Round(gear.InitialMiles + loggedMiles, 2);
         }
@@ -333,17 +418,20 @@ namespace SpartanMetrics {
                     continue;
 
                 var chain = new List<int> { i };
+
                 for(int j = i + 1; j < ordered.Count; j++) {
                     if(consumed.Contains(j))
                         continue;
 
                     WorkoutSummary prev = ordered[chain.Last()];
                     WorkoutSummary next = ordered[j];
+
                     if(next.Date.Date != prev.Date.Date)
                         break;
 
                     DateTime prevEnd = prev.Date.Add(prev.Duration);
                     TimeSpan gap = next.Date - prevEnd;
+
                     if(gap.TotalMinutes >= -5 && gap.TotalMinutes <= 45)
                         chain.Add(j);
                 }
@@ -374,15 +462,18 @@ namespace SpartanMetrics {
 
             // 2. Detect Multi-Day Stage Blocks (consecutive calendar days flagged as Race / Key Workout)
             var flaggedWorkouts = ordered
-                .Where(w => store.NotesByKey.TryGetValue(BuildWorkoutKey(w), out var note) && note.IsRaceOrKeyWorkout)
-                .ToList();
+            .Where(w => store.NotesByKey.TryGetValue(BuildWorkoutKey(w), out var note) && note.IsRaceOrKeyWorkout)
+            .ToList();
 
             int fIdx = 0;
+
             while(fIdx < flaggedWorkouts.Count) {
                 var stageChain = new WorkoutList { flaggedWorkouts[fIdx] };
                 int nextIdx = fIdx + 1;
+
                 while(nextIdx < flaggedWorkouts.Count) {
                     double dayDiff = (flaggedWorkouts[nextIdx].Date.Date - stageChain.Last().Date.Date).TotalDays;
+
                     if(dayDiff >= 0 && dayDiff <= 1) {
                         stageChain.Add(flaggedWorkouts[nextIdx]);
                         nextIdx++;
@@ -408,6 +499,7 @@ namespace SpartanMetrics {
                 }
                 fIdx = nextIdx;
             }
+
             return results.OrderByDescending(r => r.StartDate).ToList();
         }
     }
@@ -417,6 +509,7 @@ namespace SpartanMetrics {
     /// </summary>
     internal sealed class WorkoutNoteEditorForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
+
         /// <summary>
         /// Gets or executes <c>DwmSetWindowAttribute</c>.
         /// </summary>
@@ -445,8 +538,8 @@ namespace SpartanMetrics {
         /// <param name="appIcon">The application icon displayed in the dialog title bar.</param>
         /// <param name="theme">The active <see cref="AppTheme"/> palette.</param>
         /// <param name="darkMode"><see langword="true"/> if Dark Mode is enabled; otherwise, <see langword="false"/>.</param>
-        public WorkoutNoteEditorForm(WorkoutSummary workout, WorkoutNoteEntry existing, IEnumerable<GearItem> 
-                                     availableGear, Icon? appIcon, AppTheme theme, bool darkMode) {
+        public WorkoutNoteEditorForm(WorkoutSummary workout, WorkoutNoteEntry existing, IEnumerable<GearItem>
+            availableGear, Icon? appIcon, AppTheme theme, bool darkMode) {
             ThemePalette palette = ThemePalette.Get(theme, darkMode);
 
             ResultEntry = new WorkoutNoteEntry {
@@ -480,8 +573,8 @@ namespace SpartanMetrics {
                 Location = new Point(20, 16),
                 Size = new Size(480, 24),
                 ForeColor = (theme == AppTheme.AekAthens && !darkMode) || (theme == AppTheme.Spartathlon && darkMode)
-            ? palette.TextFg
-            : palette.PrimaryAccent
+                ? palette.TextFg
+                : palette.PrimaryAccent
             };
 
             var lblRpe = new Label { Text = "RPE (1–10):", Location = new Point(20, 54), AutoSize = true };
@@ -492,18 +585,18 @@ namespace SpartanMetrics {
             cmbRpe.ForeColor = palette.TextFg;
 
             cmbRpe.Items.AddRange(new object[] {
-                "0 - Not Rated",
-                "1 - Very Light",
-                "2 - Easy Recovery",
-                "3 - Moderate Base",
-                "4 - Somewhat Hard",
-                "5 - Steady Aerobic",
-                "6 - Tempo Effort",
-                "7 - Threshold / Hard",
-                "8 - Very Hard",
-                "9 - Near Maximal",
-                "10 - All-Out Race"
-                });
+                    "0 - Not Rated",
+                    "1 - Very Light",
+                    "2 - Easy Recovery",
+                    "3 - Moderate Base",
+                    "4 - Somewhat Hard",
+                    "5 - Steady Aerobic",
+                    "6 - Tempo Effort",
+                    "7 - Threshold / Hard",
+                    "8 - Very Hard",
+                    "9 - Near Maximal",
+                    "10 - All-Out Race"
+            });
 
             cmbRpe.SelectedIndex = Math.Clamp(existing.Rpe, 0, 10);
             chkRaceFlag.Text = "★ Race / Key Workout";
@@ -588,9 +681,10 @@ namespace SpartanMetrics {
             AcceptButton = btnSave;
             CancelButton = btnCancel;
 
-            Controls.AddRange(new Control[] {lblHeader, lblRpe, cmbRpe, chkRaceFlag, lblGear, cmbGear, lblWeather, 
-                              txtWeather, lblNutrition, txtNutrition, lblNotes, txtNotes, btnSave, btnCancel}); FormHelpDialog.ApplyToForm(this);
-       }
+            Controls.AddRange(new Control[] {lblHeader, lblRpe, cmbRpe, chkRaceFlag, lblGear, cmbGear, lblWeather,
+                    txtWeather, lblNutrition, txtNutrition, lblNotes, txtNotes, btnSave, btnCancel});
+            FormHelpDialog.ApplyToForm(this);
+        }
     }
 
     /// <summary>
@@ -598,6 +692,7 @@ namespace SpartanMetrics {
     /// </summary>
     internal sealed class GearTrackerForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
+
         /// <summary>
         /// Gets or executes <c>DwmSetWindowAttribute</c>.
         /// </summary>
@@ -718,8 +813,8 @@ namespace SpartanMetrics {
             btnUpdate.FlatStyle = FlatStyle.Flat;
             btnUpdate.BackColor = palette.PrimaryAccent;
             btnUpdate.ForeColor = (theme == AppTheme.AekAthens && darkMode) || (theme == AppTheme.Spartathlon && darkMode)
-                ? Color.FromArgb(18, 18, 18)
-                : Color.White;
+            ? Color.FromArgb(18, 18, 18)
+            : Color.White;
             btnUpdate.Enabled = false;
             btnUpdate.Click += (s, e) => UpdateSelectedGearItem();
 
@@ -744,6 +839,7 @@ namespace SpartanMetrics {
             btnDelete.Click += (s, e) => {
                 if(dgvGear.CurrentRow == null || dgvGear.CurrentRow.Index < 0)
                     return;
+
                 string? selectedName = dgvGear.CurrentRow.Cells[0].Value?.ToString();
                 store.GearList.RemoveAll(g => g.Name == selectedName);
                 WorkoutHelper.Save(store);
@@ -762,10 +858,11 @@ namespace SpartanMetrics {
             };
 
             Controls.AddRange(new Control[] {
-                dgvGear, lblName, txtGearName, lblCat, cmbCategory,
-                lblInit, numInitialMiles, lblAlert, numAlertMiles,
-                chkRetired, btnAdd, btnUpdate, btnClearForm, btnDelete, btnClose
-            }); FormHelpDialog.ApplyToForm(this);
+                    dgvGear, lblName, txtGearName, lblCat, cmbCategory,
+                    lblInit, numInitialMiles, lblAlert, numAlertMiles,
+                    chkRetired, btnAdd, btnUpdate, btnClearForm, btnDelete, btnClose
+            });
+            FormHelpDialog.ApplyToForm(this);
             RefreshGearGrid();
         }
 
@@ -778,6 +875,7 @@ namespace SpartanMetrics {
 
             string? selectedName = dgvGear.CurrentRow.Cells[0].Value?.ToString();
             GearItem? gear = store.GearList.FirstOrDefault(g => g.Name == selectedName);
+
             if(gear == null)
                 return;
 
@@ -810,12 +908,15 @@ namespace SpartanMetrics {
         /// </summary>
         private void AddGearItem() {
             string newName = txtGearName.Text.Trim();
+
             if(string.IsNullOrWhiteSpace(newName))
                 return;
+
             if(store.GearList.Any(g => string.Equals(g.Name, newName, StringComparison.OrdinalIgnoreCase))) {
                 MessageBox.Show(this, $"A gear item named '{newName}' already exists. Click 'Update Selected' to modify it.", "Duplicate Gear Name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             store.GearList.Add(new GearItem {
                 Name = newName,
                 Category = cmbCategory.SelectedItem?.ToString() ?? "Running Shoes",
@@ -838,11 +939,13 @@ namespace SpartanMetrics {
 
             // Validate that the updated gear name is not empty
             string updatedName = txtGearName.Text.Trim();
+
             if(string.IsNullOrWhiteSpace(updatedName))
                 return;
 
             // Look up the target gear object in the data store
             GearItem? gear = store.GearList.FirstOrDefault(g => g.Name == editingOriginalName);
+
             if(gear == null)
                 return;
 
@@ -850,6 +953,7 @@ namespace SpartanMetrics {
             if(!string.Equals(editingOriginalName, updatedName, StringComparison.OrdinalIgnoreCase) &&
                 store.GearList.Any(g => string.Equals(g.Name, updatedName, StringComparison.OrdinalIgnoreCase))) {
                 MessageBox.Show(this, $"Another gear item is already named '{updatedName}'.", "Duplicate Gear Name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                 return;
             }
 
@@ -890,12 +994,12 @@ namespace SpartanMetrics {
 
                 // Determine wear status label based on retired flag and alert threshold
                 string status = gear.IsRetired
-                    ? "Retired"
-                    : gear.AlertMiles > 0 && total >= gear.AlertMiles
-                        ? "⚠ REPLACE / INSPECT"
-                        : gear.AlertMiles > 0 && total >= gear.AlertMiles * 0.85
-                            ? "Nearing Limit"
-                            : "Good";
+                ? "Retired"
+                : gear.AlertMiles > 0 && total >= gear.AlertMiles
+                ? "⚠ REPLACE / INSPECT"
+                : gear.AlertMiles > 0 && total >= gear.AlertMiles * 0.85
+                ? "Nearing Limit"
+                : "Good";
 
                 // Add the formatted gear metrics row to the DataGridView
                 int rowIdx = dgvGear.Rows.Add(
@@ -923,120 +1027,166 @@ namespace SpartanMetrics {
     /// </summary>
     internal sealed class BrickAndStageSummaryForm : Form {
 
-            /// <summary>
-            /// Sets the value of Desktop Window Manager (DWM) non-client rendering attributes for a window.
-            /// </summary>
-            /// <param name="hwnd">The handle to the window for which the attribute value is to be set.</param>
-            /// <param name="attr">A flag describing which value to set, specified as a value of the <c>DWMWINDOWATTRIBUTE</c> enumeration.</param>
-            /// <param name="attrValue">A pointer to an object containing the attribute value to set.</param>
-            /// <param name="attrSize">The size, in bytes, of the attribute value being set via the &lt;paramref name="attrValue"/> parameter.</param>
-            /// <returns>If the function succeeds, it returns <c>0</c> (<c>S_OK</c>); otherwise, it returns an <c>HRESULT</c> error code.</returns>
-            [DllImport("dwmapi.dll", PreserveSig = true)]
-            /// <summary>
-            /// Gets or executes <c>DwmSetWindowAttribute</c>.
-            /// </summary>
-            private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+        /// <summary>
+        /// Sets the value of Desktop Window Manager (DWM) non-client rendering attributes for a window.
+        /// </summary>
+        /// <param name="hwnd">The handle to the window for which the attribute value is to be set.</param>
+        /// <param name="attr">A flag describing which value to set, specified as a value of the <c>DWMWINDOWATTRIBUTE</c> enumeration.</param>
+        /// <param name="attrValue">A pointer to an object containing the attribute value to set.</param>
+        /// <param name="attrSize">The size, in bytes, of the attribute value being set via the &lt;paramref name="attrValue"/> parameter.</param>
+        /// <returns>If the function succeeds, it returns <c>0</c> (<c>S_OK</c>); otherwise, it returns an <c>HRESULT</c> error code.</returns>
+        [DllImport("dwmapi.dll", PreserveSig = true)]
 
-            /// <summary>
-            /// Initializes a new instance of the <see cref="BrickAndStageSummaryForm"/> class and populates the grouped workout table.
-            /// </summary>
-            /// <param name="events">The List of WorkoutSummary of detected <see cref="GroupedWorkoutEvent"/> bricks and multi-day stage blocks.</param>
-            /// <param name="appIcon">The application icon to display in the dialog title bar.</param>
-            /// <param name="theme">The active <see cref="AppTheme"/> color scheme.</param>
-            /// <param name="darkMode"><see langword="true"/> to apply dark mode colors; otherwise, <see langword="false"/>.</param>
-            public BrickAndStageSummaryForm(
-                List<GroupedWorkoutEvent> events,
-                Icon? appIcon,
-                AppTheme theme,
-                bool darkMode) {
-                // Resolve the active theme colors for light or dark mode
-                ThemePalette palette = ThemePalette.Get(theme, darkMode);
+        /// <summary>
+        /// Gets or executes <c>DwmSetWindowAttribute</c>.
+        /// </summary>
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
-                // Configure modal dialog window properties and theme styling
-                Text = "Multi-Sport Bricks & Multi-Day Stage Races";
-                FormBorderStyle = FormBorderStyle.FixedDialog;
-                MaximizeBox = false;
-                MinimizeBox = false;
-                StartPosition = FormStartPosition.CenterParent;
-                ClientSize = new Size(760, 440);
-                Icon = appIcon;
-                BackColor = palette.FormBg;
-                ForeColor = palette.TextFg;
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BrickAndStageSummaryForm"/> class and populates the grouped workout table.
+        /// </summary>
+        /// <param name="events">The List of WorkoutSummary of detected <see cref="GroupedWorkoutEvent"/> bricks and multi-day stage blocks.</param>
+        /// <param name="appIcon">The application icon to display in the dialog title bar.</param>
+        /// <param name="theme">The active <see cref="AppTheme"/> color scheme.</param>
+        /// <param name="darkMode"><see langword="true"/> to apply dark mode colors; otherwise, <see langword="false"/>.</param>
+        public BrickAndStageSummaryForm(
+            List<GroupedWorkoutEvent> events,
+            Icon? appIcon,
+            AppTheme theme,
+            bool darkMode) {
+            // Resolve the active theme colors for light or dark mode
+            ThemePalette palette = ThemePalette.Get(theme, darkMode);
 
-                // Enable dark mode title bar rendering on Windows 10/11 when active
-                if(palette.UseDarkTitleBar) {
-                    int darkVal = 1;
-                    DwmSetWindowAttribute(Handle, 20, ref darkVal, sizeof(int));
-                }
+            // Configure modal dialog window properties and theme styling
+            Text = "Multi-Sport Bricks & Multi-Day Stage Races";
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            StartPosition = FormStartPosition.CenterParent;
+            ClientSize = new Size(760, 440);
+            Icon = appIcon;
+            BackColor = palette.FormBg;
+            ForeColor = palette.TextFg;
 
-                // Create instructional header label explaining how sessions are grouped
-                var lblInfo = new Label {
-                    Text = "Automatically links back-to-back workouts (≤ 45 min transition) and consecutive Race/Key stage days:",
-                    Location = new Point(18, 14),
-                    AutoSize = true,
-                    ForeColor = palette.MutedFg
-                };
-
-                // Initialize the read-only DataGridView to display grouped bricks and stage races
-                var dgvGroups = new DataGridView {
-                    Location = new Point(18, 42),
-                    Size = new Size(724, 336),
-                    ReadOnly = true,
-                    AllowUserToAddRows = false,
-                    RowHeadersVisible = false,
-                    SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                    AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                    BackgroundColor = palette.CardBg,
-                    DefaultCellStyle = { BackColor = palette.CardBg, ForeColor = palette.TextFg },
-                    EnableHeadersVisualStyles = false
-                };
-
-                // Style column headers with contrasting text color based on header background brightness
-                dgvGroups.ColumnHeadersDefaultCellStyle.BackColor = palette.HeaderBg;
-                dgvGroups.ColumnHeadersDefaultCellStyle.ForeColor = palette.HeaderBg.GetBrightness() > 0.6f ? Color.Black : Color.White;
-
-                // Define summary columns for each grouped workout block
-                dgvGroups.Columns.Add("colDate", "Date");
-                dgvGroups.Columns.Add("colType", "Group Type");
-                dgvGroups.Columns.Add("colDisc", "Disciplines / Stages");
-                dgvGroups.Columns.Add("colMiles", "Total Miles");
-                dgvGroups.Columns.Add("colActive", "Active Time");
-                dgvGroups.Columns.Add("colTrans", "Transition / Gap");
-                dgvGroups.Columns.Add("colElev", "Ascent (ft)");
-
-                // Populate grid rows from the detected GroupedWorkoutEvent List<WorkoutSummary>
-                foreach(var ev in events) {
-                    dgvGroups.Rows.Add(
-                        ev.StartDate.ToString(ev.StartDate.Date == ev.EndDate.Date ? ev.StartDate.ToString(DateFormatManager.CurrentPattern) : $"{ev.StartDate:MM/dd/yyyy} → {ev.EndDate:MM/dd/yyyy}"),
-                        ev.GroupType,
-                        ev.Disciplines,
-                        $"{ev.TotalMiles:F2} mi",
-                        $"{(int)ev.ActiveTime.TotalHours}h {ev.ActiveTime.Minutes}m",
-                        ev.TransitionOrGapTime > TimeSpan.Zero ? $"{(int)ev.TransitionOrGapTime.TotalMinutes}m {ev.TransitionOrGapTime.Seconds}s" : "--",
-                        $"{ev.TotalAscentFeet:N0}");
-                }
-
-                // Create and style the Close button
-                var btnClose = new Button {
-                    Text = "Close",
-                    DialogResult = DialogResult.OK,
-                    Location = new Point(646, 392),
-                    Size = new Size(96, 32),
-                    FlatStyle = FlatStyle.Flat,
-                    BackColor = palette.SecondaryAccent,
-                    ForeColor = Color.White
-                };
-
-                // Add all controls to the dialog form
-                Controls.AddRange(new Control[] { lblInfo, dgvGroups, btnClose }); FormHelpDialog.ApplyToForm(this);
+            // Enable dark mode title bar rendering on Windows 10/11 when active
+            if(palette.UseDarkTitleBar) {
+                int darkVal = 1;
+                DwmSetWindowAttribute(Handle, 20, ref darkVal, sizeof(int));
             }
+
+            // Create instructional header label explaining how sessions are grouped
+            var lblInfo = new Label {
+                Text = "Automatically links back-to-back workouts (≤ 45 min transition) and consecutive Race/Key stage days:",
+                Location = new Point(18, 14),
+                AutoSize = true,
+                ForeColor = palette.MutedFg
+            };
+
+            // Initialize the read-only DataGridView to display grouped bricks and stage races
+            var dgvGroups = new DataGridView {
+                Location = new Point(18, 42),
+                Size = new Size(724, 336),
+                ReadOnly = true,
+                AllowUserToAddRows = false,
+                RowHeadersVisible = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                BackgroundColor = palette.CardBg,
+                DefaultCellStyle = { BackColor = palette.CardBg, ForeColor = palette.TextFg },
+                EnableHeadersVisualStyles = false
+            };
+
+            // Style column headers with contrasting text color based on header background brightness
+            dgvGroups.ColumnHeadersDefaultCellStyle.BackColor = palette.HeaderBg;
+            dgvGroups.ColumnHeadersDefaultCellStyle.ForeColor = palette.HeaderBg.GetBrightness() > 0.6f ? Color.Black : Color.White;
+
+            // Define summary columns for each grouped workout block
+            dgvGroups.Columns.Add("colDate", "Date");
+            dgvGroups.Columns.Add("colType", "Group Type");
+            dgvGroups.Columns.Add("colDisc", "Disciplines / Stages");
+            dgvGroups.Columns.Add("colMiles", "Total Miles");
+            dgvGroups.Columns.Add("colActive", "Active Time");
+            dgvGroups.Columns.Add("colTrans", "Transition / Gap");
+            dgvGroups.Columns.Add("colElev", "Ascent (ft)");
+
+            // Populate grid rows from the detected GroupedWorkoutEvent List<WorkoutSummary>
+            foreach(var ev in events) {
+                dgvGroups.Rows.Add(
+                    ev.StartDate.ToString(ev.StartDate.Date == ev.EndDate.Date ? ev.StartDate.ToString(DateFormatManager.CurrentPattern) : $"{ev.StartDate:MM/dd/yyyy} → {ev.EndDate:MM/dd/yyyy}"),
+                    ev.GroupType,
+                    ev.Disciplines,
+                    $"{ev.TotalMiles:F2} mi",
+                    $"{(int)ev.ActiveTime.TotalHours}h {ev.ActiveTime.Minutes}m",
+                    ev.TransitionOrGapTime > TimeSpan.Zero ? $"{(int)ev.TransitionOrGapTime.TotalMinutes}m {ev.TransitionOrGapTime.Seconds}s" : "--",
+                    $"{ev.TotalAscentFeet:N0}");
+            }
+
+            // Create and style the Close button
+            var btnClose = new Button {
+                Text = "Close",
+                DialogResult = DialogResult.OK,
+                Location = new Point(646, 392),
+                Size = new Size(96, 32),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = palette.SecondaryAccent,
+                ForeColor = Color.White
+            };
+
+            // Add all controls to the dialog form
+            Controls.AddRange(new Control[] { lblInfo, dgvGroups, btnClose });
+            FormHelpDialog.ApplyToForm(this);
         }
     }
 
+    /// <summary>
+    /// Represents a personal errand, appointment, or chore in the calendar.
+    /// </summary>
+    public sealed class CalendarItemEntry {
+        /// <summary>
+        /// Gets or sets the unique identifier.
+        /// </summary>
+        public string Id { get; set; } = Guid.NewGuid().ToString("N");
 
+        /// <summary>
+        /// Gets or sets the item title.
+        /// </summary>
+        public string Title { get; set; } = string.Empty;
 
+        /// <summary>
+        /// Gets or sets the category (Errand, Appointment, or Chore).
+        /// </summary>
+        public string Category { get; set; } = "Errand";
 
+        /// <summary>
+        /// Gets or sets the scheduled date.
+        /// </summary>
+        public DateTime Date { get; set; } = DateTime.Today;
 
+        /// <summary>
+        /// Gets or sets whether the item is all day.
+        /// </summary>
+        public bool IsAllDay { get; set; } = true;
 
+        /// <summary>
+        /// Gets or sets the optional clock time.
+        /// </summary>
+        public TimeSpan TimeOfDay { get; set; } = new TimeSpan(9, 0, 0);
 
+        /// <summary>
+        /// Gets or sets the recurrence rule (None, Weekly, Bi-Weekly, Monthly).
+        /// </summary>
+        public string Recurrence { get; set; } = "None";
 
+        /// <summary>
+        /// Gets or sets optional notes.
+        /// </summary>
+        public string Notes { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Gets or sets whether the task is completed.
+        /// </summary>
+        public bool IsCompleted {
+            get; set;
+        }
+    }
+}

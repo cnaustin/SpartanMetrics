@@ -76,8 +76,8 @@ namespace SpartanMetrics.Tests {
         [InlineData("casual_walking", "Walking")]
         [InlineData("mountain_hiking", "Hiking")]
         [InlineData("strength_training", "Strength Training")]
-		  [InlineData("stand_up_paddleboarding", "Kayaking / Paddling")]
-		  [InlineData("kayaking_v2", "Kayaking / Paddling")]
+        [InlineData("stand_up_paddleboarding", "Kayaking / Paddling")]
+        [InlineData("kayaking_v2", "Kayaking / Paddling")]
         [InlineData("surfing_v2", "Surfing")]
         [InlineData("tennis_v2", "Tennis")]
         [InlineData("resort_skiing_snowboarding_ws", "Skiing / Snowboarding")]
@@ -221,19 +221,19 @@ namespace SpartanMetrics.Tests {
                     "id": 1002,
                     "start_date_local": "2026-12-20T09:00:00Z",
                     "sport_type": "GravelRide",
-"distance": 32186.88,
-"moving_time": 3600,
-"total_elevation_gain": 450.0,
-"average_heartrate": 138.0,
-"max_heartrate": 161.0,
-"average_cadence": 84.0,
-"kilojoules": 890.0
-}
-]
-""";
+                    "distance": 32186.88,
+                    "moving_time": 3600,
+                    "total_elevation_gain": 450.0,
+                    "average_heartrate": 138.0,
+                    "max_heartrate": 161.0,
+                    "average_cadence": 84.0,
+                    "kilojoules": 890.0
+                }
+            ]
+            """;
             MethodInfo? parseMethod = typeof(StravaService).GetMethod(
-            "ParseActivitiesJson",
-            BindingFlags.Static | BindingFlags.NonPublic);
+                "ParseActivitiesJson",
+                BindingFlags.Static | BindingFlags.NonPublic);
             Assert.NotNull(parseMethod);
             var results = parseMethod!.Invoke(null, new object[] { json }) as WorkoutList;
             Assert.NotNull(results);
@@ -249,23 +249,25 @@ namespace SpartanMetrics.Tests {
             Assert.Equal(20.0, second.DistanceMiles, 2);
             Assert.Equal(84, second.AvgCadence);
         }
-        /// 
+
+        ///
         /// Invokes GarminApiClient.MapJsonActivity via reflection.
-        /// 
+        ///
         private static WorkoutSummary? InvokeGarminMapJsonActivity(JsonElement item) {
             MethodInfo? method = typeof(GarminApiClient).GetMethod(
-            "MapJsonActivity",
-            BindingFlags.Static | BindingFlags.NonPublic);
+                "MapJsonActivity",
+                BindingFlags.Static | BindingFlags.NonPublic);
             Assert.NotNull(method);
             return method!.Invoke(null, new object[] { item }) as WorkoutSummary;
         }
-        /// 
+
+        ///
         /// Invokes StravaApiClient.MapTrainingActivity via reflection.
-        /// 
+        ///
         private static WorkoutSummary? InvokeStravaMapTrainingActivity(JsonElement item) {
             MethodInfo? method = typeof(StravaApiClient).GetMethod(
-            "MapTrainingActivity",
-            BindingFlags.Static | BindingFlags.NonPublic);
+                "MapTrainingActivity",
+                BindingFlags.Static | BindingFlags.NonPublic);
             Assert.NotNull(method);
             return method!.Invoke(null, new object[] { item }) as WorkoutSummary;
         }

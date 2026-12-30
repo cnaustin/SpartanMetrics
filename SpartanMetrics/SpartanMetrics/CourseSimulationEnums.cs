@@ -14,6 +14,7 @@ namespace SpartanMetrics {
         /// Road, trail, or ultra running using Minetti Grade-Adjusted Pace.
         /// </summary>
         RunningAndUltra,
+
         /// <summary>
         /// Cycling using aerodynamic and gravitational power equilibrium.
         /// </summary>
@@ -28,14 +29,17 @@ namespace SpartanMetrics {
         /// Official race start line.
         /// </summary>
         Start,
+
         /// <summary>
         /// Standard hydration or minor aid checkpoint.
         /// </summary>
         StandardAid,
+
         /// <summary>
         /// Major crew access, drop bag, or medical checkpoint.
         /// </summary>
         MajorAidOrCrew,
+
         /// <summary>
         /// Official race finish line.
         /// </summary>

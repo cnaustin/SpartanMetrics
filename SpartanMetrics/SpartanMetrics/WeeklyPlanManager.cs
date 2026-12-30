@@ -52,22 +52,30 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the planned distance in canonical miles.
         /// </summary>
-        public double PlannedDistanceMiles { get; set; }
+        public double PlannedDistanceMiles {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the planned workout duration in total seconds.
         /// </summary>
-        public double PlannedDurationSeconds { get; set; }
+        public double PlannedDurationSeconds {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the completed distance in canonical miles.
         /// </summary>
-        public double CompletedDistanceMiles { get; set; }
+        public double CompletedDistanceMiles {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the completed workout duration in total seconds.
         /// </summary>
-        public double CompletedDurationSeconds { get; set; }
+        public double CompletedDurationSeconds {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the completion status (Planned, Completed, Partial, or Missed).
@@ -77,7 +85,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets a value indicating whether the user manually overrode the completed values.
         /// </summary>
-        public bool IsManualCompletionOverride { get; set; }
+        public bool IsManualCompletionOverride {
+            get; set;
+        }
     }
 
     /// <summary>
@@ -171,14 +181,16 @@ namespace SpartanMetrics {
             var usedActuals = new HashSet<WorkoutSummary>();
 
             var rangePlans = allEntries
-                .Where(p => p.Date.Date >= rangeStart && p.Date.Date <= rangeEnd)
-                .ToList();
+            .Where(p => p.Date.Date >= rangeStart && p.Date.Date <= rangeEnd)
+            .ToList();
 
             // Match each planned session to at most one actual workout on the same date and activity
             foreach(var plan in rangePlans) {
                 bool hasManualResult = plan.CompletedDistanceMiles > 0 || plan.CompletedDurationSeconds > 0 || plan.Status != "Planned";
+
                 if(plan.IsManualCompletionOverride && hasManualResult && !overwriteManual)
                     continue;
+
                 if(!hasManualResult)
                     plan.IsManualCompletionOverride = false;
 
@@ -194,13 +206,12 @@ namespace SpartanMetrics {
                     plan.IsManualCompletionOverride = false;
 
                     bool hitTarget = (plan.PlannedDistanceMiles > 0 && match.DistanceMiles >= plan.PlannedDistanceMiles * 0.90) ||
-                        (plan.PlannedDistanceMiles <= 0 && plan.PlannedDurationSeconds > 0 && match.Duration.TotalSeconds >= plan.PlannedDurationSeconds * 0.90) ||
-                        (plan.PlannedDistanceMiles <= 0 && plan.PlannedDurationSeconds <= 0);
+                    (plan.PlannedDistanceMiles <= 0 && plan.PlannedDurationSeconds > 0 && match.Duration.TotalSeconds >= plan.PlannedDurationSeconds * 0.90) ||
+                    (plan.PlannedDistanceMiles <= 0 && plan.PlannedDurationSeconds <= 0);
                     plan.Status = hitTarget ? "Completed" : "Partial";
                 }
-                else if(plan.Date.Date < DateTime.Today && plan.CompletedDistanceMiles <= 0 && plan.CompletedDurationSeconds <= 0 && plan.Status == "Planned") {
-                    plan.Status = "Missed";
-                }
+                else
+                    plan.Status = plan.Date.Date < DateTime.Today ? "Missed" : "Planned";
             }
         }
 
@@ -216,6 +227,7 @@ namespace SpartanMetrics {
             var prevEntries = allEntries
             .Where(p => p.Date.Date >= prevMonday && p.Date.Date <= prevSunday)
             .ToList();
+
             foreach(var src in prevEntries) {
                 int dayOffset = (src.Date.Date - prevMonday).Days;
                 allEntries.Add(new PlannedWorkoutEntry {
@@ -228,15 +240,17 @@ namespace SpartanMetrics {
                     Status = "Planned"
                 });
             }
+
             return prevEntries.Count;
         }
-        /// 
-        /// Copies all scheduled sessions from the preceding calendar month into 
+
+        /// <summary>
+        /// Copies all scheduled sessions from the preceding calendar month into
         /// aligned by day-of-month (clamped to the target month's maximum days).
-        /// 
         /// All stored training plan entries.
         /// The first day of the destination month.
         /// The number of sessions copied from the previous month.
+        /// </summary>
         public static int CopyPreviousMonth(List<PlannedWorkoutEntry> allEntries, DateTime targetMonthFirstDay) {
             DateTime targetFirst = new(targetMonthFirstDay.Year, targetMonthFirstDay.Month, 1);
             DateTime prevFirst = targetFirst.AddMonths(-1);
@@ -245,6 +259,7 @@ namespace SpartanMetrics {
             var prevEntries = allEntries
             .Where(p => p.Date.Date >= prevFirst && p.Date.Date <= prevLast)
             .ToList();
+
             foreach(var src in prevEntries) {
                 int clampedDay = Math.Min(src.Date.Day, targetMaxDays);
                 allEntries.Add(new PlannedWorkoutEntry {
@@ -257,6 +272,7 @@ namespace SpartanMetrics {
                     Status = "Planned"
                 });
             }
+
             return prevEntries.Count;
         }
 
@@ -293,11 +309,12 @@ namespace SpartanMetrics {
             entry.Date = targetDate.Date;
 
             var sameDayEntries = allEntries
-                .Where(p => p.Date.Date == targetDate.Date)
-                .ToList();
+            .Where(p => p.Date.Date == targetDate.Date)
+            .ToList();
 
             if(sameDayEntries.Count == 0 || targetIndexWithinDay <= 0) {
                 int firstSameDayIdx = allEntries.FindIndex(p => p.Date.Date == targetDate.Date);
+
                 if(firstSameDayIdx >= 0)
                     allEntries.Insert(firstSameDayIdx, entry);
                 else
@@ -317,65 +334,84 @@ namespace SpartanMetrics {
             allEntries.Insert(anchorIdx, entry);
         }
 
-        /// 
+        /// <summary>
         /// Determines whether a planned activity category matches an imported Garmin or Strava sport name.
-        /// 
         /// The activity selected in the training plan.
         /// The sport recorded in the Garmin/Strava activity.
-        ///  if the activities match; otherwise, .
+        /// if the activities match; otherwise, .
+        /// </summary>
         public static bool SportsMatch(string plannedSport, string actualSport) {
             string p = plannedSport.ToLowerInvariant();
             string a = actualSport.ToLowerInvariant();
+
             if(p.Contains("swim"))
                 return a.Contains("swim");
+
             if(p.Contains("mountain") || p.Contains("mtb"))
                 return a.Contains("mountain") || a.Contains("mtb") || a.Contains("cycl") || a.Contains("bik") || a.Contains("ride");
+
             if(p.Contains("cycl") || p.Contains("bik"))
                 return a.Contains("cycl") || a.Contains("bik") || a.Contains("ride");
+
             if(p.Contains("run") || p.Contains("trail"))
                 return a.Contains("run") || a.Contains("trail");
+
             if(p.Contains("walk") || p.Contains("hik"))
                 return a.Contains("walk") || a.Contains("hik");
+
             if(p.Contains("strength"))
                 return a.Contains("strength") || a.Contains("weight");
+
             return string.Equals(p, a, StringComparison.OrdinalIgnoreCase);
         }
-        /// 
+
+        /// <summary>
         /// Normalizes legacy full sport names (Running, Cycling, Swimming) to concise Activity labels (Run, Bike, Swim).
-        /// 
         /// The stored sport or activity label.
         /// The normalized concise Activity label.
+        /// </summary>
         public static string NormalizeActivityLabel(string sport) => sport switch {
             "Running" => "Run",
             "Cycling" => "Bike",
             "Swimming" => "Swim",
             _ => string.IsNullOrWhiteSpace(sport) ? "Run" : sport
         };
-        /// 
+
+        /// <summary>
         /// Maps a workout activity name to a normalized icon key for UI rendering.
-        /// 
         /// The activity name (for example, Run, Bike, Mountain Bike, or Swim).
         /// A normalized icon identifier string.
+        /// </summary>
         public static string GetSportIconKey(string sport) {
             string lower = (sport ?? string.Empty).ToLowerInvariant();
+
             if(lower.Contains("tri"))
                 return "triathlon";
+
             if(lower.Contains("trail") || lower.Contains("ultra"))
                 return "trail";
+
             if(lower.Contains("run"))
                 return "running";
+
             if(lower.Contains("mountain") || lower.Contains("mtb"))
                 return "mtb";
+
             if(lower.Contains("cycl") || lower.Contains("bik") || lower.Contains("ride"))
                 return "cycling";
+
             if(lower.Contains("swim"))
                 return "swimming";
+
             if(lower.Contains("strength") || lower.Contains("weight"))
                 return "strength";
+
             if(lower.Contains("walk") || lower.Contains("hik"))
                 return "walk";
+
             if(lower.Contains("rest") || lower.Contains("mobility"))
                 return "rest";
+
             return "default";
         }
 
@@ -386,6 +422,7 @@ namespace SpartanMetrics {
         /// <returns>A <see cref="Bitmap"/> icon corresponding to the given activity.</returns>
         public static Bitmap GetActivityIcon(string sport) {
             string key = GetSportIconKey(sport);
+
             if(IconCache.TryGetValue(key, out Bitmap? cached))
                 return cached;
             // Optional custom PNG icon override in SpartanMetrics\Icons\ (e.g., sport_running.png)
@@ -397,6 +434,7 @@ namespace SpartanMetrics {
                 Path.Combine(projectRoot, "Icons", fileName)
             };
             string? foundPath = candidates.FirstOrDefault(File.Exists);
+
             if(foundPath != null) {
                 try {
                     byte[] bytes = File.ReadAllBytes(foundPath);
@@ -414,15 +452,17 @@ namespace SpartanMetrics {
                 catch {
                 }
             }
+
             Bitmap drawn = CreateVectorActivityIcon(key);
             IconCache[key] = drawn;
             return drawn;
         }
-        /// 
+
+        /// <summary>
         /// Draws a crisp 16x16 vector badge icon for the specified normalized activity key.
-        /// 
         /// Normalized activity key returned by .
         /// A rendered 16x16  icon.
+        /// </summary>
         private static Bitmap CreateVectorActivityIcon(string key) {
             var bmp = new Bitmap(16, 16);
             using var g = Graphics.FromImage(bmp);
@@ -449,69 +489,70 @@ namespace SpartanMetrics {
             switch(key) {
                 case "running":
                 case "trail":
-                // Runner silhouette
-                g.FillEllipse(Brushes.White, 8.5f, 2.2f, 2.8f, 2.8f);
-                g.DrawLine(pen, 9.2f, 5.5f, 7.2f, 9.2f);
-                g.DrawLine(pen, 6.2f, 6.8f, 11.2f, 6.8f);
-                g.DrawLine(pen, 7.2f, 9.2f, 10.8f, 13.0f);
-                g.DrawLine(pen, 7.2f, 9.2f, 4.5f, 12.2f);
-                break;
+                    // Runner silhouette
+                    g.FillEllipse(Brushes.White, 8.5f, 2.2f, 2.8f, 2.8f);
+                    g.DrawLine(pen, 9.2f, 5.5f, 7.2f, 9.2f);
+                    g.DrawLine(pen, 6.2f, 6.8f, 11.2f, 6.8f);
+                    g.DrawLine(pen, 7.2f, 9.2f, 10.8f, 13.0f);
+                    g.DrawLine(pen, 7.2f, 9.2f, 4.5f, 12.2f);
+                    break;
                 case "mtb":
-                // Mountain ridge peak above off-road bike wheels
-                g.DrawLines(pen, new[] { new PointF(3.5f, 7.2f), new PointF(8.0f, 3.0f), new PointF(12.5f, 7.2f) });
-                g.DrawEllipse(pen, 2.2f, 8.6f, 4.0f, 4.0f);
-                g.DrawEllipse(pen, 9.8f, 8.6f, 4.0f, 4.0f);
-                g.DrawLine(pen, 4.2f, 10.6f, 11.8f, 10.6f);
-                break;
+                    // Mountain ridge peak above off-road bike wheels
+                    g.DrawLines(pen, new[] { new PointF(3.5f, 7.2f), new PointF(8.0f, 3.0f), new PointF(12.5f, 7.2f) });
+                    g.DrawEllipse(pen, 2.2f, 8.6f, 4.0f, 4.0f);
+                    g.DrawEllipse(pen, 9.8f, 8.6f, 4.0f, 4.0f);
+                    g.DrawLine(pen, 4.2f, 10.6f, 11.8f, 10.6f);
+                    break;
                 case "cycling":
-                // Road bike wheels and frame triangle
-                g.DrawEllipse(pen, 2.2f, 8.2f, 4.2f, 4.2f);
-                g.DrawEllipse(pen, 9.6f, 8.2f, 4.2f, 4.2f);
-                g.DrawLine(pen, 4.3f, 10.3f, 7.8f, 6.2f);
-                g.DrawLine(pen, 7.8f, 6.2f, 11.7f, 10.3f);
-                g.DrawLine(pen, 4.3f, 10.3f, 8.6f, 10.3f);
-                break;
+                    // Road bike wheels and frame triangle
+                    g.DrawEllipse(pen, 2.2f, 8.2f, 4.2f, 4.2f);
+                    g.DrawEllipse(pen, 9.6f, 8.2f, 4.2f, 4.2f);
+                    g.DrawLine(pen, 4.3f, 10.3f, 7.8f, 6.2f);
+                    g.DrawLine(pen, 7.8f, 6.2f, 11.7f, 10.3f);
+                    g.DrawLine(pen, 4.3f, 10.3f, 8.6f, 10.3f);
+                    break;
                 case "swimming":
-                // Twin water waves
-                g.DrawBezier(pen, 2.5f, 6.5f, 5.5f, 4.2f, 10.5f, 8.8f, 13.5f, 6.5f);
-                g.DrawBezier(pen, 2.5f, 10.5f, 5.5f, 8.2f, 10.5f, 12.8f, 13.5f, 10.5f);
-                break;
+                    // Twin water waves
+                    g.DrawBezier(pen, 2.5f, 6.5f, 5.5f, 4.2f, 10.5f, 8.8f, 13.5f, 6.5f);
+                    g.DrawBezier(pen, 2.5f, 10.5f, 5.5f, 8.2f, 10.5f, 12.8f, 13.5f, 10.5f);
+                    break;
                 case "triathlon":
-                // Three discipline dots arranged in a triangle
-                g.FillEllipse(Brushes.White, 6.5f, 2.5f, 3.0f, 3.0f);
-                g.FillEllipse(Brushes.White, 3.2f, 9.5f, 3.0f, 3.0f);
-                g.FillEllipse(Brushes.White, 9.8f, 9.5f, 3.0f, 3.0f);
-                break;
+                    // Three discipline dots arranged in a triangle
+                    g.FillEllipse(Brushes.White, 6.5f, 2.5f, 3.0f, 3.0f);
+                    g.FillEllipse(Brushes.White, 3.2f, 9.5f, 3.0f, 3.0f);
+                    g.FillEllipse(Brushes.White, 9.8f, 9.5f, 3.0f, 3.0f);
+                    break;
                 case "strength":
-                // Horizontal dumbbell bar with end plates
-                g.DrawLine(pen, 3.2f, 8.0f, 12.8f, 8.0f);
-                g.DrawLine(pen, 4.2f, 5.2f, 4.2f, 10.8f);
-                g.DrawLine(pen, 11.8f, 5.2f, 11.8f, 10.8f);
-                break;
+                    // Horizontal dumbbell bar with end plates
+                    g.DrawLine(pen, 3.2f, 8.0f, 12.8f, 8.0f);
+                    g.DrawLine(pen, 4.2f, 5.2f, 4.2f, 10.8f);
+                    g.DrawLine(pen, 11.8f, 5.2f, 11.8f, 10.8f);
+                    break;
                 case "walk":
-                // Twin trail/mountain peaks
-                g.DrawLines(pen, new[] { new PointF(2.5f, 11.5f), new PointF(6.2f, 5.0f), new PointF(9.5f, 11.5f) });
-                g.DrawLines(pen, new[] { new PointF(7.8f, 11.5f), new PointF(10.5f, 6.8f), new PointF(13.5f, 11.5f) });
-                break;
+                    // Twin trail/mountain peaks
+                    g.DrawLines(pen, new[] { new PointF(2.5f, 11.5f), new PointF(6.2f, 5.0f), new PointF(9.5f, 11.5f) });
+                    g.DrawLines(pen, new[] { new PointF(7.8f, 11.5f), new PointF(10.5f, 6.8f), new PointF(13.5f, 11.5f) });
+                    break;
                 case "rest":
-                // Recovery pause bars
-                g.DrawLine(pen, 6.0f, 4.8f, 6.0f, 11.2f);
-                g.DrawLine(pen, 10.0f, 4.8f, 10.0f, 11.2f);
-                break;
+                    // Recovery pause bars
+                    g.DrawLine(pen, 6.0f, 4.8f, 6.0f, 11.2f);
+                    g.DrawLine(pen, 10.0f, 4.8f, 10.0f, 11.2f);
+                    break;
                 default:
-                // Center accent dot
-                g.FillEllipse(Brushes.White, 5.5f, 5.5f, 5.0f, 5.0f);
-                break;
+                    // Center accent dot
+                    g.FillEllipse(Brushes.White, 5.5f, 5.5f, 5.0f, 5.0f);
+                    break;
             }
             return bmp;
         }
-        /// 
+
+        /// <summary>
         /// Converts a user-entered distance value into canonical miles based on activity and unit mode.
-        /// 
         /// The workout activity discipline.
         /// The distance entered in the UI (yd/m for Swim, mi/km otherwise).
         /// True if Metric units are active; false for Imperial.
         /// The equivalent distance in miles.
+        /// </summary>
         public static double DisplayToMiles(string sport, decimal displayValue, bool isMetric) {
             bool isSwim = sport.Contains("Swim", StringComparison.OrdinalIgnoreCase);
             double factor = isSwim
@@ -519,13 +560,14 @@ namespace SpartanMetrics {
             : (isMetric ? MilesToKm : 1.0);
             return (double)displayValue / factor;
         }
-        /// 
+
+        /// <summary>
         /// Converts canonical miles into the appropriate display unit (yd/m for Swim, mi/km otherwise).
-        /// 
         /// The workout activity discipline.
         /// The stored distance in canonical miles.
         /// True if Metric units are active; false for Imperial.
         /// The rounded display value.
+        /// </summary>
         public static decimal MilesToDisplay(string sport, double miles, bool isMetric) {
             bool isSwim = sport.Contains("Swim", StringComparison.OrdinalIgnoreCase);
             double factor = isSwim
@@ -535,7 +577,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
 

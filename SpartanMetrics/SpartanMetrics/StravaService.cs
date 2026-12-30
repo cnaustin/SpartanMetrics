@@ -49,7 +49,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the Unix timestamp (in seconds since UTC epoch) when <see cref="AccessToken"/> expires.
         /// </summary>
-        public long ExpiresAt { get; set; }
+        public long ExpiresAt {
+            get; set;
+        }
     }
 
     /// <summary>
@@ -83,7 +85,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets the active Strava OAuth configuration and token state loaded from <see cref="ConfigPath"/>.
         /// </summary>
-        public StravaConfig Config { get; private set; }
+        public StravaConfig Config {
+            get; private set;
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StravaService"/> class and loads any saved
@@ -97,8 +101,8 @@ namespace SpartanMetrics {
         /// Gets a value indicating whether both a Strava OAuth Client ID and Client Secret have been configured.
         /// </summary>
         public bool HasCredentials =>
-            !string.IsNullOrWhiteSpace(Config.ClientId) &&
-            !string.IsNullOrWhiteSpace(Config.ClientSecret);
+        !string.IsNullOrWhiteSpace(Config.ClientId) &&
+        !string.IsNullOrWhiteSpace(Config.ClientSecret);
 
         /// <summary>
         /// Gets a value indicating whether an active OAuth refresh token is stored for Strava API access.
@@ -171,9 +175,9 @@ namespace SpartanMetrics {
 
             string baseHost = "https://" + "www.strava.com";
             string authUrl =
-                baseHost + "/oauth/authorize?client_id=" + Uri.EscapeDataString(Config.ClientId) +
-                "&response_type=code&redirect_uri=" + Uri.EscapeDataString(RedirectUri) +
-                "&approval_prompt=force&scope=activity:read_all";
+            baseHost + "/oauth/authorize?client_id=" + Uri.EscapeDataString(Config.ClientId) +
+            "&response_type=code&redirect_uri=" + Uri.EscapeDataString(RedirectUri) +
+            "&approval_prompt=force&scope=activity:read_all";
 
             using var listener = new HttpListener();
             listener.Prefixes.Add("http://localhost:8085/callback/");
@@ -195,11 +199,11 @@ namespace SpartanMetrics {
                 return false;
 
             return await ExchangeTokenAsync(new Dictionary<string, string> {
-                { "client_id", Config.ClientId },
-                { "client_secret", Config.ClientSecret },
-                { "code", code },
-                { "grant_type", "authorization_code" }
-            });
+                        { "client_id", Config.ClientId },
+                        { "client_secret", Config.ClientSecret },
+                        { "code", code },
+                        { "grant_type", "authorization_code" }
+                });
         }
 
         /// <summary>
@@ -208,6 +212,7 @@ namespace SpartanMetrics {
         /// <returns>The result of GetValidAccessTokenAsync.</returns>
         private async Task<string?> GetValidAccessTokenAsync() {
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
             if(!string.IsNullOrWhiteSpace(Config.AccessToken) && now < Config.ExpiresAt - 60)
                 return Config.AccessToken;
 
@@ -215,19 +220,15 @@ namespace SpartanMetrics {
                 return null;
 
             bool refreshed = await ExchangeTokenAsync(new Dictionary<string, string> {
-                { "client_id", Config.ClientId },
-                { "client_secret", Config.ClientSecret },
-                { "refresh_token", Config.RefreshToken },
-                { "grant_type", "refresh_token" }
-            });
+                        { "client_id", Config.ClientId },
+                        { "client_secret", Config.ClientSecret },
+                        { "refresh_token", Config.RefreshToken },
+                        { "grant_type", "refresh_token" }
+                });
 
             return refreshed ? Config.AccessToken : null;
         }
 
-        /// <summary>
-        /// Executes the ExchangeTokenAsync operation.
-        /// </summary>
-        
         /// <param name="payload">The payload parameter.</param>
         /// <returns>The result of ExchangeTokenAsync.</returns>
         private async Task<bool> ExchangeTokenAsync(Dictionary<string, string> payload) {
@@ -268,6 +269,7 @@ namespace SpartanMetrics {
         /// </returns>
         public async Task<List<WorkoutSummary>?> FetchActivitiesAsync(int page = 1, int perPage = 200) {
             string? token = await GetValidAccessTokenAsync();
+
             if(string.IsNullOrWhiteSpace(token))
                 return null;
 
@@ -283,6 +285,7 @@ namespace SpartanMetrics {
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
             HttpResponseMessage response = await httpClient.SendAsync(request);
+
             if(!response.IsSuccessStatusCode) {
                 string errBody = await response.Content.ReadAsStringAsync();
                 LastError = $"Activities fetch failed ({(int)response.StatusCode}): {errBody}";
@@ -316,23 +319,23 @@ namespace SpartanMetrics {
                 double pace = miles > 0 ? (movingSeconds / 60.0) / miles : 0;
 
                 string rawSport = item.TryGetProperty("sport_type", out JsonElement sportProp)
-                    ? sportProp.GetString() ?? "Other"
-                    : "Other";
+                ? sportProp.GetString() ?? "Other"
+                : "Other";
                 string sportName = NormalizeStravaSport(rawSport);
 
                 int avgHr = item.TryGetProperty("average_heartrate", out JsonElement avgHrProp) && avgHrProp.ValueKind == JsonValueKind.Number
-                    ? (int)Math.Round(avgHrProp.GetDouble())
-                    : 0;
+                ? (int)Math.Round(avgHrProp.GetDouble())
+                : 0;
                 int maxHr = item.TryGetProperty("max_heartrate", out JsonElement maxHrProp) && maxHrProp.ValueKind == JsonValueKind.Number
-                    ? (int)Math.Round(maxHrProp.GetDouble())
-                    : 0;
+                ? (int)Math.Round(maxHrProp.GetDouble())
+                : 0;
 
                 int rawCadence = item.TryGetProperty("average_cadence", out JsonElement cadProp) && cadProp.ValueKind == JsonValueKind.Number
-                    ? (int)Math.Round(cadProp.GetDouble())
-                    : 0;
+                ? (int)Math.Round(cadProp.GetDouble())
+                : 0;
                 int cadence = sportName.Equals("Running", StringComparison.OrdinalIgnoreCase)
-                    ? rawCadence * 2
-: rawCadence;
+                ? rawCadence * 2
+                : rawCadence;
                 int calories = item.TryGetProperty("kilojoules", out JsonElement kjProp) && kjProp.ValueKind == JsonValueKind.Number
                 ? (int)Math.Round(kjProp.GetDouble())
                 : 0;
@@ -355,6 +358,7 @@ namespace SpartanMetrics {
                     AerobicTrainingEffect = 0
                 });
             }
+
             return results;
         }
 
@@ -376,8 +380,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
 

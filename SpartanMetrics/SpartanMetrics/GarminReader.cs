@@ -44,7 +44,8 @@ namespace SpartanMetrics {
         /// Gets or sets the local start date and time of the workout.
         /// </summary>
         public DateTime Date {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
@@ -56,91 +57,104 @@ namespace SpartanMetrics {
         /// Gets or sets the total workout distance in miles.
         /// </summary>
         public double DistanceMiles {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the active timer duration of the workout.
         /// </summary>
         public TimeSpan Duration {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the average pace in decimal minutes per mile.
         /// </summary>
         public double AvgPaceMinPerMile {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the average moving speed in miles per hour.
         /// </summary>
         public double AvgSpeedMph {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the average heart rate in beats per minute.
         /// </summary>
         public int AvgHeartRate {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the maximum heart rate recorded in beats per minute.
         /// </summary>
         public int MaxHeartRate {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the average cadence (steps per minute for running, RPM for cycling).
         /// </summary>
         public int AvgCadence {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the total elevation gain in feet.
         /// </summary>
         public int TotalAscentFeet {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the total calories burned during the workout.
         /// </summary>
         public int Calories {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the Garmin Aerobic Training Effect score (0.0 to 5.0).
         /// </summary>
         public double AerobicTrainingEffect {
-            get; set;
+            get;
+            set;
         }
 
         /// <summary>
         /// Gets or sets the platform source of the workout ("Garmin" or "Strava").
         /// </summary>
-        public string Source { 
-            get; set; 
+        public string Source {
+            get;
+            set;
         } = "Garmin";
 
         /// <summary>
         /// Gets or sets the unique Strava activity ID when <see cref="Source"/> is "Strava".
         /// </summary>
-        public string StravaActivityId { 
-            get; set; 
+        public string StravaActivityId {
+            get;
+            set;
         } = string.Empty;
 
         /// <summary>
         /// Gets or sets the unique Garmin Connect activity ID when synced from the Garmin Personal API.
         /// </summary>
         public string GarminActivityId {
-            get; set;
+            get;
+            set;
         } = string.Empty;
 
         /// <summary>
@@ -148,7 +162,7 @@ namespace SpartanMetrics {
         /// </summary>
         public string FormattedDuration => $"{(int)Duration.TotalHours:D2}:{Duration.Minutes:D2}:{Duration.Seconds:D2}";
 
-                /// <summary>
+        /// <summary>
         /// Gets the formatted speed or pace string using Imperial units by default.
         /// </summary>
         public string FormattedPace => FormatPace(false);
@@ -171,40 +185,20 @@ namespace SpartanMetrics {
                     double kmh = distanceKm / Duration.TotalHours;
                     return $"{kmh:F1} km/h";
                 }
-                double 
-
-
-
-
-
-
-
-mph = AvgSpeedMph > 0
-                    ? AvgSpeedMph
-                    : DistanceMiles / Duration.TotalHours;
+                double mph = AvgSpeedMph > 0
+                ? AvgSpeedMph
+                : DistanceMiles / Duration.TotalHours;
                 return $"{mph:F1} mph";
             }
 
             // Display pace per 100 meters (Metric) or per 100 yards (Imperial) for Swimming workouts
             if(Sport.Equals("Swimming", StringComparison.OrdinalIgnoreCase)) {
                 double totalSwimUnits = isMetric
-                    ? DistanceMiles * 1609.344
-                    : DistanceMiles * 1760.0;
+                ? DistanceMiles * 1609.344
+                : DistanceMiles * 1760.0;
+
                 if(totalSwimUnits <= 0)
                     return "--";
-
-
-
-
-
-
-
-
-
-
-
-
-
 
                 double secPer100 = Duration.TotalSeconds / (totalSwimUnits / 100.0);
                 TimeSpan swimPace = TimeSpan.FromSeconds(secPer100);
@@ -213,41 +207,23 @@ mph = AvgSpeedMph > 0
             }
 
             // Display mm:ss /km (Metric) or mm:ss /mi (Imperial) for Running, Walking, and Hiking
- 
 
-
-
-
-
-
-
-           double paceMinutes = isMetric
-                ? Duration.TotalMinutes / distanceKm
-                : (AvgPaceMinPerMile > 0 ? AvgPaceMinPerMile : Duration.TotalMinutes / DistanceMiles);
+            double paceMinutes = isMetric
+                        ? Duration.TotalMinutes / distanceKm
+                        : (AvgPaceMinPerMile > 0 ? AvgPaceMinPerMile : Duration.TotalMinutes / DistanceMiles);
 
             if(paceMinutes <= 0 || paceMinutes > 60)
                 return "--";
 
- 
-
-
-
-
-
-
-           int mins = (int)paceMinutes;
+            int mins = (int)paceMinutes;
             int secs = (int)Math.Round((paceMinutes - mins) * 60);
+
             if(secs == 60) {
                 mins++;
                 secs = 0;
             }
- 
 
-
-
-
-
-           return isMetric ? $"{mins}:{secs:D2} /km" : $"{mins}:{secs:D2} /mi";
+            return isMetric ? $"{mins}:{secs:D2} /km" : $"{mins}:{secs:D2} /mi";
         }
     }
 
@@ -268,9 +244,8 @@ mph = AvgSpeedMph > 0
             foreach(string file in fitFiles) {
                 try {
                     WorkoutSummary? summary = ParseFitFile(file);
-                    if(summary != null) {
-                        results.Add(summary);
-                    }
+
+                    results.Add(summary);
                 }
                 catch {
                     // Skip corrupted or non-activity FIT files (e.g., device settings or monitoring files)
@@ -368,9 +343,8 @@ mph = AvgSpeedMph > 0
             var decoder = new Decode();
             var broadcaster = new MesgBroadcaster();
 
-            if(!decoder.IsFIT(fileStream) || !decoder.CheckIntegrity(fileStream)) {
+            if(!decoder.IsFIT(fileStream))
                 return null;
-            }
 
             fileStream.Position = 0;
             WorkoutSummary? workout = null;
@@ -390,8 +364,8 @@ mph = AvgSpeedMph > 0
 
                 int rawCadence = session.GetAvgCadence() ?? 0;
                 int cadence = sportName.Equals("Running", StringComparison.OrdinalIgnoreCase)
-                    ? rawCadence * 2
-                    : rawCadence;
+                ? rawCadence * 2
+                : rawCadence;
 
                 workout = new WorkoutSummary {
                     FileName = Path.GetFileName(filePath),
@@ -425,64 +399,71 @@ mph = AvgSpeedMph > 0
             /// Gets or sets the 1-based lap sequence number.
             /// </summary>
             public int LapNumber {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the lap distance in miles.
             /// </summary>
             public double DistanceMiles {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the active duration of the lap.
             /// </summary>
             public TimeSpan Duration {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the average pace during the lap in decimal minutes per mile.
             /// </summary>
             public double AvgPaceMinPerMile {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the average heart rate during the lap in beats per minute.
             /// </summary>
             public int AvgHeartRate {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the maximum heart rate during the lap in beats per minute.
             /// </summary>
             public int MaxHeartRate {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the total elevation gain during the lap in feet.
             /// </summary>
             public int AscentFeet {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets the lap duration formatted as mm:ss or HH:mm:ss.
             /// </summary>
             public string FormattedDuration => Duration.TotalHours >= 1
-                ? $"{(int)Duration.TotalHours:D2}:{Duration.Minutes:D2}:{Duration.Seconds:D2}"
-                : $"{Duration.Minutes:D2}:{Duration.Seconds:D2}";
+            ? $"{(int)Duration.TotalHours:D2}:{Duration.Minutes:D2}:{Duration.Seconds:D2}"
+            : $"{Duration.Minutes:D2}:{Duration.Seconds:D2}";
 
             /// <summary>
             /// Gets the lap pace formatted as mm:ss /mi, or "--" when distance is zero.
             /// </summary>
             public string FormattedPace => AvgPaceMinPerMile > 0 && AvgPaceMinPerMile < 60
-                ? $"{(int)AvgPaceMinPerMile}:{(int)((AvgPaceMinPerMile % 1) * 60):D2} /mi"
-                : "--";
+            ? $"{(int)AvgPaceMinPerMile}:{(int)((AvgPaceMinPerMile % 1) * 60):D2} /mi"
+            : "--";
         }
 
         /// <summary>
@@ -494,42 +475,48 @@ mph = AvgSpeedMph > 0
             /// Gets or sets the latitude in decimal degrees.
             /// </summary>
             public double Latitude {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the longitude in decimal degrees.
             /// </summary>
             public double Longitude {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the cumulative distance from the start of the activity in miles.
             /// </summary>
             public double CumulativeMiles {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the altitude in feet above sea level.
             /// </summary>
             public double AltitudeFeet {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the instantaneous heart rate in beats per minute.
             /// </summary>
             public int HeartRate {
-                get; set;
+                get;
+                set;
             }
 
             /// <summary>
             /// Gets or sets the instantaneous pace in decimal minutes per mile.
             /// </summary>
             public double PaceMinPerMile {
-                get; set;
+                get;
+                set;
             }
         }
 
@@ -558,22 +545,17 @@ mph = AvgSpeedMph > 0
         private static string NormalizeSportName(string rawSport, string subSport) {
             if(rawSport.Equals("Training", StringComparison.OrdinalIgnoreCase)) {
                 return subSport.Equals("Generic", StringComparison.OrdinalIgnoreCase)
-                    ? "Strength Training"
-                    : subSport switch {
-                        "StrengthTraining" => "Strength Training",
-                        "FlexibilityTraining" => "Mobility / Stretching",
-                        "CardioTraining" => "Cardio Training",
-                        _ => subSport
-                    };
+                ? "Strength Training"
+                : subSport switch {
+                    "StrengthTraining" => "Strength Training",
+                    "FlexibilityTraining" => "Mobility / Stretching",
+                    "CardioTraining" => "Cardio Training",
+                    _ => subSport
+                };
             }
 
             return rawSport;
         }
     }
 }
-
-
-
-
-
 

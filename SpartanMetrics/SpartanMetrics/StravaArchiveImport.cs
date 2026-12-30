@@ -41,6 +41,7 @@ namespace SpartanMetrics {
             if(filePath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) {
                 using ZipArchive archive = ZipFile.OpenRead(filePath);
                 ZipArchiveEntry? csvEntry = archive.GetEntry("activities.csv");
+
                 if(csvEntry == null)
                     return new List<WorkoutSummary>();
 
@@ -62,6 +63,7 @@ namespace SpartanMetrics {
         private static List<WorkoutSummary> ParseActivitiesCsv(TextReader reader) {
             var results = new List<WorkoutSummary>();
             List<string>? headers = ReadNextCsvRecord(reader);
+
             if(headers == null || headers.Count == 0)
                 return results;
 
@@ -78,17 +80,19 @@ namespace SpartanMetrics {
             int idxCalories = FindColumn(headers, "Calories");
 
             List<string>? cols;
+
             while((cols = ReadNextCsvRecord(reader)) != null) {
                 if(cols.Count < 4)
                     continue;
 
                 string stravaId = GetCol(cols, idxId);
                 string rawDate = GetCol(cols, idxDate);
+
                 if(string.IsNullOrWhiteSpace(stravaId) || string.IsNullOrWhiteSpace(rawDate))
                     continue;
 
                 if(!DateTime.TryParse(rawDate, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTime parsedUtc) &&
-                   !DateTime.TryParse(rawDate, out parsedUtc)) {
+                    !DateTime.TryParse(rawDate, out parsedUtc)) {
                     continue;
                 }
 
@@ -100,6 +104,7 @@ namespace SpartanMetrics {
                 double miles = rawDist > 500 ? rawDist * 0.000621371 : rawDist * 0.621371;
 
                 double seconds = ParseDouble(GetCol(cols, idxMovingTime));
+
                 if(seconds <= 0)
                     seconds = ParseDouble(GetCol(cols, idxElapsedTime));
 
@@ -150,23 +155,21 @@ namespace SpartanMetrics {
 
             while((ch = reader.Read()) != -1) {
                 char c = (char)ch;
+
                 if(inQuotes) {
                     if(c == '"') {
                         if(reader.Peek() == '"') {
                             current.Append('"');
                             reader.Read();
                         }
-                        else {
-                            inQuotes = false;
-                        }
+
+                        inQuotes = false;
                     }
-                    else {
-                        current.Append(c);
-                    }
+
+                    current.Append(c);
                 }
-                else if(c == '"') {
+                else if(c == '"')
                     inQuotes = true;
-                }
                 else if(c == ',') {
                     fields.Add(current.ToString());
                     current.Clear();
@@ -175,6 +178,7 @@ namespace SpartanMetrics {
                     if(reader.Peek() == '\n')
                         reader.Read();
                     fields.Add(current.ToString());
+
                     if(fields.All(string.IsNullOrWhiteSpace)) {
                         fields.Clear();
                         current.Clear();
@@ -184,6 +188,7 @@ namespace SpartanMetrics {
                 }
                 else if(c == '\n') {
                     fields.Add(current.ToString());
+
                     if(fields.All(string.IsNullOrWhiteSpace)) {
                         fields.Clear();
                         current.Clear();
@@ -191,13 +196,13 @@ namespace SpartanMetrics {
                     }
                     return fields;
                 }
-                else {
-                    current.Append(c);
-                }
+
+                current.Append(c);
             }
 
             if(current.Length > 0 || fields.Count > 0) {
                 fields.Add(current.ToString());
+
                 if(!fields.All(string.IsNullOrWhiteSpace))
                     return fields;
             }
@@ -216,28 +221,32 @@ namespace SpartanMetrics {
                 if(headers[i].Trim().Equals(name, StringComparison.OrdinalIgnoreCase))
                     return i;
             }
+
             return -1;
         }
-        /// 
+
+        /// <summary>
         /// Safely retrieves and trims a column value by index from a parsed CSV row.
-        /// 
         /// The List of WorkoutSummary of column values for the current CSV row.
         /// The zero-based column index.
         /// The trimmed string value, or  if out of range.
+        /// </summary>
         private static string GetCol(List<string> cols, int index) =>
         index >= 0 && index < cols.Count ? cols[index].Trim() : string.Empty;
-        /// 
+
+        /// <summary>
         /// Parses a numeric string using invariant culture formatting, returning 0 if empty or invalid.
-        /// 
         /// The raw numeric text from the CSV cell.
         /// The parsed  value, or 0 on failure.
+        /// </summary>
         private static double ParseDouble(string text) =>
         double.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out double val) ? val : 0;
-        /// 
+
+        /// <summary>
         /// Maps Strava's activity type names to the standardized sport categories used across SpartanMetrics.
-        /// 
         /// The raw activity type string from Strava's CSV export.
         /// A normalized sport display name (e.g., Running, Cycling, Swimming, Walking, Strength Training).
+        /// </summary>
         private static string NormalizeStravaSport(string rawSport) {
             return rawSport switch {
                 "Run" or "Trail Run" or "Virtual Run" => "Running",
@@ -253,7 +262,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
 

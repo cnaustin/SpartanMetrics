@@ -35,23 +35,24 @@ namespace SpartanMetrics {
         /// <returns>A deduplicated list of <see cref="WorkoutSummary"/> records ordered by descending date.</returns>
         public static List<WorkoutSummary> DeduplicateAllSources(IEnumerable<WorkoutSummary> workouts) {
             List<WorkoutSummary> all = workouts?.ToList() ?? new List<WorkoutSummary>();
+
             if(all.Count <= 1)
                 return all;
 
             // Sort by source priority first, then by richest telemetry score so the best record anchors each group
             List<WorkoutSummary> prioritized = all
-                .OrderBy(w => GetSourcePriority(w.Source))
-                .ThenByDescending(GetTelemetryRichnessScore)
-                .ThenByDescending(w => w.Date)
-                .ToList();
+            .OrderBy(w => GetSourcePriority(w.Source))
+            .ThenByDescending(GetTelemetryRichnessScore)
+            .ThenByDescending(w => w.Date)
+            .ToList();
 
             List<WorkoutSummary> unique = new();
 
             foreach(WorkoutSummary candidate in prioritized) {
                 WorkoutSummary? existingMatch = unique.FirstOrDefault(u => IsSameWorkout(u, candidate));
-                if(existingMatch == null) {
+
+                if(existingMatch == null)
                     unique.Add(CloneWorkout(candidate));
-                }
                 else {
                     // Merge any non-zero telemetry fields from the duplicate into the primary record
                     MergeMissingTelemetry(existingMatch, candidate);
@@ -76,7 +77,7 @@ namespace SpartanMetrics {
             double distDiff = Math.Abs(a.DistanceMiles - b.DistanceMiles);
             double maxDist = Math.Max(a.DistanceMiles, b.DistanceMiles);
             bool distanceMatches = (maxDist == 0 && distDiff == 0) ||
-                distDiff <= Math.Max(0.15, maxDist * 0.05);
+            distDiff <= Math.Max(0.15, maxDist * 0.05);
 
             if(!distanceMatches)
                 return false;
@@ -91,13 +92,16 @@ namespace SpartanMetrics {
 
             // 1. Direct timestamp match within ±10 minutes
             double minutesApart = Math.Abs((a.Date - b.Date).TotalMinutes);
+
             if(minutesApart <= 10.0)
                 return true;
 
             // 2. Whole-hour timezone shift check (e.g., Strava UTC vs Garmin Local MST within ±14 hours)
             double hoursApart = Math.Abs((a.Date - b.Date).TotalHours);
+
             if(hoursApart <= 14.0 && !string.Equals(a.Source, b.Source, StringComparison.OrdinalIgnoreCase)) {
                 double fractionalMinutes = Math.Abs((minutesApart % 60.0));
+
                 if(fractionalMinutes <= 5.0 || fractionalMinutes >= 55.0)
                     return true;
             }
@@ -111,22 +115,31 @@ namespace SpartanMetrics {
         private static void MergeMissingTelemetry(WorkoutSummary primary, WorkoutSummary secondary) {
             if(primary.AvgHeartRate <= 0 && secondary.AvgHeartRate > 0)
                 primary.AvgHeartRate = secondary.AvgHeartRate;
+
             if(primary.MaxHeartRate <= 0 && secondary.MaxHeartRate > 0)
                 primary.MaxHeartRate = secondary.MaxHeartRate;
+
             if(primary.AvgCadence <= 0 && secondary.AvgCadence > 0)
                 primary.AvgCadence = secondary.AvgCadence;
+
             if(primary.TotalAscentFeet <= 0 && secondary.TotalAscentFeet > 0)
                 primary.TotalAscentFeet = secondary.TotalAscentFeet;
+
             if(primary.Calories <= 0 && secondary.Calories > 0)
                 primary.Calories = secondary.Calories;
+
             if(primary.AerobicTrainingEffect <= 0 && secondary.AerobicTrainingEffect > 0)
                 primary.AerobicTrainingEffect = secondary.AerobicTrainingEffect;
+
             if(primary.AvgPaceMinPerMile <= 0 && secondary.AvgPaceMinPerMile > 0)
                 primary.AvgPaceMinPerMile = secondary.AvgPaceMinPerMile;
+
             if(primary.AvgSpeedMph <= 0 && secondary.AvgSpeedMph > 0)
                 primary.AvgSpeedMph = secondary.AvgSpeedMph;
+
             if(string.IsNullOrEmpty(primary.FullFilePath) && !string.IsNullOrEmpty(secondary.FullFilePath))
                 primary.FullFilePath = secondary.FullFilePath;
+
             if(string.IsNullOrEmpty(primary.GarminActivityId) && !string.IsNullOrEmpty(secondary.GarminActivityId))
                 primary.GarminActivityId = secondary.GarminActivityId;
         }
@@ -152,20 +165,28 @@ namespace SpartanMetrics {
         /// </summary>
         private static int GetTelemetryRichnessScore(WorkoutSummary w) {
             int score = 0;
+
             if(!string.IsNullOrEmpty(w.FullFilePath))
                 score += 3;
+
             if(w.AvgHeartRate > 0)
                 score += 2;
+
             if(w.MaxHeartRate > 0)
                 score += 1;
+
             if(w.AvgCadence > 0)
                 score += 1;
+
             if(w.TotalAscentFeet > 0)
                 score += 1;
+
             if(w.Calories > 0)
                 score += 1;
+
             if(w.AerobicTrainingEffect > 0)
                 score += 1;
+
             return score;
         }
 

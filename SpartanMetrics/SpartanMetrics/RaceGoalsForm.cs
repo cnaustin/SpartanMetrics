@@ -59,6 +59,7 @@ namespace SpartanMetrics {
         /// <param name="lParam">Second message parameter.</param>
         /// <returns>The result of message processing.</returns>
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
+
         /// <summary>
         /// Gets or executes <c>SendMessage</c>.
         /// </summary>
@@ -73,6 +74,7 @@ namespace SpartanMetrics {
         /// <param name="pszSubIdList">Sub-ID list (pass empty string).</param>
         /// <returns>Zero if successful; otherwise an HRESULT error code.</returns>
         [DllImport("uxtheme.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+
         /// <summary>
         /// Gets or executes <c>SetWindowTheme</c>.
         /// </summary>
@@ -153,20 +155,15 @@ namespace SpartanMetrics {
 
         private readonly Label lblCalcSingleDist = new() { Text = "Distance (mi):", AutoSize = true, Padding = new Padding(10, 6, 4, 0) };
 
-
         private readonly Label lblCalcSwim = new() { Text = "Swim (mi):", AutoSize = true, Padding = new Padding(8, 6, 2, 0), Visible = false };
-
 
         private readonly NumericUpDown numCalcSwimMiles = new() { Minimum = 0m, Maximum = 100m, DecimalPlaces = 2, Value = 0m, Width = 62, Visible = false };
 
-
         private readonly Label lblCalcBike = new() { Text = "Bike (mi):", AutoSize = true, Padding = new Padding(6, 6, 2, 0), Visible = false };
-
 
         private readonly NumericUpDown numCalcBikeMiles = new() { Minimum = 0m, Maximum = 1000m, DecimalPlaces = 2, Value = 0m, Width = 68, Visible = false };
 
         private readonly Label lblCalcRun = new() { Text = "Run (mi):", AutoSize = true, Padding = new Padding(6, 6, 2, 0), Visible = false };
-
 
         private readonly NumericUpDown numCalcRunMiles = new() { Minimum = 0m, Maximum = 500m, DecimalPlaces = 2, Value = 0m, Width = 64, Visible = false };
 
@@ -241,14 +238,17 @@ namespace SpartanMetrics {
             bool suppressReopen = false;
             popup.Closed += (s, e) => {
                 suppressReopen = true;
+
                 if(picker.IsHandleCreated)
                     picker.BeginInvoke(new Action(() => suppressReopen = false));
             };
 
             calendar.DateSelected += (s, e) => {
                 DateTime chosen = e.Start.Date;
+
                 if(chosen >= picker.MinDate && chosen <= picker.MaxDate)
                     picker.Value = chosen;
+
                 popup.Close();
             };
 
@@ -273,7 +273,7 @@ namespace SpartanMetrics {
         /// Builds and aligns the Mileage Goals (Run, Bike, Swim in yards), Upcoming Target Races,
         /// Pace Calculator (with the Paces button), and Save/Close sections.
         /// </summary>
-                [DllImport("dwmapi.dll")]
+        [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
         /// <summary>
@@ -300,13 +300,20 @@ namespace SpartanMetrics {
             g.FillPolygon(gold, new[] { new Point(6, 7), new Point(18, 7), new Point(15, 18), new Point(9, 18) });
             g.FillRectangle(gold, 11, 18, 2, 5);
             g.FillRectangle(gold, 7, 23, 10, 3);
+
             for(int row = 0; row < 3; row++)
+
                 for(int col = 0; col < 3; col++) {
                     using var sq = new SolidBrush((row + col) % 2 == 0 ? Color.White : Color.Black);
+
                     g.FillRectangle(sq, 19 + col * 3, 7 + row * 3, 3, 3);
                 }
             return Icon.FromHandle(bmp.GetHicon());
         }
+
+        /// <summary>
+        /// Executes the <c>BuildLayout</c> operation.
+        /// </summary>
         private void BuildLayout() {
             var mainPanel = new TableLayoutPanel {
                 Dock = DockStyle.Fill,
@@ -380,28 +387,29 @@ namespace SpartanMetrics {
             };
 
             cmbRaceSport.Items.AddRange(new object[] {
-                "Running",
-                "Triathlon",
-                "Cycling",
-                "Swimming",
-                "Trail/Ultra",
-                "Fixed Time",
-                "Multi-Sport"
+                    "Running",
+                    "Triathlon",
+                    "Cycling",
+                    "Swimming",
+                    "Trail/Ultra",
+                    "Fixed Time",
+                    "Multi-Sport"
             });
             cmbRaceSport.SelectedIndex = 0;
             cmbRaceSport.SelectedIndexChanged += (s, e) => {
                 ToggleSportSpecificInputs();
+
                 if(editingRace != null)
                     MarkDirty();
             };
 
             cmbFixedTimeDiscipline.Items.AddRange(new object[] {
-                "Run",
-                "Bike",
-                "Mountain Bike",
-                "Swim",
-                "Trail Run",
-                "Walk/Hike"
+                    "Run",
+                    "Bike",
+                    "Mountain Bike",
+                    "Swim",
+                    "Trail Run",
+                    "Walk/Hike"
             });
             cmbFixedTimeDiscipline.SelectedIndex = 0;
             cmbFixedTimeDiscipline.SelectedIndexChanged += (s, e) => { if(editingRace != null) MarkDirty(); };
@@ -413,15 +421,15 @@ namespace SpartanMetrics {
 
             txtRaceName.Leave += (s, e) => {
                 string lower = txtRaceName.Text.ToLowerInvariant();
+
                 if(lower.Contains("70.3") || lower.Contains("half ironman")) {
                     if(IsTriathlonSelected()) {
                         numSwimMiles.Value = 1.20m;
                         numBikeMiles.Value = 56.00m;
                         numRunMiles.Value = 13.10m;
                     }
-                    else {
-                        numRaceMiles.Value = 70.30m;
-                    }
+
+                    numRaceMiles.Value = 70.30m;
 
                     if(editingRace == null) {
                         numGoalHours.Value = 6;
@@ -524,10 +532,9 @@ namespace SpartanMetrics {
                 if(editingRace != null)
                     LoadSelectedRaceIntoEditor();
             };
-            
-            
+
             chkShowPastRaces.CheckedChanged += (s, e) => RefreshRacesGrid();
-                        var raceBanner = new Panel { Dock = DockStyle.Top, Height = 46, Margin = new Padding(0, 0, 0, 6) };
+            var raceBanner = new Panel { Dock = DockStyle.Top, Height = 46, Margin = new Padding(0, 0, 0, 6) };
             raceBanner.Paint += (s, e) => {
                 e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                 using var grad = new System.Drawing.Drawing2D.LinearGradientBrush(raceBanner.ClientRectangle, Color.FromArgb(165, 24, 38), Color.FromArgb(217, 119, 6), 10f);
@@ -540,15 +547,18 @@ namespace SpartanMetrics {
                 e.Graphics.DrawArc(goldPen, 26, 11, 5, 8, 270, 180);
                 e.Graphics.FillRectangle(cup, 20, 23, 2, 6);
                 e.Graphics.FillRectangle(cup, 15, 29, 12, 3);
+
                 for(int row = 0; row < 3; row++)
+
                     for(int col = 0; col < 4; col++) {
                         using var sq = new SolidBrush((row + col) % 2 == 0 ? Color.White : Color.Black);
+
                         e.Graphics.FillRectangle(sq, 32 + col * 4, 10 + row * 4, 4, 4);
                     }
                 var next = dataStore.TargetRaces.Where(x => x.RaceDate.Date >= DateTime.Today).OrderBy(x => x.RaceDate).FirstOrDefault();
                 string headline = next != null
-                    ? $"NEXT RACE: {next.Name}  •  {(next.RaceDate.Date - DateTime.Today).Days} DAYS TO GO ({next.RaceDate:MM/dd/yyyy})"
-                    : "TARGET RACE COUNTDOWN & CHAMPIONSHIP SCHEDULE";
+                ? $"NEXT RACE: {next.Name}  •  {(next.RaceDate.Date - DateTime.Today).Days} DAYS TO GO ({next.RaceDate:MM/dd/yyyy})"
+                : "TARGET RACE COUNTDOWN & CHAMPIONSHIP SCHEDULE";
                 using var titleFont = new Font("Segoe UI", 10.5f, FontStyle.Bold);
                 using var goldBrush = new SolidBrush(Color.FromArgb(255, 230, 100));
                 e.Graphics.DrawString(headline, titleFont, goldBrush, 56, 13);
@@ -559,6 +569,7 @@ namespace SpartanMetrics {
             dgvRaces.CellFormatting += (s, e) => {
                 if(e.RowIndex >= 0 && dgvRaces.Columns[e.ColumnIndex].Name == "Countdown" && e.Value is string txt) {
                     e.CellStyle!.Font = new Font(dgvRaces.Font, FontStyle.Bold);
+
                     if(txt.Contains("RACE DAY") || (int.TryParse(txt.Split(' ')[0], out int d) && d <= 14))
                         e.CellStyle.ForeColor = Color.FromArgb(218, 54, 51);
                     else if(int.TryParse(txt.Split(' ')[0], out int d2) && d2 <= 45)
@@ -570,7 +581,6 @@ namespace SpartanMetrics {
             grpRaces.Controls.Add(dgvRaces);
             grpRaces.Controls.Add(chkShowPastRaces);
             grpRaces.Controls.Add(raceBanner);
-            
 
             // 3. Interactive Multi-Sport Pace Calculator Section (Blank until Paces button is clicked)
             var grpCalc = new GroupBox {
@@ -585,27 +595,27 @@ namespace SpartanMetrics {
             double f = isMetric ? MilesToKm : 1.0;
 
             cmbCalcPreset.Items.AddRange(new object[] {
-                "Run",
-                "Bike",
-                "Swim",
-                "Triathlon",
-                "Fixed Time",
-                $"Sprint Triathlon ({16.00 * f:F2} {u})",
-                $"Olympic Triathlon ({31.94 * f:F2} {u})",
-                $"Half Ironman 70.3 ({70.30 * f:F2} {u})",
-                $"Full Ironman 140.6 ({140.60 * f:F2} {u})",
-                $"5K Run ({3.11 * f:F2} {u})",
-                $"10K Run ({6.21 * f:F2} {u})",
-                $"Half Marathon ({13.11 * f:F2} {u})",
-                $"Marathon ({26.22 * f:F2} {u})",
-                $"50K Ultra ({31.07 * f:F2} {u})",
-                $"50 Mile Ultra ({50.00 * f:F2} {u})",
-                $"100K Ultra ({62.14 * f:F2} {u})",
-                $"100 Mile Ultra ({100.00 * f:F2} {u})",
-                $"Spartathlon ({152.86 * f:F2} {u})",
-                $"Metric Century Ride ({62.14 * f:F2} {u})",
-                $"Century Ride ({100.00 * f:F2} {u})",
-                "Open Water Swim"
+                    "Run",
+                    "Bike",
+                    "Swim",
+                    "Triathlon",
+                    "Fixed Time",
+                    $"Sprint Triathlon ({16.00 * f:F2} {u})",
+                    $"Olympic Triathlon ({31.94 * f:F2} {u})",
+                    $"Half Ironman 70.3 ({70.30 * f:F2} {u})",
+                    $"Full Ironman 140.6 ({140.60 * f:F2} {u})",
+                    $"5K Run ({3.11 * f:F2} {u})",
+                    $"10K Run ({6.21 * f:F2} {u})",
+                    $"Half Marathon ({13.11 * f:F2} {u})",
+                    $"Marathon ({26.22 * f:F2} {u})",
+                    $"50K Ultra ({31.07 * f:F2} {u})",
+                    $"50 Mile Ultra ({50.00 * f:F2} {u})",
+                    $"100K Ultra ({62.14 * f:F2} {u})",
+                    $"100 Mile Ultra ({100.00 * f:F2} {u})",
+                    $"Spartathlon ({152.86 * f:F2} {u})",
+                    $"Metric Century Ride ({62.14 * f:F2} {u})",
+                    $"Century Ride ({100.00 * f:F2} {u})",
+                    "Open Water Swim"
             });
             cmbCalcPreset.SelectedIndex = 0;
             cmbCalcPreset.SelectedIndexChanged += (s, e) => {
@@ -706,48 +716,54 @@ namespace SpartanMetrics {
             StyleActionButton(btnSave, 96);
             btnSave.Enabled = true;
             btnSave.Click += (s, e) => SaveAllChanges();
-            bottomBar.Controls.Add(btnClose); bottomBar.Controls.Add(btnSave); bottomBar.Controls.Add(FormHelpDialog.CreateHelpButton(this, palette, "Upcoming Races — Guide & Examples", "HOW TO USE UPCOMING RACES & PACE TARGETS", "1. VIEWING UPCOMING RACES & COUNTDOWNS\r\n• Displays all active target races sorted chronologically with Days Out, Total Distance, Goal Time, Required Target Pace, and Recommended Taper Start.\r\n• Use Races -> Add a Race... to add new events or edit distances and goal times.\r\n\r\n2. MULTI-SPORT & PACING SPLITS\r\n• Select any race row to inspect leg-by-leg splits (Swim /100 yd, Bike mph, Run /mi) and taper countdown milestones.\r\n\r\n3. EXAMPLES\r\n• Marathon Taper Check: When Days Out reaches 14–21 days before a marathon (e.g., ATY Marathon, 26.20 mi, Goal 3:45:00 = 8:35 /mi), begin reducing weekly volume while keeping race-pace strides sharp.\r\n• 100-Mile Ultra Pacing: For a 100.00 mi goal under 22:00:00, Required Target Pace shows 13:12 /mi overall (including aid-station stops)."));
+            bottomBar.Controls.Add(btnClose);
+            bottomBar.Controls.Add(btnSave);
+            bottomBar.Controls.Add(FormHelpDialog.CreateHelpButton(this, palette, "Upcoming Races — Guide & Examples", "HOW TO USE UPCOMING RACES & PACE TARGETS", "1. VIEWING UPCOMING RACES & COUNTDOWNS\r\n• Displays all active target races sorted chronologically with Days Out, Total Distance, Goal Time, Required Target Pace, and Recommended Taper Start.\r\n• Use Races -> Add a Race... to add new events or edit distances and goal times.\r\n\r\n2. MULTI-SPORT & PACING SPLITS\r\n• Select any race row to inspect leg-by-leg splits (Swim /100 yd, Bike mph, Run /mi) and taper countdown milestones.\r\n\r\n3. EXAMPLES\r\n• Marathon Taper Check: When Days Out reaches 14–21 days before a marathon (e.g., ATY Marathon, 26.20 mi, Goal 3:45:00 = 8:35 /mi), begin reducing weekly volume while keeping race-pace strides sharp.\r\n• 100-Mile Ultra Pacing: For a 100.00 mi goal under 22:00:00, Required Target Pace shows 13:12 /mi overall (including aid-station stops)."));
             FormClosing += (s, e) => {
                 if(!hasUnsavedChanges)
                     return;
+
                 DialogResult prompt = MessageBox.Show(
-                this,
-                "You have unsaved changes to your goals or target races. Save before closing?",
-                "Unsaved Changes",
-                MessageBoxButtons.YesNoCancel,
-                MessageBoxIcon.Question);
-                if(prompt == DialogResult.Cancel) {
-                    e.Cancel = true;
-                }
-                else if(prompt == DialogResult.Yes) {
-                    SaveAllChanges();
-                }
+                    this,
+                    "You have unsaved changes to your goals or target races. Save before closing?",
+                    "Unsaved Changes",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Question);
+
+                e.Cancel = true;
+
+                SaveAllChanges();
             };
-            grpGoals.Visible = false; mainPanel.Controls.Add(grpGoals, 0, 0);
+            grpGoals.Visible = false;
+            mainPanel.Controls.Add(grpGoals, 0, 0);
             mainPanel.Controls.Add(grpRaces, 0, 1);
             mainPanel.Controls.Add(grpCalc, 0, 2);
             mainPanel.Controls.Add(bottomBar, 0, 3);
             Controls.Add(mainPanel);
         }
 
-        /// 
+        /// <summary>
         /// Adds the discipline selected in the Add Goal dropdown back to the Weekly and Annual Goals table.
-        /// 
+        /// </summary>
         private void AddSelectedGoalDiscipline() {
             string? selected = cmbAddGoalDiscipline.SelectedItem?.ToString();
+
             if(string.IsNullOrEmpty(selected))
                 return;
+
             activeGoalDisciplines.Add(selected);
             RebuildGoalRowsLayout();
             RefreshGoalBars();
             MarkDirty();
         }
-        /// 
+
+        /// <summary>
         /// Removes the specified discipline row from the Weekly and Annual Goals table and zeros its stored goals.
-        /// 
         /// The discipline name (Run, Bike, or Swim) to remove.
+        /// </summary>
         private void RemoveGoalDiscipline(string discipline) {
             activeGoalDisciplines.Remove(discipline);
+
             if(discipline == "Run") {
                 numWeeklyRunGoal.Value = 0;
                 numAnnualRunGoal.Value = 0;
@@ -760,35 +776,41 @@ namespace SpartanMetrics {
                 numWeeklySwimYards.Value = 0;
                 numAnnualSwimYards.Value = 0;
             }
+
             RebuildGoalRowsLayout();
             MarkDirty();
         }
-        /// 
+
+        /// <summary>
         /// Marks the form as having unsaved edits and enables the Save button.
-        /// 
+        /// </summary>
         private void MarkDirty() {
             if(isInitializing)
                 return;
+
             hasUnsavedChanges = true;
             btnSave.Enabled = true;
         }
-        /// 
+
+        /// <summary>
         /// Clears the dirty flag and disables the Save button after changes are persisted.
-        /// 
+        /// </summary>
         private void ClearDirty() {
             hasUnsavedChanges = false;
             btnSave.Enabled = false;
         }
-        /// 
+
+        /// <summary>
         /// Determines whether Triathlon is currently selected in the race sport dropdown.
-        /// 
-        ///  if Triathlon is selected; otherwise, .
+        /// if Triathlon is selected; otherwise, .
+        /// </summary>
         private bool IsTriathlonSelected() =>
         string.Equals(cmbRaceSport.SelectedItem?.ToString(), "Triathlon", StringComparison.OrdinalIgnoreCase);
-        /// 
+
+        /// <summary>
         /// Determines whether Fixed Time is currently selected in the race sport dropdown.
-        /// 
-        ///  if Fixed Time is selected; otherwise, .
+        /// if Fixed Time is selected; otherwise, .
+        /// </summary>
         private bool IsFixedTimeSelected() =>
         string.Equals(cmbRaceSport.SelectedItem?.ToString(), "Fixed Time", StringComparison.OrdinalIgnoreCase);
 
@@ -803,8 +825,8 @@ namespace SpartanMetrics {
             lblFixedDiscipline.Visible = isFixed;
             cmbFixedTimeDiscipline.Visible = isFixed;
             lblSingleMiles.Text = isFixed
-                ? (isMetric ? "Goal km:" : "Goal Miles:")
-                : (isMetric ? "Total km:" : "Total Miles:");
+            ? (isMetric ? "Goal km:" : "Goal Miles:")
+            : (isMetric ? "Total km:" : "Total Miles:");
             lblGoalTime.Text = isFixed ? "Fixed Time (H:M:S):" : "Goal (H:M:S):";
 
             lblSwimMiles.Text = isMetric ? "Swim (km):" : "Swim (mi):";
@@ -843,12 +865,16 @@ namespace SpartanMetrics {
                 numAnnualSwimYards.Value = (decimal)Math.Clamp(Math.Round(dataStore.AnnualSwimGoal * swimFactor), 0, 5000000);
 
                 activeGoalDisciplines.Clear();
+
                 if(numWeeklyRunGoal.Value > 0 || numAnnualRunGoal.Value > 0)
                     activeGoalDisciplines.Add("Run");
+
                 if(numWeeklyBikeGoal.Value > 0 || numAnnualBikeGoal.Value > 0)
                     activeGoalDisciplines.Add("Bike");
+
                 if(numWeeklySwimYards.Value > 0 || numAnnualSwimYards.Value > 0)
                     activeGoalDisciplines.Add("Swim");
+
                 if(activeGoalDisciplines.Count == 0)
                     activeGoalDisciplines.Add("Run");
 
@@ -912,13 +938,13 @@ namespace SpartanMetrics {
 
                 prgWeeklySwim.Value = (int)Math.Clamp(progress.WeeklyPercent, 0, 100);
                 lblWeeklySwimStatus.Text = targetWeekSwim > 0
-                    ? $"{currentWeekSwim:N0} / {targetWeekSwim:N0} {swimUnit} ({progress.WeeklyPercent:F0}%)"
-                    : $"{currentWeekSwim:N0} {swimUnit}";
+                ? $"{currentWeekSwim:N0} / {targetWeekSwim:N0} {swimUnit} ({progress.WeeklyPercent:F0}%)"
+                : $"{currentWeekSwim:N0} {swimUnit}";
 
                 prgAnnualSwim.Value = (int)Math.Clamp(progress.AnnualPercent, 0, 100);
                 lblAnnualSwimStatus.Text = targetYearSwim > 0
-                    ? $"{currentYearSwim:N0} / {targetYearSwim:N0} {swimUnit} ({progress.AnnualPercent:F0}%)"
-                    : $"{currentYearSwim:N0} {swimUnit}";
+                ? $"{currentYearSwim:N0} / {targetYearSwim:N0} {swimUnit} ({progress.AnnualPercent:F0}%)"
+                : $"{currentYearSwim:N0} {swimUnit}";
             }
         }
 
@@ -948,15 +974,14 @@ namespace SpartanMetrics {
 
             prgWeek.Value = (int)Math.Clamp(progress.WeeklyPercent, 0, 100);
             lblWeek.Text = weeklyGoalDisplay > 0
-                ? $"{currentWeek:F1} / {weeklyGoalDisplay:F1} {unit} ({progress.WeeklyPercent:F0}%)"
-                : $"{currentWeek:F1} {unit}";
+            ? $"{currentWeek:F1} / {weeklyGoalDisplay:F1} {unit} ({progress.WeeklyPercent:F0}%)"
+            : $"{currentWeek:F1} {unit}";
 
             prgYear.Value = (int)Math.Clamp(progress.AnnualPercent, 0, 100);
             lblYear.Text = annualGoalDisplay > 0
-                ? $"{currentYear:F0} / {annualGoalDisplay:F0} {unit} ({progress.AnnualPercent:F0}%)"
-                : $"{currentYear:F0} {unit}";
+            ? $"{currentYear:F0} / {annualGoalDisplay:F0} {unit} ({progress.AnnualPercent:F0}%)"
+            : $"{currentYear:F0} {unit}";
         }
-
 
         /// <summary>
         /// Rebuilds the active goal rows (<c>Run</c>, <c>Bike</c>, <c>Swim</c>) inside <see cref="goalsGrid"/>
@@ -968,8 +993,8 @@ namespace SpartanMetrics {
             goalsGrid.RowStyles.Clear();
 
             string[] ordered = new[] { "Run", "Bike", "Swim" }
-                .Where(d => activeGoalDisciplines.Contains(d))
-                .ToArray();
+            .Where(d => activeGoalDisciplines.Contains(d))
+            .ToArray();
 
             goalsGrid.Dock = DockStyle.Top;
             goalsGrid.RowCount = Math.Max(1, ordered.Length);
@@ -1028,13 +1053,14 @@ namespace SpartanMetrics {
             }
 
             string[] availableToAdd = new[] { "Run", "Bike", "Swim" }
-                .Where(d => !activeGoalDisciplines.Contains(d))
-                .ToArray();
+            .Where(d => !activeGoalDisciplines.Contains(d))
+            .ToArray();
             cmbAddGoalDiscipline.Items.Clear();
             cmbAddGoalDiscipline.Items.AddRange(availableToAdd);
             bool canAdd = availableToAdd.Length > 0;
             cmbAddGoalDiscipline.Enabled = canAdd;
             btnAddGoalDiscipline.Enabled = canAdd;
+
             if(canAdd)
                 cmbAddGoalDiscipline.SelectedIndex = 0;
 
@@ -1053,6 +1079,7 @@ namespace SpartanMetrics {
             string? raceDate = dgvRaces.CurrentRow.Cells["Date"].Value?.ToString();
             TargetRaceEntry? match = dataStore.TargetRaces.FirstOrDefault(r =>
                 r.Name == raceName && r.RaceDate.ToString("MM/dd/yyyy") == raceDate);
+
             if(match == null)
                 return;
 
@@ -1072,17 +1099,16 @@ namespace SpartanMetrics {
                 }
 
                 dtpRaceDate.Value = match.RaceDate >= dtpRaceDate.MinDate && match.RaceDate <= dtpRaceDate.MaxDate
-                    ? match.RaceDate
-                    : DateTime.Today;
+                ? match.RaceDate
+                : DateTime.Today;
 
                 if(IsTriathlonSelected()) {
                     numSwimMiles.Value = Math.Clamp((decimal)(match.SwimMiles * distFactor), numSwimMiles.Minimum, numSwimMiles.Maximum);
                     numBikeMiles.Value = Math.Clamp((decimal)(match.BikeMiles * distFactor), numBikeMiles.Minimum, numBikeMiles.Maximum);
                     numRunMiles.Value = Math.Clamp((decimal)(match.RunMiles * distFactor), numRunMiles.Minimum, numRunMiles.Maximum);
                 }
-                else {
-                    numRaceMiles.Value = Math.Clamp((decimal)(match.DistanceMiles * distFactor), numRaceMiles.Minimum, numRaceMiles.Maximum);
-                }
+
+                numRaceMiles.Value = Math.Clamp((decimal)(match.DistanceMiles * distFactor), numRaceMiles.Minimum, numRaceMiles.Maximum);
 
                 TimeSpan goal = TimeSpan.FromSeconds(Math.Max(0, match.GoalDurationSeconds));
                 numGoalHours.Value = Math.Clamp((int)goal.TotalHours, (int)numGoalHours.Minimum, (int)numGoalHours.Maximum);
@@ -1105,6 +1131,7 @@ namespace SpartanMetrics {
                 return;
 
             string updatedName = txtRaceName.Text.Trim();
+
             if(string.IsNullOrEmpty(updatedName)) {
                 MessageBox.Show(this, "Enter a race name before updating.", "Missing Race Name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -1118,8 +1145,8 @@ namespace SpartanMetrics {
             double run = isTri ? (double)numRunMiles.Value / distFactor : 0;
             double totalMiles = isTri ? Math.Round(swim + bike + run, 2) : (double)numRaceMiles.Value / distFactor;
             double totalSeconds = ((double)numGoalHours.Value * 3600.0) +
-                ((double)numGoalMins.Value * 60.0) +
-                (double)numGoalSecs.Value;
+            ((double)numGoalMins.Value * 60.0) +
+            (double)numGoalSecs.Value;
 
             editingRace.Name = updatedName;
             editingRace.Sport = cmbRaceSport.SelectedItem?.ToString() ?? "Running";
@@ -1133,6 +1160,7 @@ namespace SpartanMetrics {
 
             RefreshRacesGrid();
             ClearRaceEditor();
+
             if(markDirtyAfter)
                 MarkDirty();
         }
@@ -1145,6 +1173,7 @@ namespace SpartanMetrics {
         /// <param name="markDirtyAfter"><see langword="true"/> to enable the Save button after adding the race.</param>
         private void TryAddPendingRace(bool showWarningIfEmpty, bool markDirtyAfter = true) {
             string name = txtRaceName.Text.Trim();
+
             if(string.IsNullOrEmpty(name)) {
                 if(showWarningIfEmpty)
                     MessageBox.Show(this, "Enter a race name first.", "Missing Race Name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -1159,8 +1188,8 @@ namespace SpartanMetrics {
             double run = isTri ? (double)numRunMiles.Value / distFactor : 0;
             double totalMiles = isTri ? Math.Round(swim + bike + run, 2) : (double)numRaceMiles.Value / distFactor;
             double totalSeconds = ((double)numGoalHours.Value * 3600.0) +
-                ((double)numGoalMins.Value * 60.0) +
-                (double)numGoalSecs.Value;
+            ((double)numGoalMins.Value * 60.0) +
+            (double)numGoalSecs.Value;
 
             dataStore.TargetRaces.Add(new TargetRaceEntry {
                 Name = name,
@@ -1176,13 +1205,14 @@ namespace SpartanMetrics {
 
             RefreshRacesGrid();
             ClearRaceEditor();
+
             if(markDirtyAfter)
                 MarkDirty();
         }
 
-        /// 
+        /// <summary>
         /// Clears the race editor inputs and exits edit mode so a new race can be entered.
-        /// 
+        /// </summary>
         private void ClearRaceEditor() {
             bool previousInit = isInitializing;
             isInitializing = true;
@@ -1209,31 +1239,36 @@ namespace SpartanMetrics {
             }
         }
 
-        /// 
+        /// <summary>
         /// Prompts for user confirmation and deletes the selected target race from the data store.
-        /// 
         /// The Remove Selected button raising the click event.
         /// An  instance containing the event data.
+        /// </summary>
         private void BtnRemoveRace_Click(object? sender, EventArgs e) {
             if(dgvRaces.CurrentRow == null || dgvRaces.CurrentRow.Index < 0) {
                 MessageBox.Show(this, "Select a race in the table first.", "No Race Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
             string? raceName = dgvRaces.CurrentRow.Cells["Race"].Value?.ToString();
             string? raceDate = dgvRaces.CurrentRow.Cells["Date"].Value?.ToString();
             TargetRaceEntry? match = dataStore.TargetRaces.FirstOrDefault(r =>
-            r.Name == raceName && r.RaceDate.ToString("MM/dd/yyyy") == raceDate);
+                r.Name == raceName && r.RaceDate.ToString("MM/dd/yyyy") == raceDate);
+
             if(match == null)
                 return;
+
             DialogResult confirm = MessageBox.Show(
-            this,
-            $"Are you sure you want to remove '{match.Name}' ({match.RaceDate:MM/dd/yyyy})?",
-            "Confirm Remove Target Race",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question,
-            MessageBoxDefaultButton.Button2);
+                this,
+                $"Are you sure you want to remove '{match.Name}' ({match.RaceDate:MM/dd/yyyy})?",
+                "Confirm Remove Target Race",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
+
             if(confirm != DialogResult.Yes)
                 return;
+
             dataStore.TargetRaces.Remove(match);
             RefreshRacesGrid();
             ClearRaceEditor();
@@ -1251,60 +1286,62 @@ namespace SpartanMetrics {
             string runPaceUnit = isMetric ? "/km" : "/mi";
 
             var rows = dataStore.TargetRaces.Where(r => chkShowPastRaces.Checked || r.RaceDate.Date >= DateTime.Today)
-                .OrderBy(r => r.RaceDate)
-                .Select(r => {
-                    RacePlanSummary plan = DashboardLogic.CalculateRacePlan(r, DateTime.Today);
-                    string countdown = plan.DaysRemaining > 0 ? $"{plan.DaysRemaining} days"
-                        : plan.DaysRemaining == 0 ? "RACE DAY!"
-                        : $"{Math.Abs(plan.DaysRemaining)}d ago";
+            .OrderBy(r => r.RaceDate)
+            .Select(r => {
+                RacePlanSummary plan = DashboardLogic.CalculateRacePlan(r, DateTime.Today);
+                string countdown = plan.DaysRemaining > 0 ? $"{plan.DaysRemaining} days"
+                : plan.DaysRemaining == 0 ? "RACE DAY!"
+                : $"{Math.Abs(plan.DaysRemaining)}d ago";
 
-                    bool isFixed = plan.Sport.Equals("Fixed Time", StringComparison.OrdinalIgnoreCase);
-                    string sportDisplay = isFixed && !string.IsNullOrEmpty(r.FixedTimeDiscipline)
-                        ? $"Fixed Time ({r.FixedTimeDiscipline})"
-                        : plan.Sport;
+                bool isFixed = plan.Sport.Equals("Fixed Time", StringComparison.OrdinalIgnoreCase);
+                string sportDisplay = isFixed && !string.IsNullOrEmpty(r.FixedTimeDiscipline)
+                ? $"Fixed Time ({r.FixedTimeDiscipline})"
+                : plan.Sport;
 
-                    string distanceDisplay = plan.Sport.Equals("Triathlon", StringComparison.OrdinalIgnoreCase) && (r.SwimMiles > 0 || r.BikeMiles > 0 || r.RunMiles > 0)
-                        ? $"{r.SwimMiles * distFactor:F2} swim + {r.BikeMiles * distFactor:F2} bike + {r.RunMiles * distFactor:F2} run ({plan.DistanceMiles * distFactor:F2} {distUnit})"
-                        : isFixed
-                        ? $"Goal: {plan.DistanceMiles * distFactor:F2} {distUnit}"
-                        : $"{plan.DistanceMiles * distFactor:F2} {distUnit}";
+                string distanceDisplay = plan.Sport.Equals("Triathlon", StringComparison.OrdinalIgnoreCase) && (r.SwimMiles > 0 || r.BikeMiles > 0 || r.RunMiles > 0)
+                ? $"{r.SwimMiles * distFactor:F2} swim + {r.BikeMiles * distFactor:F2} bike + {r.RunMiles * distFactor:F2} run ({plan.DistanceMiles * distFactor:F2} {distUnit})"
+                : isFixed
+                ? $"Goal: {plan.DistanceMiles * distFactor:F2} {distUnit}"
+                : $"{plan.DistanceMiles * distFactor:F2} {distUnit}";
 
-                    string effectiveDiscipline = isFixed ? (r.FixedTimeDiscipline ?? "Run") : plan.Sport;
-                    string paceOrSpeed = plan.GoalDuration.TotalSeconds <= 0 ? "--"
-                        : effectiveDiscipline.Contains("Bike", StringComparison.OrdinalIgnoreCase) || effectiveDiscipline.Equals("Cycling", StringComparison.OrdinalIgnoreCase) || effectiveDiscipline.Equals("Triathlon", StringComparison.OrdinalIgnoreCase)
-                        ? (isMetric ? $"{plan.RequiredSpeedMph * MilesToKm:F1} km/h" : $"{plan.RequiredSpeedMph:F1} mph")
-                        : effectiveDiscipline.Contains("Swim", StringComparison.OrdinalIgnoreCase)
-                        ? $"{DashboardLogic.FormatPaceMinutes(isMetric ? plan.RequiredPaceMinPerKm / 10.0 : plan.RequiredPacePer100Yards)} {swimPaceUnit}"
-                        : $"{DashboardLogic.FormatPaceMinutes(isMetric ? plan.RequiredPaceMinPerKm : plan.RequiredPaceMinPerMile)} {runPaceUnit}";
+                string effectiveDiscipline = isFixed ? (r.FixedTimeDiscipline ?? "Run") : plan.Sport;
+                string paceOrSpeed = plan.GoalDuration.TotalSeconds <= 0 ? "--"
+                : effectiveDiscipline.Contains("Bike", StringComparison.OrdinalIgnoreCase) || effectiveDiscipline.Equals("Cycling", StringComparison.OrdinalIgnoreCase) || effectiveDiscipline.Equals("Triathlon", StringComparison.OrdinalIgnoreCase)
+                ? (isMetric ? $"{plan.RequiredSpeedMph * MilesToKm:F1} km/h" : $"{plan.RequiredSpeedMph:F1} mph")
+                : effectiveDiscipline.Contains("Swim", StringComparison.OrdinalIgnoreCase)
+                ? $"{DashboardLogic.FormatPaceMinutes(isMetric ? plan.RequiredPaceMinPerKm / 10.0 : plan.RequiredPacePer100Yards)} {swimPaceUnit}"
+                : $"{DashboardLogic.FormatPaceMinutes(isMetric ? plan.RequiredPaceMinPerKm : plan.RequiredPaceMinPerMile)} {runPaceUnit}";
 
-                    string durationDisplay = plan.GoalDuration.TotalSeconds > 0
-                        ? $"{(int)plan.GoalDuration.TotalHours}h {plan.GoalDuration.Minutes:D2}m {plan.GoalDuration.Seconds:D2}s"
-                        : "--";
+                string durationDisplay = plan.GoalDuration.TotalSeconds > 0
+                ? $"{(int)plan.GoalDuration.TotalHours}h {plan.GoalDuration.Minutes:D2}m {plan.GoalDuration.Seconds:D2}s"
+                : "--";
 
-                    return new {
-                        Race = plan.Name,
-                        Sport = sportDisplay,
-                        Date = plan.RaceDate.ToString("MM/dd/yyyy"),
-                        Countdown = countdown,
-                        Distance = distanceDisplay,
-                        GoalTime = isFixed ? $"Fixed: {durationDisplay}" : durationDisplay,
-                        TargetPace = paceOrSpeed,
-                        TaperStarts = plan.RecommendedTaperStart.ToString("MM/dd/yyyy")
-                    };
-                })
-                .ToList();
+                return new {
+                    Race = plan.Name,
+                    Sport = sportDisplay,
+                    Date = plan.RaceDate.ToString("MM/dd/yyyy"),
+                    Countdown = countdown,
+                    Distance = distanceDisplay,
+                    GoalTime = isFixed ? $"Fixed: {durationDisplay}" : durationDisplay,
+                    TargetPace = paceOrSpeed,
+                    TaperStarts = plan.RecommendedTaperStart.ToString("MM/dd/yyyy")
+                };
+            })
+            .ToList();
 
             dgvRaces.DataSource = null;
             dgvRaces.DataSource = rows;
 
-                        if(dgvRaces.Columns["Distance"] != null)
+            if(dgvRaces.Columns["Distance"] != null)
                 dgvRaces.Columns["Distance"]!.FillWeight = 185f;
+
             if(dgvRaces.Columns["Race"] != null)
                 dgvRaces.Columns["Race"]!.FillWeight = 135f;
 
             int visibleRows = Math.Max(1, rows.Count);
             int gridContentHeight = dgvRaces.ColumnHeadersHeight + (visibleRows * 30) + 2;
             int targetClientHeight = Math.Clamp(gridContentHeight + 345, 415, 920);
+
             if(WindowState == FormWindowState.Normal && Math.Abs(ClientSize.Height - targetClientHeight) > 6) {
                 ClientSize = new Size(ClientSize.Width, targetClientHeight);
                 CenterToParent();
@@ -1321,13 +1358,13 @@ namespace SpartanMetrics {
             double distFactor = isMetric ? MilesToKm : 1.0;
 
             double enteredTotal = isTriPreset
-                ? (double)(numCalcSwimMiles.Value + numCalcBikeMiles.Value + numCalcRunMiles.Value)
-                : (double)numCalcMiles.Value;
+            ? (double)(numCalcSwimMiles.Value + numCalcBikeMiles.Value + numCalcRunMiles.Value)
+            : (double)numCalcMiles.Value;
 
             double distMiles = enteredTotal / distFactor;
             double totalSeconds = ((double)numCalcHours.Value * 3600.0) +
-                ((double)numCalcMins.Value * 60.0) +
-                (double)numCalcSecs.Value;
+            ((double)numCalcMins.Value * 60.0) +
+            (double)numCalcSecs.Value;
 
             if(distMiles <= 0 || totalSeconds <= 0) {
                 lblCalcResult.Text = string.Empty;
@@ -1356,26 +1393,26 @@ namespace SpartanMetrics {
                 double runSec = totalSeconds - swimSec - bikeSec;
 
                 double swimPace = isMetric
-                    ? (swimMi > 0 ? (swimSec / 60.0) / ((swimMi * MetersPerMile) / 100.0) : 0)
-                    : (swimMi > 0 ? (swimSec / 60.0) / ((swimMi * YardsPerMile) / 100.0) : 0);
+                ? (swimMi > 0 ? (swimSec / 60.0) / ((swimMi * MetersPerMile) / 100.0) : 0)
+                : (swimMi > 0 ? (swimSec / 60.0) / ((swimMi * YardsPerMile) / 100.0) : 0);
                 double bikeSpeed = bikeSec > 0 ? (bikeMi * distFactor) / (bikeSec / 3600.0) : 0;
                 double runPace = runMi > 0 ? (runSec / 60.0) / (runMi * distFactor) : 0;
 
                 lblCalcResult.Text =
-                    $"Overall Triathlon Avg ({enteredTotal:F2} {distUnit}):   {speedText}   •   Total Time: {FormatDurationHms(totalSeconds)}\n" +
-                    $"Leg Splits:   Swim ({numCalcSwimMiles.Value:F2} {distUnit}): {FormatDurationHms(swimSec)} ({DashboardLogic.FormatPaceMinutes(swimPace)}{(isMetric ? "/100m" : "/100yd")})   |   " +
-                    $"Bike ({numCalcBikeMiles.Value:F1} {distUnit}): {FormatDurationHms(bikeSec)} ({bikeSpeed:F1} {(isMetric ? "km/h" : "mph")})   |   " +
-                    $"Run ({numCalcRunMiles.Value:F1} {distUnit}): {FormatDurationHms(runSec)} ({DashboardLogic.FormatPaceMinutes(runPace)}{(isMetric ? "/km" : "/mi")})";
+                $"Overall Triathlon Avg ({enteredTotal:F2} {distUnit}):   {speedText}   •   Total Time: {FormatDurationHms(totalSeconds)}\n" +
+                $"Leg Splits:   Swim ({numCalcSwimMiles.Value:F2} {distUnit}): {FormatDurationHms(swimSec)} ({DashboardLogic.FormatPaceMinutes(swimPace)}{(isMetric ? "/100m" : "/100yd")})   |   " +
+                $"Bike ({numCalcBikeMiles.Value:F1} {distUnit}): {FormatDurationHms(bikeSec)} ({bikeSpeed:F1} {(isMetric ? "km/h" : "mph")})   |   " +
+                $"Run ({numCalcRunMiles.Value:F1} {distUnit}): {FormatDurationHms(runSec)} ({DashboardLogic.FormatPaceMinutes(runPace)}{(isMetric ? "/km" : "/mi")})";
                 return;
             }
 
             // 2. Cycling Presets
             if(presetIdx == 1 || presetIdx == 18 || presetIdx == 19) {
                 lblCalcResult.Text = isMetric
-                    ? $"Cycling Target Speed:   {plan.RequiredSpeedMph * MilesToKm:F2} km/h   •   {plan.RequiredSpeedMph:F2} mph\n" +
-                      $"Bike Splits:   20 km: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 20.0)}   |   50 km: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 50.0)}   |   100 km: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 100.0)}"
-                    : $"Cycling Target Speed:   {plan.RequiredSpeedMph:F2} mph   •   {plan.RequiredSpeedMph * MilesToKm:F2} km/h\n" +
-                      $"Bike Splits:   25 Miles: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 25.0)}   |   50 Miles: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 50.0)}   |   100K (62.1 mi): {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 62.1371)}";
+                ? $"Cycling Target Speed:   {plan.RequiredSpeedMph * MilesToKm:F2} km/h   •   {plan.RequiredSpeedMph:F2} mph\n" +
+                $"Bike Splits:   20 km: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 20.0)}   |   50 km: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 50.0)}   |   100 km: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 100.0)}"
+                : $"Cycling Target Speed:   {plan.RequiredSpeedMph:F2} mph   •   {plan.RequiredSpeedMph * MilesToKm:F2} km/h\n" +
+                $"Bike Splits:   25 Miles: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 25.0)}   |   50 Miles: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 50.0)}   |   100K (62.1 mi): {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 62.1371)}";
                 return;
             }
 
@@ -1383,10 +1420,10 @@ namespace SpartanMetrics {
             if(presetIdx == 2 || presetIdx == 20) {
                 double pacePer100M = plan.RequiredPaceMinPerKm / 10.0;
                 lblCalcResult.Text = isMetric
-                    ? $"Swim Target Pace:   {DashboardLogic.FormatPaceMinutes(pacePer100M)} /100m   •   {speedText}\n" +
-                      $"Swim Splits:   400 m: {FormatDurationHms(pacePer100M * 4.0 * 60.0)}   |   800 m: {FormatDurationHms(pacePer100M * 8.0 * 60.0)}   |   1,500 m: {FormatDurationHms(pacePer100M * 15.0 * 60.0)}"
-                    : $"Swim Target Pace:   {DashboardLogic.FormatPaceMinutes(plan.RequiredPacePer100Yards)} /100yd   •   {speedText}\n" +
-                      $"Swim Splits:   500 yd: {FormatDurationHms(plan.RequiredPacePer100Yards * 5.0 * 60.0)}   |   1,000 yd: {FormatDurationHms(plan.RequiredPacePer100Yards * 10.0 * 60.0)}   |   1 Mile (1,760 yd): {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 1.0)}";
+                ? $"Swim Target Pace:   {DashboardLogic.FormatPaceMinutes(pacePer100M)} /100m   •   {speedText}\n" +
+                $"Swim Splits:   400 m: {FormatDurationHms(pacePer100M * 4.0 * 60.0)}   |   800 m: {FormatDurationHms(pacePer100M * 8.0 * 60.0)}   |   1,500 m: {FormatDurationHms(pacePer100M * 15.0 * 60.0)}"
+                : $"Swim Target Pace:   {DashboardLogic.FormatPaceMinutes(plan.RequiredPacePer100Yards)} /100yd   •   {speedText}\n" +
+                $"Swim Splits:   500 yd: {FormatDurationHms(plan.RequiredPacePer100Yards * 5.0 * 60.0)}   |   1,000 yd: {FormatDurationHms(plan.RequiredPacePer100Yards * 10.0 * 60.0)}   |   1 Mile (1,760 yd): {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 1.0)}";
                 return;
             }
 
@@ -1394,42 +1431,45 @@ namespace SpartanMetrics {
             if(presetIdx == 4) {
                 double hourlyDist = plan.RequiredSpeedMph * distFactor;
                 string primaryPace = isMetric
-                    ? $"{DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerKm)} /km"
-                    : $"{DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerMile)} /mi";
+                ? $"{DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerKm)} /km"
+                : $"{DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerMile)} /mi";
                 lblCalcResult.Text =
-                    $"Fixed Time Target Rate:   {speedText} ({hourlyDist:F2} {distUnit}/hr)   •   {primaryPace}\n" +
-                    $"Projected Distance Checkpoints:   1 Hour: {hourlyDist:F2} {distUnit}   |   3 Hours: {hourlyDist * 3.0:F2} {distUnit}   |   6 Hours: {hourlyDist * 6.0:F2} {distUnit}";
+                $"Fixed Time Target Rate:   {speedText} ({hourlyDist:F2} {distUnit}/hr)   •   {primaryPace}\n" +
+                $"Projected Distance Checkpoints:   1 Hour: {hourlyDist:F2} {distUnit}   |   3 Hours: {hourlyDist * 3.0:F2} {distUnit}   |   6 Hours: {hourlyDist * 6.0:F2} {distUnit}";
                 return;
             }
 
             // 5. Custom Run & Running / Ultra Presets
             lblCalcResult.Text = isMetric
-                ? $"Run Target Pace:   {DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerKm)} /km   •   {speedText}\n" +
-                  $"Run Splits:   5K: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 5.0)}   |   10K: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 10.0)}   |   Half Marathon: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 21.0975)}   |   Marathon: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 42.195)}"
-                : $"Run Target Pace:   {DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerMile)} /mi   •   {speedText}\n" +
-                  $"Run Splits:   5K: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 3.10686)}   |   10K: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 6.21371)}   |   Half Marathon: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 13.1094)}   |   Marathon: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 26.2188)}";
+            ? $"Run Target Pace:   {DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerKm)} /km   •   {speedText}\n" +
+            $"Run Splits:   5K: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 5.0)}   |   10K: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 10.0)}   |   Half Marathon: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 21.0975)}   |   Marathon: {FormatSplitAtDistance(plan.RequiredPaceMinPerKm, 42.195)}"
+            : $"Run Target Pace:   {DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerMile)} /mi   •   {speedText}\n" +
+            $"Run Splits:   5K: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 3.10686)}   |   10K: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 6.21371)}   |   Half Marathon: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 13.1094)}   |   Marathon: {FormatSplitAtDistance(plan.RequiredPaceMinPerMile, 26.2188)}";
         }
 
-        /// 
+        /// <summary>
         /// Formats a duration in seconds as H:mm:ss.
-        /// 
         /// The elapsed duration in seconds.
         /// A formatted H:mm:ss duration string.
+        /// </summary>
         private static string FormatDurationHms(double totalSeconds) {
             if(totalSeconds <= 0)
                 return "--";
+
             TimeSpan t = TimeSpan.FromSeconds(totalSeconds);
             return $"{(int)t.TotalHours}:{t.Minutes:D2}:{t.Seconds:D2}";
         }
-        /// 
+
+        /// <summary>
         /// Formats the elapsed split time at a checkpoint distance given an average pace in minutes per mile.
-        /// 
         /// Average pace in decimal minutes per mile.
         /// The checkpoint distance in miles.
         /// A formatted H:mm:ss split duration string, or "--" if pace is non-positive.
+        /// </summary>
         private static string FormatSplitAtDistance(double paceMinPerMile, double splitMiles) {
             if(paceMinPerMile <= 0)
                 return "--";
+
             TimeSpan t = TimeSpan.FromMinutes(paceMinPerMile * splitMiles);
             return $"{(int)t.TotalHours}:{t.Minutes:D2}:{t.Seconds:D2}";
         }
@@ -1446,6 +1486,7 @@ namespace SpartanMetrics {
             btn.FlatStyle = FlatStyle.Flat;
             btn.Cursor = Cursors.Hand;
             btn.FlatAppearance.BorderSize = 1;
+
             if(palette.DisplayName == "Default (Light)") {
                 btn.BackColor = SystemColors.ControlLight;
                 btn.ForeColor = SystemColors.ControlText;
@@ -1460,10 +1501,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
-
-
 

@@ -88,7 +88,7 @@ namespace SpartanMetrics.Tests {
                 if(child is FormsPlot fp)
                     plots.Add(fp);
                 else if(child is TabPage tp)
-                    tabs.Add(tp);
+                tabs.Add(tp);
 
                 if(child.HasChildren)
                     CollectControls(child, plots, tabs);

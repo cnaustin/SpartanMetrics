@@ -23,11 +23,13 @@ namespace SpartanMetrics {
         /// Refreshes the four top-level KPI summary cards with aggregate simulation totals.
         /// </summary>
         private void UpdateKpiCards() {
-            if (currentReport == null || currentCourse == null)
+            if(currentReport == null || currentCourse == null)
                 return;
+
             int hrs = (int)Math.Floor(currentReport.TotalElapsedTime.TotalHours);
             lblKpiFinishTime.Text = $"ESTIMATED FINISH: {hrs:D2}h {currentReport.TotalElapsedTime.Minutes:D2}m\nClock: {currentReport.EstimatedFinishTime:MM/dd/yyyy HH:mm}";
-            if (currentReport.Parameters.SportMode == CourseSportMode.Cycling) {
+
+            if(currentReport.Parameters.SportMode == CourseSportMode.Cycling) {
                 double spd = useImperialUnits ? currentReport.AverageMovingSpeedKmh * 0.621371 : currentReport.AverageMovingSpeedKmh;
                 lblKpiAvgPace.Text = $"AVG MOVING SPEED: {spd:F1} {(useImperialUnits ? "mph" : "km/h")}\nTarget Power: {currentReport.Parameters.TargetCyclingWatts:F0} W";
             }
@@ -46,12 +48,14 @@ namespace SpartanMetrics {
         /// Populates the checkpoint split grid with leg-by-leg pacing, arrival clock, and fueling values.
         /// </summary>
         private void PopulateGrid() {
-            if (currentCourse == null)
+            if(currentCourse == null)
                 return;
-            if (currentReport == null) {
+
+            if(currentReport == null) {
                 var previewParams = new CourseSimulationParameters { BaseFlatPaceMinPerKm = 6.0 };
                 currentReport = CoursePhysicsAndFuelingSolver.SimulateCourse(currentCourse, previewParams);
             }
+
             dgvSplits.SuspendLayout();
             dgvSplits.Columns.Clear();
             dgvSplits.Rows.Clear();
@@ -74,14 +78,14 @@ namespace SpartanMetrics {
             dgvSplits.Columns.Add("Sodium", "Sodium (mg)");
 
             IEnumerable<CourseLegSimulationResult> rows = chkMajorCheckpointsOnly.Checked
-                ? currentReport.Legs.Where(r => r.DestinationCategory == CourseCheckpointCategory.MajorAidOrCrew || r.DestinationCategory == CourseCheckpointCategory.Finish)
-                : currentReport.Legs;
+            ? currentReport.Legs.Where(r => r.DestinationCategory == CourseCheckpointCategory.MajorAidOrCrew || r.DestinationCategory == CourseCheckpointCategory.Finish)
+            : currentReport.Legs;
 
-            foreach (CourseLegSimulationResult leg in rows) {
+            foreach(CourseLegSimulationResult leg in rows) {
                 double p = useImperialUnits ? leg.EffectivePaceMinPerKm / 0.621371 : leg.EffectivePaceMinPerKm;
                 string paceStr = currentReport.Parameters.SportMode == CourseSportMode.Cycling
-                    ? $"{(leg.EffectiveSpeedKmh * (useImperialUnits ? 0.621371 : 1.0)):F1}"
-                    : $"{(int)Math.Floor(p)}:{(int)Math.Round((p - Math.Floor(p)) * 60.0):D2}";
+                ? $"{(leg.EffectiveSpeedKmh * (useImperialUnits ? 0.621371 : 1.0)):F1}"
+                : $"{(int)Math.Floor(p)}:{(int)Math.Round((p - Math.Floor(p)) * 60.0):D2}";
                 int rowIdx = dgvSplits.Rows.Add(
                     leg.LegNumber, leg.ToCheckpoint,
                     leg.DestinationCategory == CourseCheckpointCategory.MajorAidOrCrew ? "Major / Crew" : (leg.DestinationCategory == CourseCheckpointCategory.Finish ? "Finish" : "Aid / Split"),
@@ -94,11 +98,13 @@ namespace SpartanMetrics {
                     leg.EstimatedArrivalTime.ToString("MM/dd HH:mm"), $"{leg.EstimatedTempC:F1}°",
                     $"{leg.LegCarbsGrams:F0}", $"{(leg.LegFluidMl * (useImperialUnits ? 0.033814 : 1.0)):F0}", $"{leg.LegSodiumMg:F0}");
 
-                if (leg.DestinationCategory == CourseCheckpointCategory.MajorAidOrCrew || leg.DestinationCategory == CourseCheckpointCategory.Finish) {
-                    bool isLight = themeSurfaceBg.GetBrightness() > 0.5f; dgvSplits.Rows[rowIdx].DefaultCellStyle.ForeColor = isLight ? Color.FromArgb(12, 115, 58) : Color.FromArgb(130, 224, 170);
+                if(leg.DestinationCategory == CourseCheckpointCategory.MajorAidOrCrew || leg.DestinationCategory == CourseCheckpointCategory.Finish) {
+                    bool isLight = themeSurfaceBg.GetBrightness() > 0.5f;
+                    dgvSplits.Rows[rowIdx].DefaultCellStyle.ForeColor = isLight ? Color.FromArgb(12, 115, 58) : Color.FromArgb(130, 224, 170);
                     dgvSplits.Rows[rowIdx].DefaultCellStyle.Font = new Font("Segoe UI", 9.0f, FontStyle.Bold);
                 }
             }
+
             dgvSplits.ResumeLayout();
         }
 
@@ -108,10 +114,12 @@ namespace SpartanMetrics {
         /// <param name="sender">The toolbar button raising the click event.</param>
         /// <param name="e">Event arguments.</param>
         private void BtnExportCsv_Click(object? sender, EventArgs e) {
-            if (currentReport == null || currentCourse == null)
+            if(currentReport == null || currentCourse == null)
                 return;
+
             using SaveFileDialog sfd = new SaveFileDialog { Title = "Export Crew Plan", Filter = "CSV File (*.csv)|*.csv", FileName = $"{currentCourse.CourseName}_PaceAndFuelingPlan.csv" };
-            if (sfd.ShowDialog(this) == DialogResult.OK)
+
+            if(sfd.ShowDialog(this) == DialogResult.OK)
                 File.WriteAllText(sfd.FileName, CourseSimulationExporter.ExportToCsv(currentReport, useImperialUnits), Encoding.UTF8);
         }
 
@@ -121,7 +129,7 @@ namespace SpartanMetrics {
         /// <param name="sender">The toolbar button raising the click event.</param>
         /// <param name="e">Event arguments.</param>
         private void BtnCopyWristband_Click(object? sender, EventArgs e) {
-            if (currentReport != null) {
+            if(currentReport != null) {
                 Clipboard.SetText(CourseSimulationExporter.FormatWristbandText(currentReport, useImperialUnits));
                 MessageBox.Show(this, "Race pace & fueling band copied to clipboard.", "Copied", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -140,7 +148,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
 

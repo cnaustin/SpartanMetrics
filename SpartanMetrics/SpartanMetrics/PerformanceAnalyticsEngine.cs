@@ -53,16 +53,16 @@ namespace SpartanMetrics {
             double currentTsb) {
             // Compute rolling baselines for HRV and Resting HR from available history
             double baselineHrv = baselineHistory
-                .Where(b => b.HrvMs.HasValue)
-                .Select(b => b.HrvMs!.Value)
-                .DefaultIfEmpty(50.0)
-                .Average();
+            .Where(b => b.HrvMs.HasValue)
+            .Select(b => b.HrvMs!.Value)
+            .DefaultIfEmpty(50.0)
+            .Average();
 
             double baselineRhr = baselineHistory
-                .Where(b => b.RestingHeartRate.HasValue)
-                .Select(b => b.RestingHeartRate!.Value)
-                .DefaultIfEmpty(55.0)
-                .Average();
+            .Where(b => b.RestingHeartRate.HasValue)
+            .Select(b => b.RestingHeartRate!.Value)
+            .DefaultIfEmpty(55.0)
+            .Average();
 
             double score = 75.0;
 
@@ -131,11 +131,11 @@ namespace SpartanMetrics {
 
                 // Identify fastest running pace on efforts of at least 3.1 miles (5K+ benchmark)
                 var best5kRun = windowWorkouts
-                    .Where(w => w.Sport.Contains("Run", StringComparison.OrdinalIgnoreCase)
-                             && w.DistanceMiles >= 3.1
-                             && w.Duration.TotalMinutes > 0)
-                    .OrderBy(w => w.Duration.TotalMinutes / w.DistanceMiles)
-                    .FirstOrDefault();
+                .Where(w => w.Sport.Contains("Run", StringComparison.OrdinalIgnoreCase)
+                    && w.DistanceMiles >= 3.1
+                    && w.Duration.TotalMinutes > 0)
+                .OrderBy(w => w.Duration.TotalMinutes / w.DistanceMiles)
+                .FirstOrDefault();
 
                 if(best5kRun != null) {
                     double paceMinPerMile = best5kRun.Duration.TotalMinutes / best5kRun.DistanceMiles;
@@ -154,9 +154,9 @@ namespace SpartanMetrics {
 
                 // Identify longest single distance effort within the active window
                 var longestEffort = windowWorkouts
-                    .Where(w => w.DistanceMiles > 0)
-                    .OrderByDescending(w => w.DistanceMiles)
-                    .FirstOrDefault();
+                .Where(w => w.DistanceMiles > 0)
+                .OrderByDescending(w => w.DistanceMiles)
+                .FirstOrDefault();
 
                 if(longestEffort != null)
                     results.Add(new PeakPerformanceRecord {
@@ -174,6 +174,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
 

@@ -26,15 +26,15 @@ namespace SpartanMetrics {
         /// Loads all persisted <see cref="DailyBiometricRecord"/> entries from local disk.
         /// </summary>
         /// <returns>A chronologically sorted list of saved daily biometric records.</returns>
-                /// <summary>
-                /// Builds fallback daily biometric baselines from easy aerobic workouts when no wearable JSON is imported.
-                /// </summary>
-        public static List<DailyBiometricRecord> BuildFallbackFromWorkouts(IEnumerable<WorkoutSummary> workouts)
-        {
-            if (workouts == null)
+        /// <summary>
+        /// Builds fallback daily biometric baselines from easy aerobic workouts when no wearable JSON is imported.
+        /// </summary>
+        public static List<DailyBiometricRecord> BuildFallbackFromWorkouts(IEnumerable<WorkoutSummary> workouts) {
+            if(workouts == null)
                 return new List<DailyBiometricRecord>();
+
             return workouts.Where(w => w.AvgHeartRate > 0).GroupBy(w => w.Date.Date).OrderBy(g => g.Key).TakeLast(30)
-                .Select(g => new DailyBiometricRecord { Date = g.Key, RestingHeartRate = Math.Clamp(g.Min(w => w.AvgHeartRate) * 0.45, 42.0, 75.0) }).ToList();
+            .Select(g => new DailyBiometricRecord { Date = g.Key, RestingHeartRate = Math.Clamp(g.Min(w => w.AvgHeartRate) * 0.45, 42.0, 75.0) }).ToList();
         }
 
         /// <summary>
@@ -60,6 +60,7 @@ namespace SpartanMetrics {
             // Upsert incoming wearable fields while preserving existing non-null metrics
             foreach(var item in incomingRecords) {
                 DateTime day = item.Date.Date;
+
                 if(!existingByDate.TryGetValue(day, out var target)) {
                     target = new DailyBiometricRecord { Date = day };
                     existingByDate[day] = target;
@@ -67,16 +68,20 @@ namespace SpartanMetrics {
 
                 if(item.HrvMs.HasValue)
                     target.HrvMs = item.HrvMs;
+
                 if(item.RestingHeartRate.HasValue)
                     target.RestingHeartRate = item.RestingHeartRate;
+
                 if(item.SleepScore.HasValue)
                     target.SleepScore = item.SleepScore;
+
                 if(item.SleepHours.HasValue)
                     target.SleepHours = item.SleepHours;
             }
 
             var merged = existingByDate.Values.OrderBy(r => r.Date).ToList();
             string? directory = Path.GetDirectoryName(BiometricsFilePath);
+
             if(!string.IsNullOrEmpty(directory))
                 Directory.CreateDirectory(directory);
 
@@ -91,6 +96,7 @@ namespace SpartanMetrics {
         /// <returns>A list of parsed <see cref="DailyBiometricRecord"/> entries.</returns>
         public static List<DailyBiometricRecord> ParseBiometricJsonFile(string filePath) {
             var results = new List<DailyBiometricRecord>();
+
             if(!File.Exists(filePath))
                 return results;
 
@@ -99,10 +105,10 @@ namespace SpartanMetrics {
 
             // Support either a root JSON array or an object containing a "data" array (Oura v2 style)
             JsonElement itemsElement = root.ValueKind == JsonValueKind.Array
-                ? root
-                : root.TryGetProperty("data", out var dataProp) && dataProp.ValueKind == JsonValueKind.Array
-                    ? dataProp
-                    : default;
+            ? root
+            : root.TryGetProperty("data", out var dataProp) && dataProp.ValueKind == JsonValueKind.Array
+            ? dataProp
+            : default;
 
             if(itemsElement.ValueKind != JsonValueKind.Array)
                 return results;
@@ -131,8 +137,11 @@ namespace SpartanMetrics {
         /// <returns><c>true</c> if a valid date was parsed; otherwise <c>false</c>.</returns>
         private static bool TryReadDate(JsonElement element, out DateTime date) {
             string[] dateKeys = { "day", "date", "calendarDate", "timestamp" };
+
             foreach(string key in dateKeys)
+
                 if(element.TryGetProperty(key, out JsonElement prop) && prop.ValueKind == JsonValueKind.String)
+
                     if(DateTime.TryParse(prop.GetString(), out date))
                         return true;
 
@@ -148,6 +157,7 @@ namespace SpartanMetrics {
         /// <returns>The numeric value if present; otherwise <c>null</c>.</returns>
         private static double? ReadNullableDouble(JsonElement element, params string[] candidateKeys) {
             foreach(string key in candidateKeys)
+
                 if(element.TryGetProperty(key, out JsonElement prop) && prop.ValueKind == JsonValueKind.Number)
                     return prop.GetDouble();
 
@@ -155,5 +165,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
 

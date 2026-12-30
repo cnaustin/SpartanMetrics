@@ -40,7 +40,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the race calendar date.
         /// </summary>
-        public DateTime RaceDate { get; set; }
+        public DateTime RaceDate {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the raw distance or timed-event label reported by UltraSignup (for example, "50K" or "100 Miles").
@@ -55,18 +57,24 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the converted race distance in miles (0 when unknown).
         /// </summary>
-        public double DistanceMiles { get; set; }
+        public double DistanceMiles {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets a value indicating whether the event is a fixed-time race (for example, 12H or 24H)
         /// where PRs are ranked by maximum distance rather than fastest finish time.
         /// </summary>
-        public bool IsFixedTimeEvent { get; set; }
+        public bool IsFixedTimeEvent {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the official chip finish duration.
         /// </summary>
-        public TimeSpan FinishTime { get; set; }
+        public TimeSpan FinishTime {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the formatted finish time string from UltraSignup.
@@ -86,7 +94,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the UltraSignup runner rank percentage for the event.
         /// </summary>
-        public double RankPercent { get; set; }
+        public double RankPercent {
+            get; set;
+        }
     }
 
     /// <summary>
@@ -112,7 +122,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the UTC timestamp of the last successful UltraSignup sync.
         /// </summary>
-        public DateTime LastSyncedUtc { get; set; }
+        public DateTime LastSyncedUtc {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets all cached official UltraSignup race results.
@@ -133,17 +145,23 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets the canonical distance in miles used to order PR categories logically.
         /// </summary>
-        public double SortMiles { get; init; }
+        public double SortMiles {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the total number of finishes recorded in this category.
         /// </summary>
-        public int FinishCount { get; init; }
+        public int FinishCount {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the winning PR race result entry.
         /// </summary>
-        public required UltraSignupRaceResult BestRace { get; init; }
+        public required UltraSignupRaceResult BestRace {
+            get; init;
+        }
     }
 
     /// <summary>
@@ -236,17 +254,19 @@ namespace SpartanMetrics {
             return ParseParticipantHtml(html, fallbackProfile);
         }
 
-        /// 
+        /// <summary>
         /// Parses raw HTML from an UltraSignup participant or runner history page into structured
         /// UltraSignupRaceResult items.
-        /// 
         /// The HTML markup retrieved via HTTP or WebView2 DOM capture.
         /// Fallback runner profile name when no group header precedes a table.
         /// A List of WorkoutSummary of normalized UltraSignupRaceResult records.
+        /// </summary>
         public static List<UltraSignupRaceResult> ParseParticipantHtml(string html, string defaultProfile) {
             var results = new List<UltraSignupRaceResult>();
+
             if(string.IsNullOrWhiteSpace(html))
                 return results;
+
             string currentProfile = string.IsNullOrWhiteSpace(defaultProfile) ? "Runner" : defaultProfile.Trim();
 
             // Match runner group headings and table rows in document order
@@ -260,32 +280,38 @@ namespace SpartanMetrics {
             foreach(Match m in tokenRegex.Matches(html)) {
                 string tag = m.Groups["tag"].Value.ToLowerInvariant();
                 string inner = m.Groups["inner"].Value;
+
                 if(tag != "tr") {
                     string plain = CleanHtmlText(inner);
+
                     if(plain.Length is > 5 and < 110 &&
-                    Regex.IsMatch(plain, @"\b[MF]\d{1,3}\b", RegexOptions.IgnoreCase) &&
-                    plain.Contains('-')) {
+                        Regex.IsMatch(plain, @"\b[MF]\d{1,3}\b", RegexOptions.IgnoreCase) &&
+                        plain.Contains('-')) {
                         currentProfile = plain;
                     }
                     continue;
                 }
                 var cellMatches = cellRegex.Matches(inner);
+
                 if(cellMatches.Count < 4)
                     continue;
                 var cells = cellMatches
                 .Select(c => CleanHtmlText(c.Groups["inner"].Value))
                 .Where(text => !string.IsNullOrWhiteSpace(text))
                 .ToList();
+
                 if(cells.Count < 4)
                     continue;
                 int dateIdx = cells.FindIndex(c =>
-                DateTime.TryParse(c, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dt) &&
-                dt.Year >= 1980 && dt.Year <= 2100);
+                    DateTime.TryParse(c, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dt) &&
+                    dt.Year >= 1980 && dt.Year <= 2100);
+
                 if(dateIdx < 0)
                     continue;
                 DateTime.TryParse(cells[dateIdx], CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime raceDate);
                 int timeIdx = -1;
                 TimeSpan finishTime = TimeSpan.Zero;
+
                 for(int i = dateIdx + 1; i < cells.Count; i++) {
                     if(TryParseUltraDuration(cells[i], out TimeSpan parsedDur)) {
                         timeIdx = i;
@@ -293,27 +319,33 @@ namespace SpartanMetrics {
                         break;
                     }
                 }
+
                 if(timeIdx < 0 || finishTime <= TimeSpan.Zero)
                     continue;
                 string eventName = dateIdx + 1 < timeIdx
                 ? cells[dateIdx + 1]
                 : dateIdx > 0 ? cells[dateIdx - 1] : "UltraSignup Event";
                 string rawDistance = string.Empty;
+
                 for(int i = dateIdx + 1; i < cells.Count; i++) {
                     if(i == timeIdx)
                         continue;
+
                     if(LooksLikeDistanceOrTimedLabel(cells[i])) {
                         rawDistance = cells[i];
                         break;
                     }
                 }
+
                 if(string.IsNullOrWhiteSpace(rawDistance))
                     rawDistance = ExtractDistanceFromEventName(eventName);
                 var (category, miles, isFixedTime) = NormalizeDistanceCategory(rawDistance, eventName);
                 double rankPct = 0;
                 string overallPlace = string.Empty;
+
                 for(int i = timeIdx + 1; i < cells.Count; i++) {
                     string token = cells[i];
+
                     if(token.EndsWith("%") && double.TryParse(token.TrimEnd('%'), NumberStyles.Any, CultureInfo.InvariantCulture, out double pct))
                         rankPct = pct;
                     else if(string.IsNullOrEmpty(overallPlace) && Regex.IsMatch(token, @"^\d+(\s*/\s*\d+)?$"))
@@ -333,6 +365,7 @@ namespace SpartanMetrics {
                     RankPercent = rankPct
                 });
             }
+
             return results
             .GroupBy(r => $"{r.RunnerProfile}|{r.EventName}|{r.RaceDate:yyyy-MM-dd}|{r.FormattedFinishTime}")
             .Select(g => g.First())
@@ -350,21 +383,23 @@ namespace SpartanMetrics {
         /// <returns>A deduplicated List of WorkoutSummary of <see cref="UltraSignupRaceResult"/> records sorted newest first.</returns>
         public static List<UltraSignupRaceResult> ParseRenderedPageText(string pageText, string defaultProfile) {
             var results = new List<UltraSignupRaceResult>();
+
             if(string.IsNullOrWhiteSpace(pageText))
                 return results;
 
             // Split rendered page text on newlines AND tabs so table cells and flex columns become clean tokens
             List<string> lines = pageText
-                .Split(new[] { "\r\n", "\r", "\n", "\t" }, StringSplitOptions.RemoveEmptyEntries)
-                .Select(l => Regex.Replace(l, @"\s+", " ").Trim())
-                .Where(l => !string.IsNullOrWhiteSpace(l))
-                .ToList();
+            .Split(new[] { "\r\n", "\r", "\n", "\t" }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(l => Regex.Replace(l, @"\s+", " ").Trim())
+            .Where(l => !string.IsNullOrWhiteSpace(l))
+            .ToList();
 
             string currentProfile = string.IsNullOrWhiteSpace(defaultProfile) ? "Runner" : defaultProfile.Trim();
 
             // Detect runner header such as "Christina Austin F56"
             for(int i = 0; i < lines.Count; i++) {
                 Match profMatch = Regex.Match(lines[i], @"^([A-Za-z][A-Za-z\s\.\-']+?)\s+([MF]\d{1,3})$");
+
                 if(profMatch.Success) {
                     currentProfile = $"{profMatch.Groups[1].Value.Trim()} ({profMatch.Groups[2].Value.ToUpperInvariant()})";
                     break;
@@ -379,23 +414,27 @@ namespace SpartanMetrics {
                 // Look backward up to 5 tokens for the event title (skipping metadata lines)
                 string eventLine = string.Empty;
                 string overallPlace = string.Empty;
+
                 for(int back = 1; back <= 5 && i - back >= 0; back++) {
                     string candidate = lines[i - back];
+
                     if(TryParseUltraDateLine(candidate, out _))
                         break;
 
                     if(candidate.StartsWith("Overall:", StringComparison.OrdinalIgnoreCase)) {
                         Match ovMatch = Regex.Match(candidate, @"Overall:\s*(\d+)", RegexOptions.IgnoreCase);
+
                         if(ovMatch.Success)
                             overallPlace = ovMatch.Groups[1].Value;
                         continue;
                     }
+
                     if(candidate.StartsWith("Age:", StringComparison.OrdinalIgnoreCase) ||
-                       candidate.StartsWith("Rank:", StringComparison.OrdinalIgnoreCase) ||
-                       candidate.StartsWith("DP:", StringComparison.OrdinalIgnoreCase) ||
-                       candidate.Contains("Trophies", StringComparison.OrdinalIgnoreCase) ||
-                       candidate.Contains("Races", StringComparison.OrdinalIgnoreCase) ||
-                       candidate.Equals("Photos", StringComparison.OrdinalIgnoreCase)) {
+                        candidate.StartsWith("Rank:", StringComparison.OrdinalIgnoreCase) ||
+                        candidate.StartsWith("DP:", StringComparison.OrdinalIgnoreCase) ||
+                        candidate.Contains("Trophies", StringComparison.OrdinalIgnoreCase) ||
+                        candidate.Contains("Races", StringComparison.OrdinalIgnoreCase) ||
+                        candidate.Equals("Photos", StringComparison.OrdinalIgnoreCase)) {
                         continue;
                     }
 
@@ -424,27 +463,29 @@ namespace SpartanMetrics {
 
                     if(nextLine.StartsWith("Overall:", StringComparison.OrdinalIgnoreCase)) {
                         Match ovMatch = Regex.Match(nextLine, @"Overall:\s*(\d+)", RegexOptions.IgnoreCase);
+
                         if(ovMatch.Success && string.IsNullOrEmpty(overallPlace))
                             overallPlace = ovMatch.Groups[1].Value;
                     }
                     else if(nextLine.StartsWith("Rank:", StringComparison.OrdinalIgnoreCase)) {
                         Match rkMatch = Regex.Match(nextLine, @"([\d\.]+)\s*%");
+
                         if(rkMatch.Success && double.TryParse(rkMatch.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double rk))
                             rankPct = rk;
                     }
-                    else if(TryParseUltraDuration(nextLine, out TimeSpan parsedDur)) {
+                    else if(TimeSpan.TryParse(nextLine, out TimeSpan parsedDur))
                         finishTime = parsedDur;
-                    }
-                    else if(isFixedTime && double.TryParse(nextLine, NumberStyles.Any, CultureInfo.InvariantCulture, out double distVal) && distVal > 0 && distVal < 1000) {
+                    else if(double.TryParse(nextLine, NumberStyles.Any, CultureInfo.InvariantCulture, out double distVal) && distVal > 0)
                         fixedTimeMiles = distVal;
-                    }
                 }
 
                 // Handle fixed-time events (e.g., "Fat Ox - 6hrs" with 32.61 miles logged instead of HH:MM:SS)
                 if(isFixedTime && fixedTimeMiles > 0) {
                     miles = fixedTimeMiles;
+
                     if(finishTime <= TimeSpan.Zero) {
                         Match hrMatch = Regex.Match(category, @"^(\d+)\s*Hour", RegexOptions.IgnoreCase);
+
                         if(hrMatch.Success && int.TryParse(hrMatch.Groups[1].Value, out int hrs))
                             finishTime = TimeSpan.FromHours(hrs);
                     }
@@ -470,10 +511,10 @@ namespace SpartanMetrics {
             }
 
             return results
-                .GroupBy(r => $"{r.RunnerProfile}|{r.EventName}|{r.RaceDate:yyyy-MM-dd}|{r.FormattedFinishTime}")
-                .Select(g => g.First())
-                .OrderByDescending(r => r.RaceDate)
-                .ToList();
+            .GroupBy(r => $"{r.RunnerProfile}|{r.EventName}|{r.RaceDate:yyyy-MM-dd}|{r.FormattedFinishTime}")
+            .Select(g => g.First())
+            .OrderByDescending(r => r.RaceDate)
+            .ToList();
         }
 
         /// <summary>
@@ -485,10 +526,12 @@ namespace SpartanMetrics {
         private static bool TryParseUltraDateLine(string text, out DateTime date) {
             date = DateTime.MinValue;
             string clean = Regex.Replace(text.Trim(), @"\s+", " ");
+
             if(clean.Length is < 6 or > 26)
                 return false;
 
             string[] formats = { "MMM d, yyyy", "MMM dd, yyyy", "MMMM d, yyyy", "MMMM dd, yyyy", "M/d/yyyy", "MM/dd/yyyy", "yyyy-MM-dd" };
+
             if(DateTime.TryParseExact(clean, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime exact)) {
                 date = exact.Date;
                 return date.Year >= 1980 && date.Year <= 2100;
@@ -497,18 +540,20 @@ namespace SpartanMetrics {
             return false;
         }
 
-        /// 
+        /// <summary>
         /// Computes Personal Records across each distinct distance or fixed-time category from the supplied race results.
-        /// 
+        /// </summary>
         public static List<UltraSignupPrRecord> ComputePersonalRecords(IEnumerable<UltraSignupRaceResult> results) {
             var valid = results.Where(r => r.FinishTime > TimeSpan.Zero).ToList();
             var prList = new List<UltraSignupPrRecord>();
+
             foreach(var grp in valid.GroupBy(r => r.DistanceCategory)) {
                 bool isFixed = grp.Any(r => r.IsFixedTimeEvent);
                 UltraSignupRaceResult best = isFixed
                 ? grp.OrderByDescending(r => r.DistanceMiles).ThenBy(r => r.FinishTime).First()
                 : grp.OrderBy(r => r.FinishTime).First();
                 double sortMiles = grp.Max(r => r.DistanceMiles);
+
                 if(sortMiles <= 0)
                     sortMiles = EstimateSortMilesFromCategory(grp.Key);
                 prList.Add(new UltraSignupPrRecord {
@@ -518,52 +563,71 @@ namespace SpartanMetrics {
                     BestRace = best
                 });
             }
+
             return prList
             .OrderBy(p => p.SortMiles)
             .ThenBy(p => p.Category)
             .ToList();
         }
 
-        /// 
+        /// <summary>
         /// Normalizes a raw UltraSignup distance string or event title into a canonical PR bucket,
         /// distance in miles, and fixed-time indicator.
-        /// 
+        /// </summary>
         public static (string Category, double Miles, bool IsFixedTime) NormalizeDistanceCategory(string rawDistance, string eventName) {
             string combined = $"{rawDistance} {eventName}".ToLowerInvariant();
+
             if(combined.Contains("spartathlon") || combined.Contains("246k") || combined.Contains("246 km"))
                 return ("Spartathlon (246K)", 152.86, false);
+
             Match hourMatch = Regex.Match(rawDistance, @"\b(\d+)\s*(h|hr|hrs|hour|hours)\b", RegexOptions.IgnoreCase);
+
             if(hourMatch.Success && int.TryParse(hourMatch.Groups[1].Value, out int hours)) {
                 double parsedMiles = ExtractNumericMiles(rawDistance);
                 return ($"{hours} Hour", parsedMiles, true);
             }
+
             Match dayMatch = Regex.Match(rawDistance, @"\b(\d+)\s*(d|day|days)\b", RegexOptions.IgnoreCase);
+
             if(dayMatch.Success && int.TryParse(dayMatch.Groups[1].Value, out int days)) {
                 double parsedMiles = ExtractNumericMiles(rawDistance);
                 return ($"{days} Day", parsedMiles, true);
             }
+
             if(Regex.IsMatch(combined, @"\b100\s*(m|mi|mile|miles)\b") || combined.Contains("100 miler"))
                 return ("100 Mile", 100.0, false);
+
             if(Regex.IsMatch(combined, @"\b100\s*(k|km)\b"))
                 return ("100K", 62.14, false);
+
             if(Regex.IsMatch(combined, @"\b50\s*(m|mi|mile|miles)\b") || combined.Contains("50 miler"))
                 return ("50 Mile", 50.0, false);
+
             if(Regex.IsMatch(combined, @"\b50\s*(k|km)\b"))
                 return ("50K", 31.07, false);
+
             if(combined.Contains("half marathon") || combined.Contains("13.1"))
                 return ("Half Marathon", 13.11, false);
+
             if(combined.Contains("marathon") || combined.Contains("26.2"))
                 return ("Marathon", 26.22, false);
+
             if(Regex.IsMatch(combined, @"\b10\s*(k|km)\b"))
                 return ("10K", 6.21, false);
+
             if(Regex.IsMatch(combined, @"\b5\s*(k|km)\b"))
                 return ("5K", 3.11, false);
+
             Match kmMatch = Regex.Match(rawDistance, @"(\d+(.\d+)?)\s*(k|km)\b", RegexOptions.IgnoreCase);
+
             if(kmMatch.Success && double.TryParse(kmMatch.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double kmVal))
                 return ($"{kmVal:0.#}K", kmVal * 0.621371, false);
+
             Match miMatch = Regex.Match(rawDistance, @"(\d+(.\d+)?)\s*(m|mi|mile|miles)\b", RegexOptions.IgnoreCase);
+
             if(miMatch.Success && double.TryParse(miMatch.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double miVal))
                 return ($"{miVal:0.#} Mile", miVal, false);
+
             string clean = string.IsNullOrWhiteSpace(rawDistance) ? "Other Ultra" : rawDistance.Trim();
             return (clean, 0, false);
         }
@@ -575,11 +639,15 @@ namespace SpartanMetrics {
         /// <returns>The result of ExtractNumericMiles.</returns>
         private static double ExtractNumericMiles(string text) {
             Match mi = Regex.Match(text, @"(\d+(.\d+)?)\s*(mi|mile|miles)\b", RegexOptions.IgnoreCase);
+
             if(mi.Success && double.TryParse(mi.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double miVal))
                 return miVal;
+
             Match km = Regex.Match(text, @"(\d+(.\d+)?)\s*(k|km)\b", RegexOptions.IgnoreCase);
+
             if(km.Success && double.TryParse(km.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double kmVal))
                 return kmVal * 0.621371;
+
             return 0;
         }
 
@@ -590,11 +658,15 @@ namespace SpartanMetrics {
         /// <returns>The result of EstimateSortMilesFromCategory.</returns>
         private static double EstimateSortMilesFromCategory(string category) {
             Match hr = Regex.Match(category, @"^(\d+)\s*Hour", RegexOptions.IgnoreCase);
+
             if(hr.Success && int.TryParse(hr.Groups[1].Value, out int h))
                 return 200.0 + h;
+
             Match day = Regex.Match(category, @"^(\d+)\s*Day", RegexOptions.IgnoreCase);
+
             if(day.Success && int.TryParse(day.Groups[1].Value, out int d))
                 return 300.0 + (d * 24);
+
             return 999.0;
         }
 
@@ -626,24 +698,28 @@ namespace SpartanMetrics {
         private static bool TryParseUltraDuration(string text, out TimeSpan duration) {
             duration = TimeSpan.Zero;
             string clean = text.Trim();
+
             if(!clean.Contains(':'))
                 return false;
 
             string[] parts = clean.Split(':');
+
             if(parts.Length == 3 &&
-               int.TryParse(parts[0], out int h) &&
-               int.TryParse(parts[1], out int m) &&
-               double.TryParse(parts[2], NumberStyles.Any, CultureInfo.InvariantCulture, out double s)) {
+                int.TryParse(parts[0], out int h) &&
+                int.TryParse(parts[1], out int m) &&
+                double.TryParse(parts[2], NumberStyles.Any, CultureInfo.InvariantCulture, out double s)) {
                 duration = TimeSpan.FromHours(h) + TimeSpan.FromMinutes(m) + TimeSpan.FromSeconds(s);
+
                 return duration > TimeSpan.Zero;
             }
 
             if(parts.Length == 4 &&
-               int.TryParse(parts[0], out int d) &&
-               int.TryParse(parts[1], out int dh) &&
-               int.TryParse(parts[2], out int dm) &&
-               double.TryParse(parts[3], NumberStyles.Any, CultureInfo.InvariantCulture, out double ds)) {
+                int.TryParse(parts[0], out int d) &&
+                int.TryParse(parts[1], out int dh) &&
+                int.TryParse(parts[2], out int dm) &&
+                double.TryParse(parts[3], NumberStyles.Any, CultureInfo.InvariantCulture, out double ds)) {
                 duration = TimeSpan.FromDays(d) + TimeSpan.FromHours(dh) + TimeSpan.FromMinutes(dm) + TimeSpan.FromSeconds(ds);
+
                 return duration > TimeSpan.Zero;
             }
 
@@ -670,9 +746,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
-
 

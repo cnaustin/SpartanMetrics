@@ -30,8 +30,8 @@ namespace SpartanMetrics {
         public static string GenerateAllSampleFiles(string rootOutputFolder = null) {
             if(string.IsNullOrWhiteSpace(rootOutputFolder))
                 rootOutputFolder = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
-                    "SpartanMetrics_TestSources");
+                Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+                "SpartanMetrics_TestSources");
 
             Directory.CreateDirectory(rootOutputFolder!);
 
@@ -196,8 +196,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
 

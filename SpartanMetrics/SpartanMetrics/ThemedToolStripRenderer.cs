@@ -34,14 +34,15 @@ namespace SpartanMetrics {
         /// </summary>
         /// <param name="e">Event arguments containing graphics surface and item bounds.</param>
         protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e) {
-            if (!e.Item.Selected && !e.Item.Pressed) {
+            if(!e.Item.Selected && !e.Item.Pressed) {
                 base.OnRenderMenuItemBackground(e);
                 return;
             }
+
             Rectangle rect = new(2, 1, e.Item.Width - 4, e.Item.Height - 2);
             Color fill = e.Item.IsOnDropDown
-                ? (palette.UseDarkTitleBar ? Color.FromArgb(46, palette.PrimaryAccent) : Color.FromArgb(28, palette.PrimaryAccent))
-                : ControlPaint.Dark(palette.MenuBg, 0.18f);
+            ? (palette.UseDarkTitleBar ? Color.FromArgb(46, palette.PrimaryAccent) : Color.FromArgb(28, palette.PrimaryAccent))
+            : ControlPaint.Dark(palette.MenuBg, 0.18f);
             Color border = e.Item.IsOnDropDown ? Color.FromArgb(140, palette.PrimaryAccent) : Color.FromArgb(150, Color.White);
             using var br = new SolidBrush(fill);
             using var pen = new Pen(border, 1f);
@@ -68,10 +69,11 @@ namespace SpartanMetrics {
         /// </summary>
         /// <param name="e">Event arguments containing text and graphics context.</param>
         protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e) {
-            if (e.Item.IsOnDropDown) {
+            if(e.Item.IsOnDropDown) {
                 double lum = (0.299 * palette.ControlBg.R) + (0.587 * palette.ControlBg.G) + (0.114 * palette.ControlBg.B);
                 e.TextColor = lum >= 145.0 ? Color.FromArgb(24, 34, 48) : Color.White;
             }
+
             base.OnRenderItemText(e);
         }
 

@@ -1,4 +1,4 @@
-// =============================================================================
+ï»¿// =============================================================================
 // File: CourseSimulationForm.BodyLayout.cs
 // Author: Christina Austin
 // Date: 12/27/2026
@@ -25,13 +25,15 @@ namespace SpartanMetrics {
             AddLabel(p, "Race Name:", 12, 8);
             cmbRaceName = new ComboBox { Location = new Point(12, 28), Width = 175, DropDownStyle = ComboBoxStyle.DropDown, BackColor = themeSurfaceBg, ForeColor = themeForeColor };
             var races = WorkoutHelper.Load().TargetRaces.OrderBy(r => r.RaceDate).ToList();
-            foreach (TargetRaceEntry r in races)
+
+            foreach(TargetRaceEntry r in races)
                 cmbRaceName.Items.Add(r);
+
             cmbRaceName.DisplayMember = "Name";
             TargetRaceEntry? nextRace = races.FirstOrDefault(r => r.RaceDate.Date >= DateTime.Today) ?? races.LastOrDefault();
             cmbRaceName.Text = nextRace?.Name ?? string.Empty;
             cmbRaceName.SelectedIndexChanged += (s, e) => {
-                if (cmbRaceName.SelectedItem is TargetRaceEntry sel) {
+                if(cmbRaceName.SelectedItem is TargetRaceEntry sel) {
                     dtpRaceStart.Value = sel.RaceDate.Date.AddHours(7);
                     UpdateSportModeLabels();
                 }
@@ -48,13 +50,13 @@ namespace SpartanMetrics {
             numTargetMinutes = AddNumeric(p, 293, 28, 66, 0m, 59m, 0m, 0, 5m);
             numTargetHours.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: true);
             numTargetMinutes.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: true);
-            numTargetHours.KeyUp += (s, e) => { if (decimal.TryParse(numTargetHours.Text, out decimal h)) { numTargetHours.Value = Math.Clamp(h, 0m, 99m); RunSimulation(solveFromGoalTime: true); } };
-            numTargetMinutes.KeyUp += (s, e) => { if (decimal.TryParse(numTargetMinutes.Text, out decimal m)) { numTargetMinutes.Value = Math.Clamp(m, 0m, 59m); RunSimulation(solveFromGoalTime: true); } };
+            numTargetHours.KeyUp += (s, e) => { if(decimal.TryParse(numTargetHours.Text, out decimal h)) { numTargetHours.Value = Math.Clamp(h, 0m, 99m); RunSimulation(solveFromGoalTime: true); } };
+            numTargetMinutes.KeyUp += (s, e) => { if(decimal.TryParse(numTargetMinutes.Text, out decimal m)) { numTargetMinutes.Value = Math.Clamp(m, 0m, 59m); RunSimulation(solveFromGoalTime: true); } };
 
             lblPaceOrWatts = AddLabel(p, useImperialUnits ? "Target Pace (min/mi):" : "Target Pace (min/km):", 215, 62);
             numPaceOrWatts = AddNumeric(p, 215, 82, 144, 2.0m, 600.0m, useImperialUnits ? 9.50m : 6.00m, 2, 0.10m);
             numPaceOrWatts.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: false);
-            numPaceOrWatts.KeyUp += (s, e) => { if (decimal.TryParse(numPaceOrWatts.Text, out decimal v)) { numPaceOrWatts.Value = Math.Clamp(v, numPaceOrWatts.Minimum, numPaceOrWatts.Maximum); RunSimulation(solveFromGoalTime: false); } };
+            numPaceOrWatts.KeyUp += (s, e) => { if(decimal.TryParse(numPaceOrWatts.Text, out decimal v)) { numPaceOrWatts.Value = Math.Clamp(v, numPaceOrWatts.Minimum, numPaceOrWatts.Maximum); RunSimulation(solveFromGoalTime: false); } };
 
             AddLabel(p, "Fatigue Drift (%):", 425, 8);
             numFatigueDrift = AddNumeric(p, 425, 28, 110, 0m, 50m, 10.0m, 1, 1.0m);
@@ -68,11 +70,11 @@ namespace SpartanMetrics {
             numMajorStopMin = AddNumeric(p, 565, 28, 120, 0m, 120m, 4.0m, 1, 0.5m);
             numMajorStopMin.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: lastSolvedFromGoalTime);
 
-            AddLabel(p, "Day Peak Temp (°C):", 565, 62);
+            AddLabel(p, "Day Peak Temp (ï¿½C):", 565, 62);
             numDayTempC = AddNumeric(p, 565, 82, 120, -10m, 48m, 26.0m, 1, 1.0m);
             numDayTempC.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: lastSolvedFromGoalTime);
 
-            AddLabel(p, "Night Low Temp (°C):", 725, 8);
+            AddLabel(p, "Night Low Temp (ï¿½C):", 725, 8);
             numNightTempC = AddNumeric(p, 725, 28, 115, -20m, 35m, 10.0m, 1, 1.0m);
             numNightTempC.ValueChanged += (s, e) => RunSimulation(solveFromGoalTime: lastSolvedFromGoalTime);
 
@@ -111,10 +113,18 @@ namespace SpartanMetrics {
             split.Panel1.Controls.Add(picCourseProfile);
 
             dgvSplits = new DataGridView {
-                Dock = DockStyle.Fill, BackgroundColor = themeSurfaceBg, ForeColor = themeForeColor,
-                GridColor = Color.FromArgb(48, 54, 68), BorderStyle = BorderStyle.None, RowHeadersVisible = false,
-                AllowUserToAddRows = false, AllowUserToDeleteRows = false, ReadOnly = true,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, EnableHeadersVisualStyles = false
+                Dock = DockStyle.Fill,
+                BackgroundColor = themeSurfaceBg,
+                ForeColor = themeForeColor,
+                GridColor = Color.FromArgb(48, 54, 68),
+                BorderStyle = BorderStyle.None,
+                RowHeadersVisible = false,
+                AllowUserToAddRows = false,
+                AllowUserToDeleteRows = false,
+                ReadOnly = true,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                EnableHeadersVisualStyles = false
             };
             dgvSplits.ColumnHeadersDefaultCellStyle.BackColor = themeHeaderBg;
             dgvSplits.ColumnHeadersDefaultCellStyle.ForeColor = themeForeColor;
@@ -165,8 +175,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
 

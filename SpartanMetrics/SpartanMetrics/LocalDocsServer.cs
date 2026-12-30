@@ -74,6 +74,7 @@ namespace SpartanMetrics {
         public static bool OpenDocumentation(string relativePath = "index.html") {
             // Locate the compiled DocFX _site folder on disk
             string? siteDir = FindSiteDirectory();
+
             if(siteDir == null)
                 return false;
 
@@ -106,6 +107,7 @@ namespace SpartanMetrics {
         public static void Stop() {
             // Atomically grab and clear the active listener reference to prevent duplicate cleanup
             HttpListener? activeListener = Interlocked.Exchange(ref listener, null);
+
             if(activeListener == null)
                 return;
 
@@ -143,6 +145,7 @@ namespace SpartanMetrics {
                 if(File.Exists(Path.Combine(dir, "index.html")))
                     return dir;
             }
+
             return null;
         }
 
@@ -178,11 +181,13 @@ namespace SpartanMetrics {
 
                     // Normalize the requested URL path and default empty paths to index.html
                     string relPath = Uri.UnescapeDataString(ctx.Request.Url?.AbsolutePath ?? "/index.html").TrimStart('/');
+
                     if(string.IsNullOrEmpty(relPath))
                         relPath = "index.html";
 
                     // Resolve the full disk path and resolve directory URLs to index.html
                     string fullPath = Path.GetFullPath(Path.Combine(normalizedRoot, relPath.Replace('/', Path.DirectorySeparatorChar)));
+
                     if(Directory.Exists(fullPath))
                         fullPath = Path.Combine(fullPath, "index.html");
 
@@ -212,7 +217,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
 

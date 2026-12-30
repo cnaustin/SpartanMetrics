@@ -1,0 +1,22 @@
+﻿root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+end_of_line = crlf
+charset = utf-8-bom
+
+# Braces & New Lines
+csharp_new_line_before_open_brace = none
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_prefer_braces = when_multiline:suggestion
+
+# Control Keyword & Statement Spacing
+csharp_space_after_keywords_in_control_flow_statements = false
+csharp_preserve_single_line_statements = false
+csharp_preserve_single_line_blocks = false
+
+# XML Documentation Comments
+dotnet_diagnostic.CS1591.severity = suggestion

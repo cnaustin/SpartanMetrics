@@ -17,55 +17,93 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets whether the user has saved custom values previously.
         /// </summary>
-        public bool HasSavedValues { get; set; }
+        public bool HasSavedValues {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved target finish hours.
         /// </summary>
-        public decimal TargetHours { get; set; }
+        public decimal TargetHours {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved target finish minutes.
         /// </summary>
-        public decimal TargetMinutes { get; set; }
+        public decimal TargetMinutes {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved target pace or wattage.
         /// </summary>
-        public decimal PaceOrWatts { get; set; }
+        public decimal PaceOrWatts {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved fatigue drift percentage.
         /// </summary>
-        public decimal FatigueDrift { get; set; }
+        public decimal FatigueDrift {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved standard aid stop minutes.
         /// </summary>
-        public decimal StdStopMin { get; set; }
+        public decimal StdStopMin {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved major/crew stop minutes.
         /// </summary>
-        public decimal MajorStopMin { get; set; }
+        public decimal MajorStopMin {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved daytime peak temperature in Celsius.
         /// </summary>
-        public decimal DayTempC { get; set; }
+        public decimal DayTempC {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved overnight low temperature in Celsius.
         /// </summary>
-        public decimal NightTempC { get; set; }
+        public decimal NightTempC {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved humidity percentage.
         /// </summary>
-        public decimal Humidity { get; set; }
+        public decimal Humidity {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved hourly carbs in grams.
         /// </summary>
-        public decimal CarbsPerHr { get; set; }
+        public decimal CarbsPerHr {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved hourly fluid in milliliters.
         /// </summary>
-        public decimal FluidPerHr { get; set; }
+        public decimal FluidPerHr {
+            get; set;
+        }
+
         /// <summary>
         /// Gets or sets saved hourly sodium in milligrams.
         /// </summary>
-        public decimal SodiumPerHr { get; set; }
+        public decimal SodiumPerHr {
+            get; set;
+        }
 
         private static readonly string PrefsPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
@@ -77,7 +115,7 @@ namespace SpartanMetrics {
         /// <returns>Loaded <see cref="CourseSolverPrefs"/> instance.</returns>
         public static CourseSolverPrefs Load() {
             try {
-                if (File.Exists(PrefsPath))
+                if(File.Exists(PrefsPath))
                     return JsonSerializer.Deserialize<CourseSolverPrefs>(File.ReadAllText(PrefsPath)) ?? new CourseSolverPrefs();
             }
             catch { }

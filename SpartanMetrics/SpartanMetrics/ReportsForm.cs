@@ -16,7 +16,9 @@ namespace SpartanMetrics {
     /// <summary>
     /// Identifies the report type displayed in <see cref="ReportsForm"/>.
     /// </summary>
-    internal enum ReportCategory { TrainingLog, HealthStatus, RaceReadiness, VolumeDistribution, GearMileage, PersonalRecords }
+    internal enum ReportCategory {
+        TrainingLog, HealthStatus, RaceReadiness, VolumeDistribution, GearMileage, PersonalRecords
+    }
 
     /// <summary>
     /// Interactive viewer and CSV exporter for SpartanMetrics endurance and health reports.
@@ -48,24 +50,27 @@ namespace SpartanMetrics {
         /// <param name="endDate">Optional end date of the active dashboard range.</param>
         /// <param name="windowIcon">Optional window icon displayed in the title bar.</param>
         public ReportsForm(ReportCategory initialReport, WorkoutList activeWorkouts, WorkoutDataStore store, ThemePalette activePalette, bool useMetric = false, DateTime? startDate = null, DateTime? endDate = null, Icon? windowIcon = null) {
-            workouts = activeWorkouts; dataStore = store; palette = activePalette; isMetric = useMetric;
+            workouts = activeWorkouts;
+            dataStore = store;
+            palette = activePalette;
+            isMetric = useMetric;
             rangeStart = (startDate ?? (workouts.Count > 0 ? workouts.Min(w => w.Date).Date : DateTime.Today.AddDays(-6))).Date;
             rangeEnd = (endDate ?? (workouts.Count > 0 ? workouts.Max(w => w.Date).Date : DateTime.Today)).Date;
-            Text = "SpartanMetrics Reports"; if(windowIcon != null) Icon = windowIcon;
+            Text = "SpartanMetrics Reports";
+
+            if(windowIcon != null)
+                Icon = windowIcon;
+
             var wa = Screen.FromControl(this).WorkingArea;
             Size = initialReport == ReportCategory.TrainingLog ? new Size(Math.Min(1540, (int)(wa.Width * 0.92)), Math.Min(920, (int)(wa.Height * 0.90))) : new Size(1240, 660);
-            MinimumSize = new Size(1060, 520); StartPosition = FormStartPosition.CenterParent;
-            BackColor = palette.FormBg; ForeColor = palette.TextFg;
-            BuildLayout(); FormHelpDialog.ApplyToForm(this);
+            MinimumSize = new Size(1060, 520);
+            StartPosition = FormStartPosition.CenterParent;
+            BackColor = palette.FormBg;
+            ForeColor = palette.TextFg;
+            BuildLayout();
+            FormHelpDialog.ApplyToForm(this);
             cmbReport.SelectedIndex = (int)initialReport;
         }
     }
 }
-
-
-
-
-
-
-
 

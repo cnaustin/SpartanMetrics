@@ -37,10 +37,12 @@ namespace SpartanMetrics {
             Icon = CreateCourseSolverIcon();
             Shown += (s, e) => {
                 Icon = CreateCourseSolverIcon();
-                if (string.IsNullOrWhiteSpace(initialGpxPath) || !File.Exists(initialGpxPath))
+
+                if(string.IsNullOrWhiteSpace(initialGpxPath) || !File.Exists(initialGpxPath))
                     BlankAllNumericFields();
             };
-            if (!string.IsNullOrWhiteSpace(initialGpxPath) && File.Exists(initialGpxPath))
+
+            if(!string.IsNullOrWhiteSpace(initialGpxPath) && File.Exists(initialGpxPath))
                 LoadGpxFromFile(initialGpxPath);
         }
 
@@ -50,7 +52,7 @@ namespace SpartanMetrics {
         /// <returns>An <see cref="Icon"/> featuring the blue mountain range and red course pin.</returns>
         private static Icon CreateCourseSolverIcon() {
             using Bitmap bmp = new Bitmap(32, 32);
-            using (Graphics g = Graphics.FromImage(bmp)) {
+            using(Graphics g = Graphics.FromImage(bmp)) {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 using SolidBrush mtn = new SolidBrush(Color.FromArgb(46, 125, 210));
                 g.FillPolygon(mtn, new[] { new Point(2, 27), new Point(11, 10), new Point(18, 19), new Point(23, 12), new Point(30, 27) });
@@ -75,30 +77,35 @@ namespace SpartanMetrics {
                 btnEnrichElevation.Enabled = true;
                 btnExportCsv.Enabled = true;
                 btnCopyWristband.Enabled = true;
-                picCourseProfile.Invalidate(); PopulateGrid(); lblCourseTitle.Text = $"{currentCourse.CourseName}  •  {currentCourse.Checkpoints.Count} Checkpoints  •  Enter goal time or pace to simulate";
+                picCourseProfile.Invalidate();
+                PopulateGrid();
+                lblCourseTitle.Text = $"{currentCourse.CourseName}  •  {currentCourse.Checkpoints.Count} Checkpoints  •  Enter goal time or pace to simulate";
+                ;
             }
-            catch (Exception ex) {
+            catch(Exception ex) {
                 Cursor = Cursors.Default;
                 MessageBox.Show(this, $"Unable to parse GPX file:\n{ex.Message}", "GPX Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         /// <summary>
         /// Matches the loaded GPX course name or file stem against saved Target Races or updates Race Name directly.
         /// </summary>
         private void SyncRaceSelection(string courseName, string fileStem) {
             string cleanName = courseName.Replace(" (Merged)", "", StringComparison.OrdinalIgnoreCase).Replace("_Merged", "", StringComparison.OrdinalIgnoreCase).Trim();
             string firstWord = cleanName.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? cleanName;
-            for (int i = 0; i < cmbRaceName.Items.Count; i++) {
-                if (cmbRaceName.Items[i] is TargetRaceEntry tr && (tr.Name.Contains(cleanName, StringComparison.OrdinalIgnoreCase) || cleanName.Contains(tr.Name, StringComparison.OrdinalIgnoreCase) || (firstWord.Length >= 5 && tr.Name.Contains(firstWord, StringComparison.OrdinalIgnoreCase)))) {
+
+            for(int i = 0; i < cmbRaceName.Items.Count; i++) {
+                if(cmbRaceName.Items[i] is TargetRaceEntry tr && (tr.Name.Contains(cleanName, StringComparison.OrdinalIgnoreCase) || cleanName.Contains(tr.Name, StringComparison.OrdinalIgnoreCase) || (firstWord.Length >= 5 && tr.Name.Contains(firstWord, StringComparison.OrdinalIgnoreCase)))) {
                     cmbRaceName.SelectedIndex = i;
                     return;
                 }
             }
+
             cmbRaceName.SelectedIndex = -1;
             cmbRaceName.Text = !string.IsNullOrWhiteSpace(cleanName) ? cleanName : fileStem;
             dtpRaceStart.Value = DateTime.Today.AddHours(7);
         }
-
 
         /// <summary>
         /// Prompts the user to browse for a GPX file and loads it into the simulator.
@@ -107,7 +114,8 @@ namespace SpartanMetrics {
         /// <param name="e">Event arguments.</param>
         private void BtnLoadGpx_Click(object? sender, EventArgs e) {
             using OpenFileDialog ofd = new OpenFileDialog { Title = "Select GPX Course File", Filter = "GPX Files (*.gpx)|*.gpx|All Files (*.*)|*.*" };
-            if (ofd.ShowDialog(this) == DialogResult.OK)
+
+            if(ofd.ShowDialog(this) == DialogResult.OK)
                 LoadGpxFromFile(ofd.FileName);
         }
 
@@ -117,13 +125,14 @@ namespace SpartanMetrics {
         /// <param name="sender">The toolbar button raising the click event.</param>
         /// <param name="e">Event arguments.</param>
         private async void BtnEnrichElevation_Click(object? sender, EventArgs e) {
-            if (currentCourse == null)
+            if(currentCourse == null)
                 return;
+
             btnEnrichElevation.Enabled = false;
             btnEnrichElevation.Text = "Fetching SRTM...";
             Cursor = Cursors.WaitCursor;
             try {
-                if (await DemElevationEnricher.EnrichElevationAsync(currentCourse))
+                if(await DemElevationEnricher.EnrichElevationAsync(currentCourse))
                     RunSimulation(solveFromGoalTime: lastSolvedFromGoalTime);
                 else
                     MessageBox.Show(this, $"Could not retrieve online SRTM elevation data.\n{DemElevationEnricher.LastErrorMessage}", "DEM Lookup Unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -140,8 +149,9 @@ namespace SpartanMetrics {
         /// </summary>
         /// <param name="solveFromGoalTime">True to solve Target Pace from Target Finish Time; false to solve Finish Time from Target Pace.</param>
         private void RunSimulation(bool solveFromGoalTime) {
-            if (currentCourse == null || isUpdatingControls || (string.IsNullOrWhiteSpace(numTargetHours.Text) && string.IsNullOrWhiteSpace(numTargetMinutes.Text) && string.IsNullOrWhiteSpace(numPaceOrWatts.Text)))
+            if(currentCourse == null || isUpdatingControls || (string.IsNullOrWhiteSpace(numTargetHours.Text) && string.IsNullOrWhiteSpace(numTargetMinutes.Text) && string.IsNullOrWhiteSpace(numPaceOrWatts.Text)))
                 return;
+
             this.Validate();
             isUpdatingControls = true;
             lastSolvedFromGoalTime = solveFromGoalTime;
@@ -164,12 +174,14 @@ namespace SpartanMetrics {
                     BaseSodiumPerHourMg = (double)numSodiumPerHr.Value
                 };
 
-                if (solveFromGoalTime) {
+                if(solveFromGoalTime) {
                     TimeSpan goalSpan = new TimeSpan((int)numTargetHours.Value, (int)numTargetMinutes.Value, 0);
-                    if (goalSpan.TotalMinutes < 5)
+
+                    if(goalSpan.TotalMinutes < 5)
                         goalSpan = TimeSpan.FromMinutes(5);
                     currentReport = CoursePhysicsAndFuelingSolver.SimulateForTargetFinishTime(currentCourse, parameters, goalSpan);
-                    if (isCycling)
+
+                    if(isCycling)
                         numPaceOrWatts.Value = Math.Clamp((decimal)Math.Round(parameters.TargetCyclingWatts), numPaceOrWatts.Minimum, numPaceOrWatts.Maximum);
                     else {
                         double solvedPace = useImperialUnits ? parameters.BaseFlatPaceMinPerKm / 0.621371 : parameters.BaseFlatPaceMinPerKm;
@@ -194,11 +206,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
-
-
-
 

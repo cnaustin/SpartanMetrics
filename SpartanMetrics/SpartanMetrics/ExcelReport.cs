@@ -90,6 +90,7 @@ namespace SpartanMetrics {
                 int excelRow = rowIndex + 2;
 
                 WorkoutNoteEntry? note = null;
+
                 if(dataStore != null) {
                     string key = WorkoutHelper.BuildWorkoutKey(workout);
                     dataStore.NotesByKey.TryGetValue(key, out note);
@@ -97,8 +98,8 @@ namespace SpartanMetrics {
 
                 double exportDist = Math.Round(workout.DistanceMiles * distFactor, 2);
                 double exportPace = workout.AvgPaceMinPerMile > 0
-                    ? Math.Round(workout.AvgPaceMinPerMile / distFactor, 2)
-                    : 0;
+                ? Math.Round(workout.AvgPaceMinPerMile / distFactor, 2)
+                : 0;
                 double exportSpeed = Math.Round(workout.AvgSpeedMph * distFactor, 2);
                 int exportAscent = (int)Math.Round(workout.TotalAscentFeet * elevFactor);
 
@@ -132,10 +133,10 @@ namespace SpartanMetrics {
                 table.Theme = XLTableTheme.TableStyleMedium2;
 
                 worksheetData.Range(2, 8, lastRow, 8).AddConditionalFormat()
-                    .ColorScale()
-                    .LowestValue(XLColor.LightGreen)
-                    .Midpoint(XLCFContentType.Percentile, "50", XLColor.Yellow)
-                    .HighestValue(XLColor.Salmon);
+                .ColorScale()
+                .LowestValue(XLColor.LightGreen)
+                .Midpoint(XLCFContentType.Percentile, "50", XLColor.Yellow)
+                .HighestValue(XLColor.Salmon);
             }
 
             worksheetData.Columns(1, 19).AdjustToContents();
@@ -157,6 +158,7 @@ namespace SpartanMetrics {
             summaryHeaderRange.Style.Font.FontColor = XLColor.White;
 
             List<string> sports = workouts.Select(w => w.Sport).Distinct().OrderBy(s => s).ToList();
+
             for(int sportIndex = 0; sportIndex < sports.Count; sportIndex++) {
                 int summaryRow = sportIndex + 2;
                 worksheetSummary.Cell(summaryRow, 1).Value = sports[sportIndex];
@@ -166,17 +168,20 @@ namespace SpartanMetrics {
                 worksheetSummary.Cell(summaryRow, 5).FormulaA1 = $"=SUMIF('Filtered Workouts'!$B:$B, A{summaryRow}, 'Filtered Workouts'!$K:$K)";
                 worksheetSummary.Cell(summaryRow, 6).FormulaA1 = $"=SUMIF('Filtered Workouts'!$B:$B, A{summaryRow}, 'Filtered Workouts'!$L:$L)";
             }
+
             if(sports.Count > 0)
                 worksheetSummary.Range($"C2:D{sports.Count + 1}").Style.NumberFormat.Format = "0.00";
+
             worksheetSummary.Columns().AdjustToContents();
             // Sheet 3: Gear Mileage Summary (when shoes or bikes are configured)
             if(dataStore != null && dataStore.GearList.Count > 0) {
                 var worksheetGear = workbook.Worksheets.Add("Gear Mileage");
                 string gearUnitLabel = isMetric ? "Kilometers" : "Miles";
                 string[] gearHeaders = {
-"Gear Name", "Category", $"Prior {gearUnitLabel}", $"Logged {gearUnitLabel}",
-$"Total {gearUnitLabel}", "Alert Limit", "Status"
-};
+                    "Gear Name", "Category", $"Prior {gearUnitLabel}", $"Logged {gearUnitLabel}",
+                    $"Total {gearUnitLabel}", "Alert Limit", "Status"
+                };
+
                 for(int colIndex = 0; colIndex < gearHeaders.Length; colIndex++) {
                     var headerCell = worksheetGear.Cell(1, colIndex + 1);
                     headerCell.Value = gearHeaders[colIndex];
@@ -185,6 +190,7 @@ $"Total {gearUnitLabel}", "Alert Limit", "Status"
                     headerCell.Style.Font.FontColor = XLColor.White;
                 }
                 List<WorkoutSummary> gearSourceWorkouts = allWorkouts ?? workouts;
+
                 for(int gearIndex = 0; gearIndex < dataStore.GearList.Count; gearIndex++) {
                     GearItem gear = dataStore.GearList[gearIndex];
                     int excelRow = gearIndex + 2;
@@ -204,6 +210,7 @@ $"Total {gearUnitLabel}", "Alert Limit", "Status"
                     worksheetGear.Cell(excelRow, 5).FormulaA1 = $"=C{excelRow}+D{excelRow}";
                     worksheetGear.Cell(excelRow, 6).Value = Math.Round(gear.AlertMiles * distFactor, 0);
                     worksheetGear.Cell(excelRow, 7).Value = status;
+
                     if(gear.IsRetired)
                         worksheetGear.Cell(excelRow, 7).Style.Font.FontColor = XLColor.Gray;
                     else if(status == "REPLACE / INSPECT")
@@ -214,6 +221,7 @@ $"Total {gearUnitLabel}", "Alert Limit", "Status"
                 gearTable.Theme = XLTableTheme.TableStyleMedium2;
                 worksheetGear.Columns().AdjustToContents();
             }
+
             // Sheet 4: Selected Workout Lap Splits (when a workout is selected)
             if(selectedWorkout != null && selectedLaps != null && selectedLaps.Count > 0) {
                 var worksheetLaps = workbook.Worksheets.Add("Selected Workout Laps");
@@ -221,9 +229,10 @@ $"Total {gearUnitLabel}", "Alert Limit", "Status"
                 worksheetLaps.Cell("A1").Style.Font.Bold = true;
                 worksheetLaps.Cell("A1").Style.Font.FontSize = 12;
                 string[] lapHeaders = {
-"Lap #", $"Distance ({distUnit})", "Split Time", $"Avg Pace ({paceUnit})",
-"Avg HR (bpm)", "Max HR (bpm)", $"Ascent ({elevUnit})"
-};
+                    "Lap #", $"Distance ({distUnit})", "Split Time", $"Avg Pace ({paceUnit})",
+                    "Avg HR (bpm)", "Max HR (bpm)", $"Ascent ({elevUnit})"
+                };
+
                 for(int colIndex = 0; colIndex < lapHeaders.Length; colIndex++) {
                     var headerCell = worksheetLaps.Cell(3, colIndex + 1);
                     headerCell.Value = lapHeaders[colIndex];
@@ -231,6 +240,7 @@ $"Total {gearUnitLabel}", "Alert Limit", "Status"
                     headerCell.Style.Fill.BackgroundColor = XLColor.FromHtml("#1F4E78");
                     headerCell.Style.Font.FontColor = XLColor.White;
                 }
+
                 for(int rowIndex = 0; rowIndex < selectedLaps.Count; rowIndex++) {
                     WorkoutLap lap = selectedLaps[rowIndex];
                     int excelRow = rowIndex + 4;
@@ -250,8 +260,10 @@ $"Total {gearUnitLabel}", "Alert Limit", "Status"
                 lapTable.Theme = XLTableTheme.TableStyleMedium2;
                 worksheetLaps.Columns().AdjustToContents();
             }
+
             // Sheet 5: Training Plan Compliance (Planned vs. Completed + Right-Side Per-Activity Summary)
             List<PlannedWorkoutEntry> planEntries = WeeklyPlanManager.Load();
+
             if(planEntries.Count > 0) {
                 DateTime minExportDate = workouts.Count > 0 ? workouts.Min(w => w.Date.Date) : DateTime.Today.AddDays(-30);
                 DateTime maxExportDate = workouts.Count > 0 ? workouts.Max(w => w.Date.Date) : DateTime.Today;
@@ -266,10 +278,11 @@ $"Total {gearUnitLabel}", "Alert Limit", "Status"
                     scopedPlan = planEntries.OrderBy(p => p.Date).ToList();
                 var worksheetPlan = workbook.Worksheets.Add("Training Plan Compliance");
                 string[] planHeaders = {
-"Date", "Activity", "Workout Type", "Status",
-$"Planned Distance ({distUnit})", $"Completed Distance ({distUnit})", "Distance Compliance %",
-"Planned Time", "Completed Time", "Focus / Notes"
-};
+                    "Date", "Activity", "Workout Type", "Status",
+                    $"Planned Distance ({distUnit})", $"Completed Distance ({distUnit})", "Distance Compliance %",
+                    "Planned Time", "Completed Time", "Focus / Notes"
+                };
+
                 for(int colIndex = 0; colIndex < planHeaders.Length; colIndex++) {
                     var headerCell = worksheetPlan.Cell(1, colIndex + 1);
                     headerCell.Value = planHeaders[colIndex];
@@ -277,6 +290,7 @@ $"Planned Distance ({distUnit})", $"Completed Distance ({distUnit})", "Distance 
                     headerCell.Style.Fill.BackgroundColor = XLColor.FromHtml("#1F4E78");
                     headerCell.Style.Font.FontColor = XLColor.White;
                 }
+
                 for(int i = 0; i < scopedPlan.Count; i++) {
                     PlannedWorkoutEntry entry = scopedPlan[i];
                     int excelRow = i + 2;
@@ -324,9 +338,10 @@ $"Planned Distance ({distUnit})", $"Completed Distance ({distUnit})", "Distance 
                 // Right-side Per-Activity Planned vs. Completed Summary Table (Columns L–Q, leaving Column K as a spacer)
                 const int actStartCol = 12; // Column L
                 string[] actHeaders = {
-"Activity", "Planned Sessions", "Completed Sessions",
-$"Planned Distance ({distUnit})", $"Completed Distance ({distUnit})", "Activity Compliance %"
-};
+                    "Activity", "Planned Sessions", "Completed Sessions",
+                    $"Planned Distance ({distUnit})", $"Completed Distance ({distUnit})", "Activity Compliance %"
+                };
+
                 for(int colOffset = 0; colOffset < actHeaders.Length; colOffset++) {
                     var headerCell = worksheetPlan.Cell(1, actStartCol + colOffset);
                     headerCell.Value = actHeaders[colOffset];
@@ -338,6 +353,7 @@ $"Planned Distance ({distUnit})", $"Completed Distance ({distUnit})", "Activity 
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(a => a)
                 .ToList();
+
                 for(int idx = 0; idx < activities.Count; idx++) {
                     int row = idx + 2;
                     worksheetPlan.Cell(row, actStartCol).Value = activities[idx];
@@ -367,15 +383,17 @@ $"Planned Distance ({distUnit})", $"Completed Distance ({distUnit})", "Activity 
                 worksheetPlan.Column(11).Width = 4;
                 worksheetPlan.Columns(actStartCol, actStartCol + actHeaders.Length - 1).AdjustToContents();
             }
+
             // Sheet 6: Multi-Sport Bricks & Stage Races (when bricks or stage blocks are detected)
             if(dataStore != null) {
                 List<GroupedWorkoutEvent> groupedEvents = WorkoutHelper.DetectBricksAndStages(workouts, dataStore);
+
                 if(groupedEvents.Count > 0) {
                     var worksheetGroups = workbook.Worksheets.Add("Bricks & Stage Races");
                     string[] groupHeaders = {
-"Date", "Group Type", "Disciplines / Stages", "Segments",
-$"Total Distance ({distUnit})", "Active Time", "Transition / Gap", $"Ascent ({elevUnit})"
-};
+                        "Date", "Group Type", "Disciplines / Stages", "Segments",
+                        $"Total Distance ({distUnit})", "Active Time", "Transition / Gap", $"Ascent ({elevUnit})"
+                    };
                     // Style header row
                     for(int colIndex = 0; colIndex < groupHeaders.Length; colIndex++) {
                         var headerCell = worksheetGroups.Cell(1, colIndex + 1);
@@ -384,6 +402,7 @@ $"Total Distance ({distUnit})", "Active Time", "Transition / Gap", $"Ascent ({el
                         headerCell.Style.Fill.BackgroundColor = XLColor.FromHtml("#1F4E78");
                         headerCell.Style.Font.FontColor = XLColor.White;
                     }
+
                     // Populate each detected Brick or Multi-Day Stage Race row
                     for(int i = 0; i < groupedEvents.Count; i++) {
                         GroupedWorkoutEvent ev = groupedEvents[i];
@@ -421,12 +440,14 @@ $"Total Distance ({distUnit})", "Active Time", "Transition / Gap", $"Ascent ({el
                     worksheetGroups.Columns().AdjustToContents();
                 }
             }
+
             // Sheet 7: Race Countdown & Mileage Goals (Weekly/Annual Run, Bike, Swim + Upcoming Target Races)
             if(dataStore != null) {
                 bool hasAnyGoal = dataStore.WeeklyMileageGoal > 0 || dataStore.AnnualMileageGoal > 0 ||
                 dataStore.WeeklyBikeGoal > 0 || dataStore.AnnualBikeGoal > 0 ||
-                dataStore.WeeklySwimGoal > 0 || dataStore.AnnualSwimGoal > 0;
+                dataStore.WeeklySwimGoal > 0 || dataStore.AnnualSwimGoal > 0 || dataStore.WeeklyWalkGoal > 0 || dataStore.AnnualWalkGoal > 0 || dataStore.WeeklyHikeGoal > 0 || dataStore.AnnualHikeGoal > 0;
                 bool hasRaces = dataStore.TargetRaces.Count > 0;
+
                 if(hasAnyGoal || hasRaces) {
                     var worksheetGoals = workbook.Worksheets.Add("Race & Goals");
                     List<WorkoutSummary> goalWorkouts = allWorkouts ?? workouts;
@@ -441,10 +462,11 @@ $"Total Distance ({distUnit})", "Active Time", "Transition / Gap", $"Ascent ({el
                         nextRow += 2;
                         int goalHeaderRow = nextRow;
                         string[] goalHeaders = {
-"Discipline", "Unit",
-"Weekly Logged", "Weekly Goal", "Weekly %",
-"Annual Logged", "Annual Goal", "Annual %"
-};
+                            "Discipline", "Unit",
+                            "Weekly Logged", "Weekly Goal", "Weekly %",
+                            "Annual Logged", "Annual Goal", "Annual %"
+                        };
+
                         for(int colIndex = 0; colIndex < goalHeaders.Length; colIndex++) {
                             var headerCell = worksheetGoals.Cell(goalHeaderRow, colIndex + 1);
                             headerCell.Value = goalHeaders[colIndex];
@@ -453,21 +475,31 @@ $"Total Distance ({distUnit})", "Active Time", "Transition / Gap", $"Ascent ({el
                             headerCell.Style.Font.FontColor = XLColor.White;
                         }
                         var disciplineRows = new List<(string Name, double WeeklyGoalMi, double AnnualGoalMi, bool IsSwim)>();
+
                         if(dataStore.WeeklyMileageGoal > 0 || dataStore.AnnualMileageGoal > 0)
                             disciplineRows.Add(("Run", dataStore.WeeklyMileageGoal, dataStore.AnnualMileageGoal, false));
+
                         if(dataStore.WeeklyBikeGoal > 0 || dataStore.AnnualBikeGoal > 0)
                             disciplineRows.Add(("Bike", dataStore.WeeklyBikeGoal, dataStore.AnnualBikeGoal, false));
+
                         if(dataStore.WeeklySwimGoal > 0 || dataStore.AnnualSwimGoal > 0)
                             disciplineRows.Add(("Swim", dataStore.WeeklySwimGoal, dataStore.AnnualSwimGoal, true));
+
+                        if(dataStore.WeeklyWalkGoal > 0 || dataStore.AnnualWalkGoal > 0)
+                            disciplineRows.Add(("Walk", dataStore.WeeklyWalkGoal, dataStore.AnnualWalkGoal, false));
+
+                        if(dataStore.WeeklyHikeGoal > 0 || dataStore.AnnualHikeGoal > 0)
+                            disciplineRows.Add(("Hike", dataStore.WeeklyHikeGoal, dataStore.AnnualHikeGoal, false));
+
                         for(int i = 0; i < disciplineRows.Count; i++) {
                             var disc = disciplineRows[i];
                             int row = goalHeaderRow + 1 + i;
                             MileageGoalProgress prog = DashboardLogic.CalculateSportMileageGoalProgress(
-                            goalWorkouts,
-                            disc.Name,
-                            disc.WeeklyGoalMi,
-                            disc.AnnualGoalMi,
-                            DateTime.Today);
+                                goalWorkouts,
+                                disc.Name,
+                                disc.WeeklyGoalMi,
+                                disc.AnnualGoalMi,
+                                DateTime.Today);
                             double unitScale = disc.IsSwim ? swimFactor : distFactor;
                             string unitLabel = disc.IsSwim ? swimUnit : distUnit;
                             string numFmt = disc.IsSwim ? "#,##0" : "0.0";
@@ -490,6 +522,7 @@ $"Total Distance ({distUnit})", "Active Time", "Transition / Gap", $"Ascent ({el
                         goalTable.Theme = XLTableTheme.TableStyleMedium2;
                         nextRow = lastGoalRow + 3;
                     }
+
                     // Section B: Upcoming Target Races Table (when target races exist)
                     if(hasRaces) {
                         worksheetGoals.Cell(nextRow, 1).Value = "Upcoming Target Races & Pace Targets";
@@ -498,9 +531,10 @@ $"Total Distance ({distUnit})", "Active Time", "Transition / Gap", $"Ascent ({el
                         nextRow += 2;
                         int raceHeaderRow = nextRow;
                         string[] raceHeaders = {
-"Race Name", "Sport / Event", "Race Date", "Countdown",
-$"Distance ({distUnit})", "Goal Time", "Required Pace / Speed", "Taper Starts"
-};
+                            "Race Name", "Sport / Event", "Race Date", "Countdown",
+                            $"Distance ({distUnit})", "Goal Time", "Required Pace / Speed", "Taper Starts"
+                        };
+
                         for(int colIndex = 0; colIndex < raceHeaders.Length; colIndex++) {
                             var headerCell = worksheetGoals.Cell(raceHeaderRow, colIndex + 1);
                             headerCell.Value = raceHeaders[colIndex];
@@ -511,6 +545,7 @@ $"Distance ({distUnit})", "Goal Time", "Required Pace / Speed", "Taper Starts"
                         var sortedRaces = dataStore.TargetRaces.OrderBy(r => r.RaceDate).ToList();
                         string swimPaceUnit = isMetric ? "/100m" : "/100yd";
                         string runPaceUnit = isMetric ? "/km" : "/mi";
+
                         for(int i = 0; i < sortedRaces.Count; i++) {
                             TargetRaceEntry race = sortedRaces[i];
                             int row = raceHeaderRow + 1 + i;
@@ -560,15 +595,9 @@ $"Distance ({distUnit})", "Goal Time", "Required Pace / Speed", "Taper Starts"
                     worksheetGoals.Columns().AdjustToContents();
                 }
             }
+
             workbook.SaveAs(savePath);
         }
     }
 }
-
-
-
-
-
-
-
 

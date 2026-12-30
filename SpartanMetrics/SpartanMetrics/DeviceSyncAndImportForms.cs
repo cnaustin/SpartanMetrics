@@ -5,15 +5,29 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 namespace SpartanMetrics {
-    /// <summary>Unified web-portal sync dialog for Zwift, Wahoo Cloud, and Polar Flow.</summary>
+    /// <summary>
+    /// Unified web-portal sync dialog for Zwift, Wahoo Cloud, and Polar Flow.
+    /// </summary>
     internal sealed class DeviceWebSyncForm : Form {
+        /// <summary>
+        /// Executes the <c>DwmSetWindowAttribute</c> operation.
+        /// </summary>
+        /// <param name="hwnd">The hwnd parameter.</param>
+        /// <param name="attr">The attr parameter.</param>
+        /// <param name="attrValue">The attrValue parameter.</param>
+        /// <param name="attrSize">The attrSize parameter.</param>
+        /// <returns>The resulting value.</returns>
         [System.Runtime.InteropServices.DllImport("dwmapi.dll", PreserveSig = true)]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
-        /// <summary>Gets the selected activity file paths downloaded from the web portal.</summary>
+        /// <summary>
+        /// Gets the selected activity file paths downloaded from the web portal.
+        /// </summary>
         public string[] SelectedPaths { get; private set; } = Array.Empty<string>();
 
-        /// <summary>Initializes a new instance of <see cref="DeviceWebSyncForm"/>.</summary>
+        /// <summary>
+        /// Initializes a new instance of <see cref="DeviceWebSyncForm"/>.
+        /// </summary>
         /// <param name="device">The device or platform display name.</param>
         /// <param name="url">The web portal URL.</param>
         /// <param name="filter">The file dialog filter for downloaded workout files.</param>
@@ -42,7 +56,8 @@ namespace SpartanMetrics {
                 $"STEP-BY-STEP INSTRUCTIONS\r\n1. Click 'Open {device} Web Portal' in Step 1 to sign in to your {device} account.\r\n2. Download your latest workout file(s) ({filter}).\r\n3. Click 'Select Downloaded File(s)...' to import them into SpartanMetrics.\r\n\r\n" +
                 $"WORKING EXAMPLE\r\n{example}\r\n\r\nCLOUD PORTAL SYNC VS. LOCAL FOLDER/FILE IMPORT\r\n• Sync {device} (Web Portal): Opens {url} so you can download and import your latest session.\r\n• Import/Load {device}: Directly imports files already saved on your computer.");
             btnHelp.Location = new Point(444, 14);
-            Controls.Add(btnHelp); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(btnHelp);
+            FormHelpDialog.ApplyToForm(this);
 
             Controls.Add(new Label {
                 Text = $"Download your latest {device} activity from the web portal and import it into SpartanMetrics.",
@@ -53,7 +68,8 @@ namespace SpartanMetrics {
 
             var cardBorder = new Panel { Location = new Point(20, 58), Size = new Size(500, 114), BackColor = p.GridColor, Padding = new Padding(1) };
             var card = new Panel { Dock = DockStyle.Fill, BackColor = p.CardBg };
-            cardBorder.Controls.Add(card); FormHelpDialog.ApplyToForm(this);
+            cardBorder.Controls.Add(card);
+            FormHelpDialog.ApplyToForm(this);
 
             var lblStep1 = new Label { Text = "Step 1 — Open Web Portal & Download Activity:", Location = new Point(14, 12), AutoSize = true, Font = new Font(Font, FontStyle.Bold), ForeColor = p.TextFg };
             var lnk = new LinkLabel {
@@ -72,8 +88,10 @@ namespace SpartanMetrics {
                 Size = new Size(470, 36),
                 ForeColor = p.TextFg
             };
-            card.Controls.AddRange(new Control[] { lblStep1, lnk, lblStep2 }); FormHelpDialog.ApplyToForm(this);
-            Controls.Add(cardBorder); FormHelpDialog.ApplyToForm(this);
+            card.Controls.AddRange(new Control[] { lblStep1, lnk, lblStep2 });
+            FormHelpDialog.ApplyToForm(this);
+            Controls.Add(cardBorder);
+            FormHelpDialog.ApplyToForm(this);
 
             var btnPick = new Button {
                 Text = "Select Downloaded File(s)...",
@@ -87,6 +105,7 @@ namespace SpartanMetrics {
             btnPick.FlatAppearance.BorderSize = 0;
             btnPick.Click += (_, _) => {
                 using var d = new OpenFileDialog { Title = $"Select {device} Workout File(s)", Filter = filter, Multiselect = true };
+
                 if(d.ShowDialog(this) == DialogResult.OK) {
                     SelectedPaths = d.FileNames;
                     DialogResult = DialogResult.OK;
@@ -105,14 +124,26 @@ namespace SpartanMetrics {
             };
             btnCancel.FlatAppearance.BorderColor = p.GridColor;
 
-            Controls.AddRange(new Control[] { btnPick, btnCancel }); FormHelpDialog.ApplyToForm(this);
+            Controls.AddRange(new Control[] { btnPick, btnCancel });
+            FormHelpDialog.ApplyToForm(this);
             AcceptButton = btnPick;
             CancelButton = btnCancel;
             btnHelp.BringToFront();
         }
     }
-    /// <summary>Unified local file/folder import dialog for Zwift, Wahoo KICKR, Apple Watch, and Polar Flow.</summary>
+
+    /// <summary>
+    /// Unified local file/folder import dialog for Zwift, Wahoo KICKR, Apple Watch, and Polar Flow.
+    /// </summary>
     internal sealed class DeviceLocalImportForm : Form {
+        /// <summary>
+        /// Executes the <c>DwmSetWindowAttribute</c> operation.
+        /// </summary>
+        /// <param name="hwnd">The hwnd parameter.</param>
+        /// <param name="attr">The attr parameter.</param>
+        /// <param name="attrValue">The attrValue parameter.</param>
+        /// <param name="attrSize">The attrSize parameter.</param>
+        /// <returns>The resulting value.</returns>
         [System.Runtime.InteropServices.DllImport("dwmapi.dll", PreserveSig = true)]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
@@ -122,10 +153,14 @@ namespace SpartanMetrics {
         private readonly bool isFolder;
         private readonly string filter;
 
-        /// <summary>Gets the selected folder or file paths.</summary>
+        /// <summary>
+        /// Gets the selected folder or file paths.
+        /// </summary>
         public string[] SelectedPaths { get; private set; } = Array.Empty<string>();
 
-        /// <summary>Initializes a new instance of <see cref="DeviceLocalImportForm"/>.</summary>
+        /// <summary>
+        /// Initializes a new instance of <see cref="DeviceLocalImportForm"/>.
+        /// </summary>
         public DeviceLocalImportForm(string title, string desc, bool folderMode, string defaultPath, string fileFilter, string helpBody, Icon? icon, AppTheme theme, bool dark) {
             isFolder = folderMode;
             filter = fileFilter;
@@ -147,13 +182,15 @@ namespace SpartanMetrics {
 
             var btnHelp = FormHelpDialog.CreateHelpButton(this, p, $"{title} — Help & Working Example", $"{title} Guide", helpBody);
             btnHelp.Location = new Point(444, 14);
-            Controls.Add(btnHelp); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(btnHelp);
+            FormHelpDialog.ApplyToForm(this);
 
             Controls.Add(new Label { Location = new Point(20, 14), Size = new Size(414, 48), Text = desc, ForeColor = p.TextFg });
 
             var cardBorder = new Panel { Location = new Point(20, 68), Size = new Size(500, 136), BackColor = p.GridColor, Padding = new Padding(1) };
             var card = new Panel { Dock = DockStyle.Fill, BackColor = p.CardBg };
-            cardBorder.Controls.Add(card); FormHelpDialog.ApplyToForm(this);
+            cardBorder.Controls.Add(card);
+            FormHelpDialog.ApplyToForm(this);
 
             var lblStep1 = new Label {
                 Text = folderMode ? "Step 1 — Choose Local Workout Folder:" : "Step 1 — Choose Local Workout File(s):",
@@ -175,8 +212,10 @@ namespace SpartanMetrics {
             btnBrowse.Click += (_, _) => Browse();
 
             lblStatus = new Label { Location = new Point(14, 74), Size = new Size(470, 48), ForeColor = p.TextFg };
-            card.Controls.AddRange(new Control[] { lblStep1, txtPath, btnBrowse, lblStatus }); FormHelpDialog.ApplyToForm(this);
-            Controls.Add(cardBorder); FormHelpDialog.ApplyToForm(this);
+            card.Controls.AddRange(new Control[] { lblStep1, txtPath, btnBrowse, lblStatus });
+            FormHelpDialog.ApplyToForm(this);
+            Controls.Add(cardBorder);
+            FormHelpDialog.ApplyToForm(this);
 
             btnImport = new Button {
                 Text = "Import Workouts",
@@ -201,7 +240,8 @@ namespace SpartanMetrics {
             };
             btnCancel.FlatAppearance.BorderColor = p.GridColor;
 
-            Controls.AddRange(new Control[] { btnImport, btnCancel }); FormHelpDialog.ApplyToForm(this);
+            Controls.AddRange(new Control[] { btnImport, btnCancel });
+            FormHelpDialog.ApplyToForm(this);
             AcceptButton = btnImport;
             CancelButton = btnCancel;
             txtPath.TextChanged += (_, _) => ValidateInput();
@@ -209,39 +249,61 @@ namespace SpartanMetrics {
             btnHelp.BringToFront();
         }
 
+        /// <summary>
+        /// Executes the <c>Browse</c> operation.
+        /// </summary>
         private void Browse() {
             if(isFolder) {
                 using var d = new FolderBrowserDialog { Description = Text, UseDescriptionForTitle = true };
-                if(Directory.Exists(txtPath.Text)) d.SelectedPath = txtPath.Text + Path.DirectorySeparatorChar;
-                if(d.ShowDialog(this) == DialogResult.OK) { txtPath.Text = d.SelectedPath; SelectedPaths = new[] { d.SelectedPath }; }
+
+                if(Directory.Exists(txtPath.Text))
+                    d.SelectedPath = txtPath.Text + Path.DirectorySeparatorChar;
+
+                if(d.ShowDialog(this) == DialogResult.OK) {
+                    txtPath.Text = d.SelectedPath;
+                    SelectedPaths = new[] { d.SelectedPath };
+                }
             }
             else {
                 using var d = new OpenFileDialog { Title = Text, Filter = filter, Multiselect = true };
-                if(d.ShowDialog(this) == DialogResult.OK) { SelectedPaths = d.FileNames; txtPath.Text = string.Join(";", d.FileNames); }
+
+                if(d.ShowDialog(this) == DialogResult.OK) {
+                    SelectedPaths = d.FileNames;
+                    txtPath.Text = string.Join(";", d.FileNames);
+                }
             }
         }
 
+        /// <summary>
+        /// Executes the <c>ValidateInput</c> operation.
+        /// </summary>
         private void ValidateInput() {
             string v = txtPath.Text.Trim();
+
             if(isFolder) {
                 bool ok = Directory.Exists(v);
                 btnImport.Enabled = ok;
                 lblStatus.Text = ok
-                    ? $"Step 2 — Ready: Found {Directory.GetFiles(v, "*.fit", SearchOption.AllDirectories).Length:N0} .FIT file(s). Click 'Import Workouts' to merge without duplicates."
-                    : "Step 2 — Click 'Browse Folder...' to open File Explorer and select your .FIT directory.";
+                ? $"Step 2 — Ready: Found {Directory.GetFiles(v, "*.fit", SearchOption.AllDirectories).Length:N0} .FIT file(s). Click 'Import Workouts' to merge without duplicates."
+                : "Step 2 — Click 'Browse Folder...' to open File Explorer and select your .FIT directory.";
             }
             else {
                 var parts = v.Split(';', StringSplitOptions.RemoveEmptyEntries);
                 bool ok = parts.Length > 0 && Array.TrueForAll(parts, File.Exists);
                 btnImport.Enabled = ok;
                 lblStatus.Text = ok
-                    ? $"Step 2 — Ready: {parts.Length} workout file(s) selected. Click 'Import Workouts' to merge without duplicates."
-                    : "Step 2 — Click 'Browse File(s)...' to open File Explorer and select your workout file(s).";
+                ? $"Step 2 — Ready: {parts.Length} workout file(s) selected. Click 'Import Workouts' to merge without duplicates."
+                : "Step 2 — Click 'Browse File(s)...' to open File Explorer and select your workout file(s).";
             }
         }
 
+        /// <summary>
+        /// Executes the <c>Confirm</c> operation.
+        /// </summary>
         private void Confirm() {
-            if(SelectedPaths.Length == 0) SelectedPaths = txtPath.Text.Split(';', StringSplitOptions.RemoveEmptyEntries);
+            if(SelectedPaths.Length == 0)
+                SelectedPaths = txtPath.Text.Split(';', StringSplitOptions.RemoveEmptyEntries);
+
             DialogResult = DialogResult.OK;
             Close();
         }

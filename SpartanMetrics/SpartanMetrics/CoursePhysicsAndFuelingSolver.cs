@@ -24,13 +24,15 @@ namespace SpartanMetrics {
         /// <param name="targetFinishTime">Desired total elapsed finish duration from gun start.</param>
         /// <returns>A complete <see cref="CourseSimulationReport"/> matching the target finish time.</returns>
         public static CourseSimulationReport SimulateForTargetFinishTime(ParsedGpxCourse course, CourseSimulationParameters parameters, TimeSpan targetFinishTime) {
-            if (parameters.SportMode == CourseSportMode.RunningAndUltra) {
+            if(parameters.SportMode == CourseSportMode.RunningAndUltra) {
                 double lo = 2.0, hi = 35.0;
-                for (int i = 0; i < 24; i++) {
+
+                for(int i = 0; i < 24; i++) {
                     double mid = (lo + hi) * 0.5;
                     parameters.BaseFlatPaceMinPerKm = mid;
                     CourseSimulationReport probe = SimulateCourse(course, parameters);
-                    if (probe.TotalElapsedTime < targetFinishTime)
+
+                    if(probe.TotalElapsedTime < targetFinishTime)
                         lo = mid;
                     else
                         hi = mid;
@@ -39,15 +41,18 @@ namespace SpartanMetrics {
             }
             else {
                 double lo = 40.0, hi = 650.0;
-                for (int i = 0; i < 24; i++) {
+
+                for(int i = 0; i < 24; i++) {
                     double mid = (lo + hi) * 0.5;
                     parameters.TargetCyclingWatts = mid;
                     CourseSimulationReport probe = SimulateCourse(course, parameters);
-                    if (probe.TotalElapsedTime > targetFinishTime)
+
+                    if(probe.TotalElapsedTime > targetFinishTime)
                         lo = mid;
                     else
                         hi = mid;
                 }
+
                 parameters.TargetCyclingWatts = (lo + hi) * 0.5;
             }
             return SimulateCourse(course, parameters);
@@ -60,7 +65,7 @@ namespace SpartanMetrics {
         /// <param name="parameters">Athlete pacing, fatigue, environment, and fueling settings.</param>
         /// <returns>A complete <see cref="CourseSimulationReport"/>.</returns>
         public static CourseSimulationReport SimulateCourse(ParsedGpxCourse course, CourseSimulationParameters parameters) {
-            if (course == null || course.TrackPoints.Count < 2)
+            if(course == null || course.TrackPoints.Count < 2)
                 throw new ArgumentException("Valid parsed course is required.", nameof(course));
 
             List<CourseCheckpoint> checkpoints = EnsureEndpoints(course);
@@ -71,7 +76,7 @@ namespace SpartanMetrics {
             double carbsTotal = 0.0, fluidMlTotal = 0.0, sodiumTotal = 0.0;
             int cursor = 0;
 
-            for (int c = 1; c < checkpoints.Count; c++) {
+            for(int c = 1; c < checkpoints.Count; c++) {
                 CourseCheckpoint fromCp = checkpoints[c - 1];
                 CourseCheckpoint toCp = checkpoints[c];
                 double startKm = fromCp.DistanceKm;
@@ -83,7 +88,7 @@ namespace SpartanMetrics {
 
                 TimeSpan movSpan = TimeSpan.FromSeconds(movSec);
                 double stopMin = toCp.Category == CourseCheckpointCategory.MajorAidOrCrew ? parameters.MajorAidStopMinutes
-                    : (toCp.Category == CourseCheckpointCategory.StandardAid ? parameters.StandardAidStopMinutes : 0.0);
+                : (toCp.Category == CourseCheckpointCategory.StandardAid ? parameters.StandardAidStopMinutes : 0.0);
                 TimeSpan stopSpan = TimeSpan.FromMinutes(stopMin);
                 DateTime arrival = parameters.RaceStartDateTime.Add(elapsed).Add(movSpan);
                 elapsed = elapsed.Add(movSpan).Add(stopSpan);
@@ -147,7 +152,8 @@ namespace SpartanMetrics {
         /// <returns>Ordered list of checkpoints bounded by Start and Finish.</returns>
         private static List<CourseCheckpoint> EnsureEndpoints(ParsedGpxCourse course) {
             List<CourseCheckpoint> ordered = course.Checkpoints.OrderBy(c => c.DistanceKm).ToList();
-            if (ordered.Count == 0 || ordered[0].DistanceKm > 0.05) {
+
+            if(ordered.Count == 0 || ordered[0].DistanceKm > 0.05) {
                 ordered.Insert(0, new CourseCheckpoint {
                     Name = "Start",
                     DistanceKm = 0.0,
@@ -157,7 +163,8 @@ namespace SpartanMetrics {
                     Category = CourseCheckpointCategory.Start
                 });
             }
-            if (ordered[ordered.Count - 1].DistanceKm < course.TotalDistanceKm - 0.05) {
+
+            if(ordered[ordered.Count - 1].DistanceKm < course.TotalDistanceKm - 0.05) {
                 CourseTrackPoint last = course.TrackPoints[course.TrackPoints.Count - 1];
                 ordered.Add(new CourseCheckpoint {
                     Name = "Finish",
@@ -168,9 +175,9 @@ namespace SpartanMetrics {
                     Category = CourseCheckpointCategory.Finish
                 });
             }
+
             return ordered;
         }
     }
 }
-
 

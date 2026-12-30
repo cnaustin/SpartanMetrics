@@ -35,21 +35,23 @@ namespace SpartanMetrics {
             ascent = 0.0;
             descent = 0.0;
 
-            while (trackCursor < course.TrackPoints.Count - 2 && course.TrackPoints[trackCursor + 1].CumulativeDistanceKm < legStartKm)
+            while(trackCursor < course.TrackPoints.Count - 2 && course.TrackPoints[trackCursor + 1].CumulativeDistanceKm < legStartKm)
                 trackCursor++;
 
             int idx = trackCursor;
-            while (idx < course.TrackPoints.Count - 1 && course.TrackPoints[idx].CumulativeDistanceKm < legEndKm) {
+
+            while(idx < course.TrackPoints.Count - 1 && course.TrackPoints[idx].CumulativeDistanceKm < legEndKm) {
                 CourseTrackPoint p1 = course.TrackPoints[idx];
                 CourseTrackPoint p2 = course.TrackPoints[idx + 1];
                 double segStart = Math.Max(legStartKm, p1.CumulativeDistanceKm);
                 double segEnd = Math.Min(legEndKm, p2.CumulativeDistanceKm);
                 double segKm = segEnd - segStart;
 
-                if (segKm > 0.0) {
+                if(segKm > 0.0) {
                     double fullSegKm = Math.Max(1e-6, p2.CumulativeDistanceKm - p1.CumulativeDistanceKm);
                     double dEle = (p2.SmoothedElevationMeters - p1.SmoothedElevationMeters) * (segKm / fullSegKm);
-                    if (dEle > 0)
+
+                    if(dEle > 0)
                         ascent += dEle;
                     else
                         descent += Math.Abs(dEle);
@@ -61,13 +63,13 @@ namespace SpartanMetrics {
                     movingSeconds += (segKm / Math.Max(0.5, speedKmh)) * 3600.0;
                 }
 
-                if (p2.CumulativeDistanceKm <= legEndKm)
+                if(p2.CumulativeDistanceKm <= legEndKm)
                     idx++;
                 else
                     break;
             }
 
-            if (movingSeconds <= 0.1) {
+            if(movingSeconds <= 0.1) {
                 double midProgress = ((legStartKm + legEndKm) * 0.5) / Math.Max(0.001, course.TotalDistanceKm);
                 double fallbackSpeed = CourseSegmentPhysics.CalculateSegmentSpeedKmh(parameters, 0.0, midProgress, fallbackEle);
                 movingSeconds = (legDistKm / Math.Max(0.5, fallbackSpeed)) * 3600.0;

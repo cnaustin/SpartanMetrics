@@ -33,7 +33,8 @@ namespace SpartanMetrics {
         private readonly NumericUpDown numFixedHrs = new() { Minimum = 0, Maximum = 200, Value = 0, Width = 48, Visible = false };
         private readonly CheckBox chkShowPast = new() { Text = "Show Past Races", AutoSize = true, Padding = new Padding(2, 4, 0, 0) };
         private readonly NumericUpDown numHrs = new() { Minimum = 0, Maximum = 200, Value = 0, Width = 46 }, numMins = new() { Minimum = 0, Maximum = 59, Value = 0, Width = 46 }, numSecs = new() { Minimum = 0, Maximum = 59, Value = 0, Width = 46 };
-        private readonly Button btnAdd = new(), btnUpd = new(), btnClr = new(), btnRem = new(), btnSave = new(), btnClose = new();
+        private readonly Button btnAdd = new(), btnUpd = new(), btnClr = new(), btnRem = new(), btnSave = new(), btnClose = new(), btnCalcDist = new(), btnRouteMap = new(); private readonly ComboBox cmbState = new() { Width = 64, DropDownStyle = ComboBoxStyle.DropDown }, cmbFromState = new() { Width = 64, DropDownStyle = ComboBoxStyle.DropDown }, cmbCountry = new() { Width = 112, DropDownStyle = ComboBoxStyle.DropDown }; private readonly Label lblRaceState = new() { Text = "State:", AutoSize = true }, lblFromState = new() { Text = "State:", AutoSize = true }; private readonly TextBox txtCity = new() { Width = 120, PlaceholderText = "City" }, txtFromAddress = new() { Width = 175, PlaceholderText = "Street address" }, txtFromCity = new() { Width = 110, PlaceholderText = "City" }, txtDistFrom = new() { Width = 62, PlaceholderText = "Auto" }, txtZip = new() { Width = 74, PlaceholderText = "Zip" }, txtFromZip = new() { Width = 74, PlaceholderText = "Zip" };
+
         /// <summary>
         /// Initializes a new instance of the <see cref="AddRaceForm"/> dialog.
         /// </summary>
@@ -42,17 +43,26 @@ namespace SpartanMetrics {
         /// <param name="useMetric"><see langword="true"/> for Metric units; <see langword="false"/> for Imperial.</param>
         /// <param name="windowIcon">Optional window icon displayed in the title bar.</param>
         public AddRaceForm(WorkoutDataStore store, ThemePalette activePalette, bool useMetric = false, Icon? windowIcon = null) {
-            dataStore = store; palette = activePalette; isMetric = useMetric; Text = "Add a Race"; if(windowIcon != null) Icon = windowIcon;
-            Size = new Size(1220, 420); MinimumSize = new Size(1120, 380); StartPosition = FormStartPosition.CenterParent; BackColor = palette.FormBg; ForeColor = palette.TextFg;
-            RaceGoalsForm.ConfigureMondayCalendar(dtpRaceDate); BuildLayout(); FormHelpDialog.ApplyToForm(this); ClearEditor(); RefreshGrid(); hasUnsavedChanges = false;
+            dataStore = store;
+            palette = activePalette;
+            isMetric = useMetric;
+            Text = "Add a Race";
+
+            if(windowIcon != null)
+                Icon = windowIcon;
+
+            Size = new Size(1220, 710);
+            MinimumSize = new Size(1120, 640);
+            StartPosition = FormStartPosition.CenterParent;
+            BackColor = palette.FormBg;
+            ForeColor = palette.TextFg;
+            RaceGoalsForm.ConfigureMondayCalendar(dtpRaceDate);
+            FormHelpDialog.ApplyToForm(this);
+            BuildLayout();
+            ClearEditor();
+            RefreshGrid();
+            hasUnsavedChanges = false;
         }
     }
 }
-
-
-
-
-
-
-
 

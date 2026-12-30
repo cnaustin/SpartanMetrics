@@ -45,6 +45,7 @@ namespace SpartanMetrics {
         /// </summary>
         public static List<WorkoutSummary> LoadAllAdditionalSources() {
             List<WorkoutSummary> combined = new();
+
             foreach(string sourceName in SourceFileMap.Keys)
                 combined.AddRange(LoadSourceWorkouts(sourceName));
 
@@ -59,14 +60,27 @@ namespace SpartanMetrics {
                 return new List<WorkoutSummary>();
 
             string fullPath = Path.Combine(GetAppDataDirectory(), fileName);
+
             if(!File.Exists(fullPath))
                 return new List<WorkoutSummary>();
 
             string json = File.ReadAllText(fullPath);
+
             if(string.IsNullOrWhiteSpace(json))
                 return new List<WorkoutSummary>();
 
             return JsonSerializer.Deserialize<List<WorkoutSummary>>(json) ?? new List<WorkoutSummary>();
+        }
+
+        /// <summary>
+        /// Overwrites the cached workouts for a single specified source.
+        /// </summary>
+        public static void ReplaceSourceWorkouts(string sourceName, IEnumerable<WorkoutSummary> workouts) {
+            if(!SourceFileMap.TryGetValue(sourceName, out string? fileName))
+                return;
+
+            string fullPath = Path.Combine(GetAppDataDirectory(), fileName);
+            File.WriteAllText(fullPath, JsonSerializer.Serialize(workouts.ToList(), new JsonSerializerOptions { WriteIndented = true }));
         }
 
         /// <summary>
@@ -82,9 +96,11 @@ namespace SpartanMetrics {
                 StringComparer.OrdinalIgnoreCase);
 
             int addedCount = 0;
+
             foreach(WorkoutSummary item in incomingWorkouts) {
                 item.Source = sourceName;
                 string key = $"{item.Date:yyyyMMddHHmmss}_{item.Sport}_{item.DistanceMiles:F3}";
+
                 if(seenKeys.Contains(key))
                     continue;
 
@@ -95,7 +111,9 @@ namespace SpartanMetrics {
 
             List<WorkoutSummary> sorted = existing.OrderByDescending(w => w.Date).ToList();
             string fullPath = Path.Combine(GetAppDataDirectory(), fileName);
-            JsonSerializerOptions options = new() { WriteIndented = true };
+            JsonSerializerOptions options = new() {
+                WriteIndented = true
+            };
             File.WriteAllText(fullPath, JsonSerializer.Serialize(sorted, options));
 
             return addedCount;
@@ -106,16 +124,14 @@ namespace SpartanMetrics {
         /// </summary>
         public static void ClearAllAdditionalSources() {
             string dir = GetAppDataDirectory();
+
             foreach(string fileName in SourceFileMap.Values) {
                 string fullPath = Path.Combine(dir, fileName);
+
                 if(File.Exists(fullPath))
                     File.Delete(fullPath);
             }
         }
     }
 }
-
-
-
-
 

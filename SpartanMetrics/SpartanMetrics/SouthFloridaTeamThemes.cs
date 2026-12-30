@@ -19,6 +19,10 @@ namespace SpartanMetrics {
     /// </summary>
     internal static class SouthFloridaTeamThemes {
         private static readonly HttpClient LogoHttp = new() { Timeout = TimeSpan.FromSeconds(5) };
+
+        /// <summary>
+        /// Executes the <c>readonly</c> operation.
+        /// </summary>
         private static readonly (AppTheme Theme, string Name, string UrlPath, Color P1, Color P2, string Mono)[] Colleges = {
             (AppTheme.CollegeAsu, "Arizona State", "ncaa/500/9.png", Color.FromArgb(140, 29, 64), Color.FromArgb(255, 198, 39), "ASU"),
             (AppTheme.CollegeBu, "Boston University", "ncaa/500/104.png", Color.FromArgb(204, 0, 0), Color.FromArgb(40, 40, 44), "BU"),
@@ -42,7 +46,8 @@ namespace SpartanMetrics {
         /// </summary>
         /// <returns>Sequence of <see cref="AppTheme"/> and display name pairs.</returns>
         public static IEnumerable<(AppTheme Theme, string Name)> GetCollegesAlphabetical() {
-            foreach(var c in Colleges) yield return (c.Theme, c.Name);
+            foreach(var c in Colleges)
+                yield return (c.Theme, c.Name);
         }
 
         /// <summary>
@@ -52,11 +57,22 @@ namespace SpartanMetrics {
         /// <param name="dark"><see langword="true"/> for Dark mode; <see langword="false"/> for Light mode.</param>
         /// <returns>The matching <see cref="ThemePalette"/>, or <see langword="null"/>.</returns>
         public static ThemePalette? TryGetPalette(AppTheme theme, bool dark) {
-            if(theme == AppTheme.FloridaPanthers) return WorldFlagRenderer.BuildPalette("Florida Panthers", Color.FromArgb(200, 16, 46), Color.FromArgb(4, 30, 66), dark);
-            if(theme == AppTheme.InterMiamiCf) return WorldFlagRenderer.BuildPalette("Inter Miami CF", Color.FromArgb(247, 181, 205), Color.FromArgb(35, 31, 32), dark);
-            if(theme == AppTheme.MiamiHeat) return WorldFlagRenderer.BuildPalette("Miami Heat", Color.FromArgb(152, 0, 46), Color.FromArgb(249, 160, 27), dark);
-            if(theme == AppTheme.MiamiMarlins) return WorldFlagRenderer.BuildPalette("Miami Marlins", Color.FromArgb(0, 163, 224), Color.FromArgb(239, 51, 64), dark);
-            foreach(var c in Colleges) if(c.Theme == theme) return WorldFlagRenderer.BuildPalette(c.Name, c.P1, c.P2, dark);
+            if(theme == AppTheme.FloridaPanthers)
+                return WorldFlagRenderer.BuildPalette("Florida Panthers", Color.FromArgb(200, 16, 46), Color.FromArgb(4, 30, 66), dark);
+
+            if(theme == AppTheme.InterMiamiCf)
+                return WorldFlagRenderer.BuildPalette("Inter Miami CF", Color.FromArgb(247, 181, 205), Color.FromArgb(35, 31, 32), dark);
+
+            if(theme == AppTheme.MiamiHeat)
+                return WorldFlagRenderer.BuildPalette("Miami Heat", Color.FromArgb(152, 0, 46), Color.FromArgb(249, 160, 27), dark);
+
+            if(theme == AppTheme.MiamiMarlins)
+                return WorldFlagRenderer.BuildPalette("Miami Marlins", Color.FromArgb(0, 163, 224), Color.FromArgb(239, 51, 64), dark);
+
+            foreach(var c in Colleges)
+                if(c.Theme == theme)
+                    return WorldFlagRenderer.BuildPalette(c.Name, c.P1, c.P2, dark);
+
             return null;
         }
 
@@ -74,13 +90,23 @@ namespace SpartanMetrics {
                 AppTheme.MiamiMarlins => ("mlb/500/mia.png", Color.FromArgb(0, 163, 224), Color.FromArgb(239, 51, 64), "MIA"),
                 _ => ("", Color.Empty, Color.Empty, "")
             };
-            if(info.path == "") foreach(var c in Colleges) if(c.Theme == theme) { info = (c.UrlPath, c.P1, c.P2, c.Mono); break; }
+
+            if(info.path == "")
+                foreach(var c in Colleges)
+                    if(c.Theme == theme) {
+                        info = (c.UrlPath, c.P1, c.P2, c.Mono);
+
+                        break;
+                    }
+
             if(info.path != "") {
                 try {
                     string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpartanMetrics", "TeamLogoCache");
                     string file = Path.Combine(dir, $"{theme}.png");
                     byte[] bytes;
-                    if(File.Exists(file)) bytes = File.ReadAllBytes(file);
+
+                    if(File.Exists(file))
+                        bytes = File.ReadAllBytes(file);
                     else {
                         string host = string.Join(".", "a", "espncdn", "com") + "/i/teamlogos/";
                         bytes = LogoHttp.GetByteArrayAsync($"https://{host}{info.path}").GetAwaiter().GetResult();
@@ -97,6 +123,7 @@ namespace SpartanMetrics {
                 }
                 catch { }
             }
+
             var fb = new Bitmap(size, size);
             using var fg = Graphics.FromImage(fb);
             fg.SmoothingMode = SmoothingMode.AntiAlias;

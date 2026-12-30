@@ -28,7 +28,7 @@ namespace SpartanMetrics {
             List<CourseCheckpoint> list = new List<CourseCheckpoint>();
             Regex distRegex = new Regex(@"Distance\s*:\s*([0-9]+(?:[.,][0-9]+)?)", RegexOptions.IgnoreCase);
 
-            for (int i = 0; i < wptElements.Count; i++) {
+            for(int i = 0; i < wptElements.Count; i++) {
                 XElement w = wptElements[i];
                 double lat = CourseGeoMath.ParseFlexibleDouble(w.Attribute("lat")?.Value);
                 double lon = CourseGeoMath.ParseFlexibleDouble(w.Attribute("lon")?.Value);
@@ -40,9 +40,11 @@ namespace SpartanMetrics {
                 double snappedDistKm = course.TrackPoints[nearestIdx].CumulativeDistanceKm;
 
                 Match m = distRegex.Match(cleanDesc);
-                if (m.Success) {
+
+                if(m.Success) {
                     double parsedKm = CourseGeoMath.ParseFlexibleDouble(m.Groups[1].Value);
-                    if (Math.Abs(parsedKm - snappedDistKm) <= Math.Max(3.0, course.TotalDistanceKm * 0.05))
+
+                    if(Math.Abs(parsedKm - snappedDistKm) <= Math.Max(3.0, course.TotalDistanceKm * 0.05))
                         snappedDistKm = parsedKm;
                 }
 
@@ -81,7 +83,8 @@ namespace SpartanMetrics {
             };
 
             int splitNum = 1;
-            for (double d = stepKm; d < course.TotalDistanceKm - 0.5; d += stepKm) {
+
+            for(double d = stepKm; d < course.TotalDistanceKm - 0.5; d += stepKm) {
                 CourseTrackPoint pt = CourseGeoMath.InterpolateTrackPointAtDistance(course.TrackPoints, d);
                 list.Add(new CourseCheckpoint {
                     Name = $"Split {splitNum++}",
@@ -110,15 +113,18 @@ namespace SpartanMetrics {
         /// Member: private static CourseCheckpointCategory ClassifyCheckpoint(int idx, int total, double distKm, double totalKm, string sym, string desc).
         /// </summary>
         private static CourseCheckpointCategory ClassifyCheckpoint(int idx, int total, double distKm, double totalKm, string sym, string desc) {
-            if (idx == 0 && distKm < 0.5)
+            if(idx == 0 && distKm < 0.5)
                 return CourseCheckpointCategory.Start;
-            if (idx == total - 1 && Math.Abs(distKm - totalKm) < 1.5)
+
+            if(idx == total - 1 && Math.Abs(distKm - totalKm) < 1.5)
                 return CourseCheckpointCategory.Finish;
-            if (sym.Contains("icon-3", StringComparison.OrdinalIgnoreCase)
+
+            if(sym.Contains("icon-3", StringComparison.OrdinalIgnoreCase)
                 || desc.Contains("medical", StringComparison.OrdinalIgnoreCase)
                 || desc.Contains("major", StringComparison.OrdinalIgnoreCase)
                 || desc.Contains("crew", StringComparison.OrdinalIgnoreCase))
                 return CourseCheckpointCategory.MajorAidOrCrew;
+
             return CourseCheckpointCategory.StandardAid;
         }
     }

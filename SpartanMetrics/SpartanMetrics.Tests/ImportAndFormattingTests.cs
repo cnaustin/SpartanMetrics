@@ -27,9 +27,9 @@ namespace SpartanMetrics.Tests {
             try {
                 // Build a two-row Strava CSV covering km distance (Trail Run) and meter distance > 500 (Ride)
                 string csvContent =
-                    "Activity ID,Activity Date,Activity Type,Distance,Moving Time,Elapsed Time,Elevation Gain,Average Heart Rate,Max Heart Rate,Average Cadence,Calories\n" +
-                    "\"987654321\",\"Dec 20, 2026, 2:00:00 PM\",Trail Run,10.0,4800,4900,304.8,154,175,88,920\n" +
-                    "\"987654322\",\"Dec 21, 2026, 3:00:00 PM\",Ride,40233.6,5400,5500,500,142,168,85,1100\n";
+                "Activity ID,Activity Date,Activity Type,Distance,Moving Time,Elapsed Time,Elevation Gain,Average Heart Rate,Max Heart Rate,Average Cadence,Calories\n" +
+                "\"987654321\",\"Dec 20, 2026, 2:00:00 PM\",Trail Run,10.0,4800,4900,304.8,154,175,88,920\n" +
+                "\"987654322\",\"Dec 21, 2026, 3:00:00 PM\",Ride,40233.6,5400,5500,500,142,168,85,1100\n";
                 File.WriteAllText(tempCsv, csvContent);
 
                 var workouts = StravaArchiveImporter.ImportFromFile(tempCsv);
@@ -115,8 +115,8 @@ namespace SpartanMetrics.Tests {
             string tempCsv = Path.Combine(Path.GetTempPath(), $"multiline_{Guid.NewGuid():N}.csv");
             try {
                 string csvContent =
-                    "Activity ID,Activity Date,Activity Type,Activity Description,Distance,Moving Time,Elapsed Time,Elevation Gain\n" +
-                    "\"555111222\",\"Dec 20, 2026, 2:00:00 PM\",Run,\"1200-400\n400 easy\n@4:09,Run,\",10.0,3600,3650,150\n";
+                "Activity ID,Activity Date,Activity Type,Activity Description,Distance,Moving Time,Elapsed Time,Elevation Gain\n" +
+                "\"555111222\",\"Dec 20, 2026, 2:00:00 PM\",Run,\"1200-400\n400 easy\n@4:09,Run,\",10.0,3600,3650,150\n";
                 File.WriteAllText(tempCsv, csvContent);
 
                 var workouts = StravaArchiveImporter.ImportFromFile(tempCsv);

@@ -43,11 +43,11 @@ namespace SpartanMetrics.Tests {
 
                 // Import Oura JSON, Polar TCX, and Apple Health XML
                 allImported.AddRange(MultiSourceImporter.ParseOuraWorkoutsJson(
-                    File.ReadAllText(Path.Combine(tempRoot, "Oura", "oura_workouts_sample.json"))));
+                        File.ReadAllText(Path.Combine(tempRoot, "Oura", "oura_workouts_sample.json"))));
                 allImported.AddRange(MultiSourceImporter.ParsePolarTcxXml(
-                    File.ReadAllText(Path.Combine(tempRoot, "Polar", "polar_flow_run.tcx"))));
+                        File.ReadAllText(Path.Combine(tempRoot, "Polar", "polar_flow_run.tcx"))));
                 allImported.AddRange(MultiSourceImporter.ParseAppleHealthXml(
-                    File.ReadAllText(Path.Combine(tempRoot, "AppleWatch", "apple_health_export.xml"))));
+                        File.ReadAllText(Path.Combine(tempRoot, "AppleWatch", "apple_health_export.xml"))));
 
                 // Raw count across all sources equals 8 total records (including 3 copies of the same ride)
                 Assert.Equal(8, allImported.Count);

@@ -1,4 +1,4 @@
-// =============================================================================
+ï»¿// =============================================================================
 // File: CourseSimulationForm.TopLayout.cs
 // Author: Christina Austin
 // Date: 12/27/2026
@@ -82,7 +82,7 @@ namespace SpartanMetrics {
             rightButtons.Controls.AddRange(new Control[] { btnHelp, btnExportCsv, btnCopyWristband, btnClose });
 
             lblCourseTitle = new Label {
-                Text = "No GPX course loaded — select any .gpx file to begin",
+                Text = "No GPX course loaded ï¿½ select any .gpx file to begin",
                 Location = new Point(328, 14),
                 Size = new Size(560, 24),
                 Font = new Font("Segoe UI", 10.2f, FontStyle.Bold),
@@ -120,10 +120,23 @@ namespace SpartanMetrics {
             Button b = new Button { Text = text, Width = width, Height = 30, BackColor = backColor, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI Semibold", 9.2f, FontStyle.Bold), Cursor = Cursors.Hand, Margin = new Padding(6, 0, 0, 0), Padding = new Padding(6, 0, 6, 0) };
             b.FlatAppearance.BorderSize = 0;
             b.FlatAppearance.MouseOverBackColor = ControlPaint.Dark(backColor, 0.14f);
-            void Round() { if (b.Width <= 0 || b.Height <= 0) return; using var gp = new System.Drawing.Drawing2D.GraphicsPath(); int r = 10, w = b.Width, h = b.Height; gp.AddArc(0, 0, r, r, 180, 90); gp.AddArc(w - r, 0, r, r, 270, 90); gp.AddArc(w - r, h - r, r, r, 0, 90); gp.AddArc(0, h - r, r, r, 90, 90); gp.CloseFigure(); b.Region = new Region(gp); }
+
+            void Round() {
+                if(b.Width <= 0 || b.Height <= 0)
+                    return;
+
+                using var gp = new System.Drawing.Drawing2D.GraphicsPath();
+                int r = 10, w = b.Width, h = b.Height;
+                gp.AddArc(0, 0, r, r, 180, 90);
+                gp.AddArc(w - r, 0, r, r, 270, 90);
+                gp.AddArc(w - r, h - r, r, r, 0, 90);
+                gp.AddArc(0, h - r, r, r, 90, 90);
+                gp.CloseFigure();
+                b.Region = new Region(gp);
+            }
             Round();
             b.Resize += (_, _) => Round();
-            b.Paint += (_, e) => { if (!b.Enabled) { using var bg = new SolidBrush(Color.FromArgb(148, 163, 184)); e.Graphics.FillRectangle(bg, b.ClientRectangle); TextRenderer.DrawText(e.Graphics, b.Text, b.Font, b.ClientRectangle, Color.FromArgb(241, 245, 249), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter); } };
+            b.Paint += (_, e) => { if(!b.Enabled) { using var bg = new SolidBrush(Color.FromArgb(148, 163, 184)); e.Graphics.FillRectangle(bg, b.ClientRectangle); TextRenderer.DrawText(e.Graphics, b.Text, b.Font, b.ClientRectangle, Color.FromArgb(241, 245, 249), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter); } };
             return b;
         }
 
@@ -142,5 +155,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
 

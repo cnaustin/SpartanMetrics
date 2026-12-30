@@ -25,9 +25,11 @@ namespace SpartanMetrics {
                     numStdStopMin, numMajorStopMin, numDayTempC, numNightTempC,
                     numHumidity, numCarbsPerHr, numFluidPerHr, numSodiumPerHr
                 };
-                foreach (NumericUpDown box in allBoxes) {
+
+                foreach(NumericUpDown box in allBoxes) {
                     box.Text = string.Empty;
-                    if (box.Controls.Count > 1)
+
+                    if(box.Controls.Count > 1)
                         box.Controls[1].Text = string.Empty;
                 }
             }
@@ -37,7 +39,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Blanks all numeric fields on startup.
         /// </summary>
-        private void ApplyInitialBlankOrSavedPrefs() { BlankAllNumericFields(); }
+        private void ApplyInitialBlankOrSavedPrefs() {
+            BlankAllNumericFields();
+        }
     }
 }
 

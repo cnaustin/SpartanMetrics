@@ -25,16 +25,17 @@ namespace SpartanMetrics {
             double fatigueMultiplier = 1.0 + (p.LateRaceFatigueDriftPercent / 100.0) * Math.Clamp(progressFraction, 0.0, 1.0);
             double altitudePenalty = elevationMeters > 1500.0 ? 1.0 + ((elevationMeters - 1500.0) / 1000.0) * 0.06 : 1.0;
 
-            if (p.SportMode == CourseSportMode.RunningAndUltra) {
+            if(p.SportMode == CourseSportMode.RunningAndUltra) {
                 double i = Math.Clamp(gradient, -0.30, 0.30);
                 double cost = 155.4 * Math.Pow(i, 5)
-                    - 30.4 * Math.Pow(i, 4)
-                    - 43.3 * Math.Pow(i, 3)
-                    + 46.3 * Math.Pow(i, 2)
-                    + 19.5 * i
-                    + 3.6;
+                - 30.4 * Math.Pow(i, 4)
+                - 43.3 * Math.Pow(i, 3)
+                + 46.3 * Math.Pow(i, 2)
+                + 19.5 * i
+                + 3.6;
                 double costRatio = Math.Max(0.55, cost / 3.6);
-                if (i < -0.12)
+
+                if(i < -0.12)
                     costRatio += Math.Abs(i + 0.12) * 2.2;
 
                 double effectivePaceMinPerKm = p.BaseFlatPaceMinPerKm * costRatio * fatigueMultiplier * altitudePenalty;
@@ -51,10 +52,12 @@ namespace SpartanMetrics {
             double aeroK = 0.5 * airDensity * p.AerodynamicCdA;
 
             double v = 8.0;
-            for (int iter = 0; iter < 15; iter++) {
+
+            for(int iter = 0; iter < 15; iter++) {
                 double f = aeroK * v * v * v + (fGravity + fRoll) * v - targetPower;
                 double df = 3.0 * aeroK * v * v + (fGravity + fRoll);
-                if (Math.Abs(df) < 1e-6)
+
+                if(Math.Abs(df) < 1e-6)
                     break;
                 v = Math.Max(1.0, v - f / df);
             }

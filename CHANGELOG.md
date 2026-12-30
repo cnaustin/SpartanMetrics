@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) are documented in this file.
 
@@ -33,6 +33,20 @@ All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) 
 ## - 12/29/2026
 - Unified `FormHelpDialog` across Reports, Fitness & Form, GPX Course Solver, Weekly Training Plan (all sports), Aerobic TE, Training Digest, Heat Strain & Race Fueling Planner, and UltraSignup PRs with theme-adaptive accents, `EXAMPLES`, and auto-fit height without scrollbars.
 - Added custom 28x28 circular GPS watch + wireless sync icon for `Apps & Devices`, luminance-aware dropdown menu text contrast, and snug borderless `About SpartanMetrics` sizing.
+
+## - 2026-12-30
+
+### Added
+- **Life, Training & Racing Calendar (\CalendarForm\):** Added interactive monthly planner and daily checklist for **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** with per-sport workout overlays, target race overlays, \Last Workout\ navigation, and \FormHelpDialog\ documentation.
+- **7-Day Weekly Chart Layout:** Divided \This Week\ bar charts into 7 distinct daily columns (*Mon–Sun*) with vertical panel dividers and horizontal date ticks.
+- **Workout Deletion:** Added right-click context menu (**Remove Selected Workout...**) and \Delete\ key support on \dgvWorkouts\ with persistent removal across Garmin, Strava, and multi-source caches.
+
+### Changed
+- **Concise Activity Labels:** Normalized sport names to **Swim**, **Bike**, **Run**, **Walk**, and **Hike** across the calendar and dashboard charts.
+- **Version Banner:** Updated application version banner to **1.5.4**.
+
+### Fixed
+- **Weekly Training Plan Status Evaluation:** Fixed \WeeklyPlanManager\ auto-match logic so future sessions remain \Planned\ across year boundaries and matched sessions are not overwritten as \Missed\.
 
 ## [v1.5.0] - 12/28/2026
 

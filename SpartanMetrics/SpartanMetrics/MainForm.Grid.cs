@@ -1,4 +1,4 @@
-// ============================================================================
+ï»¿// ============================================================================
 // File:        MainForm.Grid.cs
 // Project:     SpartanMetrics
 // Author:      Christina Austin
@@ -56,8 +56,8 @@ namespace SpartanMetrics {
             // Ensure header text remains high-contrast against bright header backgrounds
             grid.ColumnHeadersDefaultCellStyle.BackColor = palette.HeaderBg;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = palette.HeaderBg.GetBrightness() > 0.6f
-                ? System.Drawing.Color.FromArgb(24, 24, 24)
-                : System.Drawing.Color.White;
+            ? System.Drawing.Color.FromArgb(24, 24, 24)
+            : System.Drawing.Color.White;
             grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5f, System.Drawing.FontStyle.Bold);
             grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
 
@@ -67,8 +67,8 @@ namespace SpartanMetrics {
             grid.DefaultCellStyle.Padding = new Padding(6, 2, 6, 2);
             grid.DefaultCellStyle.SelectionBackColor = palette.SelectionBg;
             grid.DefaultCellStyle.SelectionForeColor = palette.WhiteSelectionText
-                ? System.Drawing.Color.White
-                : System.Drawing.Color.Black;
+            ? System.Drawing.Color.White
+            : System.Drawing.Color.Black;
             grid.AlternatingRowsDefaultCellStyle.BackColor = palette.AltRowBg;
         }
 
@@ -116,6 +116,7 @@ namespace SpartanMetrics {
                 return;
 
             string clickedCol = dgvWorkouts.Columns[e.ColumnIndex].Name;
+
             if(activeSortColumn == clickedCol)
                 sortAscending = !sortAscending;
             else {
@@ -127,6 +128,9 @@ namespace SpartanMetrics {
             dgvWorkouts.DataSource = null;
             dgvWorkouts.DataSource = filteredWorkouts;
             UpdateSortGlyphs();
+
+            if(dgvWorkouts.ContextMenuStrip == null)
+                WireWorkoutGridDeletion();
         }
 
         /// <summary>
@@ -137,7 +141,8 @@ namespace SpartanMetrics {
                 "colTag" => w => {
                     workoutDataStore.NotesByKey.TryGetValue(WorkoutHelper.BuildWorkoutKey(w), out var n);
                     return n == null ? 0 : (n.IsRaceOrKeyWorkout ? 2 : 1);
-                },
+                }
+                ,
                 "colSport" => w => w.Sport,
                 "colSource" => w => w.Source,
                 "colDist" => w => w.DistanceMiles,
@@ -153,8 +158,8 @@ namespace SpartanMetrics {
             };
 
             return ascending
-                ? items.OrderBy(keySelector).ThenByDescending(w => w.Date).ToList()
-                : items.OrderByDescending(keySelector).ThenByDescending(w => w.Date).ToList();
+            ? items.OrderBy(keySelector).ThenByDescending(w => w.Date).ToList()
+            : items.OrderByDescending(keySelector).ThenByDescending(w => w.Date).ToList();
         }
 
         /// <summary>
@@ -162,15 +167,18 @@ namespace SpartanMetrics {
         /// so it remains clearly visible on dark and team-colored headers.
         /// </summary>
         private void UpdateSortGlyphs() {
+            if(dgvWorkouts.ContextMenuStrip == null)
+                WireWorkoutGridDeletion();
+
             foreach(DataGridViewColumn col in dgvWorkouts.Columns) {
                 col.HeaderCell.SortGlyphDirection = SortOrder.None;
                 string baseTitle = (col.HeaderText ?? string.Empty)
-                    .Replace(" ?", string.Empty)
-                    .Replace(" ?", string.Empty);
+                .Replace(" ?", string.Empty)
+                .Replace(" ?", string.Empty);
 
                 col.HeaderText = col.Name == activeSortColumn
-                    ? baseTitle + (sortAscending ? " ?" : " ?")
-                    : baseTitle;
+                ? baseTitle + (sortAscending ? " ?" : " ?")
+                : baseTitle;
             }
         }
 
@@ -189,15 +197,15 @@ namespace SpartanMetrics {
 
             if(colName == "colTag" && dgvWorkouts.Rows[e.RowIndex].DataBoundItem is WorkoutSummary tagWorkout) {
                 string key = WorkoutHelper.BuildWorkoutKey(tagWorkout);
+
                 if(workoutDataStore.NotesByKey.TryGetValue(key, out WorkoutNoteEntry? note)) {
                     bool hasDetails = !string.IsNullOrWhiteSpace(note.Notes) || !string.IsNullOrWhiteSpace(note.GearName) || note.Rpe > 0;
                     e.Value = note.IsRaceOrKeyWorkout ? (hasDetails ? "? ??" : "?") : (hasDetails ? "??" : string.Empty);
                     e.CellStyle.ForeColor = System.Drawing.Color.Goldenrod;
                     e.CellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
                 }
-                else {
-                    e.Value = string.Empty;
-                }
+
+                e.Value = string.Empty;
                 e.FormattingApplied = true;
             }
             else if(colName == "colSource" && e.Value != null) {
@@ -226,12 +234,14 @@ namespace SpartanMetrics {
                 w.Sport.Equals("Swimming", StringComparison.OrdinalIgnoreCase)) {
                 // Append pool yardage alongside miles for swimming activities
                 int yards = (int)Math.Round(w.DistanceMiles * YardsPerMile);
+
                 e.Value = yards > 0 ? $"{w.DistanceMiles:0.##} mi ({yards:N0} yd)" : "0 yd";
                 e.FormattingApplied = true;
             }
             else if((colName == "colPace" || headerText.StartsWith("Pace", StringComparison.OrdinalIgnoreCase)) &&
                 dgvWorkouts.Rows[e.RowIndex].DataBoundItem is WorkoutSummary paceWorkout) {
                 e.Value = paceWorkout.FormatPace(isMetricUnits);
+
                 e.FormattingApplied = true;
             }
         }
@@ -239,16 +249,47 @@ namespace SpartanMetrics {
         /// <summary>
         /// Configures the columns for the lap-by-lap splits <see cref="DataGridView"/>.
         /// </summary>
-        /// <summary>Initializes the Map Terrain selector dropdown above the GPS Route plot.</summary>
-        private void EnsureMapTerrainToolbar() { if(cmbMapTerrain != null) return; var pal = ThemePalette.Get(currentTheme, isDarkMode); var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, BackColor = pal.CardBg, Padding = new Padding(8, 5, 8, 4), WrapContents = false }; bar.Controls.Add(new System.Windows.Forms.Label { Text = "Map:", AutoSize = true, ForeColor = pal.TextFg, Padding = new Padding(0, 4, 4, 0) }); cmbMapTerrain = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 148 }; cmbMapTerrain.Items.AddRange(new object[] { "Plain (No Map)", "Street Map", "Satellite", "Topo / Terrain", "Trail & Cycling", "Dark Mode" }); cmbMapTerrain.SelectedIndex = 0; cmbMapTerrain.SelectedIndexChanged += (s, e) => { if(currentSelectedWorkout != null && currentSelectedDetails != null) RenderGpsAndElevation(currentSelectedWorkout, currentSelectedDetails.TrackPoints); }; Button MkBtn(string t, int w) { var b = new Button { Text = t, Width = w, Height = 24, FlatStyle = FlatStyle.Flat, BackColor = pal.SecondaryAccent, ForeColor = System.Drawing.Color.White, Cursor = Cursors.Hand, Margin = new Padding(4, 0, 0, 0) }; b.FlatAppearance.BorderSize = 0; return b; } var btnPopoutMap = MkBtn("Open in New Window", 142); btnPopoutMap.Click += (s, e) => OpenGpsRouteWindow(); bar.Controls.Add(cmbMapTerrain); bar.Controls.Add(btnPopoutMap);  splitGps.Panel1.Controls.Add(bar); plotGpsMap.BringToFront(); }
+        /// <summary>
+        /// Initializes the Map Terrain selector dropdown above the GPS Route plot.
+        /// </summary>
+        private void EnsureMapTerrainToolbar() {
+            if(cmbMapTerrain != null)
+                return;
+
+            var pal = ThemePalette.Get(currentTheme, isDarkMode);
+            var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, BackColor = pal.CardBg, Padding = new Padding(8, 5, 8, 4), WrapContents = false };
+            bar.Controls.Add(new System.Windows.Forms.Label { Text = "Map:", AutoSize = true, ForeColor = pal.TextFg, Padding = new Padding(0, 4, 4, 0) });
+            cmbMapTerrain = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 148 };
+            cmbMapTerrain.Items.AddRange(new object[] { "Plain (No Map)", "Street Map", "Satellite", "Topo / Terrain", "Trail & Cycling", "Dark Mode" });
+            cmbMapTerrain.SelectedIndex = 0;
+            cmbMapTerrain.SelectedIndexChanged += (s, e) => {
+                if(currentSelectedWorkout != null && currentSelectedDetails != null)
+                    RenderGpsAndElevation(currentSelectedWorkout, currentSelectedDetails.TrackPoints);
+            };
+
+            Button MkBtn(string t, int w) {
+                var b = new Button { Text = t, Width = w, Height = 24, FlatStyle = FlatStyle.Flat, BackColor = pal.SecondaryAccent, ForeColor = System.Drawing.Color.White, Cursor = Cursors.Hand, Margin = new Padding(4, 0, 0, 0) };
+                b.FlatAppearance.BorderSize = 0;
+                return b;
+            }
+            var btnPopoutMap = MkBtn("Open in New Window", 142);
+            btnPopoutMap.Click += (s, e) => OpenGpsRouteWindow();
+            bar.Controls.Add(cmbMapTerrain);
+            bar.Controls.Add(btnPopoutMap);
+            splitGps.Panel1.Controls.Add(bar);
+            plotGpsMap.BringToFront();
+        }
+
         /// <summary>
         /// Opens the active GPS Route and map terrain in a full-size standalone window without the elevation profile.
         /// </summary>
         private void OpenGpsRouteWindow() {
-            if(currentSelectedWorkout == null || currentSelectedDetails == null) return;
+            if(currentSelectedWorkout == null || currentSelectedDetails == null)
+                return;
+
             var pal = ThemePalette.Get(currentTheme, isDarkMode);
             var wa = Screen.FromControl(this).WorkingArea;
-            var dlg = new Form { Text = $"GPS Route — {currentSelectedWorkout.Sport} ({currentSelectedWorkout.Date:MM/dd/yyyy})", Size = new Size((int)(wa.Width * 0.85), (int)(wa.Height * 0.85)), StartPosition = FormStartPosition.Manual, BackColor = pal.FormBg, ForeColor = pal.TextFg, Icon = this.Icon };
+            var dlg = new Form { Text = $"GPS Route ï¿½ {currentSelectedWorkout.Sport} ({currentSelectedWorkout.Date:MM/dd/yyyy})", Size = new Size((int)(wa.Width * 0.85), (int)(wa.Height * 0.85)), StartPosition = FormStartPosition.Manual, BackColor = pal.FormBg, ForeColor = pal.TextFg, Icon = this.Icon };
             var mapCtrl = new InteractiveMapControl(pal, showZoomPill: true) { Dock = DockStyle.Fill };
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, BackColor = pal.CardBg, Padding = new Padding(8, 5, 8, 4) };
             var cmb = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 165 };
@@ -257,13 +298,18 @@ namespace SpartanMetrics {
             cmb.SelectedIndexChanged += (s, e) => mapCtrl.SetLayer((MapTerrainLayer)Math.Max(0, cmb.SelectedIndex));
             bar.Controls.Add(new System.Windows.Forms.Label { Text = "Map Terrain:", AutoSize = true, ForeColor = pal.TextFg, Padding = new Padding(0, 4, 4, 0) });
             bar.Controls.Add(cmb);
-            dlg.Controls.Add(mapCtrl); dlg.Controls.Add(bar);
+            dlg.Controls.Add(mapCtrl);
+            dlg.Controls.Add(bar);
             dlg.Shown += (s, e) => {
                 dlg.Location = new Point(this.Left + (this.Width - dlg.Width) / 2, this.Top + (this.Height - dlg.Height) / 2);
                 mapCtrl.SetRoute(currentSelectedDetails.TrackPoints.Select(p => (p.Longitude, p.Latitude)), (MapTerrainLayer)Math.Max(0, cmb.SelectedIndex), pal);
             };
             dlg.Show(this);
         }
+
+        /// <summary>
+        /// Executes the <c>ConfigureLapsGrid</c> operation.
+        /// </summary>
         private void ConfigureLapsGrid() {
             dgvLaps.AutoGenerateColumns = false;
             dgvLaps.Columns.Clear();
@@ -275,21 +321,78 @@ namespace SpartanMetrics {
             dgvLaps.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Max HR (bpm)", DataPropertyName = "MaxHeartRate" });
             dgvLaps.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Ascent (ft)", DataPropertyName = "AscentFeet" });
         }
-        /// 
-        /// Opens the  dialog when the user double-clicks a workout row
-        /// in , allowing subjective RPE, gear assignment, weather, nutrition,
-        /// session notes, and Race/Key workout tags to be edited and persisted.
-        /// 
-        /// The  control that raised the event.
-        /// A  containing the clicked cell indices.
+
+        /// <summary>
+        /// Wires the right-click context menu and Delete key handler on <see cref="dgvWorkouts"/> for removing mistaken workouts.
+        /// </summary>
+        private void WireWorkoutGridDeletion() {
+            var ctxMenu = new ContextMenuStrip();
+            var mnuRemove = new ToolStripMenuItem("Remove Selected Workout...");
+            mnuRemove.Click += (_, _) => RemoveSelectedWorkout();
+            ctxMenu.Items.Add(mnuRemove);
+            dgvWorkouts.ContextMenuStrip = ctxMenu;
+
+            dgvWorkouts.CellMouseDown += (_, e) => {
+                if(e.Button == MouseButtons.Right && e.RowIndex >= 0 && e.RowIndex < dgvWorkouts.Rows.Count) {
+                    dgvWorkouts.ClearSelection();
+                    dgvWorkouts.Rows[e.RowIndex].Selected = true;
+                    dgvWorkouts.CurrentCell = dgvWorkouts.Rows[e.RowIndex].Cells[0];
+                }
+            };
+
+            dgvWorkouts.KeyDown += (_, e) => {
+                if(e.KeyCode == Keys.Delete) {
+                    e.Handled = true;
+                    RemoveSelectedWorkout();
+                }
+            };
+        }
+
+        /// <summary>
+        /// Prompts the user and permanently removes the currently selected workout from memory and cached storage.
+        /// </summary>
+        private void RemoveSelectedWorkout() {
+            if(dgvWorkouts.CurrentRow == null || dgvWorkouts.CurrentRow.Index < 0 || dgvWorkouts.CurrentRow.Index >= filteredWorkouts.Count)
+                return;
+
+            WorkoutSummary target = filteredWorkouts.ElementAt(dgvWorkouts.CurrentRow.Index);
+            double dist = isMetricUnits ? target.DistanceMiles * MilesToKm : target.DistanceMiles;
+            string unit = isMetricUnits ? "km" : "mi";
+            string detail = dist > 0 ? $"{dist:F2} {unit}" : $"{target.Duration:hh\\:mm\\:ss}";
+
+            DialogResult confirm = MessageBox.Show(this,
+                $"Remove this workout?\n\n{target.Sport} on {target.Date:MM/dd/yyyy HH:mm} ({detail}) [{target.Source}]",
+                "Remove Workout", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if(confirm != DialogResult.Yes)
+                return;
+
+            allWorkouts.RemoveAll(w => w.Date == target.Date && string.Equals(w.Sport, target.Sport, StringComparison.OrdinalIgnoreCase) && string.Equals(w.Source, target.Source, StringComparison.OrdinalIgnoreCase) && Math.Abs(w.DistanceMiles - target.DistanceMiles) < 0.001);
+            GarminApiClient.SaveCachedWorkouts(allWorkouts.Where(w => string.Equals(w.Source, "Garmin", StringComparison.OrdinalIgnoreCase)).ToList());
+            SaveCachedStravaWorkouts();
+
+            if(!string.Equals(target.Source, "Garmin", StringComparison.OrdinalIgnoreCase) && !string.Equals(target.Source, "Strava", StringComparison.OrdinalIgnoreCase))
+                MultiSourceStorageHelper.ReplaceSourceWorkouts(target.Source, allWorkouts.Where(w => string.Equals(w.Source, target.Source, StringComparison.OrdinalIgnoreCase)));
+
+            RefreshSportDropdown();
+            ApplyFilters();
+        }
+
+        /// <summary>
+        /// Opens the workout notes/RPE editor when double-clicking a row.
+        /// </summary>
         private void dgvWorkouts_CellDoubleClick(object? sender, DataGridViewCellEventArgs e) {
             if(e.RowIndex < 0 || e.RowIndex >= filteredWorkouts.Count)
                 return;
+
             WorkoutSummary workout = filteredWorkouts.ElementAt(e.RowIndex);
             string key = WorkoutHelper.BuildWorkoutKey(workout);
+
             if(!workoutDataStore.NotesByKey.TryGetValue(key, out WorkoutNoteEntry? existing))
                 existing = new WorkoutNoteEntry { WorkoutKey = key };
+
             using var editor = new WorkoutNoteEditorForm(workout, existing, workoutDataStore.GearList, this.Icon, currentTheme, isDarkMode);
+
             if(editor.ShowDialog(this) == DialogResult.OK) {
                 workoutDataStore.NotesByKey[key] = editor.ResultEntry;
                 WorkoutHelper.Save(workoutDataStore);
@@ -297,22 +400,26 @@ namespace SpartanMetrics {
                 UpdateFancySummary();
             }
         }
-        /// 
+
+        /// <summary>
         /// Debounces workout row selection changes and loads lap splits and GPS trackpoints
         /// from either a local .FIT file or in-memory Garmin API streaming.
-        /// 
         /// The  raising the selection event.
         /// An  instance containing the event data.
+        /// </summary>
         private async void dgvWorkouts_SelectionChanged(object? sender, EventArgs e) {
             if(dgvWorkouts.CurrentRow == null || dgvWorkouts.CurrentRow.Index < 0 || dgvWorkouts.CurrentRow.Index >= filteredWorkouts.Count)
                 return;
+
             selectionDebounceCts?.Cancel();
             selectionDebounceCts = new CancellationTokenSource();
             CancellationToken token = selectionDebounceCts.Token;
             WorkoutSummary selectedWorkout = filteredWorkouts.ElementAt(dgvWorkouts.CurrentRow.Index);
+
             if(selectedWorkout.Source == "Strava" ||
-            (string.IsNullOrEmpty(selectedWorkout.FullFilePath) && string.IsNullOrEmpty(selectedWorkout.GarminActivityId))) {
+                (string.IsNullOrEmpty(selectedWorkout.FullFilePath) && string.IsNullOrEmpty(selectedWorkout.GarminActivityId))) {
                 currentSelectedWorkout = selectedWorkout;
+
                 currentSelectedDetails = null;
                 lastHoveredTrackIndex = -1;
                 ConfigureLapsGrid();
@@ -341,10 +448,20 @@ namespace SpartanMetrics {
                     details = await GarminApiClient.FetchWorkoutDetailsInMemoryAsync(apiKey, selectedWorkout.GarminActivityId, token);
                 }
             }
-            catch(OperationCanceledException) { return; } catch(Exception ex) { if(!token.IsCancellationRequested) { plotGpsMap.Plot.Clear(); plotGpsMap.Plot.Title($"Garmin telemetry unavailable ({ex.Message})"); StylePlot(plotGpsMap, currentTheme, isDarkMode); } return; }
+            catch(OperationCanceledException) { return; }
+            catch(Exception ex) {
+                if(!token.IsCancellationRequested) {
+                    plotGpsMap.Plot.Clear();
+                    plotGpsMap.Plot.Title($"Garmin telemetry unavailable ({ex.Message})");
+                    StylePlot(plotGpsMap, currentTheme, isDarkMode);
+                }
+
+                return;
+            }
 
             if(token.IsCancellationRequested)
                 return;
+
             currentSelectedWorkout = selectedWorkout;
             currentSelectedDetails = details;
             lastHoveredTrackIndex = -1;
@@ -353,50 +470,67 @@ namespace SpartanMetrics {
             dgvLaps.DataSource = details.Laps;
             RenderGpsAndElevation(selectedWorkout, details.TrackPoints);
         }
-        /// 
+
+        /// <summary>
         /// Maps an instantaneous heart rate value to a training zone color.
-        /// 
         /// The instantaneous heart rate in beats per minute.
         /// A  corresponding to the heart-rate zone.
+        /// </summary>
         private static ScottPlot.Color GetHeartRateZoneColor(int heartRate) {
             if(heartRate <= 0)
                 return ScottPlot.Colors.SteelBlue;
+
             if(heartRate < 130)
                 return ScottPlot.Colors.DodgerBlue;
+
             if(heartRate < 150)
                 return ScottPlot.Colors.LimeGreen;
+
             if(heartRate < 165)
                 return ScottPlot.Colors.Gold;
+
             if(heartRate < 175)
                 return ScottPlot.Colors.DarkOrange;
+
             return ScottPlot.Colors.Crimson;
         }
-        /// 
+
+        /// <summary>
         /// Renders the heart-rate color-coded GPS coordinate track and interactive elevation profile chart.
-        /// 
         /// The selected  being displayed.
         /// The ordered list of  trackpoints for the workout.
+        /// </summary>
         private async void RenderGpsAndElevation(WorkoutSummary workout, GpsPointList points) {
-            EnsureMapTerrainToolbar(); mapTileCts?.Cancel(); mapTileCts = new CancellationTokenSource(); var tileToken = mapTileCts.Token;
-            var layer = (MapTerrainLayer)(cmbMapTerrain?.SelectedIndex ?? 0); isMapTilesActive = layer != MapTerrainLayer.Plain; 
+            EnsureMapTerrainToolbar();
+            mapTileCts?.Cancel();
+            mapTileCts = new CancellationTokenSource();
+            var tileToken = mapTileCts.Token;
+            var layer = (MapTerrainLayer)(cmbMapTerrain?.SelectedIndex ?? 0);
+            isMapTilesActive = layer != MapTerrainLayer.Plain;
             plotGpsMap.Plot.Clear();
             plotGpsMap.Plot.Legend.ManualItems.Clear();
+
             foreach(var panel in plotGpsMap.Plot.Axes.GetPanels().OfType<ScottPlot.Panels.LegendPanel>().ToList())
                 plotGpsMap.Plot.Remove(panel);
+
             plotElevation.Plot.Clear();
             gpsHoverMarker = null;
             lastHoveredTrackIndex = -1;
+
             if(points.Count > 1) {
-                var projected = isMapTilesActive ? points.Select(p => MapTileRenderer.LonLatToMercator(p.Longitude, p.Latitude)).ToArray() : points.Select(p => (X: p.Longitude, Y: p.Latitude)).ToArray(); var lons = projected.Select(p => p.X).ToArray();
+                var projected = isMapTilesActive ? points.Select(p => MapTileRenderer.LonLatToMercator(p.Longitude, p.Latitude)).ToArray() : points.Select(p => (X: p.Longitude, Y: p.Latitude)).ToArray();
+                var lons = projected.Select(p => p.X).ToArray();
                 var lats = projected.Select(p => p.Y).ToArray();
                 var miles = points.Select(p => p.CumulativeMiles).ToArray();
                 var alts = points.Select(p => p.AltitudeFeet).ToArray();
                 // Batch contiguous trackpoint segments that share the same heart-rate zone color
                 int runStart = 0;
                 ScottPlot.Color runColor = GetHeartRateZoneColor(points.ElementAt(0).HeartRate);
+
                 for(int i = 1; i < points.Count; i++) {
                     ScottPlot.Color nextColor = GetHeartRateZoneColor(points.ElementAt(i).HeartRate);
                     bool isLastPoint = i == points.Count - 1;
+
                     if(nextColor != runColor || isLastPoint) {
                         int length = i - runStart + 1;
                         var segLons = new double[length];
@@ -406,10 +540,11 @@ namespace SpartanMetrics {
                         var seg = plotGpsMap.Plot.Add.ScatterLine(segLons, segLats);
                         seg.Color = runColor;
                         seg.LineWidth = 3.0f;
+
                         if(isLastPoint && nextColor != runColor) {
                             var finalSeg = plotGpsMap.Plot.Add.Line(
-                            lons.ElementAt(i - 1), lats.ElementAt(i - 1),
-                            lons.ElementAt(i), lats.ElementAt(i));
+                                lons.ElementAt(i - 1), lats.ElementAt(i - 1),
+                                lons.ElementAt(i), lats.ElementAt(i));
                             finalSeg.Color = nextColor;
                             finalSeg.LineWidth = 3.0f;
                         }
@@ -417,6 +552,7 @@ namespace SpartanMetrics {
                         runColor = nextColor;
                     }
                 }
+
                 // Add start, finish, and hidden hover tracking markers
                 double startLon = lons.First();
                 double startLat = lats.First();
@@ -439,18 +575,19 @@ namespace SpartanMetrics {
                 plotGpsMap.Plot.Legend.ManualItems.Add(new ScottPlot.LegendItem { LabelText = "175+ bpm", FillColor = ScottPlot.Colors.Crimson });
                 plotGpsMap.Plot.Legend.Orientation = ScottPlot.Orientation.Horizontal;
                 plotGpsMap.Plot.ShowLegend(ScottPlot.Edge.Bottom);
-                plotGpsMap.Plot.Title($"GPS Route (HR Zones) — {workout.Sport} ({workout.Date:MM/dd/yyyy})");
-                plotGpsMap.Plot.XLabel("Longitude (°)");
-                plotGpsMap.Plot.YLabel("Latitude (°)");
+                plotGpsMap.Plot.Title($"GPS Route (HR Zones) ï¿½ {workout.Sport} ({workout.Date:MM/dd/yyyy})");
+                plotGpsMap.Plot.XLabel("Longitude (ï¿½)");
+                plotGpsMap.Plot.YLabel("Latitude (ï¿½)");
                 // Render elevation profile line with shaded area beneath
                 var elevLine = plotElevation.Plot.Add.ScatterLine(miles, alts);
-                ScottPlot.Color elevBaseColor = isDarkMode ? ScottPlot.Color.FromHex("#BAE6FD") : ScottPlot.Colors.DodgerBlue; elevLine.Color = elevBaseColor;
+                ScottPlot.Color elevBaseColor = isDarkMode ? ScottPlot.Color.FromHex("#BAE6FD") : ScottPlot.Colors.DodgerBlue;
+                elevLine.Color = elevBaseColor;
                 elevLine.LineWidth = 2.0f;
                 double minAlt = alts.Min();
                 var baseline = Enumerable.Repeat(minAlt, alts.Length).ToArray();
                 var elevFill = plotElevation.Plot.Add.FillY(miles, alts, baseline);
                 elevFill.FillColor = elevBaseColor.WithAlpha(isDarkMode ? 0.55 : 0.25);
-                plotElevation.Plot.Title($"Elevation Profile (+{workout.TotalAscentFeet:N0} ft) — Hover to Inspect");
+                plotElevation.Plot.Title($"Elevation Profile (+{workout.TotalAscentFeet:N0} ft) ï¿½ Hover to Inspect");
                 plotElevation.Plot.XLabel("Distance (Miles)");
                 plotElevation.Plot.YLabel("Elevation (ft)");
             }
@@ -462,6 +599,7 @@ namespace SpartanMetrics {
             plotElevation.Plot.Axes.AutoScale();
             StylePlot(plotGpsMap, currentTheme, isDarkMode);
             StylePlot(plotElevation, currentTheme, isDarkMode);
+
             if(points.Count > 1) {
                 var pAll = isMapTilesActive ? points.Select(p => MapTileRenderer.LonLatToMercator(p.Longitude, p.Latitude)).ToArray() : points.Select(p => (X: p.Longitude, Y: p.Latitude)).ToArray();
                 double minX = pAll.Min(p => p.X), maxX = pAll.Max(p => p.X), minY = pAll.Min(p => p.Y), maxY = pAll.Max(p => p.Y);
@@ -472,11 +610,17 @@ namespace SpartanMetrics {
                 double dataW = (plotGpsMap.Plot.LastRender.DataRect.Width > 50 ? plotGpsMap.Plot.LastRender.DataRect.Width : Math.Max(200, plotGpsMap.Width - 110)) * dpi;
                 double dataH = (plotGpsMap.Plot.LastRender.DataRect.Height > 50 ? plotGpsMap.Plot.LastRender.DataRect.Height : Math.Max(120, plotGpsMap.Height - 95)) * dpi;
                 double aspect = Math.Max(0.4, dataW / dataH);
-                if(spanX / spanY < aspect) spanX = spanY * aspect; else spanY = spanX / aspect;
+
+                if(spanX / spanY < aspect)
+                    spanX = spanY * aspect;
+                else
+                    spanY = spanX / aspect;
                 plotGpsMap.Plot.Axes.SetLimits(cx - spanX / 2.0, cx + spanX / 2.0, cy - spanY / 2.0, cy + spanY / 2.0);
             }
-            else { plotGpsMap.Plot.Axes.AutoScale(); }
-            if(isMapTilesActive && points.Count > 1) { await MapTileRenderer.ApplyTileBackgroundAsync(plotGpsMap.Plot, layer, points.Min(p => p.Longitude), points.Max(p => p.Longitude), points.Min(p => p.Latitude), points.Max(p => p.Latitude), tileToken, 0); }
+
+            plotGpsMap.Plot.Axes.AutoScale();
+
+            await MapTileRenderer.ApplyTileBackgroundAsync(plotGpsMap.Plot, layer, points.Min(p => p.Longitude), points.Max(p => p.Longitude), points.Min(p => p.Latitude), points.Max(p => p.Latitude), tileToken, 0);
             plotGpsMap.Plot.Axes.Bottom.TickLabelStyle.IsVisible = true;
             plotGpsMap.Plot.Axes.Left.TickLabelStyle.IsVisible = true;
             var bx = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{v / 20037508.342789244 * 180.0:F4}" : $"{v:F4}" };
@@ -485,42 +629,51 @@ namespace SpartanMetrics {
             plotGpsMap.Plot.Axes.Left.TickGenerator = ly;
             plotGpsMap.Refresh();
         }
-        /// 
+
+        /// <summary>
         /// Updates the synced GPS route marker and displays mile, elevation, heart rate, and pace on mouse hover.
         /// Skips redundant redraws when the nearest trackpoint index has not changed.
-        /// 
         /// The elevation  control.
         /// A  containing the cursor pixel coordinates.
+        /// </summary>
         private void plotElevation_MouseMove(object? sender, MouseEventArgs e) {
             if(currentSelectedDetails == null || currentSelectedDetails.TrackPoints.Count == 0)
                 return;
+
             Pixel mousePixel = new(e.X, e.Y);
             Coordinates mouseCoords = plotElevation.Plot.GetCoordinates(mousePixel);
             GpsPointList pts = currentSelectedDetails.TrackPoints;
             int nearestIdx = 0;
             double bestDiff = double.MaxValue;
+
             for(int i = 0; i < pts.Count; i++) {
                 double diff = Math.Abs(pts.ElementAt(i).CumulativeMiles - mouseCoords.X);
+
                 if(diff < bestDiff) {
                     bestDiff = diff;
                     nearestIdx = i;
                 }
             }
+
             if(nearestIdx == lastHoveredTrackIndex)
                 return;
+
             lastHoveredTrackIndex = nearestIdx;
             GpsPoint pt = pts.ElementAt(nearestIdx);
+
             if(gpsHoverMarker != null) {
-                var hp = isMapTilesActive ? MapTileRenderer.LonLatToMercator(pt.Longitude, pt.Latitude) : (X: pt.Longitude, Y: pt.Latitude); gpsHoverMarker.Position = new Coordinates(hp.X, hp.Y);
+                var hp = isMapTilesActive ? MapTileRenderer.LonLatToMercator(pt.Longitude, pt.Latitude) : (X: pt.Longitude, Y: pt.Latitude);
+                gpsHoverMarker.Position = new Coordinates(hp.X, hp.Y);
                 gpsHoverMarker.IsVisible = true;
                 plotGpsMap.Plot.Axes.Bottom.TickLabelStyle.IsVisible = true;
-            plotGpsMap.Plot.Axes.Left.TickLabelStyle.IsVisible = true;
-            var bx = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{v / 20037508.342789244 * 180.0:F4}" : $"{v:F4}" };
-            var ly = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{180.0 / Math.PI * (2.0 * Math.Atan(Math.Exp(v / 20037508.342789244 * Math.PI)) - Math.PI / 2.0):F4}" : $"{v:F4}" };
-            plotGpsMap.Plot.Axes.Bottom.TickGenerator = bx;
-            plotGpsMap.Plot.Axes.Left.TickGenerator = ly;
-            plotGpsMap.Refresh();
+                plotGpsMap.Plot.Axes.Left.TickLabelStyle.IsVisible = true;
+                var bx = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{v / 20037508.342789244 * 180.0:F4}" : $"{v:F4}" };
+                var ly = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = v => isMapTilesActive ? $"{180.0 / Math.PI * (2.0 * Math.Atan(Math.Exp(v / 20037508.342789244 * Math.PI)) - Math.PI / 2.0):F4}" : $"{v:F4}" };
+                plotGpsMap.Plot.Axes.Bottom.TickGenerator = bx;
+                plotGpsMap.Plot.Axes.Left.TickGenerator = ly;
+                plotGpsMap.Refresh();
             }
+
             string paceText = pt.PaceMinPerMile > 0 && pt.PaceMinPerMile < 60
             ? $"{(int)pt.PaceMinPerMile}:{(int)((pt.PaceMinPerMile % 1) * 60):D2}/mi"
             : "--";
@@ -529,53 +682,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

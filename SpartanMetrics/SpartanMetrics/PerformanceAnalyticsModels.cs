@@ -16,27 +16,37 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the calendar date for the biometric measurements.
         /// </summary>
-        public DateTime Date { get; set; }
+        public DateTime Date {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the overnight or morning heart rate variability in milliseconds.
         /// </summary>
-        public double? HrvMs { get; set; }
+        public double? HrvMs {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the resting heart rate in beats per minute.
         /// </summary>
-        public double? RestingHeartRate { get; set; }
+        public double? RestingHeartRate {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the normalized sleep quality score on a 0 to 100 scale.
         /// </summary>
-        public double? SleepScore { get; set; }
+        public double? SleepScore {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the total sleep duration in hours.
         /// </summary>
-        public double? SleepHours { get; set; }
+        public double? SleepHours {
+            get; set;
+        }
     }
 
     /// <summary>
@@ -46,12 +56,16 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the calendar date evaluated for readiness.
         /// </summary>
-        public DateTime Date { get; set; }
+        public DateTime Date {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the calculated readiness score from 1 to 100.
         /// </summary>
-        public int Score { get; set; }
+        public int Score {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the readiness tier label such as Green, Yellow, or Red.
@@ -91,12 +105,16 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the numeric metric used for ranking records.
         /// </summary>
-        public double RawSortMetric { get; set; }
+        public double RawSortMetric {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the date on which the personal record was achieved.
         /// </summary>
-        public DateTime AchievedDate { get; set; }
+        public DateTime AchievedDate {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the unique key linking back to the source workout entry.
@@ -116,7 +134,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the date the pain or soreness was recorded.
         /// </summary>
-        public DateTime Date { get; set; }
+        public DateTime Date {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets the anatomical body region name.
@@ -126,7 +146,9 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the subjective pain severity from 1 (mild) to 10 (severe).
         /// </summary>
-        public int Severity { get; set; }
+        public int Severity {
+            get; set;
+        }
 
         /// <summary>
         /// Gets or sets optional athlete notes describing symptoms or triggers.

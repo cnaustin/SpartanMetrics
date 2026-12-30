@@ -23,7 +23,9 @@ namespace SpartanMetrics {
     /// <summary>
     /// Supported visual color themes for the SpartanMetrics dashboard.
     /// </summary>
-    internal enum AppTheme { Default, MacOs, Linux, RaspberryPi, ArduinoUnoQ, NvidiaJetson, BeagleBoard, Armbian, AsusTinker, MiamiDolphins, FloridaPanthers, InterMiamiCf, MiamiHeat, MiamiMarlins, CollegeAsu, CollegeBu, CollegeDuke, CollegeMit, CollegeNcState, CollegeNau, CollegeOklahoma, CollegePurdue, CollegeTexasTech, CollegeUcla, CollegeArizona, CollegeFlorida, CollegeMiami, CollegeVermont, CollegeWyoming, ArizonaCardinals, NewEnglandPatriots, AekAthens, Usa, Greece, Spartathlon, Garmin, Strava, WahooKickr, Apple, Zwift, Polar, Oura, Custom, StateAlabama, StateAlaska, StateArizona, StateArkansas, StateCalifornia, StateColorado, StateConnecticut, StateDelaware, StateFlorida, StateGeorgia, StateHawaii, StateIdaho, StateIllinois, StateIndiana, StateIowa, StateKansas, StateKentucky, StateLouisiana, StateMaine, StateMaryland, StateMassachusetts, StateMichigan, StateMinnesota, StateMississippi, StateMissouri, StateMontana, StateNebraska, StateNevada, StateNewHampshire, StateNewJersey, StateNewMexico, StateNewYork, StateNorthCarolina, StateNorthDakota, StateOhio, StateOklahoma, StateOregon, StatePennsylvania, StateRhodeIsland, StateSouthCarolina, StateSouthDakota, StateTennessee, StateTexas, StateUtah, StateVermont, StateVirginia, StateWashington, StateWestVirginia, StateWisconsin, StateWyoming, CountryAlgeria, CountryAngola, CountryBenin, CountryBotswana, CountryBurkinaFaso, CountryBurundi, CountryCaboVerde, CountryCameroon, CountryCentralAfricanRepublic, CountryChad, CountryComoros, CountryCongo, CountryCotedIvoire, CountryDemocraticRepublicoftheCongo, CountryDjibouti, CountryEgypt, CountryEquatorialGuinea, CountryEritrea, CountryEswatini, CountryEthiopia, CountryGabon, CountryGambia, CountryGhana, CountryGuinea, CountryGuineaBissau, CountryKenya, CountryLesotho, CountryLiberia, CountryLibya, CountryMadagascar, CountryMalawi, CountryMali, CountryMauritania, CountryMauritius, CountryMorocco, CountryMozambique, CountryNamibia, CountryNiger, CountryNigeria, CountryRwanda, CountrySaoTomeandPrincipe, CountrySenegal, CountrySeychelles, CountrySierraLeone, CountrySomalia, CountrySouthAfrica, CountrySouthSudan, CountrySudan, CountryTanzania, CountryTogo, CountryTunisia, CountryUganda, CountryZambia, CountryZimbabwe, CountryAfghanistan, CountryArmenia, CountryAzerbaijan, CountryBahrain, CountryBangladesh, CountryBhutan, CountryBrunei, CountryCambodia, CountryChina, CountryCyprus, CountryGeorgia, CountryIndia, CountryIndonesia, CountryIran, CountryIraq, CountryIsrael, CountryJapan, CountryJordan, CountryKazakhstan, CountryKuwait, CountryKyrgyzstan, CountryLaos, CountryLebanon, CountryMalaysia, CountryMaldives, CountryMongolia, CountryMyanmar, CountryNepal, CountryNorthKorea, CountryOman, CountryPakistan, CountryPalestine, CountryPhilippines, CountryQatar, CountrySaudiArabia, CountrySingapore, CountrySouthKorea, CountrySriLanka, CountrySyria, CountryTajikistan, CountryThailand, CountryTimorLeste, CountryTurkey, CountryTurkmenistan, CountryUnitedArabEmirates, CountryUzbekistan, CountryVietnam, CountryYemen, CountryAlbania, CountryAndorra, CountryAustria, CountryBelarus, CountryBelgium, CountryBosniaandHerzegovina, CountryBulgaria, CountryCroatia, CountryCzechia, CountryDenmark, CountryEstonia, CountryFinland, CountryFrance, CountryGermany, CountryHungary, CountryIceland, CountryIreland, CountryItaly, CountryKosovo, CountryLatvia, CountryLiechtenstein, CountryLithuania, CountryLuxembourg, CountryMalta, CountryMoldova, CountryMonaco, CountryMontenegro, CountryNetherlands, CountryNorthMacedonia, CountryNorway, CountryPoland, CountryPortugal, CountryRomania, CountryRussia, CountrySanMarino, CountrySerbia, CountrySlovakia, CountrySlovenia, CountrySpain, CountrySweden, CountrySwitzerland, CountryUkraine, CountryUnitedKingdom, CountryVaticanCity, CountryAntiguaandBarbuda, CountryBahamas, CountryBarbados, CountryBelize, CountryCanada, CountryCostaRica, CountryCuba, CountryDominica, CountryDominicanRepublic, CountryElSalvador, CountryGrenada, CountryGuatemala, CountryHaiti, CountryHonduras, CountryJamaica, CountryMexico, CountryNicaragua, CountryPanama, CountrySaintKittsandNevis, CountrySaintLucia, CountrySaintVincentandtheGrenadines, CountryTrinidadandTobago, CountryAustralia, CountryFiji, CountryKiribati, CountryMarshallIslands, CountryMicronesia, CountryNauru, CountryNewZealand, CountryPalau, CountryPapuaNewGuinea, CountrySamoa, CountrySolomonIslands, CountryTonga, CountryTuvalu, CountryVanuatu, CountryArgentina, CountryBolivia, CountryBrazil, CountryChile, CountryColombia, CountryEcuador, CountryGuyana, CountryParaguay, CountryPeru, CountrySuriname, CountryUruguay, CountryVenezuela }
+    internal enum AppTheme {
+        Default, MacOs, Linux, RaspberryPi, ArduinoUnoQ, NvidiaJetson, BeagleBoard, Armbian, AsusTinker, MiamiDolphins, FloridaPanthers, InterMiamiCf, MiamiHeat, MiamiMarlins, CollegeAsu, CollegeBu, CollegeDuke, CollegeMit, CollegeNcState, CollegeNau, CollegeOklahoma, CollegePurdue, CollegeTexasTech, CollegeUcla, CollegeArizona, CollegeFlorida, CollegeMiami, CollegeVermont, CollegeWyoming, ArizonaCardinals, NewEnglandPatriots, AekAthens, Usa, Greece, Spartathlon, Garmin, Strava, WahooKickr, Apple, Zwift, Polar, Oura, Custom, StateAlabama, StateAlaska, StateArizona, StateArkansas, StateCalifornia, StateColorado, StateConnecticut, StateDelaware, StateFlorida, StateGeorgia, StateHawaii, StateIdaho, StateIllinois, StateIndiana, StateIowa, StateKansas, StateKentucky, StateLouisiana, StateMaine, StateMaryland, StateMassachusetts, StateMichigan, StateMinnesota, StateMississippi, StateMissouri, StateMontana, StateNebraska, StateNevada, StateNewHampshire, StateNewJersey, StateNewMexico, StateNewYork, StateNorthCarolina, StateNorthDakota, StateOhio, StateOklahoma, StateOregon, StatePennsylvania, StateRhodeIsland, StateSouthCarolina, StateSouthDakota, StateTennessee, StateTexas, StateUtah, StateVermont, StateVirginia, StateWashington, StateWestVirginia, StateWisconsin, StateWyoming, CountryAlgeria, CountryAngola, CountryBenin, CountryBotswana, CountryBurkinaFaso, CountryBurundi, CountryCaboVerde, CountryCameroon, CountryCentralAfricanRepublic, CountryChad, CountryComoros, CountryCongo, CountryCotedIvoire, CountryDemocraticRepublicoftheCongo, CountryDjibouti, CountryEgypt, CountryEquatorialGuinea, CountryEritrea, CountryEswatini, CountryEthiopia, CountryGabon, CountryGambia, CountryGhana, CountryGuinea, CountryGuineaBissau, CountryKenya, CountryLesotho, CountryLiberia, CountryLibya, CountryMadagascar, CountryMalawi, CountryMali, CountryMauritania, CountryMauritius, CountryMorocco, CountryMozambique, CountryNamibia, CountryNiger, CountryNigeria, CountryRwanda, CountrySaoTomeandPrincipe, CountrySenegal, CountrySeychelles, CountrySierraLeone, CountrySomalia, CountrySouthAfrica, CountrySouthSudan, CountrySudan, CountryTanzania, CountryTogo, CountryTunisia, CountryUganda, CountryZambia, CountryZimbabwe, CountryAfghanistan, CountryArmenia, CountryAzerbaijan, CountryBahrain, CountryBangladesh, CountryBhutan, CountryBrunei, CountryCambodia, CountryChina, CountryCyprus, CountryGeorgia, CountryIndia, CountryIndonesia, CountryIran, CountryIraq, CountryIsrael, CountryJapan, CountryJordan, CountryKazakhstan, CountryKuwait, CountryKyrgyzstan, CountryLaos, CountryLebanon, CountryMalaysia, CountryMaldives, CountryMongolia, CountryMyanmar, CountryNepal, CountryNorthKorea, CountryOman, CountryPakistan, CountryPalestine, CountryPhilippines, CountryQatar, CountrySaudiArabia, CountrySingapore, CountrySouthKorea, CountrySriLanka, CountrySyria, CountryTajikistan, CountryThailand, CountryTimorLeste, CountryTurkey, CountryTurkmenistan, CountryUnitedArabEmirates, CountryUzbekistan, CountryVietnam, CountryYemen, CountryAlbania, CountryAndorra, CountryAustria, CountryBelarus, CountryBelgium, CountryBosniaandHerzegovina, CountryBulgaria, CountryCroatia, CountryCzechia, CountryDenmark, CountryEstonia, CountryFinland, CountryFrance, CountryGermany, CountryHungary, CountryIceland, CountryIreland, CountryItaly, CountryKosovo, CountryLatvia, CountryLiechtenstein, CountryLithuania, CountryLuxembourg, CountryMalta, CountryMoldova, CountryMonaco, CountryMontenegro, CountryNetherlands, CountryNorthMacedonia, CountryNorway, CountryPoland, CountryPortugal, CountryRomania, CountryRussia, CountrySanMarino, CountrySerbia, CountrySlovakia, CountrySlovenia, CountrySpain, CountrySweden, CountrySwitzerland, CountryUkraine, CountryUnitedKingdom, CountryVaticanCity, CountryAntiguaandBarbuda, CountryBahamas, CountryBarbados, CountryBelize, CountryCanada, CountryCostaRica, CountryCuba, CountryDominica, CountryDominicanRepublic, CountryElSalvador, CountryGrenada, CountryGuatemala, CountryHaiti, CountryHonduras, CountryJamaica, CountryMexico, CountryNicaragua, CountryPanama, CountrySaintKittsandNevis, CountrySaintLucia, CountrySaintVincentandtheGrenadines, CountryTrinidadandTobago, CountryAustralia, CountryFiji, CountryKiribati, CountryMarshallIslands, CountryMicronesia, CountryNauru, CountryNewZealand, CountryPalau, CountryPapuaNewGuinea, CountrySamoa, CountrySolomonIslands, CountryTonga, CountryTuvalu, CountryVanuatu, CountryArgentina, CountryBolivia, CountryBrazil, CountryChile, CountryColombia, CountryEcuador, CountryGuyana, CountryParaguay, CountryPeru, CountrySuriname, CountryUruguay, CountryVenezuela
+    }
 
     /// <summary>
     /// Encapsulates all color values for an <see cref="AppTheme"/> in either Light Mode or Dark Mode.
@@ -34,175 +36,200 @@ namespace SpartanMetrics {
         /// Gets the user-facing display label for the theme and Light/Dark mode combination.
         /// </summary>
         public required string DisplayName {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets a value indicating whether the Windows DWM dark title bar attribute should be enabled.
         /// </summary>
         public required bool UseDarkTitleBar {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets a value indicating whether selected grid rows use white foreground text.
         /// </summary>
         public required bool WhiteSelectionText {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the primary form background color.
         /// </summary>
         public required Color FormBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the top filter toolbar panel background color.
         /// </summary>
         public required Color PanelBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the top menu strip background color.
         /// </summary>
         public required Color MenuBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the foreground text color used on top panels and toolbars.
         /// </summary>
         public required Color PanelTextFg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the input control background color.
         /// </summary>
         public required Color ControlBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the card and summary container background color.
         /// </summary>
         public required Color CardBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the alternating row background color for data grids.
         /// </summary>
         public required Color AltRowBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the primary body foreground text color.
         /// </summary>
         public required Color TextFg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the muted secondary label foreground color.
         /// </summary>
         public required Color MutedFg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the gridline and splitter border color.
         /// </summary>
         public required Color GridColor {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the column header background color for data grids.
         /// </summary>
         public required Color HeaderBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the selected row highlight color for data grids.
         /// </summary>
         public required Color SelectionBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the primary accent color for active buttons, KPI bars, and links.
         /// </summary>
         public required Color PrimaryAccent {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the secondary accent color for action buttons and borders.
         /// </summary>
         public required Color SecondaryAccent {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the hover highlight background color for menu items.
         /// </summary>
         public required Color MenuHoverBg {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the ScottPlot outer figure background hex color.
         /// </summary>
         public required string PlotFigureHex {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the ScottPlot inner data area background hex color.
         /// </summary>
         public required string PlotDataHex {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the ScottPlot axis line, tick, and label hex color.
         /// </summary>
         public required string PlotAxisHex {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the ScottPlot major gridline hex color.
         /// </summary>
         public required string PlotGridHex {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the ScottPlot legend background hex color.
         /// </summary>
         public required string PlotLegendBgHex {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the ScottPlot legend text hex color.
         /// </summary>
         public required string PlotLegendFontHex {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
         /// Gets the ScottPlot legend border outline hex color.
         /// </summary>
         public required string PlotLegendOutlineHex {
-            get; init;
+            get;
+            init;
         }
 
         /// <summary>
@@ -212,7 +239,9 @@ namespace SpartanMetrics {
         /// <param name="isDarkMode"><see langword="true"/> for the theme's Dark Mode palette; <see langword="false"/> for Light Mode.</param>
         /// <returns>A populated <see cref="ThemePalette"/> matching the requested theme and mode.</returns>
         public static ThemePalette Get(AppTheme theme, bool isDarkMode) {
-            if (SouthFloridaTeamThemes.TryGetPalette(theme, isDarkMode) is { } teamPal) return teamPal;
+            if(SouthFloridaTeamThemes.TryGetPalette(theme, isDarkMode) is { } teamPal)
+                return teamPal;
+
             return (theme, isDarkMode) switch {
                 // --- DEFAULT (Standard Windows Light & Dark System Colors) ---
                 (AppTheme.Default, false) => new ThemePalette {
@@ -657,15 +686,6 @@ namespace SpartanMetrics {
                 _ => (OsThemes.TryGet(theme, isDarkMode) ?? SourceThemes.TryGet(theme, isDarkMode) ?? StateAndCountryThemes.TryGet(theme, isDarkMode)) ?? (theme == AppTheme.Custom ? CustomThemeManager.GetPalette(isDarkMode) : Get(AppTheme.Default, isDarkMode))
             };
         }
-
+    }
 }
-}
-
-
-
-
-
-
-
-
 

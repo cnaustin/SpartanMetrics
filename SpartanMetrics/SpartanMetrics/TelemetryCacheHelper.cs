@@ -45,7 +45,10 @@ namespace SpartanMetrics {
         public static T? TryLoad<T>(WorkoutSummary workout, T? template) where T : class {
             try {
                 string path = GetCachePath(workout);
-                if(!File.Exists(path)) return null;
+
+                if(!File.Exists(path))
+                    return null;
+
                 return JsonSerializer.Deserialize<T>(File.ReadAllText(path));
             }
             catch { return null; }
@@ -58,7 +61,9 @@ namespace SpartanMetrics {
         /// <param name="workout">The <see cref="WorkoutSummary"/> associated with <paramref name="details"/>.</param>
         /// <param name="details">The telemetry payload to cache.</param>
         public static void Save<T>(WorkoutSummary workout, T? details) where T : class {
-            if(details == null) return;
+            if(details == null)
+                return;
+
             try {
                 Directory.CreateDirectory(CacheDir);
                 File.WriteAllText(GetCachePath(workout), JsonSerializer.Serialize(details));

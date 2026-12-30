@@ -28,7 +28,8 @@ namespace SpartanMetrics {
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
             Rectangle rect = picCourseProfile.ClientRectangle;
-            if (currentCourse == null || currentCourse.TrackPoints.Count < 2 || rect.Width < 120 || rect.Height < 80) {
+
+            if(currentCourse == null || currentCourse.TrackPoints.Count < 2 || rect.Width < 120 || rect.Height < 80) {
                 using Brush b = new SolidBrush(Color.FromArgb(140, 155, 180));
                 g.DrawString("Load any .GPX file to render its elevation profile, gradient zones, and aid-station markers.",
                     Font, b, new PointF(24, rect.Height / 2f - 10));
@@ -60,14 +61,14 @@ namespace SpartanMetrics {
             using Brush axisBrush = new SolidBrush(themeForeColor);
             using Font smallFont = new Font("Segoe UI", 8.0f);
 
-            for (int i = 0; i <= 4; i++) {
+            for(int i = 0; i <= 4; i++) {
                 float y = plot.Bottom - (plot.Height * i / 4f);
                 g.DrawLine(gridPen, plot.Left, y, plot.Right, y);
                 double eleVal = (minEle + eleSpan * i / 4.0) * (useImperialUnits ? 3.28084 : 1.0);
                 g.DrawString($"{eleVal:F0}{(useImperialUnits ? "ft" : "m")}", smallFont, axisBrush, 6, y - 7);
             }
 
-            for (int i = 0; i <= 6; i++) {
+            for(int i = 0; i <= 6; i++) {
                 float x = plot.Left + (plot.Width * i / 6f);
                 g.DrawLine(gridPen, x, plot.Top, x, plot.Bottom);
                 double distVal = (maxDist * i / 6.0) * (useImperialUnits ? 0.621371 : 1.0);
@@ -85,15 +86,17 @@ namespace SpartanMetrics {
         /// <param name="eleSpan">Elevation range in meters.</param>
         private void DrawElevationPolygon(Graphics g, Rectangle plot, double maxDist, double minEle, double eleSpan) {
             List<PointF> poly = new List<PointF>(currentCourse!.TrackPoints.Count + 2) { new PointF(plot.Left, plot.Bottom) };
-            foreach (CourseTrackPoint tp in currentCourse.TrackPoints) {
+
+            foreach(CourseTrackPoint tp in currentCourse.TrackPoints) {
                 float x = plot.Left + (float)((tp.CumulativeDistanceKm / maxDist) * plot.Width);
                 double ele = currentCourse.HasElevationData ? tp.SmoothedElevationMeters : 50.0;
                 float y = plot.Bottom - (float)(((ele - minEle) / eleSpan) * plot.Height);
                 poly.Add(new PointF(x, y));
             }
+
             poly.Add(new PointF(plot.Right, plot.Bottom));
 
-            using (LinearGradientBrush fill = new LinearGradientBrush(plot, Color.FromArgb(110, 46, 156, 235), Color.FromArgb(18, 46, 156, 235), LinearGradientMode.Vertical))
+            using(LinearGradientBrush fill = new LinearGradientBrush(plot, Color.FromArgb(110, 46, 156, 235), Color.FromArgb(18, 46, 156, 235), LinearGradientMode.Vertical))
                 g.FillPolygon(fill, poly.ToArray());
 
             using Pen linePen = new Pen(Color.FromArgb(88, 185, 255), 2f);
@@ -118,8 +121,9 @@ namespace SpartanMetrics {
             using Font cpFont = new Font("Segoe UI", 7.8f, FontStyle.Bold);
 
             int tier = 0;
-            foreach (CourseCheckpoint cp in currentCourse!.Checkpoints) {
-                if (cp.Category != CourseCheckpointCategory.MajorAidOrCrew && cp.Category != CourseCheckpointCategory.Finish)
+
+            foreach(CourseCheckpoint cp in currentCourse!.Checkpoints) {
+                if(cp.Category != CourseCheckpointCategory.MajorAidOrCrew && cp.Category != CourseCheckpointCategory.Finish)
                     continue;
                 float x = plot.Left + (float)((cp.DistanceKm / maxDist) * plot.Width);
                 float labelY = plot.Top + 3 + (tier % 3) * 18f;
@@ -141,7 +145,7 @@ namespace SpartanMetrics {
         /// <param name="minEle">Minimum course elevation in meters.</param>
         /// <param name="eleSpan">Elevation range in meters.</param>
         private void DrawHoverCrosshair(Graphics g, Rectangle plot, double maxDist, double minEle, double eleSpan) {
-            if (hoveredTrackIndex < 0 || hoveredTrackIndex >= currentCourse!.TrackPoints.Count)
+            if(hoveredTrackIndex < 0 || hoveredTrackIndex >= currentCourse!.TrackPoints.Count)
                 return;
 
             CourseTrackPoint hp = currentCourse.TrackPoints[hoveredTrackIndex];
@@ -156,7 +160,8 @@ namespace SpartanMetrics {
             double dDisp = hp.CumulativeDistanceKm * (useImperialUnits ? 0.621371 : 1.0);
             double eDisp = hEle * (useImperialUnits ? 3.28084 : 1.0);
             string tip = $"{dDisp:F2} {(useImperialUnits ? "mi" : "km")}  |  {eDisp:F0} {(useImperialUnits ? "ft" : "m")}  |  Grade: {hp.Gradient * 100.0:+0.0;-0.0;0.0}%";
-            using Brush tipBrush = new SolidBrush(themeForeColor); g.DrawString(tip, Font, tipBrush, plot.Left + 8, 5);
+            using Brush tipBrush = new SolidBrush(themeForeColor);
+            g.DrawString(tip, Font, tipBrush, plot.Left + 8, 5);
         }
 
         /// <summary>
@@ -165,10 +170,12 @@ namespace SpartanMetrics {
         /// <param name="sender">The PictureBox surface raising the mouse move event.</param>
         /// <param name="e">Mouse event arguments containing pointer coordinates.</param>
         private void PicCourseProfile_MouseMove(object? sender, MouseEventArgs e) {
-            if (currentCourse == null || currentCourse.TrackPoints.Count < 2)
+            if(currentCourse == null || currentCourse.TrackPoints.Count < 2)
                 return;
+
             int plotWidth = picCourseProfile.Width - 82;
-            if (plotWidth <= 10)
+
+            if(plotWidth <= 10)
                 return;
 
             double targetKm = Math.Clamp((double)(e.X - 58) / plotWidth, 0.0, 1.0) * currentCourse.TotalDistanceKm;
@@ -178,7 +185,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
 

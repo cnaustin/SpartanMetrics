@@ -29,27 +29,37 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets the cumulative workout distance in miles across all matched sessions.
         /// </summary>
-        public double TotalMiles { get; init; }
+        public double TotalMiles {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the total number of matched workout sessions.
         /// </summary>
-        public int WorkoutCount { get; init; }
+        public int WorkoutCount {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the cumulative active moving duration across all matched sessions.
         /// </summary>
-        public TimeSpan TotalMovingTime { get; init; }
+        public TimeSpan TotalMovingTime {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the cumulative elevation gain in feet across all matched sessions.
         /// </summary>
-        public int TotalAscentFeet { get; init; }
+        public int TotalAscentFeet {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the mean heart rate in beats per minute across sessions with recorded heart-rate data.
         /// </summary>
-        public double AverageHeartRate { get; init; }
+        public double AverageHeartRate {
+            get; init;
+        }
     }
 
     /// <summary>
@@ -61,27 +71,37 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets the calendar date represented by this data point.
         /// </summary>
-        public DateTime Date { get; init; }
+        public DateTime Date {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the total Training Stress Score (TSS) accumulated on this date.
         /// </summary>
-        public double DailyTss { get; init; }
+        public double DailyTss {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the 42-day exponentially weighted Chronic Training Load (Fitness).
         /// </summary>
-        public double CtlFitness { get; init; }
+        public double CtlFitness {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the 7-day exponentially weighted Acute Training Load (Fatigue).
         /// </summary>
-        public double AtlFatigue { get; init; }
+        public double AtlFatigue {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the Training Stress Balance (Form = CTL - ATL).
         /// </summary>
-        public double TsbForm { get; init; }
+        public double TsbForm {
+            get; init;
+        }
     }
 
     /// <summary>
@@ -102,47 +122,65 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets the scheduled race date.
         /// </summary>
-        public DateTime RaceDate { get; init; }
+        public DateTime RaceDate {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the whole number of calendar days remaining until race day (0 on race day, negative if past).
         /// </summary>
-        public int DaysRemaining { get; init; }
+        public int DaysRemaining {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the race distance in miles.
         /// </summary>
-        public double DistanceMiles { get; init; }
+        public double DistanceMiles {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the target finish duration.
         /// </summary>
-        public TimeSpan GoalDuration { get; init; }
+        public TimeSpan GoalDuration {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the required average pace in minutes per mile.
         /// </summary>
-        public double RequiredPaceMinPerMile { get; init; }
+        public double RequiredPaceMinPerMile {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the required average pace in minutes per kilometer.
         /// </summary>
-        public double RequiredPaceMinPerKm { get; init; }
+        public double RequiredPaceMinPerKm {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the required average swimming pace in minutes per 100 yards.
         /// </summary>
-        public double RequiredPacePer100Yards { get; init; }
+        public double RequiredPacePer100Yards {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the required average speed in miles per hour.
         /// </summary>
-        public double RequiredSpeedMph { get; init; }
+        public double RequiredSpeedMph {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the recommended taper start date based on race discipline and distance.
         /// </summary>
-        public DateTime RecommendedTaperStart { get; init; }
+        public DateTime RecommendedTaperStart {
+            get; init;
+        }
     }
 
     /// <summary>
@@ -153,32 +191,44 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets actual deduplicated miles logged in the current Monday–Sunday week.
         /// </summary>
-        public double CurrentWeekMiles { get; init; }
+        public double CurrentWeekMiles {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the target weekly mileage goal in miles.
         /// </summary>
-        public double WeeklyGoalMiles { get; init; }
+        public double WeeklyGoalMiles {
+            get; init;
+        }
 
         /// <summary>
         /// Gets weekly goal completion percentage (0–100+, or 0 when no weekly goal is set).
         /// </summary>
-        public double WeeklyPercent { get; init; }
+        public double WeeklyPercent {
+            get; init;
+        }
 
         /// <summary>
         /// Gets actual deduplicated miles logged in the current calendar year.
         /// </summary>
-        public double CurrentYearMiles { get; init; }
+        public double CurrentYearMiles {
+            get; init;
+        }
 
         /// <summary>
         /// Gets the target annual mileage goal in miles.
         /// </summary>
-        public double AnnualGoalMiles { get; init; }
+        public double AnnualGoalMiles {
+            get; init;
+        }
 
         /// <summary>
         /// Gets annual goal completion percentage (0–100+, or 0 when no annual goal is set).
         /// </summary>
-        public double AnnualPercent { get; init; }
+        public double AnnualPercent {
+            get; init;
+        }
     }
 
     /// <summary>
@@ -238,11 +288,13 @@ namespace SpartanMetrics {
                 case "All Time":
                     // Bound All Time to valid dates within the DateTimePicker limits
                     var validDates = allWorkouts
-                        .Where(w => w.Date > minPickerDate && w.Date <= maxPickerDate)
-                        .Select(w => w.Date.Date)
-                        .ToList();
+                    .Where(w => w.Date > minPickerDate && w.Date <= maxPickerDate)
+                    .Select(w => w.Date.Date)
+                    .ToList();
+
                     if(validDates.Count > 0)
                         return (validDates.Min(), validDates.Max());
+
                     return (currentWeekMonday, currentWeekMonday.AddDays(6));
                 case "This Week":
                 default:
@@ -281,33 +333,25 @@ namespace SpartanMetrics {
                         Math.Abs(g.DistanceMiles - w.DistanceMiles) <= 0.15));
 
                 sourceFiltered = garminWorkouts
-                    .Concat(uniqueStravaWorkouts)
-                    .OrderByDescending(w => w.Date);
+                .Concat(uniqueStravaWorkouts)
+                .OrderByDescending(w => w.Date);
             }
-            else {
-                sourceFiltered = allWorkouts.Where(w => w.Source == selectedSource);
-            }
+
+            sourceFiltered = allWorkouts.Where(w => w.Source == selectedSource);
 
             // Apply sport category and date range constraints
             return sourceFiltered
-                .Where(w => (selectedSport == "All Activities" || w.Sport == selectedSport)
-                    && w.Date >= startInclusive
-                    && w.Date <= endInclusive)
-                .ToList();
+            .Where(w => (selectedSport == "All Activities" || w.Sport == selectedSport)
+                && w.Date >= startInclusive
+                && w.Date <= endInclusive)
+            .ToList();
         }
 
         /// <summary>
         /// Merges incoming Strava workouts into an existing workout collection, skipping any
         /// <see cref="WorkoutSummary.StravaActivityId"/> already present and sorting newest first.
         /// </summary>
-        /// <param name="existingWorkouts">The current master List of WorkoutSummary of loaded workouts.</param>
-        /// Newly synced or imported Strava workouts to merge.
-        /// A tuple containing the sorted merged  and the count of newly added records.
-
-        /// <summary>
-        /// Merges incoming Strava workouts into an existing workout collection, skipping any
-        /// <see cref="WorkoutSummary.StravaActivityId"/> already present and sorting newest first.
-        /// </summary>
+        /// <param name="existingWorkouts">Existing workout collection to merge into.</param>
         /// <param name="incomingStrava">Newly synced or imported Strava workouts to merge.</param>
         /// <returns>A tuple containing the sorted merged <see cref="WorkoutList"/> and the count of newly added records.</returns>
         public static (WorkoutList MergedList, int AddedCount) MergeStravaWorkouts(
@@ -322,15 +366,16 @@ namespace SpartanMetrics {
                 merged.Add(item);
                 addedCount++;
             }
+
             return (merged.OrderByDescending(w => w.Date).ToList(), addedCount);
         }
 
-        /// 
+        /// <summary>
         /// Computes aggregate KPI card totals and averages from a filtered workout collection,
         /// excluding zero-heart-rate sessions from the average heart-rate calculation.
-        /// 
         /// The filtered collection of workouts to aggregate.
         /// A populated  instance.
+        /// </summary>
         public static DashboardKpiMetrics CalculateKpiMetrics(WorkoutReadOnlyList workouts) {
             if(workouts.Count == 0)
                 return new DashboardKpiMetrics();
@@ -353,14 +398,15 @@ namespace SpartanMetrics {
             };
         }
 
-        /// 
+        /// <summary>
         /// Builds the formatted multi-line performance report displayed in the Training Load and Summary tab.
-        /// 
         /// The filtered collection of workouts to summarize.
         /// A formatted summary report string, or a placeholder message when  is empty.
+        /// </summary>
         public static string BuildPerformanceSummaryText(WorkoutReadOnlyList workouts) {
             if(workouts.Count == 0)
                 return "No workouts match the active filters.";
+
             DashboardKpiMetrics kpis = CalculateKpiMetrics(workouts);
             WorkoutSummary longest = workouts.OrderByDescending(w => w.DistanceMiles).First();
             var builder = new StringBuilder();
@@ -382,24 +428,26 @@ namespace SpartanMetrics {
                 string hrLabel = sportAvgHr > 0 ? $"{sportAvgHr:F0} bpm" : "--";
                 builder.AppendLine($"  - {grp.Key,-18} | {grp.Count(),3} sessions | {grp.Sum(x => x.DistanceMiles),7:F2} mi | Avg HR: {hrLabel}");
             }
+
             return builder.ToString();
         }
 
-        /// 
+        /// <summary>
         /// Estimates a single workout's Training Stress Score (TSS) using heart-rate reserve TRIMP
         /// when heart-rate data is available, or sport-weighted duration when heart rate is absent.
-        /// 
         /// The workout session to score.
         /// Athlete resting heart rate in bpm (default 52).
         /// Athlete lactate threshold heart rate in bpm (default 158).
         /// Athlete maximum heart rate in bpm (default 178).
         /// The estimated Training Stress Score (TSS) for the session.
+        /// </summary>
         public static double EstimateWorkoutTss(
-        WorkoutSummary workout,
-        int restingHr = 52,
-        int thresholdHr = 158,
-        int maxHr = 178) {
+            WorkoutSummary workout,
+            int restingHr = 52,
+            int thresholdHr = 158,
+            int maxHr = 178) {
             double hours = workout.Duration.TotalHours;
+
             if(hours <= 0)
                 return 0.0;
             // Compute Banister TRIMP-based hrTSS when heart-rate data is recorded
@@ -411,26 +459,28 @@ namespace SpartanMetrics {
                 double thresholdHourTrimp = 60.0 * thresholdHrr * 0.64 * Math.Exp(1.92 * thresholdHrr);
                 return Math.Round((sessionTrimp / thresholdHourTrimp) * 100.0, 1);
             }
+
             // Fall back to duration-based stress when no heart-rate monitor reading exists
             string lower = workout.Sport.ToLowerInvariant();
             double tssPerHour = lower.Contains("strength") || lower.Contains("walk") || lower.Contains("yoga") ? 35.0 : 50.0;
             return Math.Round(hours * tssPerHour, 1);
         }
 
-        /// 
+        /// <summary>
         /// Computes daily Fitness (CTL, 42-day EWMA), Fatigue (ATL, 7-day EWMA), and Form (TSB = CTL - ATL)
         /// across the requested date window, warming up the exponential averages over the prior 60 days.
-        /// 
         /// All workouts matching the active source and sport filters (unbounded by date).
         /// The first visible date on the chart.
         /// The final visible date on the chart.
         /// An ordered daily List of WorkoutSummary of  values from  to .
+        /// </summary>
         public static TrainingLoadList CalculateTrainingLoadSeries(
-        WorkoutEnumerable sourceWorkouts,
-        DateTime startDate,
-        DateTime endDate) {
+            WorkoutEnumerable sourceWorkouts,
+            DateTime startDate,
+            DateTime endDate) {
             DateTime visibleStart = startDate.Date;
             DateTime visibleEnd = endDate.Date;
+
             if(visibleEnd < visibleStart)
                 visibleEnd = visibleStart;
             // Warm up CTL (42d) and ATL (7d) for 60 days prior to visibleStart so Day 1 is accurate
@@ -450,6 +500,7 @@ namespace SpartanMetrics {
                 double tss = dailyTssLookup.TryGetValue(day, out double val) ? val : 0.0;
                 ctl += (tss - ctl) * CtlDecay;
                 atl += (tss - atl) * AtlDecay;
+
                 if(day >= visibleStart) {
                     visiblePoints.Add(new TrainingLoadPoint {
                         Date = day,
@@ -460,15 +511,16 @@ namespace SpartanMetrics {
                     });
                 }
             }
+
             return visiblePoints;
         }
 
-        /// 
+        /// <summary>
         /// Extracts and converts a workout's distance or duration into the requested chart unit.
-        /// 
         /// The  to read.
         /// The selected chart metric label.
         /// The converted numeric value ready for plotting.
+        /// </summary>
         public static double GetMetricValue(WorkoutSummary workout, string metric) {
             const double MilesToKm = 1.609344;
             return metric switch {
@@ -478,54 +530,71 @@ namespace SpartanMetrics {
             };
         }
 
-        /// 
+        /// <summary>
         /// Returns a distinct, high-contrast  assigned to the specified sport category.
-        /// 
         /// The normalized sport category name.
         /// A  representing that sport across charts and legends.
+        /// </summary>
         public static ScottPlot.Color GetSportColor(string sport) {
             string lower = sport.Replace(" V2", "", StringComparison.OrdinalIgnoreCase).Trim().ToLowerInvariant();
+
             if(lower.Contains("swim"))
                 return ScottPlot.Color.FromHex("#1E88E5");
+
             if(lower.Contains("cycl") || lower.Contains("ride") || lower.Contains("bik"))
                 return ScottPlot.Color.FromHex("#FB8C00");
+
             if(lower.Contains("run"))
                 return ScottPlot.Color.FromHex("#2E7D32");
+
             if(lower.Contains("walk"))
                 return ScottPlot.Color.FromHex("#FDD835");
+
             if(lower.Contains("strength") || lower.Contains("weight"))
                 return ScottPlot.Color.FromHex("#8E24AA");
+
             if(lower.Contains("hik"))
                 return ScottPlot.Color.FromHex("#6D4C41");
+
             if(lower.Contains("kayak") || lower.Contains("row") || lower.Contains("paddl"))
                 return ScottPlot.Color.FromHex("#00897B");
+
             if(lower.Contains("ski") || lower.Contains("snowboard"))
                 return ScottPlot.Color.FromHex("#00ACC1");
+
             if(lower.Contains("surf"))
                 return ScottPlot.Color.FromHex("#0097A7");
+
             if(lower.Contains("tennis") || lower.Contains("pickle") || lower.Contains("racquet"))
                 return ScottPlot.Color.FromHex("#C0CA33");
+
             if(lower.Contains("multi") || lower.Contains("tri"))
                 return ScottPlot.Color.FromHex("#E53935");
+
             return ScottPlot.Color.FromHex("#78909C");
         }
 
-        /// 
+        /// <summary>
         /// Maps an instantaneous heart rate in beats per minute to its corresponding training zone color.
-        /// 
         /// The instantaneous heart rate in bpm.
         /// A  corresponding to the heart-rate intensity zone.
+        /// </summary>
         public static ScottPlot.Color GetHeartRateZoneColor(int heartRate) {
             if(heartRate <= 0)
                 return ScottPlot.Colors.SteelBlue;
+
             if(heartRate < 130)
                 return ScottPlot.Colors.DodgerBlue;
+
             if(heartRate < 150)
                 return ScottPlot.Colors.LimeGreen;
+
             if(heartRate < 165)
                 return ScottPlot.Colors.Gold;
+
             if(heartRate < 175)
                 return ScottPlot.Colors.DarkOrange;
+
             return ScottPlot.Colors.Crimson;
         }
 
@@ -553,12 +622,12 @@ namespace SpartanMetrics {
 
             string sport = string.IsNullOrWhiteSpace(race.Sport) ? "Running" : race.Sport;
             bool isTriOrCycle = sport.Equals("Triathlon", StringComparison.OrdinalIgnoreCase) ||
-                                sport.Equals("Cycling", StringComparison.OrdinalIgnoreCase);
+            sport.Equals("Cycling", StringComparison.OrdinalIgnoreCase);
 
             // Scale taper window to discipline and distance (21d for long-course tri/ultras, 14d for marathon/Olympic, 10d for half/sprint, 7d short)
             int taperDays = isTriOrCycle
-                ? (miles >= 70.0 ? 21 : miles >= 30.0 ? 14 : 10)
-                : (miles >= 31.0 ? 21 : miles >= 26.0 ? 14 : miles >= 13.0 ? 10 : 7);
+            ? (miles >= 70.0 ? 21 : miles >= 30.0 ? 14 : 10)
+            : (miles >= 31.0 ? 21 : miles >= 26.0 ? 14 : miles >= 13.0 ? 10 : 7);
 
             return new RacePlanSummary {
                 Name = race.Name,
@@ -592,9 +661,9 @@ namespace SpartanMetrics {
 
         /// <summary>
         /// Computes deduplicated current-week (Monday–Sunday) and year-to-date mileage progress
-        /// against the athlete's configured weekly and annual goals.
+        /// against the athlete's configured weekly and annual goals across all workout sources.
         /// </summary>
-        /// <param name="allWorkouts">The complete collection of loaded Garmin and Strava workouts.</param>
+        /// <param name="allWorkouts">The complete collection of loaded workouts across all sources.</param>
         /// <param name="weeklyGoalMiles">Target weekly distance in miles.</param>
         /// <param name="annualGoalMiles">Target annual distance in miles.</param>
         /// <param name="referenceDate">The anchor date (typically <see cref="DateTime.Today"/>).</param>
@@ -604,6 +673,16 @@ namespace SpartanMetrics {
             double weeklyGoalMiles,
             double annualGoalMiles,
             DateTime referenceDate) {
+            if(allWorkouts == null)
+                return new MileageGoalProgress {
+                    CurrentWeekMiles = 0.0,
+                    WeeklyGoalMiles = weeklyGoalMiles,
+                    WeeklyPercent = 0.0,
+                    CurrentYearMiles = 0.0,
+                    AnnualGoalMiles = annualGoalMiles,
+                    AnnualPercent = 0.0
+                };
+
             var (weekStart, weekEnd) = CalculateDatePresetRange(
                 "This Week",
                 referenceDate,
@@ -618,12 +697,31 @@ namespace SpartanMetrics {
                 new DateTime(1990, 1, 1),
                 new DateTime(2099, 12, 31));
 
-            // Use deduplicated ("All - No duplicates") workouts so dual Garmin+Strava uploads aren't double-counted
-            WorkoutList weekWorkouts = FilterWorkouts(allWorkouts, "All - No duplicates", "All Activities", weekStart, weekEnd);
-            WorkoutList yearWorkouts = FilterWorkouts(allWorkouts, "All - No duplicates", "All Activities", yearStart, yearEnd);
+            DateTime weekStartInclusive = weekStart.Date;
+            DateTime weekEndInclusive = weekEnd.Date.AddDays(1).AddTicks(-1);
+            DateTime yearStartInclusive = yearStart.Date;
+            DateTime yearEndInclusive = yearEnd.Date.AddDays(1).AddTicks(-1);
 
-            double weekMiles = Math.Round(weekWorkouts.Sum(w => w.DistanceMiles), 2);
-            double yearMiles = Math.Round(yearWorkouts.Sum(w => w.DistanceMiles), 2);
+            // Deduplicate matching sessions across all platforms (Garmin, Strava, Wahoo, Apple Watch, etc.)
+            WorkoutList deduplicatedWorkouts = allWorkouts
+                .Where(w => w != null && w.DistanceMiles > 0)
+                .OrderBy(w => w.Source == "Garmin" ? 0 : 1)
+                .ThenByDescending(w => w.Date)
+                .GroupBy(w => (w.Date.Date, Math.Round(w.DistanceMiles, 2)))
+                .Select(g => g.First())
+                .ToList();
+
+            double weekMiles = Math.Round(
+                deduplicatedWorkouts
+                    .Where(w => w.Date >= weekStartInclusive && w.Date <= weekEndInclusive)
+                    .Sum(w => w.DistanceMiles),
+                2);
+
+            double yearMiles = Math.Round(
+                deduplicatedWorkouts
+                    .Where(w => w.Date >= yearStartInclusive && w.Date <= yearEndInclusive)
+                    .Sum(w => w.DistanceMiles),
+                2);
 
             double weekPct = weeklyGoalMiles > 0 ? Math.Round((weekMiles / weeklyGoalMiles) * 100.0, 1) : 0.0;
             double yearPct = annualGoalMiles > 0 ? Math.Round((yearMiles / annualGoalMiles) * 100.0, 1) : 0.0;
@@ -654,25 +752,23 @@ namespace SpartanMetrics {
             double weeklyGoalMiles,
             double annualGoalMiles,
             DateTime today) {
-            IEnumerable<WorkoutSummary> matching = allWorkouts.Where(w => {
-                string s = w.Sport.ToLowerInvariant();
+            IEnumerable<WorkoutSummary> matching = allWorkouts
+            .Where(w => w.DistanceMiles > 0)
+            .Where(w => {
+                string s = (w.Sport ?? string.Empty).ToLowerInvariant();
                 return discipline.ToLowerInvariant() switch {
                     "swim" => s.Contains("swim"),
                     "bike" => s.Contains("cycl") || s.Contains("bik") || s.Contains("ride"),
-                    _ => s.Contains("run") || s.Contains("trail")
+                    "walk" => s.Contains("walk"),
+                    "hike" => s.Contains("hik"),
+                    _ => (s.Contains("run") || s.Contains("trail")) && !s.Contains("walk") && !s.Contains("hik")
                 };
-            });
+            })
+            .GroupBy(w => (w.Date.Date, Math.Round(w.DistanceMiles, 2)))
+            .Select(g => g.First());
 
             return CalculateMileageGoalProgress(matching, weeklyGoalMiles, annualGoalMiles, today);
         }
     }
 }
-
-
-
-
-
-
-
-
 

@@ -57,6 +57,7 @@ namespace SpartanMetrics {
             activeSeverityByRegion.Clear();
 
             if(recentEntries != null)
+
                 foreach(var group in recentEntries.GroupBy(e => e.BodyRegion))
                     activeSeverityByRegion[group.Key] = group.Max(e => e.Severity);
 
@@ -88,8 +89,10 @@ namespace SpartanMetrics {
             base.OnMouseClick(e);
 
             foreach(var kvp in hotspotRegions)
+
                 if(kvp.Value.Contains(e.Location)) {
                     SelectedRegion = kvp.Key;
+
                     RegionSelected?.Invoke(SelectedRegion);
                     Invalidate();
                     break;
@@ -126,12 +129,12 @@ namespace SpartanMetrics {
                 activeSeverityByRegion.TryGetValue(kvp.Key, out int severity);
 
                 Color fillColor = severity >= 7
-                    ? Color.FromArgb(180, Color.Crimson)
-                    : severity >= 4
-                        ? Color.FromArgb(170, Color.DarkOrange)
-                        : severity >= 1
-                            ? Color.FromArgb(150, Color.Gold)
-                            : Color.FromArgb(65, Color.SteelBlue);
+                ? Color.FromArgb(180, Color.Crimson)
+                : severity >= 4
+                ? Color.FromArgb(170, Color.DarkOrange)
+                : severity >= 1
+                ? Color.FromArgb(150, Color.Gold)
+                : Color.FromArgb(65, Color.SteelBlue);
 
                 using var spotBrush = new SolidBrush(fillColor);
                 using var borderPen = new Pen(isSelected ? Color.DodgerBlue : Color.DimGray, isSelected ? 2.5f : 1f);

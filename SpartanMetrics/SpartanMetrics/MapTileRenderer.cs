@@ -89,6 +89,7 @@ namespace SpartanMetrics {
                 _ => string.Empty
             };
         }
+
         /// <summary>
         /// Downloads or loads from local disk cache the raw image bytes for a single map tile.
         /// </summary>
@@ -101,11 +102,19 @@ namespace SpartanMetrics {
         private static async Task<byte[]?> FetchTileBytesAsync(MapTerrainLayer layer, int z, int x, int y, CancellationToken token) {
             string dir = Path.Combine(CacheRoot, layer.ToString()), file = Path.Combine(dir, $"{z}_{x}_{y}.img");
             try {
-                if(File.Exists(file)) return await File.ReadAllBytesAsync(file, token);
+                if(File.Exists(file))
+                    return await File.ReadAllBytesAsync(file, token);
+
                 string url = GetTileUrl(layer, z, x, y);
-                if(string.IsNullOrEmpty(url)) return null;
+
+                if(string.IsNullOrEmpty(url))
+                    return null;
+
                 byte[] bytes = await Http.GetByteArrayAsync(url, token);
-                if(bytes.Length < 256) return null;
+
+                if(bytes.Length < 256)
+                    return null;
+
                 Directory.CreateDirectory(dir);
                 await File.WriteAllBytesAsync(file, bytes, token);
                 return bytes;
@@ -126,7 +135,9 @@ namespace SpartanMetrics {
         /// <param name="zoomOffset">Optional zoom level delta relative to automatic route bounds.</param>
         /// <returns><see langword="true"/> if map tiles were rendered; otherwise <see langword="false"/>.</returns>
         public static async Task<bool> ApplyTileBackgroundAsync(Plot plot, MapTerrainLayer layer, double minLon, double maxLon, double minLat, double maxLat, CancellationToken token, int zoomOffset = 0) {
-            if(layer == MapTerrainLayer.Plain) return false;
+            if(layer == MapTerrainLayer.Plain)
+                return false;
+
             var lim = plot.Axes.GetLimits();
             double viewSpanM = lim.Right > lim.Left ? (lim.Right - lim.Left) : (LonLatToMercator(maxLon, maxLat).X - LonLatToMercator(minLon, minLat).X) * 2.2;
             double pxW = Math.Max(plot.LastRender.DataRect.Width * (Graphics.FromHwnd(IntPtr.Zero).DpiX / 96.0), 1600.0);
@@ -142,19 +153,49 @@ namespace SpartanMetrics {
             int xMin = Math.Clamp((int)Math.Floor((reqLeft + OriginShift) / (256.0 * res)), 0, n - 1), xMax = Math.Clamp((int)Math.Floor((reqRight + OriginShift) / (256.0 * res)), 0, n - 1);
             int yMin = Math.Clamp((int)Math.Floor((OriginShift - reqTop) / (256.0 * res)), 0, n - 1), yMax = Math.Clamp((int)Math.Floor((OriginShift - reqBottom) / (256.0 * res)), 0, n - 1);
             int cols = xMax - xMin + 1, rows = yMax - yMin + 1;
-            if(cols * rows > 256) return false;
+
+            if(cols * rows > 256)
+                return false;
+
             var tasks = new System.Collections.Generic.List<Task<(int tx, int ty, byte[]? data)>>(cols * rows);
-            for(int tx = xMin; tx <= xMax; tx++) for(int ty = yMin; ty <= yMax; ty++) { int cx = tx, cy = ty; tasks.Add(Task.Run(async () => (cx, cy, await FetchTileBytesAsync(layer, zoom, cx, cy, token)), token)); }
+
+            for(int tx = xMin; tx <= xMax; tx++)
+                for(int ty = yMin; ty <= yMax; ty++) {
+                    int cx = tx, cy = ty;
+
+                    tasks.Add(Task.Run(async () => (cx, cy, await FetchTileBytesAsync(layer, zoom, cx, cy, token)), token));
+                }
+
             var results = await Task.WhenAll(tasks);
-            if(token.IsCancellationRequested) return false;
+
+            if(token.IsCancellationRequested)
+                return false;
+
             int tilePx = isRetina ? 512 : 256;
             using var stitched = new Bitmap(cols * tilePx, rows * tilePx, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
             using(var g = Graphics.FromImage(stitched)) {
-                g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.Half;
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.PixelOffsetMode = PixelOffsetMode.Half;
                 g.Clear(layer == MapTerrainLayer.DarkMode ? System.Drawing.Color.FromArgb(24, 26, 30) : System.Drawing.Color.FromArgb(238, 240, 243));
                 int loaded = 0;
-                foreach(var (tx, ty, data) in results) { if(data == null) continue; using var ms = new MemoryStream(data); using var tile = new Bitmap(ms); if(layer == MapTerrainLayer.DarkMode) { using var ia = new System.Drawing.Imaging.ImageAttributes(); ia.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix(new float[][] { new[] { -0.82f, 0f, 0f, 0f, 0f }, new[] { 0f, -0.80f, 0f, 0f, 0f }, new[] { 0f, 0f, -0.74f, 0f, 0f }, new[] { 0f, 0f, 0f, 1f, 0f }, new[] { 0.90f, 0.91f, 0.94f, 0f, 1f } })); g.DrawImage(tile, new Rectangle((tx - xMin) * tilePx, (ty - yMin) * tilePx, tilePx, tilePx), 0, 0, tile.Width, tile.Height, GraphicsUnit.Pixel, ia); } else { g.DrawImage(tile, (tx - xMin) * tilePx, (ty - yMin) * tilePx, tilePx, tilePx); } loaded++; }
-                if(loaded == 0) return false;
+
+                foreach(var (tx, ty, data) in results) {
+                    if(data == null)
+                        continue;
+                    using var ms = new MemoryStream(data);
+                    using var tile = new Bitmap(ms);
+                    if(layer == MapTerrainLayer.DarkMode) {
+                        using var ia = new System.Drawing.Imaging.ImageAttributes();
+                        ia.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix(new float[][] { new[] { -0.82f, 0f, 0f, 0f, 0f }, new[] { 0f, -0.80f, 0f, 0f, 0f }, new[] { 0f, 0f, -0.74f, 0f, 0f }, new[] { 0f, 0f, 0f, 1f, 0f }, new[] { 0.90f, 0.91f, 0.94f, 0f, 1f } }));
+                        g.DrawImage(tile, new Rectangle((tx - xMin) * tilePx, (ty - yMin) * tilePx, tilePx, tilePx), 0, 0, tile.Width, tile.Height, GraphicsUnit.Pixel, ia);
+                    }
+
+                    g.DrawImage(tile, (tx - xMin) * tilePx, (ty - yMin) * tilePx, tilePx, tilePx);
+                    loaded++;
+                }
+
+                if(loaded == 0)
+                    return false;
             }
             int targetW = Math.Clamp((int)Math.Round((lim.Right > lim.Left ? (lim.Right - lim.Left) : viewSpanM) / res), 400, 3200);
             int targetH = Math.Clamp((int)Math.Round(targetW * (rows / (double)Math.Max(1, cols))), 200, 2000);
@@ -165,11 +206,16 @@ namespace SpartanMetrics {
                 fg.PixelOffsetMode = PixelOffsetMode.HighQuality;
                 fg.DrawImage(stitched, new Rectangle(0, 0, targetW, targetH), new Rectangle(0, 0, stitched.Width, stitched.Height), GraphicsUnit.Pixel);
             }
-            using var pngStream = new MemoryStream(); finalBmp.Save(pngStream, System.Drawing.Imaging.ImageFormat.Png);
+            using var pngStream = new MemoryStream();
+            finalBmp.Save(pngStream, System.Drawing.Imaging.ImageFormat.Png);
             var imgPlot = plot.Add.ImageRect(new ScottPlot.Image(pngStream.ToArray()), new CoordinateRect(-OriginShift + xMin * 256.0 * res, -OriginShift + (xMax + 1) * 256.0 * res, OriginShift - (yMax + 1) * 256.0 * res, OriginShift - yMin * 256.0 * res));
-            imgPlot.AntiAlias = true; plot.MoveToBack(imgPlot); plot.DataBackground.Color = ScottPlot.Colors.Transparent; plot.Grid.IsVisible = false;
+            imgPlot.AntiAlias = true;
+            plot.MoveToBack(imgPlot);
+            plot.DataBackground.Color = ScottPlot.Colors.Transparent;
+            plot.Grid.IsVisible = false;
             return true;
         }
+
         /// <summary>
         /// Creates a modern floating vertical zoom pill (+ / - / Reset) overlaid in the bottom-right corner of a map plot.
         /// </summary>
@@ -182,55 +228,57 @@ namespace SpartanMetrics {
             var wrap = new Panel { Width = 44, Height = 122, BackColor = System.Drawing.Color.Transparent, Anchor = AnchorStyles.Bottom | AnchorStyles.Right, Cursor = Cursors.Hand };
             int hoverIdx = -1;
             wrap.Paint += (s, e) => {
-                var g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias;
+                var g = e.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+
                 GraphicsPath RoundRect(RectangleF r, float rad) {
-                    var p = new GraphicsPath(); float d = rad * 2f;
-                    p.AddArc(r.X, r.Y, d, d, 180, 90); p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
-                    p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90); p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
-                    p.CloseFigure(); return p;
+                    var p = new GraphicsPath();
+                    float d = rad * 2f;
+                    p.AddArc(r.X, r.Y, d, d, 180, 90);
+                    p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+                    p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+                    p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+                    p.CloseFigure();
+                    return p;
                 }
                 using var shPath = RoundRect(new RectangleF(3, 4, 38, 114), 10f);
                 using var shBrush = new SolidBrush(System.Drawing.Color.FromArgb(45, 0, 0, 0));
                 g.FillPath(shBrush, shPath);
 
                 using var path = RoundRect(new RectangleF(1, 1, 38, 114), 10f);
-                using var bg = new SolidBrush(palette.CardBg); g.FillPath(bg, path);
+                using var bg = new SolidBrush(palette.CardBg);
+                g.FillPath(bg, path);
                 g.SetClip(path);
-                if(hoverIdx >= 0) { using var hb = new SolidBrush(System.Drawing.Color.FromArgb(35, palette.PrimaryAccent)); g.FillRectangle(hb, 1, 1 + hoverIdx * 38, 38, 38); }
-                using var sep = new Pen(palette.GridColor, 1f); g.DrawLine(sep, 7, 39, 33, 39); g.DrawLine(sep, 7, 77, 33, 77);
+
+                if(hoverIdx >= 0) {
+                    using var hb = new SolidBrush(System.Drawing.Color.FromArgb(35, palette.PrimaryAccent));
+                    g.FillRectangle(hb, 1, 1 + hoverIdx * 38, 38, 38);
+                }
+
+                using var sep = new Pen(palette.GridColor, 1f);
+                g.DrawLine(sep, 7, 39, 33, 39);
+                g.DrawLine(sep, 7, 77, 33, 77);
                 using var pen = new Pen(palette.TextFg, 2f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
-                g.DrawLine(pen, 20, 14, 20, 26); g.DrawLine(pen, 14, 20, 26, 20);
+                g.DrawLine(pen, 20, 14, 20, 26);
+                g.DrawLine(pen, 14, 20, 26, 20);
                 g.DrawLine(pen, 14, 58, 26, 58);
                 g.DrawArc(pen, 14, 90, 12, 12, -55, 290);
-                g.DrawLine(pen, 23, 89, 26, 93); g.DrawLine(pen, 26, 93, 21, 94);
+                g.DrawLine(pen, 23, 89, 26, 93);
+                g.DrawLine(pen, 26, 93, 21, 94);
                 g.ResetClip();
-                using var bdr = new Pen(palette.GridColor, 1.2f); g.DrawPath(bdr, path);
+                using var bdr = new Pen(palette.GridColor, 1.2f);
+                g.DrawPath(bdr, path);
             };
             wrap.MouseMove += (s, e) => { int idx = Math.Clamp((e.Y - 1) / 38, 0, 2); if(idx != hoverIdx) { hoverIdx = idx; wrap.Invalidate(); } };
             wrap.MouseLeave += (s, e) => { hoverIdx = -1; wrap.Invalidate(); };
             wrap.MouseClick += (s, e) => { int idx = Math.Clamp((e.Y - 1) / 38, 0, 2); if(idx == 0) onZoomIn(); else if(idx == 1) onZoomOut(); else onReset(); };
             void PositionPill() => wrap.Location = new Point(Math.Max(8, host.ClientSize.Width - wrap.Width - 22), Math.Max(8, host.ClientSize.Height - wrap.Height - 22));
-            host.Controls.Add(wrap); wrap.BringToFront(); PositionPill();
+            host.Controls.Add(wrap);
+            wrap.BringToFront();
+            PositionPill();
             host.Resize += (s, e) => PositionPill();
             host.HandleCreated += (s, e) => PositionPill();
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

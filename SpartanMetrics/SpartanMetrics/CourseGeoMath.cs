@@ -28,8 +28,8 @@ namespace SpartanMetrics {
             double dLat = (lat2 - lat1) * Math.PI / 180.0;
             double dLon = (lon2 - lon1) * Math.PI / 180.0;
             double a = Math.Sin(dLat * 0.5) * Math.Sin(dLat * 0.5)
-                + Math.Cos(lat1 * Math.PI / 180.0) * Math.Cos(lat2 * Math.PI / 180.0)
-                * Math.Sin(dLon * 0.5) * Math.Sin(dLon * 0.5);
+            + Math.Cos(lat1 * Math.PI / 180.0) * Math.Cos(lat2 * Math.PI / 180.0)
+            * Math.Sin(dLon * 0.5) * Math.Sin(dLon * 0.5);
             return earthRadiusKm * 2.0 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1.0 - a));
         }
 
@@ -39,9 +39,10 @@ namespace SpartanMetrics {
         /// <param name="pts">Ordered trackpoints.</param>
         public static void ComputeCumulativeDistances(List<CourseTrackPoint> pts) {
             pts[0].CumulativeDistanceKm = 0.0;
-            for (int i = 1; i < pts.Count; i++)
+
+            for(int i = 1; i < pts.Count; i++)
                 pts[i].CumulativeDistanceKm = pts[i - 1].CumulativeDistanceKm
-                    + HaversineKm(pts[i - 1].Latitude, pts[i - 1].Longitude, pts[i].Latitude, pts[i].Longitude);
+            + HaversineKm(pts[i - 1].Latitude, pts[i - 1].Longitude, pts[i].Latitude, pts[i].Longitude);
         }
 
         /// <summary>
@@ -54,13 +55,16 @@ namespace SpartanMetrics {
         public static int FindNearestTrackPointIndex(List<CourseTrackPoint> pts, double lat, double lon) {
             int bestIdx = 0;
             double bestDist = double.MaxValue;
-            for (int i = 0; i < pts.Count; i++) {
+
+            for(int i = 0; i < pts.Count; i++) {
                 double d = HaversineKm(lat, lon, pts[i].Latitude, pts[i].Longitude);
-                if (d < bestDist) {
+
+                if(d < bestDist) {
                     bestDist = d;
                     bestIdx = i;
                 }
             }
+
             return bestIdx;
         }
 
@@ -71,13 +75,15 @@ namespace SpartanMetrics {
         /// <param name="targetKm">Target cumulative distance in kilometers.</param>
         /// <returns>An interpolated <see cref="CourseTrackPoint"/>.</returns>
         public static CourseTrackPoint InterpolateTrackPointAtDistance(List<CourseTrackPoint> pts, double targetKm) {
-            if (targetKm <= 0)
+            if(targetKm <= 0)
                 return pts[0];
-            if (targetKm >= pts[pts.Count - 1].CumulativeDistanceKm)
+
+            if(targetKm >= pts[pts.Count - 1].CumulativeDistanceKm)
                 return pts[pts.Count - 1];
 
             int idx = pts.FindIndex(p => p.CumulativeDistanceKm >= targetKm);
-            if (idx <= 0)
+
+            if(idx <= 0)
                 return pts[0];
 
             CourseTrackPoint p1 = pts[idx - 1];
@@ -99,8 +105,9 @@ namespace SpartanMetrics {
         /// <param name="raw">Raw numeric string.</param>
         /// <returns>Parsed double or 0.0 on failure.</returns>
         public static double ParseFlexibleDouble(string raw) {
-            if (string.IsNullOrWhiteSpace(raw))
+            if(string.IsNullOrWhiteSpace(raw))
                 return 0.0;
+
             string normalized = raw.Trim().Replace(',', '.');
             return double.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out double val) ? val : 0.0;
         }

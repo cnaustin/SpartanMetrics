@@ -1,4 +1,4 @@
-﻿name: Build & Publish Windows Release
+name: Build & Publish Windows Release
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       tag:
         description: 'Release tag to build and attach asset to (e.g., v1.5.2)'
         required: true
-        default: 'v1.5.2'
+        default: 'v1.5.4'
 
 permissions:
   contents: write

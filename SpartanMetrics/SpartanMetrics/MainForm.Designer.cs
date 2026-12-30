@@ -335,7 +335,7 @@ namespace SpartanMetrics {
             tabSummary.Padding = new Padding(3);
             tabSummary.Size = new Size(1287, 359);
             tabSummary.TabIndex = 2;
-            tabSummary.Text = "Training Load & Summary";
+            tabSummary.Text = "Training Load && Summary";
             tabSummary.UseVisualStyleBackColor = true;
 
             rtbSummary.BackColor = Color.FromArgb(250, 250, 252);
@@ -410,7 +410,7 @@ namespace SpartanMetrics {
             tabGpsRoute.Padding = new Padding(3);
             tabGpsRoute.Size = new Size(1287, 359);
             tabGpsRoute.TabIndex = 6;
-            tabGpsRoute.Text = "GPS Route & Elevation";
+            tabGpsRoute.Text = "GPS Route && Elevation";
             tabGpsRoute.UseVisualStyleBackColor = true;
 
             splitGps.Dock = DockStyle.Fill;

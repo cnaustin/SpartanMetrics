@@ -128,10 +128,12 @@ namespace SpartanMetrics {
                 throw new InvalidOperationException("No active Strava session found. Please sign in first.");
 
             var savedCookies = JsonSerializer.Deserialize<System.Collections.Generic.List<SavedCookie>>(File.ReadAllText(CookiesCachePath)) ?? new();
+
             if(savedCookies.Count == 0)
                 throw new InvalidOperationException("Saved Strava session is empty. Please sign in again.");
 
             var cookieContainer = new CookieContainer();
+
             foreach(var c in savedCookies) {
                 if(!string.IsNullOrWhiteSpace(c.Name)) {
                     string domain = string.IsNullOrWhiteSpace(c.Domain) ? ".strava.com" : c.Domain;
@@ -162,15 +164,16 @@ namespace SpartanMetrics {
                 using var response = await http.GetAsync(url, token);
 
                 if(response.StatusCode == HttpStatusCode.Unauthorized ||
-                   response.StatusCode == HttpStatusCode.Forbidden ||
-                   response.StatusCode == HttpStatusCode.Redirect ||
-                   response.StatusCode == HttpStatusCode.MovedPermanently) {
+                    response.StatusCode == HttpStatusCode.Forbidden ||
+                    response.StatusCode == HttpStatusCode.Redirect ||
+                    response.StatusCode == HttpStatusCode.MovedPermanently) {
                     ClearSavedSession();
                     throw new UnauthorizedAccessException("Your Strava browser session has expired. Please sign in again.");
                 }
 
                 response.EnsureSuccessStatusCode();
                 string json = await response.Content.ReadAsStringAsync(token);
+
                 if(json.TrimStart().StartsWith("<")) {
                     ClearSavedSession();
                     throw new UnauthorizedAccessException("Strava redirected to the login page. Please sign in again.");
@@ -178,23 +181,24 @@ namespace SpartanMetrics {
 
                 using var doc = JsonDocument.Parse(json);
                 JsonElement modelsArray = default;
+
                 if(doc.RootElement.ValueKind == JsonValueKind.Object &&
-                   doc.RootElement.TryGetProperty("models", out var modelsProp) &&
-                   modelsProp.ValueKind == JsonValueKind.Array) {
+                    doc.RootElement.TryGetProperty("models", out var modelsProp) &&
+                    modelsProp.ValueKind == JsonValueKind.Array) {
                     modelsArray = modelsProp;
                 }
-                else if(doc.RootElement.ValueKind == JsonValueKind.Array) {
+                else if(doc.RootElement.ValueKind == JsonValueKind.Array)
                     modelsArray = doc.RootElement;
-                }
-                else {
+                else
                     break;
-                }
 
                 int count = 0;
                 bool reachedKnown = false;
+
                 foreach(JsonElement item in modelsArray.EnumerateArray()) {
                     count++;
                     WorkoutSummary? summary = MapTrainingActivity(item);
+
                     if(summary == null)
                         continue;
 
@@ -222,31 +226,37 @@ namespace SpartanMetrics {
         /// </summary>
         private static WorkoutSummary? MapTrainingActivity(JsonElement item) {
             string id = item.TryGetProperty("id", out var idProp) ? idProp.ToString() : string.Empty;
+
             if(string.IsNullOrWhiteSpace(id))
                 return null;
 
             DateTime startLocal = DateTime.MinValue;
+
             if(item.TryGetProperty("start_date_local_raw", out var rawUnix) && rawUnix.TryGetInt64(out long unix) && unix > 0)
                 startLocal = DateTimeOffset.FromUnixTimeSeconds(unix).LocalDateTime;
             else if(item.TryGetProperty("start_time", out var stProp) && stProp.ValueKind == JsonValueKind.String) {
                 string rawStr = stProp.GetString() ?? string.Empty;
+
                 if(!DateTime.TryParse(rawStr, CultureInfo.CurrentCulture, DateTimeStyles.None, out startLocal))
                     DateTime.TryParse(rawStr, CultureInfo.InvariantCulture, DateTimeStyles.None, out startLocal);
             }
 
             string rawType = item.TryGetProperty("sport_type", out var spProp) && spProp.ValueKind == JsonValueKind.String
-                ? spProp.GetString() ?? "Other"
-                : item.TryGetProperty("type", out var tProp) && tProp.ValueKind == JsonValueKind.String
-                ? tProp.GetString() ?? "Other"
-                : "Other";
+            ? spProp.GetString() ?? "Other"
+            : item.TryGetProperty("type", out var tProp) && tProp.ValueKind == JsonValueKind.String
+            ? tProp.GetString() ?? "Other"
+            : "Other";
             string sport = NormalizeStravaSport(rawType);
 
             double meters = GetDouble(item, "distance_raw");
+
             if(meters <= 0)
                 meters = GetDouble(item, "distance");
+
             if(meters <= 0 && item.TryGetProperty("distance", out var distStrProp) && distStrProp.ValueKind == JsonValueKind.String) {
                 string rawDist = distStrProp.GetString() ?? string.Empty;
                 string numPart = new string(rawDist.Where(c => char.IsDigit(c) || c == '.').ToArray());
+
                 if(double.TryParse(numPart, NumberStyles.Any, CultureInfo.InvariantCulture, out double parsedDist)) {
                     if(rawDist.Contains("yd", StringComparison.OrdinalIgnoreCase))
                         meters = parsedDist * 0.9144;
@@ -260,8 +270,10 @@ namespace SpartanMetrics {
             }
 
             double movingSec = GetDouble(item, "moving_time_raw");
+
             if(movingSec <= 0)
                 movingSec = GetDouble(item, "elapsed_time_raw");
+
             double miles = meters * 0.000621371;
             double mph = movingSec > 0 ? miles / (movingSec / 3600.0) : 0;
             double pace = miles > 0 ? (movingSec / 60.0) / miles : 0;
@@ -270,8 +282,8 @@ namespace SpartanMetrics {
             int maxHr = (int)Math.Round(GetDouble(item, "max_heartrate"));
             int calories = (int)Math.Round(GetDouble(item, "calories"));
             string name = item.TryGetProperty("name", out var nameProp) && nameProp.ValueKind == JsonValueKind.String
-                ? nameProp.GetString() ?? $"Strava_{id}"
-                : $"Strava_{id}";
+            ? nameProp.GetString() ?? $"Strava_{id}"
+            : $"Strava_{id}";
 
             return new WorkoutSummary {
                 FileName = name,
@@ -300,6 +312,7 @@ namespace SpartanMetrics {
         private static double GetDouble(JsonElement item, string propName) {
             if(item.TryGetProperty(propName, out var prop) && prop.ValueKind == JsonValueKind.Number)
                 return prop.GetDouble();
+
             return 0;
         }
 
@@ -310,27 +323,36 @@ namespace SpartanMetrics {
         /// <returns>The result of NormalizeStravaSport.</returns>
         private static string NormalizeStravaSport(string raw) {
             string lower = raw.ToLowerInvariant();
+
             if(lower.Contains("run"))
                 return "Running";
+
             if(lower.Contains("ride") || lower.Contains("cycl") || lower.Contains("bik"))
                 return "Cycling";
+
             if(lower.Contains("swim"))
                 return "Swimming";
+
             if(lower.Contains("walk"))
                 return "Walking";
+
             if(lower.Contains("hik"))
                 return "Hiking";
+
             if(lower.Contains("weight") || lower.Contains("strength"))
                 return "Strength Training";
+
             return raw;
         }
     }
-    /// 
+
+    /// <summary>
     /// Embedded dialog allowing any Strava user to sign in with their free
     /// Strava account and sync their complete workout history directly into memory.
-    /// 
+    /// </summary>
     internal sealed class StravaSyncDialogForm : Form {
         [DllImport("dwmapi.dll", PreserveSig = true)]
+
         /// <summary>
         /// Gets or executes <c>DwmSetWindowAttribute</c>.
         /// </summary>
@@ -344,6 +366,13 @@ namespace SpartanMetrics {
         /// Gets or sets the SyncedWorkouts property.
         /// </summary>
         public System.Collections.Generic.List<WorkoutSummary> SyncedWorkouts { get; private set; } = new();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StravaSyncDialogForm"/> class.
+        /// </summary>
+        /// <param name="appIcon">The appIcon parameter.</param>
+        /// <param name="theme">The theme parameter.</param>
+        /// <param name="darkMode">The darkMode parameter.</param>
         public StravaSyncDialogForm(Icon? appIcon, AppTheme theme, bool darkMode) {
             ThemePalette palette = ThemePalette.Get(theme, darkMode);
             Text = "Sync Strava (Free Web Session — No Subscription Required)";
@@ -353,10 +382,12 @@ namespace SpartanMetrics {
             Icon = appIcon;
             BackColor = palette.FormBg;
             ForeColor = palette.TextFg;
+
             if(palette.UseDarkTitleBar) {
                 int darkVal = 1;
                 DwmSetWindowAttribute(Handle, 20, ref darkVal, sizeof(int));
             }
+
             var pnlBottom = new Panel {
                 Dock = DockStyle.Bottom,
                 Height = 52,
@@ -381,12 +412,17 @@ namespace SpartanMetrics {
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.BackColor = palette.ControlBg;
             btnCancel.ForeColor = palette.TextFg;
-            pnlBottom.Controls.Add(lblStatus); FormHelpDialog.ApplyToForm(this);
-            pnlBottom.Controls.Add(btnSyncNow); FormHelpDialog.ApplyToForm(this);
-            pnlBottom.Controls.Add(btnCancel); FormHelpDialog.ApplyToForm(this);
+            pnlBottom.Controls.Add(lblStatus);
+            FormHelpDialog.ApplyToForm(this);
+            pnlBottom.Controls.Add(btnSyncNow);
+            FormHelpDialog.ApplyToForm(this);
+            pnlBottom.Controls.Add(btnCancel);
+            FormHelpDialog.ApplyToForm(this);
             webView.Dock = DockStyle.Fill;
-            Controls.Add(webView); FormHelpDialog.ApplyToForm(this);
-            Controls.Add(pnlBottom); FormHelpDialog.ApplyToForm(this);
+            Controls.Add(webView);
+            FormHelpDialog.ApplyToForm(this);
+            Controls.Add(pnlBottom);
+            FormHelpDialog.ApplyToForm(this);
             Shown += async (s, e) => await InitializeBrowserAsync();
         }
 
@@ -413,6 +449,7 @@ namespace SpartanMetrics {
         private async Task CaptureSessionAndSyncAsync() {
             if(webView.CoreWebView2 == null)
                 return;
+
             btnSyncNow.Enabled = false;
             var progress = new System.Progress<string>(msg => lblStatus.Text = msg);
             try {
@@ -429,8 +466,4 @@ namespace SpartanMetrics {
         }
     }
 }
-
-
-
-
 
