@@ -19,7 +19,7 @@
 
 | Version | Date | Key Additions |
 | :--- | :--- | :--- |
-| **v1.5.4 (Current)** | 12/30/2026 | Added **Life, Training & Racing Calendar** (errands, appointments, recurring chores, travel & per-sport workout overlays), **7-Day Weekly View** on the main chart, short sport labels (**Swim / Bike / Run**), right-click / \Delete\ workout removal, and cross-year **Weekly Training Plan** status fix. |
+| **v1.5.4 (Current)** | 12/30/2026 | Added **Life, Training & Racing Calendar** (errands, appointments, recurring chores, travel & per-sport workout overlays), **7-Day Weekly View** on the main chart, short sport labels (**Swim / Bike / Run**), right-click / `Delete` workout removal, and cross-year **Weekly Training Plan** status fix. |
 | **v1.5.3** | 12/29/2026 | Unified `FormHelpDialog` across every screen with theme-adaptive accents, framed cards, `EXAMPLES`, auto-fit height without scrollbars, 28x28 circular GPS watch `Apps & Devices` icon, high-contrast dropdown menus, and snug borderless `About` dialog. |
 | **v1.5.2** | 12/29/2026 | Unified Sync & Import dialogs for all 7 devices, distinct Sync/Import icons, auto-sized ? Help guides with Working Examples, reorganized Training/Analytics menus, and Dark Mode elevation & menu contrast fixes. |
 | **v1.5.1** | 12/29/2026 | Multi-sport & Fixed-Time Race Planner, view-only Upcoming Races, 52-week Goals auto-sync, 6-view Reports Suite, Time Bar Chart, 6-layer Interactive Maps, Offline Telemetry Cache, regional State submenus, South Florida Pro & 15 College themes, and `? Help` / `F1` guides. |
@@ -66,10 +66,10 @@ Have an idea for a new endurance metric, file importer, chart, or pacing tool-or
 
 ## What's New in v1.5.4 (December 30, 2026)
 
-- **Life, Training & Racing Calendar (\Calendar\ Menu):** Added a split-pane monthly planner and daily checklist supporting **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** entries alongside color-coded daily workouts (**Swim**, **Bike**, **Run**, **Walk**, **Hike**) and target races, with category filter chips, \Last Workout\ jump button, non-closing \Save\, and unified theme-accent action buttons + \? Help\ / \F1\ guide.
-- **7-Day Weekly Bar Chart View (\This Week\):** Divided the main dashboard bar chart into 7 distinct daily panels (*Mon–Sun*) with vertical dividers, alternating shading, horizontal day labels, and per-day bar sizing.
-- **Concise Sport Labels & Mistaken Workout Removal:** Standardized sport badges and chart legends to **Swim**, **Bike**, **Run**, **Walk**, and **Hike**, and added right-click (**Remove Selected Workout...**) and \Delete\ key removal on the main workouts table with multi-source cache persistence.
-- **Weekly Training Plan Status Fix:** Fixed \WeeklyPlanManager.AutoMatch\ so future sessions across the December–January year boundary remain \Planned\ and matched workouts retain \Completed\ / \Partial\ status instead of being overwritten to \Missed\.
+- **Life, Training & Racing Calendar (`Calendar` Menu):** Added a split-pane monthly planner and daily checklist supporting **Errands**, **Appointments**, recurring **Chores** (*Weekly*, *Bi-Weekly*, *Monthly*), and **Travel** entries alongside color-coded daily workouts (**Swim**, **Bike**, **Run**, **Walk**, **Hike**) and target races, with category filter chips, `Last Workout` jump button, non-closing `Save`, and unified theme-accent action buttons + \? Help\ / `F1` guide.
+- **7-Day Weekly Bar Chart View (`This Week`):** Divided the main dashboard bar chart into 7 distinct daily panels (*Mon–Sun*) with vertical dividers, alternating shading, horizontal day labels, and per-day bar sizing.
+- **Concise Sport Labels & Mistaken Workout Removal:** Standardized sport badges and chart legends to **Swim**, **Bike**, **Run**, **Walk**, and **Hike**, and added right-click (**Remove Selected Workout...**) and `Delete` key removal on the main workouts table with multi-source cache persistence.
+- **Weekly Training Plan Status Fix:** Fixed `WeeklyPlanManager.AutoMatch` so future sessions across the December–January year boundary remain `Planned` and matched workouts retain `Completed` / `Partial` status instead of being overwritten to `Missed`.
 
 ## What's New in v1.5.3 (December 29, 2026)
 
