@@ -29,7 +29,7 @@ namespace SpartanMetrics {
             "• How to Use: Review your 30-day Fitness (CTL), Fatigue (ATL), and Form (TSB) readiness trend. Click Import Garmin Wellness JSON... to load Garmin Connect sleepData or UDSFile JSON exports for Sleep, SleepScore, HRV, RestingHR, BodyBattery, and Stress.\r\n" +
             "• Example: Two days before a marathon, check that Form_TSB is trending upward toward positive values while HRV and BodyBattery remain elevated.\r\n\r\n" +
             "3. RACE READINESS & TAPER\r\n" +
-            "• How to Use: Displays all upcoming races saved in Races -> Add a Race..., showing DaysOut, Distance (or Fixed Time), TargetPace, and recommended TaperStart date.\r\n" +
+            "• How to Use: Displays all upcoming races saved in Races -> Add/View Races..., showing DaysOut, Distance (or Fixed Time), TargetPace, and recommended TaperStart date.\r\n" +
             "• Example: Compare ATY Marathon (2 days out, 26.20 mi) against Sparta City Ultra (60 days out, 62.00 mi) and Oceanside 70.3 (95 days out, 70.30 mi) to sequence build and taper blocks.\r\n\r\n" +
             "4. VOLUME & INTENSITY DISTRIBUTION\r\n" +
             "• How to Use: Breaks down Sessions, Distance, Percentage Share, Total Hours, Average HR, and Elevation Gain grouped by sport.\r\n" +

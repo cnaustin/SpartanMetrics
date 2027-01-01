@@ -20,6 +20,8 @@ namespace SpartanMetrics {
         private TargetRaceEntry? editingRace;
         private bool isInitializing;
         private bool hasUnsavedChanges;
+        private string sortColumn = "Date";
+        private bool sortAscending = true;
         private readonly DataGridView dgvRaces = new();
         private readonly TextBox txtRaceName = new() { Width = 200 };
         private readonly ComboBox cmbEvent = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 115 };
@@ -32,6 +34,9 @@ namespace SpartanMetrics {
         private readonly Label lblFixedTime = new() { Text = "Time (H):", AutoSize = true, Padding = new Padding(8, 6, 4, 0), Visible = false };
         private readonly NumericUpDown numFixedHrs = new() { Minimum = 0, Maximum = 200, Value = 0, Width = 48, Visible = false };
         private readonly CheckBox chkShowPast = new() { Text = "Show Past Races", AutoSize = true, Padding = new Padding(2, 4, 0, 0) };
+        private readonly CheckBox chkRegistered = new() { Text = "Registered", AutoSize = true, Font = new Font("Segoe UI Semibold", 9f, FontStyle.Bold), Padding = new Padding(8, 4, 4, 0) };
+        private readonly TextBox txtWebsite = new() { Width = 280, PlaceholderText = "https://racewebsite.com" };
+        private readonly Button btnOpenWebsite = new();
         private readonly NumericUpDown numHrs = new() { Minimum = 0, Maximum = 200, Value = 0, Width = 46 }, numMins = new() { Minimum = 0, Maximum = 59, Value = 0, Width = 46 }, numSecs = new() { Minimum = 0, Maximum = 59, Value = 0, Width = 46 };
         private readonly Button btnAdd = new(), btnUpd = new(), btnClr = new(), btnRem = new(), btnSave = new(), btnClose = new(), btnCalcDist = new(), btnRouteMap = new(); private readonly ComboBox cmbState = new() { Width = 64, DropDownStyle = ComboBoxStyle.DropDown }, cmbFromState = new() { Width = 64, DropDownStyle = ComboBoxStyle.DropDown }, cmbCountry = new() { Width = 112, DropDownStyle = ComboBoxStyle.DropDown }; private readonly Label lblRaceState = new() { Text = "State:", AutoSize = true }, lblFromState = new() { Text = "State:", AutoSize = true }; private readonly TextBox txtCity = new() { Width = 120, PlaceholderText = "City" }, txtFromAddress = new() { Width = 175, PlaceholderText = "Street address" }, txtFromCity = new() { Width = 110, PlaceholderText = "City" }, txtDistFrom = new() { Width = 62, PlaceholderText = "Auto" }, txtZip = new() { Width = 74, PlaceholderText = "Zip" }, txtFromZip = new() { Width = 74, PlaceholderText = "Zip" };
 
@@ -46,13 +51,13 @@ namespace SpartanMetrics {
             dataStore = store;
             palette = activePalette;
             isMetric = useMetric;
-            Text = "Add a Race";
+            Text = "Add/View Races";
 
             if(windowIcon != null)
                 Icon = windowIcon;
 
-            Size = new Size(1220, 710);
-            MinimumSize = new Size(1120, 640);
+            Size = new Size(1480, 820);
+            MinimumSize = new Size(1320, 700);
             StartPosition = FormStartPosition.CenterParent;
             BackColor = palette.FormBg;
             ForeColor = palette.TextFg;

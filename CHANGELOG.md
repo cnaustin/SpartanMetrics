@@ -1,9 +1,17 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to **SpartanMetrics** by **Christina Austin** (`@cnaustin`) are documented in this file.
 
 ---
 
+## - 2026-12-31
+
+### Added
+- **Multi-Sport Race Pace, Speed & Split Calculator (`RacePaceCalculatorForm`):** Added standalone calculator dialog under **Training** featuring accent-striped **Event & Mode**, **Target Time**, and **Distance(s)** cards, live KPI summary cards (**Target Pace**, **Average Speed**, **Distance & Goal**), distance-bounded checkpoint split tables, `Fixed Time` toggle for Run and Bike events, yard/meter Swim inputs, prepopulated **Triathlon** presets (*Sprint*, *Olympic*, *Half Ironman 70.3*, *Full Ironman 140.6*), Tab select-all navigation, custom stopwatch icon, and `? Help` worked examples.
+- **Running Pace Chart & Finish Time Matrix (`RunningPaceMatrixForm`):** Added magazine-style tabular pace reference chart under **Training** across 19 standard running distances (*1 Mile* through *100 Miles*) with dual `min/mi` and `min/km` column headers, selectable pace brackets (*Competitive*, *Recreational*, *Endurance / Ultra*, *All Paces*), `15s` / `30s` step increments, and gold goal-pace column highlighting.
+
+### Changed
+- **Version Banner:** Updated application version banner to **1.5.5**.
 ## - 2026-12-30
 
 ### Added

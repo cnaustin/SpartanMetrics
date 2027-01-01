@@ -718,7 +718,7 @@ namespace SpartanMetrics {
             btnSave.Click += (s, e) => SaveAllChanges();
             bottomBar.Controls.Add(btnClose);
             bottomBar.Controls.Add(btnSave);
-            bottomBar.Controls.Add(FormHelpDialog.CreateHelpButton(this, palette, "Upcoming Races — Guide & Examples", "HOW TO USE UPCOMING RACES & PACE TARGETS", "1. VIEWING UPCOMING RACES & COUNTDOWNS\r\n• Displays all active target races sorted chronologically with Days Out, Total Distance, Goal Time, Required Target Pace, and Recommended Taper Start.\r\n• Use Races -> Add a Race... to add new events or edit distances and goal times.\r\n\r\n2. MULTI-SPORT & PACING SPLITS\r\n• Select any race row to inspect leg-by-leg splits (Swim /100 yd, Bike mph, Run /mi) and taper countdown milestones.\r\n\r\n3. EXAMPLES\r\n• Marathon Taper Check: When Days Out reaches 14–21 days before a marathon (e.g., ATY Marathon, 26.20 mi, Goal 3:45:00 = 8:35 /mi), begin reducing weekly volume while keeping race-pace strides sharp.\r\n• 100-Mile Ultra Pacing: For a 100.00 mi goal under 22:00:00, Required Target Pace shows 13:12 /mi overall (including aid-station stops)."));
+            bottomBar.Controls.Add(FormHelpDialog.CreateHelpButton(this, palette, "Upcoming Races — Guide & Examples", "HOW TO USE UPCOMING RACES & PACE TARGETS", "1. VIEWING UPCOMING RACES & COUNTDOWNS\r\n• Displays all active target races sorted chronologically with Days Out, Total Distance, Goal Time, Required Target Pace, and Recommended Taper Start.\r\n• Use Races -> Add/View Races... to add new events or edit distances and goal times.\r\n\r\n2. MULTI-SPORT & PACING SPLITS\r\n• Select any race row to inspect leg-by-leg splits (Swim /100 yd, Bike mph, Run /mi) and taper countdown milestones.\r\n\r\n3. EXAMPLES\r\n• Marathon Taper Check: When Days Out reaches 14–21 days before a marathon (e.g., ATY Marathon, 26.20 mi, Goal 3:45:00 = 8:35 /mi), begin reducing weekly volume while keeping race-pace strides sharp.\r\n• 100-Mile Ultra Pacing: For a 100.00 mi goal under 22:00:00, Required Target Pace shows 13:12 /mi overall (including aid-station stops)."));
             FormClosing += (s, e) => {
                 if(!hasUnsavedChanges)
                     return;
@@ -737,6 +737,7 @@ namespace SpartanMetrics {
             grpGoals.Visible = false;
             mainPanel.Controls.Add(grpGoals, 0, 0);
             mainPanel.Controls.Add(grpRaces, 0, 1);
+            grpCalc.Visible = false;
             mainPanel.Controls.Add(grpCalc, 0, 2);
             mainPanel.Controls.Add(bottomBar, 0, 3);
             Controls.Add(mainPanel);

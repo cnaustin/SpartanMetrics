@@ -1,4 +1,4 @@
-# SpartanMetrics
+﻿# SpartanMetrics
 
 [![Download Latest Release](https://img.shields.io/github/v/release/cnaustin/SpartanMetrics?style=for-the-badge&label=Download%20Latest%20Release&color=2ea44f&logo=github)](https://github.com/cnaustin/SpartanMetrics/releases/latest/download/SpartanMetrics-win-x64.zip)
 [![Online Docs](https://img.shields.io/badge/Docs-GitHub_Pages-005A9C?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cnaustin.github.io/SpartanMetrics/)
@@ -19,7 +19,8 @@
 
 | Version | Date | Key Additions |
 | :--- | :--- | :--- |
-| **v1.5.4 (Current)** | 12/30/2026 | Added **Life, Training & Racing Calendar** (errands, appointments, recurring chores, travel & per-sport workout overlays), **7-Day Weekly View** on the main chart, short sport labels (**Swim / Bike / Run**), right-click / `Delete` workout removal, and cross-year **Weekly Training Plan** status fix. |
+| **v1.5.5 (Current)** | 12/31/2026 | Added standalone **Race Pace & Split Calculator** (`RacePaceCalculatorForm`) with KPI cards, distance-bounded splits, `Fixed Time` Run/Bike mode, yard/meter Swim inputs, and Triathlon presets, plus **Running Pace Chart & Matrix** (`RunningPaceMatrixForm`) with dual `min/mi` & `min/km` columns and goal-pace highlighting. |
+| **v1.5.4** | 12/30/2026 | Added **Life, Training & Racing Calendar** (errands, appointments, recurring chores, travel & per-sport workout overlays), **7-Day Weekly View** on the main chart, short sport labels (**Swim / Bike / Run**), right-click / `Delete` workout removal, and cross-year **Weekly Training Plan** status fix. |
 | **v1.5.3** | 12/29/2026 | Unified `FormHelpDialog` across every screen with theme-adaptive accents, framed cards, `EXAMPLES`, auto-fit height without scrollbars, 28x28 circular GPS watch `Apps & Devices` icon, high-contrast dropdown menus, and snug borderless `About` dialog. |
 | **v1.5.2** | 12/29/2026 | Unified Sync & Import dialogs for all 7 devices, distinct Sync/Import icons, auto-sized ? Help guides with Working Examples, reorganized Training/Analytics menus, and Dark Mode elevation & menu contrast fixes. |
 | **v1.5.1** | 12/29/2026 | Multi-sport & Fixed-Time Race Planner, view-only Upcoming Races, 52-week Goals auto-sync, 6-view Reports Suite, Time Bar Chart, 6-layer Interactive Maps, Offline Telemetry Cache, regional State submenus, South Florida Pro & 15 College themes, and `? Help` / `F1` guides. |
@@ -63,6 +64,11 @@ Have an idea for a new endurance metric, file importer, chart, or pacing tool-or
 * **Documentation & PDF Handbook:** [cnaustin.github.io/SpartanMetrics](https://cnaustin.github.io/SpartanMetrics/) (or press **`F1`** in-app)
 * **Architecture & Storage:** [`ARCHITECTURE.md`](ARCHITECTURE.md) | **License:** [`LICENSE`](LICENSE)
 ---
+
+## What's New in v1.5.5 (December 31, 2026)
+
+- **Multi-Sport Race Pace, Speed & Split Calculator (`Training` Menu):** Added `RacePaceCalculatorForm` featuring accent-striped **Event & Mode**, **Target Time**, and **Distance(s)** cards, live KPI summary cards (**Target Pace**, **Average Speed**, **Distance & Goal**), distance-bounded checkpoint split tables, `Fixed Time` toggle for Run and Bike events, yard/meter Swim inputs, prepopulated **Triathlon** presets (*Sprint*, *Olympic*, *Half Ironman 70.3*, *Full Ironman 140.6*), Tab select-all navigation, custom stopwatch icon, and `? Help` worked examples.
+- **Running Pace Chart & Finish Time Matrix (`Training` Menu):** Added `RunningPaceMatrixForm` providing a magazine-style tabular pace reference chart across 19 standard running distances (*1 Mile* through *100 Miles*) with dual `min/mi` and `min/km` column headers, selectable pace brackets (*Competitive*, *Recreational*, *Endurance / Ultra*, *All Paces*), `15s` / `30s` step increments, and gold goal-pace column highlighting.
 
 ## What's New in v1.5.4 (December 30, 2026)
 

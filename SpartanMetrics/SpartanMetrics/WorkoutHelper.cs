@@ -314,6 +314,13 @@ namespace SpartanMetrics {
         }
 
         /// <summary>
+        /// Gets or sets the second run leg distance in miles for duathlon events.
+        /// </summary>
+        public double Run2Miles {
+            get; set;
+        }
+
+        /// <summary>
         /// Gets or sets the underlying discipline (e.g., <c>"Run"</c>, <c>"Bike"</c>, <c>"Mountain Bike"</c>, or <c>"Swim"</c>)
         /// when <see cref="Sport"/> is set to <c>"Fixed Time"</c>.
         /// </summary>
@@ -332,9 +339,22 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the driving distance in miles from <see cref="FromAddress"/> to <see cref="Location"/>.
         /// </summary>
-        public double DistanceFromMiles {
+                public double DistanceFromMiles {
             get; set;
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the athlete has registered for this race.
+        /// Once set to <see langword="true"/>, registration cannot be untoggled.
+        /// </summary>
+        public bool IsRegistered {
+            get; set;
+        }
+
+        /// <summary>
+        /// Gets or sets the official website URL for the race.
+        /// </summary>
+        public string WebsiteUrl { get; set; } = string.Empty;
     }
 
     /// <summary>
@@ -373,12 +393,27 @@ namespace SpartanMetrics {
         /// Persists all workout notes and gear definitions to local application data.
         /// </summary>
         public static void Save(WorkoutDataStore store) {
-            try {
-                Directory.CreateDirectory(Path.GetDirectoryName(NotesFilePath)!);
-                string json = JsonSerializer.Serialize(store, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(NotesFilePath, json);
-            }
-            catch {
+            if(store == null)
+                return;
+
+            string? dir = Path.GetDirectoryName(NotesFilePath);
+
+            if(!string.IsNullOrEmpty(dir))
+                Directory.CreateDirectory(dir);
+
+            string json = JsonSerializer.Serialize(store, new JsonSerializerOptions { WriteIndented = true });
+            string tmpPath = NotesFilePath + ".tmp";
+
+            for(int attempt = 0; attempt < 3; attempt++) {
+                try {
+                    File.WriteAllText(tmpPath, json);
+                    File.Copy(tmpPath, NotesFilePath, true);
+                    File.Delete(tmpPath);
+                    return;
+                }
+                catch {
+                    System.Threading.Thread.Sleep(40);
+                }
             }
         }
 

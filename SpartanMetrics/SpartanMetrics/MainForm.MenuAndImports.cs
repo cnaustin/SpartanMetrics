@@ -312,7 +312,7 @@ namespace SpartanMetrics {
 
             // 3. Races Menu (Countdown, Pace Calculator, Mileage Goals, UltraSignup PRs & Live Summary)
             var racesMenu = new ToolStripMenuItem("&Races", CreateMenuIcon("racesHeader"));
-            var addRaceItem = new ToolStripMenuItem("&Add a Race...", CreateAddRaceIcon(), (s, e) => { using var dlg = new AddRaceForm(WorkoutHelper.Load(), ThemePalette.Get(currentTheme, isDarkMode), isMetricUnits, Icon.FromHandle(CreateAddRaceIcon().GetHicon())); dlg.ShowDialog(this); workoutDataStore = WorkoutHelper.Load(); UpdateKpiCards(); UpdateFancySummary(); });
+            var addRaceItem = new ToolStripMenuItem("&Add/View Races...", CreateAddRaceIcon(), (s, e) => { using var dlg = new AddRaceForm(WorkoutHelper.Load(), ThemePalette.Get(currentTheme, isDarkMode), isMetricUnits, Icon.FromHandle(CreateAddRaceIcon().GetHicon())); dlg.ShowDialog(this); workoutDataStore = WorkoutHelper.Load(); UpdateKpiCards(); UpdateFancySummary(); });
             var openRaceGoalsItem = new ToolStripMenuItem("&Upcoming Races...", CreateMenuIcon("raceGoals"), (s, e) => OpenRaceGoalsDialog());
             var openUltraSignupPrsItem = new ToolStripMenuItem("&UltraSignup Personal Records (PRs)...", CreateMenuIcon("ultraSignupPrs"), (s, e) => OpenUltraSignupPrDialog());
             var raceSummaryMenuItem = new ToolStripMenuItem("Next Race: None set") { Enabled = false };
@@ -339,6 +339,8 @@ namespace SpartanMetrics {
             }));
             trainingMenu.DropDownItems.Add(new ToolStripSeparator());
             trainingMenu.DropDownItems.Add(openGoalsItem);
+            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("&Race Pace && Split Calculator...", RacePaceCalculatorForm.CreateCalculatorBitmap(), (s, e) => { using var calcDlg = new RacePaceCalculatorForm(ThemePalette.Get(currentTheme, isDarkMode), isMetricUnits); calcDlg.ShowDialog(this); }));
+            trainingMenu.DropDownItems.Add(new ToolStripMenuItem("Running Pace &Chart && Matrix...", RunningPaceMatrixForm.CreateMatrixBitmap(), (s, e) => { using var matrixDlg = new RunningPaceMatrixForm(ThemePalette.Get(currentTheme, isDarkMode)); matrixDlg.ShowDialog(this); }));
             trainingMenu.DropDownItems.Add(new ToolStripSeparator());
 
             trainingMenu.DropDownItems.Add(new ToolStripMenuItem("&Edit Selected Workout Notes / RPE...", CreateMenuIcon("editNotes"), (s, e) => {
@@ -866,7 +868,7 @@ namespace SpartanMetrics {
             "• Readiness Badge (Top Right): Displays your Oura/recovery readiness score (0–100) with color-coded status (Green = Ready, Amber = Moderate, Red = Rest).\r\n" +
             "• Example 2 (Metric Race Prep): Before a European marathon or trail race, click Units -> Metric (km / m) to convert all KPI cards, charts, paces, and goals into kilometers and meters.\r\n\r\n" +
             "3. RACES, TRAINING & REPORTS MENUS\r\n" +
-            "• Races -> Add a Race / Upcoming Races / UltraSignup PRs: Track race countdowns, target paces, aid-station fueling plans, and official UltraSignup PR history.\r\n" +
+            "• Races -> Add/View Races / Upcoming Races / UltraSignup PRs: Track race countdowns, target paces, aid-station fueling plans, and official UltraSignup PR history.\r\n" +
             "• Training -> Weekly & Annual Goals: Set weekly/annual targets for Run, Bike, Swim, Walk, and Hike with 52-week auto-sync, On Pace/Behind indicators, and consecutive Goal Streak badges.\r\n" +
             "• Training -> Weekly & Monthly Training Plans: Schedule planned workouts, compare Planned vs. Actual completion, and apply training templates.\r\n" +
             "• Training -> Edit Selected Workout Notes / RPE, Shoe & Bike Gear Mileage, Multi-Sport Brick/Stage Grouping: Log RPE/notes, track shoe/bike wear alerts, and group triathlon/stage blocks.\r\n" +
@@ -1639,7 +1641,7 @@ namespace SpartanMetrics {
                 ForeColor = palette.TextFg
             };
             var lblVersion = new Label {
-                Text = "Version 1.5.4  \u2022  .NET 11 Windows Forms",
+                Text = "Version 1.5.5  \u2022  .NET 11 Windows Forms",
                 Font = new Font("Segoe UI", 9.5f),
                 Location = new Point(rightX, 102),
                 Size = new Size(rightW, 22),

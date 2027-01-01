@@ -25,6 +25,7 @@ namespace SpartanMetrics {
         private readonly WorkoutDataStore dataStore;
         private readonly ThemePalette palette;
         private readonly List<WorkoutSummary> workouts;
+        private List<PlannedWorkoutEntry> plannedWorkouts = new();
         private readonly bool isMetric;
 
         private DateTime displayedMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
@@ -45,18 +46,20 @@ namespace SpartanMetrics {
         private readonly Button btnPrev = new() { Text = "< Prev", Width = 70, Height = 28 };
         private readonly Button btnToday = new() { Text = "Today", Width = 64, Height = 28 };
         private readonly Button btnNext = new() { Text = "Next >", Width = 70, Height = 28 };
+        private readonly DateTimePicker dtpJumpDate = new() { Format = DateTimePickerFormat.Custom, CustomFormat = "MM/dd/yyyy", Width = 112, Height = 28 };
+        private bool isSyncingJumpDate;
         private readonly Button btnAll = new() { Text = "All", Width = 50, Height = 26 };
         private readonly Button btnErr = new() { Text = "Errands", Width = 72, Height = 26 };
         private readonly Button btnApt = new() { Text = "Appointments", Width = 98, Height = 26 };
         private readonly Button btnChr = new() { Text = "Chores", Width = 66, Height = 26 }, btnTrv = new() { Text = "Travel", Width = 62, Height = 26 };
 
         private readonly CheckBox chkRaces = new() { Text = "Show Races", Checked = true, AutoSize = true }, chkWorkouts = new() { Text = "Show Workouts", Checked = true, AutoSize = true };
-        private readonly CheckBox chkAllDay = new() { Text = "All Day", Checked = true, AutoSize = true };
+        private readonly CheckBox chkAllDay = new() { Text = "All Day", Checked = false, AutoSize = true };
         private readonly TextBox txtTitle = new() { PlaceholderText = "Errand, appointment, or chore..." };
         private readonly TextBox txtNotes = new() { PlaceholderText = "Optional notes...", Multiline = true };
         private readonly ComboBox cmbCat = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 124 };
         private readonly ComboBox cmbRec = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 112 };
-        private readonly DateTimePicker dtpTime = new() { Format = DateTimePickerFormat.Custom, CustomFormat = "hh:mm tt", ShowUpDown = true, Width = 94, Enabled = false };
+        private readonly DateTimePicker dtpTime = new() { Format = DateTimePickerFormat.Custom, CustomFormat = "hh:mm tt", ShowUpDown = true, Width = 94, Enabled = true };
 
         private readonly Button btnAdd = new() { Text = "+ Add", Width = 76, Height = 30 };
         private readonly Button btnUpd = new() { Text = "Update", Width = 76, Height = 30, Enabled = false };
@@ -80,10 +83,11 @@ namespace SpartanMetrics {
             dataStore = store;
             palette = pal;
             workouts = workoutList?.ToList() ?? new List<WorkoutSummary>();
+            plannedWorkouts = CalendarWorkoutScheduleHelper.LoadPlannedWorkouts();
             isMetric = metric;
             Text = "Life, Training & Racing Calendar";
-            Size = new Size(1240, 780);
-            MinimumSize = new Size(1060, 660);
+            Size = new Size(1580, 960);
+            MinimumSize = new Size(1340, 820);
             StartPosition = FormStartPosition.CenterParent;
             BackColor = palette.FormBg;
             ForeColor = palette.TextFg;

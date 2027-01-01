@@ -37,8 +37,8 @@ namespace SpartanMetrics {
             root.Controls.Add(banner, 0, 0);
 
             var ws = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Padding = new Padding(12, 10, 12, 6), BackColor = palette.FormBg };
-            ws.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 64f));
-            ws.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 36f));
+            ws.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70f));
+            ws.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30f));
 
             var left = new Panel { Dock = DockStyle.Fill, BackColor = palette.CardBg, Padding = new Padding(12), Margin = new Padding(0, 0, 6, 0) };
             left.Paint += (_, e) => {
@@ -64,7 +64,10 @@ namespace SpartanMetrics {
             FlatBtn(btnPrev, Color.FromArgb(71, 85, 105), Color.White);
             FlatBtn(btnToday, palette.PrimaryAccent, Color.White);
             FlatBtn(btnNext, Color.FromArgb(71, 85, 105), Color.White);
-            navBtns.Controls.AddRange(new Control[] { btnPrev, btnToday, btnLastWk, btnNext });
+            RaceGoalsForm.ConfigureMondayCalendar(dtpJumpDate);
+            dtpJumpDate.Margin = new Padding(4, 2, 4, 0);
+            dtpJumpDate.ValueChanged += (_, _) => { if(isSyncingJumpDate) return; selectedDate = dtpJumpDate.Value.Date; displayedMonth = new DateTime(selectedDate.Year, selectedDate.Month, 1); ClearEd(); RefreshAll(); };
+            navBtns.Controls.AddRange(new Control[] { dtpJumpDate, btnPrev, btnToday, btnLastWk, btnNext });
             nav.Controls.Add(lblMonth);
             nav.Controls.Add(navBtns);
             lTbl.Controls.Add(nav, 0, 0);
@@ -92,7 +95,7 @@ namespace SpartanMetrics {
 
             var rTbl = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, ColumnCount = 1, BackColor = palette.CardBg };
             rTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
-            rTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 236));
+            rTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 324));
             rTbl.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
             var hdr = new Panel { Dock = DockStyle.Fill };
@@ -112,7 +115,7 @@ namespace SpartanMetrics {
             fTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
             fTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
             fTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
-            fTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+            fTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 136));
             fTbl.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
 
             cmbCat.Items.AddRange(new object[] { "Errand", "Appointment", "Chore", "Travel" });
@@ -121,6 +124,8 @@ namespace SpartanMetrics {
             cmbRec.SelectedIndex = 0;
             txtTitle.Dock = DockStyle.Fill;
             txtNotes.Dock = DockStyle.Fill;
+            txtNotes.ScrollBars = ScrollBars.Vertical;
+            txtNotes.AcceptsReturn = true;
 
             fTbl.Controls.Add(FldLbl("Title:"), 0, 0);
             fTbl.Controls.Add(txtTitle, 1, 0);
@@ -189,9 +194,30 @@ namespace SpartanMetrics {
             pnlGrid.MouseMove += (_, e) => { var h = HitDate(e.Location); if(h != hoveredDate) { hoveredDate = h; pnlGrid.Invalidate(); } };
             pnlGrid.MouseLeave += (_, _) => { hoveredDate = null; pnlGrid.Invalidate(); };
             pnlGrid.MouseClick += (_, e) => { var h = HitDate(e.Location); if(h.HasValue) { selectedDate = h.Value; displayedMonth = new(selectedDate.Year, selectedDate.Month, 1); ClearEd(); RefreshAll(); } };
-            lstItems.MeasureItem += (_, e) => { if(e.Index >= 0) e.ItemHeight = (lstItems.Items[e.Index] is CalendarItemEntry it && !string.IsNullOrWhiteSpace(it.Notes)) ? 54 : 40; };
+            lstItems.MeasureItem += (_, e) => { if(e.Index >= 0) e.ItemHeight = (lstItems.Items[e.Index] is CalendarItemEntry it && !string.IsNullOrWhiteSpace(it.Notes)) ? 68 : 40; };
             lstItems.DrawItem += DrawAgendaItem;
-            lstItems.SelectedIndexChanged += (_, _) => { if(lstItems.SelectedItem is CalendarItemEntry it) { editingItem = it; txtTitle.Text = it.Title; cmbCat.SelectedItem = it.Category; chkAllDay.Checked = it.IsAllDay; dtpTime.Value = DateTime.Today.Add(it.TimeOfDay); cmbRec.SelectedItem = it.Recurrence; txtNotes.Text = it.Notes; } else editingItem = null; btnUpd.Enabled = btnRem.Enabled = btnDone.Enabled = editingItem != null; };
+            lstItems.SelectedIndexChanged += (_, _) => {
+                if(lstItems.SelectedItem is CalendarItemEntry it) {
+                    bool hadDraftNotes = editingItem == null && !string.IsNullOrWhiteSpace(txtNotes.Text);
+                    bool hadDraftTitle = editingItem == null && !string.IsNullOrWhiteSpace(txtTitle.Text);
+                    editingItem = it;
+
+                    if(!hadDraftTitle)
+                        txtTitle.Text = it.Title;
+
+                    cmbCat.SelectedItem = it.Category;
+                    chkAllDay.Checked = it.IsAllDay;
+                    dtpTime.Value = DateTime.Today.Add(it.TimeOfDay);
+                    cmbRec.SelectedItem = it.Recurrence;
+
+                    if(!hadDraftNotes)
+                        txtNotes.Text = it.Notes;
+                }
+                else
+                    editingItem = null;
+
+                btnUpd.Enabled = btnRem.Enabled = btnDone.Enabled = editingItem != null;
+            };
             lstItems.DoubleClick += (_, _) => ToggleDone();
             btnAdd.Click += (_, _) => AddItem();
             btnUpd.Click += (_, _) => UpdItem();
@@ -199,14 +225,24 @@ namespace SpartanMetrics {
             btnRem.Click += (_, _) => RemItem();
             btnDone.Click += (_, _) => ToggleDone();
             btnHelp.Click += (_, _) => FormHelpDialog.Show(this, palette, "Life, Training & Racing Calendar Help", "LIFE  \u2022  TRAINING  \u2022  RACING  \u2022  QUICK GUIDE", "OVERVIEW\nManage personal errands, appointments, recurring chores, and travel plans alongside your completed workouts and upcoming target races.\n\nCALENDAR NAVIGATION & FILTERS\n• Month Navigation: Use < Prev, Today, Last Workout, and Next > to move across months or jump straight to your latest logged workout.\n• Category Filters: Click All, Errands, Appointments, Chores, or Travel to filter tasks on the grid and daily agenda.\n• Overlays: Toggle Show Races and Show Workouts to display scheduled target races and color-coded workouts (Swim, Bike, Run, Walk, Hike) on each day.\n\nMANAGING DAILY ITEMS\n• Add / Update / Clear / Remove: Fill in Title, Category, All Day or specific clock time, Repeat frequency (None, Weekly, Bi-Weekly, Monthly), and Notes, then click + Add. Select any existing item in the agenda list to edit and click Update, or click Remove.\n• Toggle Done: Select an agenda item and click Toggle Done (or double-click the item) to mark it completed with a checkmark and strikethrough.\n• Save vs. Close: Click Save to persist changes while keeping the calendar open; click Close when finished.\n\nEXAMPLES\n• Timed Appointment: Click 01/15/2027, enter Title 'Sports Massage', select Category 'Appointment', uncheck All Day, set 02:30 PM, and click + Add.\n• Recurring Weekly Chore: Enter Title 'Meal Prep & Hydration Mix', select Category 'Chore', set Repeat to 'Weekly', and click + Add.\n• Travel Itinerary: Enter Title 'PHX -> ATH Flight', select Category 'Travel', add flight/hotel details in Notes, and click + Add.\n• Marking Complete: Double-click 'Meal Prep & Hydration Mix' (or select it and click Toggle Done) to cross it off, then click Save.");
-            btnSave.Click += (_, _) => { WorkoutHelper.Save(dataStore); hasUnsaved = false; lblCount.Text = "Saved ✓"; };
+            btnSave.Click += (_, _) => {
+                if(editingItem != null)
+                    UpdItem();
+
+                WorkoutHelper.Save(dataStore);
+                hasUnsaved = false;
+                lblCount.Text = "Saved ✓";
+            };
             btnClose.Click += (_, _) => Close();
             KeyDown += (_, e) => { if(e.KeyCode == Keys.F1) { e.Handled = true; btnHelp.PerformClick(); } };
             FormClosing += (_, e) => { if(hasUnsaved && DialogResult != DialogResult.OK) { var r = MessageBox.Show(this, "Save calendar changes?", "Calendar", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question); if(r == DialogResult.Yes) WorkoutHelper.Save(dataStore); else if(r == DialogResult.Cancel) e.Cancel = true; } };
         }
 
         private void RefreshAll() {
+            plannedWorkouts = CalendarWorkoutScheduleHelper.LoadPlannedWorkouts();
             lblMonth.Text = displayedMonth.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
+            isSyncingJumpDate = true;
+            try { if(dtpJumpDate.Value.Date != selectedDate.Date) dtpJumpDate.Value = selectedDate.Date; } finally { isSyncingJumpDate = false; }
             lblMonth.Invalidate();
             lblMonth.Invalidate();
             Chip(btnAll, activeFilter == "All", palette.PrimaryAccent);
@@ -229,14 +265,25 @@ namespace SpartanMetrics {
                 foreach(var w in workouts.Where(x => x.Date.Date == selectedDate.Date).OrderBy(x => x.Date))
                     lstItems.Items.Add(w);
 
+            if(showWorkouts)
+                foreach(var pw in CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(selectedDate, plannedWorkouts, workouts))
+                    lstItems.Items.Add(pw);
+
             lblCount.Text = $"{lstItems.Items.Count} item{(lstItems.Items.Count == 1 ? "" : "s")}";
+
+            if(editingItem == null) {
+                var dayEntries = lstItems.Items.OfType<CalendarItemEntry>().ToList();
+
+                if(dayEntries.Count == 1)
+                    lstItems.SelectedItem = dayEntries[0];
+            }
         }
 
         private void PaintGrid(object? sender, PaintEventArgs e) {
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(palette.CardBg);
-            string[] days = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };
+            string[] days = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
             int hh = 24;
             float cw = pnlGrid.Width / 7f, rh = (pnlGrid.Height - hh) / 6f;
             using var hf = new Font("Segoe UI Semibold", 8.75f, FontStyle.Bold);
@@ -245,9 +292,9 @@ namespace SpartanMetrics {
             for(int c = 0; c < 7; c++)
                 g.DrawString(days[c], hf, hb, new RectangleF(c * cw, 2, cw, hh), new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center });
 
-            DateTime first = new(displayedMonth.Year, displayedMonth.Month, 1), start = first.AddDays(-(int)first.DayOfWeek);
+            DateTime first = new(displayedMonth.Year, displayedMonth.Month, 1), start = first.AddDays(-(((int)first.DayOfWeek + 6) % 7));
             using var df = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
-            using var pf = new Font("Segoe UI", 7.5f, FontStyle.Bold);
+            using var pf = new Font("Segoe UI", 8f, FontStyle.Bold);
 
             for(int i = 0; i < 42; i++) {
                 DateTime d = start.AddDays(i);
@@ -261,29 +308,34 @@ namespace SpartanMetrics {
                 using var nb = new SolidBrush(isTod ? palette.PrimaryAccent : (inM ? palette.TextFg : Color.FromArgb(148, 163, 184)));
                 g.DrawString(d.Day.ToString(), df, nb, r.X + 7, r.Y + 5);
                 float py = r.Y + 24;
-                int drawn = 0, max = Math.Max(1, (int)((r.Height - 28) / 17));
+                int drawn = 0, max = Math.Max(1, (int)((r.Height - 28) / 19));
                 if(showRaces)
                     foreach(var rc in dataStore.TargetRaces.Where(x => x.RaceDate.Date == d.Date)) {
                         if(drawn++ >= max)
                             break;
-                        DrawPill(g, pf, new RectangleF(r.X + 4, py, r.Width - 8, 15), "Race: " + rc.Name, Color.FromArgb(225, 29, 72), false);
-                        py += 17;
+                        DrawPill(g, pf, new RectangleF(r.X + 4, py, r.Width - 8, 17), RaceRegistrationHelper.FormatCalendarRacePillText(rc), RaceRegistrationHelper.GetCalendarRacePillColor(rc), false);
+                        py += 19;
                     }
                 foreach(var it in GetItems(d)) {
                     if(drawn++ >= max)
                         break;
-                    DrawPill(g, pf, new RectangleF(r.X + 4, py, r.Width - 8, 15), it.Title, CatColor(it.Category), it.IsCompleted);
-                    py += 17;
+                    DrawPill(g, pf, new RectangleF(r.X + 4, py, r.Width - 8, 17), it.Title, CatColor(it.Category), it.IsCompleted);
+                    py += 19;
                 }
                 if(showWorkouts)
                     foreach(var w in workouts.Where(x => x.Date.Date == d.Date)) {
                         if(drawn++ >= max)
                             break;
-                        double dist = isMetric ? w.DistanceMiles * 1.60934 : w.DistanceMiles;
-                        string u = isMetric ? "km" : "mi";
-                        string lbl = dist > 0 ? $"{ShortSport(w.Sport)}: {dist:F1} {u}" : ShortSport(w.Sport);
-                        DrawPill(g, pf, new RectangleF(r.X + 4, py, r.Width - 8, 15), lbl, SportColor(w.Sport), false);
-                        py += 17;
+                        string distTxt = CalendarWorkoutScheduleHelper.FormatDistance(w.Sport, w.DistanceMiles, isMetric, 1); string lbl = !string.IsNullOrEmpty(distTxt) ? $"{ShortSport(w.Sport)}: {distTxt}" : ShortSport(w.Sport);
+                        DrawPill(g, pf, new RectangleF(r.X + 4, py, r.Width - 8, 17), lbl, SportColor(w.Sport), false);
+                        py += 19;
+                    }
+                if(showWorkouts)
+                    foreach(var pw in CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(d, plannedWorkouts, workouts)) {
+                        if(drawn++ >= max)
+                            break;
+                        DrawPill(g, pf, new RectangleF(r.X + 4, py, r.Width - 8, 17), CalendarWorkoutScheduleHelper.FormatGridPillText(pw, isMetric), SportColor(pw.Sport), false);
+                        py += 19;
                     }
             }
         }
@@ -296,7 +348,7 @@ namespace SpartanMetrics {
             using var tb = new SolidBrush(Color.White);
             g.DrawString(txt, df, tb, new RectangleF(r.X + 4, r.Y, r.Width - 8, r.Height), new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap, LineAlignment = StringAlignment.Center });
         }
-        private DateTime? HitDate(Point pt) => pt.Y < 24 ? null : new DateTime(displayedMonth.Year, displayedMonth.Month, 1).AddDays(-(int)new DateTime(displayedMonth.Year, displayedMonth.Month, 1).DayOfWeek + Math.Clamp((int)((pt.Y - 24) / ((pnlGrid.Height - 24) / 6f)), 0, 5) * 7 + Math.Clamp((int)(pt.X / (pnlGrid.Width / 7f)), 0, 6));
+        private DateTime? HitDate(Point pt) => pt.Y < 24 ? null : new DateTime(displayedMonth.Year, displayedMonth.Month, 1).AddDays(-(((int)new DateTime(displayedMonth.Year, displayedMonth.Month, 1).DayOfWeek + 6) % 7) + Math.Clamp((int)((pt.Y - 24) / ((pnlGrid.Height - 24) / 6f)), 0, 5) * 7 + Math.Clamp((int)(pt.X / (pnlGrid.Width / 7f)), 0, 6));
         private List<CalendarItemEntry> GetItems(DateTime d) => dataStore.CalendarItems.Where(i => (activeFilter == "All" || i.Category == activeFilter) && Occurs(i, d.Date)).OrderBy(i => i.IsAllDay ? 0 : 1).ThenBy(i => i.TimeOfDay).ToList();
 
         private static bool Occurs(CalendarItemEntry i, DateTime t) {
@@ -328,10 +380,11 @@ namespace SpartanMetrics {
         }
 
         private void UpdItem() {
-            if(editingItem == null || string.IsNullOrWhiteSpace(txtTitle.Text))
+            if(editingItem == null)
                 return;
 
-            editingItem.Title = txtTitle.Text.Trim();
+            if(!string.IsNullOrWhiteSpace(txtTitle.Text))
+                editingItem.Title = txtTitle.Text.Trim();
             editingItem.Category = cmbCat.Text;
             editingItem.IsAllDay = chkAllDay.Checked;
             editingItem.TimeOfDay = dtpTime.Value.TimeOfDay;
@@ -364,7 +417,8 @@ namespace SpartanMetrics {
             editingItem = null;
             txtTitle.Clear();
             cmbCat.SelectedIndex = 0;
-            chkAllDay.Checked = true;
+            chkAllDay.Checked = false;
+            dtpTime.Enabled = true;
             cmbRec.SelectedIndex = 0;
             txtNotes.Clear();
             lstItems.ClearSelected();
@@ -386,23 +440,31 @@ namespace SpartanMetrics {
             using var bp = new Pen(sel ? palette.PrimaryAccent : palette.GridColor);
             e.Graphics.DrawPath(bp, p);
 
+            if(lstItems.Items[e.Index] is PlannedWorkoutEntry pw) {
+                using var sb = new SolidBrush(SportColor(pw.Sport));
+                e.Graphics.FillRectangle(sb, r.X + 5, r.Y + 6, 4, r.Height - 12);
+                using var tf = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
+                using var tb = new SolidBrush(palette.TextFg);
+                e.Graphics.DrawString(CalendarWorkoutScheduleHelper.FormatAgendaText(pw, isMetric), tf, tb, r.X + 14, r.Y + 9);
+                return;
+            }
+
             if(lstItems.Items[e.Index] is WorkoutSummary wk) {
                 using var sb = new SolidBrush(SportColor(wk.Sport));
                 e.Graphics.FillRectangle(sb, r.X + 5, r.Y + 6, 4, r.Height - 12);
                 using var tf = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
                 using var tb = new SolidBrush(palette.TextFg);
-                double dist = isMetric ? wk.DistanceMiles * 1.60934 : wk.DistanceMiles;
-                string unit = isMetric ? "km" : "mi";
-                string dStr = dist > 0 ? $"{dist:F2} {unit} • " : "";
+                string distTxt = CalendarWorkoutScheduleHelper.FormatDistance(wk.Sport, wk.DistanceMiles, isMetric, 2); string dStr = !string.IsNullOrEmpty(distTxt) ? $"{distTxt} • " : "";
                 e.Graphics.DrawString($"Workout: {ShortSport(wk.Sport)} ({dStr}{wk.Duration:hh\\:mm\\:ss})", tf, tb, r.X + 14, r.Y + 9);
                 return;
             }
 
             if(lstItems.Items[e.Index] is TargetRaceEntry rc) {
+                using var sb = new SolidBrush(RaceRegistrationHelper.GetCalendarRacePillColor(rc));
+                e.Graphics.FillRectangle(sb, r.X + 5, r.Y + 6, 4, r.Height - 12);
                 using var tb = new SolidBrush(palette.TextFg);
-
                 using var tf = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
-                e.Graphics.DrawString("Target Race: " + rc.Name, tf, tb, r.X + 10, r.Y + 9);
+                e.Graphics.DrawString(RaceRegistrationHelper.FormatCalendarRaceAgendaText(rc), tf, tb, r.X + 14, r.Y + 9);
                 return;
             }
 
