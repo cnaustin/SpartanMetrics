@@ -1,4 +1,13 @@
-﻿using System;
+﻿// ============================================================================
+// File:        RunningPaceMatrixForm.cs
+// Project:     SpartanMetrics
+// Author:      Christina Austin
+// Date:        12/31/2026
+// Description: Standalone magazine-style running pace matrix dialog displaying
+//              projected finish times across 19 standard distances with dual
+//              min/mi and min/km pace columns under the Training menu.
+// ============================================================================
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -6,7 +15,10 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-
+    /// <summary>
+    /// Magazine-style tabular pace reference dialog showing dual min/mi and min/km
+    /// pace columns and projected finish times across standard running distances.
+    /// </summary>
     internal sealed class RunningPaceMatrixForm : Form {
         private const double MilesToKm = 1.609344;
         private readonly ThemePalette palette;
@@ -29,6 +41,10 @@ namespace SpartanMetrics {
             ("100K", 62.137119), ("100 Miles", 100.0)
         };
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunningPaceMatrixForm"/> dialog.
+        /// </summary>
+        /// <param name="activePalette">The active <see cref="ThemePalette"/>.</param>
         public RunningPaceMatrixForm(ThemePalette activePalette) {
             palette = activePalette;
             Text = "Running Pace Chart & Finish Time Matrix";
@@ -42,6 +58,10 @@ namespace SpartanMetrics {
             RebuildMatrix();
         }
 
+        /// <summary>
+        /// Creates a 28x28 grid-matrix icon for the Training menu and dialog title bar.
+        /// </summary>
+        /// <returns>A rendered <see cref="Bitmap"/> icon.</returns>
         public static Bitmap CreateMatrixBitmap() {
             var bmp = new Bitmap(28, 28);
             using var g = Graphics.FromImage(bmp);
@@ -56,6 +76,9 @@ namespace SpartanMetrics {
             return bmp;
         }
 
+        /// <summary>
+        /// Builds the top pace-bracket filter cards, goal-pace highlight bar, and matrix grid.
+        /// </summary>
         private void BuildUi() {
             Font lf = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
             var hdr = new Panel { Dock = DockStyle.Top, Height = 52, BackColor = palette.HeaderBg };
@@ -141,6 +164,10 @@ namespace SpartanMetrics {
             Controls.Add(hdr);
         }
 
+        /// <summary>
+        /// Applies theme styling, header layout, and goal-pace cell highlighting to the matrix grid.
+        /// </summary>
+        /// <param name="g">The <see cref="DataGridView"/> to configure.</param>
         private void ConfigureGrid(DataGridView g) {
             g.Dock = DockStyle.Fill;
             g.ReadOnly = true;
@@ -180,6 +207,9 @@ namespace SpartanMetrics {
             };
         }
 
+        /// <summary>
+        /// Rebuilds the dual-unit pace columns and projected finish-time rows for the active bracket.
+        /// </summary>
         private void RebuildMatrix() {
             (int startSec, int endSec) = cmbBracket.SelectedIndex switch {
                 0 => (300, 450),

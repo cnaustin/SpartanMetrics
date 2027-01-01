@@ -1,11 +1,22 @@
-﻿using System;
+﻿// ============================================================================
+// File:        RacePaceCalculatorForm.cs
+// Project:     SpartanMetrics
+// Author:      Christina Austin
+// Date:        12/31/2026
+// Description: Standalone multi-sport race pace, speed, and checkpoint split
+//              calculator dialog with KPI cards and Fixed Time support.
+// ============================================================================
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace SpartanMetrics {
-
+    /// <summary>
+    /// Standalone multi-sport calculator dialog displaying live target pace, speed,
+    /// KPI cards, and checkpoint splits under the Training menu.
+    /// </summary>
     internal sealed class RacePaceCalculatorForm : Form {
         private const double MilesToKm = 1.609344, MetersPerMile = 1609.344, YardsPerMile = 1760.0;
         private readonly ThemePalette palette;
@@ -34,6 +45,11 @@ namespace SpartanMetrics {
         private readonly TableLayoutPanel triGrid = new() { Dock = DockStyle.Fill, ColumnCount = 6, RowCount = 1, Margin = Padding.Empty, Visible = false };
         private bool isResetting;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RacePaceCalculatorForm"/> dialog.
+        /// </summary>
+        /// <param name="activePalette">The active <see cref="ThemePalette"/>.</param>
+        /// <param name="useMetric">True for Metric units; false for Imperial units.</param>
         public RacePaceCalculatorForm(ThemePalette activePalette, bool useMetric = false) {
             palette = activePalette;
             isMetric = useMetric;
@@ -48,6 +64,10 @@ namespace SpartanMetrics {
             ApplyPresetSelection();
         }
 
+        /// <summary>
+        /// Creates a 28x28 stopwatch icon for the Training menu item and dialog title bar.
+        /// </summary>
+        /// <returns>A rendered <see cref="Bitmap"/> icon.</returns>
         public static Bitmap CreateCalculatorBitmap() {
             var bmp = new Bitmap(28, 28);
             using var g = Graphics.FromImage(bmp);
@@ -63,6 +83,9 @@ namespace SpartanMetrics {
             return bmp;
         }
 
+        /// <summary>
+        /// Builds the Event, Target Time, and Distance input cards, KPI strip, and split grid.
+        /// </summary>
         private void BuildUi() {
             string u = isMetric ? "km" : "mi", swimU = isMetric ? "m" : "yd";
             double f = isMetric ? MilesToKm : 1.0;
@@ -254,6 +277,7 @@ namespace SpartanMetrics {
                     dgvSplits.Columns["TargetPaceOrSpeed"].HeaderText = "Target Pace / Speed";
                     dgvSplits.Columns["TargetPaceOrSpeed"].FillWeight = 28f;
                 }
+
                 if(dgvSplits.Columns.Contains("ElapsedSplit")) {
                     dgvSplits.Columns["ElapsedSplit"].HeaderText = "Elapsed Split";
                     dgvSplits.Columns["ElapsedSplit"].FillWeight = 52f;
@@ -285,6 +309,9 @@ namespace SpartanMetrics {
             Controls.Add(hdr);
         }
 
+        /// <summary>
+        /// Resets all inputs and configures distance controls when the preset changes.
+        /// </summary>
         private void ApplyPresetSelection() {
             isResetting = true;
             try {
@@ -303,6 +330,9 @@ namespace SpartanMetrics {
             CalculatePaces();
         }
 
+        /// <summary>
+        /// Toggles distance inputs between standard distance mode, Triathlon legs, and Fixed Time.
+        /// </summary>
         private void OnFixedTimeToggled() {
             int idx = cmbPreset.SelectedIndex;
             bool isTri = idx >= 3 && idx <= 7, isSwim = idx == 2 || idx == 19, isFixed = (idx == 0 || idx == 1) && chkFixedTime.Checked;
@@ -359,6 +389,9 @@ namespace SpartanMetrics {
                 CalculatePaces();
         }
 
+        /// <summary>
+        /// Updates the three summary KPI cards.
+        /// </summary>
         private void SetKpis(string t1, string v1, string s1, string t2, string v2, string s2, string t3, string v3, string s3) {
             lblKpi1Title.Text = t1;
             lblKpi1Val.Text = v1;
@@ -371,6 +404,9 @@ namespace SpartanMetrics {
             lblKpi3Sub.Text = s3;
         }
 
+        /// <summary>
+        /// Computes target pace, average speed, KPI cards, and checkpoint split rows.
+        /// </summary>
         private void CalculatePaces() {
             int idx = cmbPreset.SelectedIndex;
             bool isTri = idx >= 3 && idx <= 7, isSwim = idx == 2 || idx == 19, isBike = idx == 1 || idx == 17 || idx == 18, isFixed = (idx == 0 || idx == 1) && chkFixedTime.Checked;
@@ -461,20 +497,20 @@ namespace SpartanMetrics {
 
             void AddLandRows(double pacePerU, string paceText, params (string lbl, double d)[] markers) {
                 foreach(var m in markers)
-                if(m.d > 0 && m.d < entered - 0.001)
-                    rows.Add(new {
-                        Checkpoint = m.lbl,
-                        TargetPaceOrSpeed = paceText,
-                        ElapsedSplit = FormatSplit(pacePerU, m.d)
-                    });
+                    if(m.d > 0 && m.d < entered - 0.001)
+                        rows.Add(new {
+                            Checkpoint = m.lbl,
+                            TargetPaceOrSpeed = paceText,
+                            ElapsedSplit = FormatSplit(pacePerU, m.d)
+                        });
 
                 if(rows.Count == 0)
-                foreach(double pct in new[] { 0.25, 0.50, 0.75 })
-                    rows.Add(new {
-                        Checkpoint = $"{entered * pct:F2} {u}",
-                        TargetPaceOrSpeed = paceText,
-                        ElapsedSplit = FormatSplit(pacePerU, entered * pct)
-                    });
+                    foreach(double pct in new[] { 0.25, 0.50, 0.75 })
+                        rows.Add(new {
+                            Checkpoint = $"{entered * pct:F2} {u}",
+                            TargetPaceOrSpeed = paceText,
+                            ElapsedSplit = FormatSplit(pacePerU, entered * pct)
+                        });
 
                 rows.Add(new {
                     Checkpoint = $"Finish ({entered:F2} {u})",

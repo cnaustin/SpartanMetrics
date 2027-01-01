@@ -49,6 +49,7 @@ namespace SpartanMetrics {
                     col.HeaderCell.SortGlyphDirection = SortOrder.None;
                     col.HeaderText = sortable && col.Name == sortColumn ? $"{col.Name} {(sortAscending ? "▲" : "▼")}" : col.Name;
                 }
+
                 if(dgvRaces.Columns.Contains("Distance"))
                     dgvRaces.Columns["Distance"].FillWeight = 145f;
 
