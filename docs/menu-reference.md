@@ -1,4 +1,4 @@
----
+﻿---
 title: Complete Menu Documentation w/Examples
 description: Exhaustive guide to every top-level menu and submenu in SpartanMetrics with usage examples
 ---
@@ -58,3 +58,16 @@ This reference documents every top-level menu and submenu item in SpartanMetrics
 ### v1.5.1 Theme & Help Additions
 - **Themes Menu**: Organized U.S. States into regional submenus (**Northeast**, **Midwest**, **South**, **West**) with cached state flags, alongside **4 South Florida Pro Teams** (Florida Panthers, Inter Miami CF, Miami Heat, Miami Marlins) and **15 College Teams**.
 - **In-Form Help (F1)**: Press F1 or click ? in **Reports**, **Add Race**, **Race Goals**, and **Goals** for worked examples and field guidance.
+
+### Race Pace & Split Calculator (`Training` Menu)
+- **Purpose:** Standalone multi-sport calculator (`RacePaceCalculatorForm`) for computing target pace, average speed, and distance-bounded checkpoint splits across **Run**, **Bike**, **Swim**, **Triathlon** (*Sprint*, *Olympic*, *Half Ironman 70.3*, *Full Ironman 140.6*), and **Fixed-Time** duration-capped events.
+- **Workflow & Controls:**
+  - **1. Event & Mode:** Select a discipline or standard race preset (switching presets automatically resets inputs), or check **Fixed Time** on **Run** or **Bike** to calculate required pace/speed milestones across a fixed `H : M : S` duration.
+  - **2. Target Time & Calculate:** Enter target finish duration (`h`, `m`, `s`)—pressing `Tab` highlights the active spinner value for instant entry—and view live KPI summary cards (**Target Pace**, **Average Speed**, **Distance & Goal**) alongside a striped checkpoint split grid.
+  - **3. Distance(s):** Enter distances in miles/kilometers for **Run** and **Bike**, yards/meters for **Swim** and **Open Water Swim**, or individual **Swim (`yd`/`m`)**, **Bike (`mi`/`km`)**, and **Run (`mi`/`km`)** legs for **Triathlon**.
+
+### Running Pace Chart & Finish Time Matrix (`Training` Menu)
+- **Purpose:** Magazine-style tabular pace reference chart (`RunningPaceMatrixForm`) displaying projected finish times across 19 standard running distances (*1 Mile* through *100 Miles*).
+- **Workflow & Controls:**
+  - **1. Pace Range & Increment:** Filter columns by pace bracket (**Competitive `5:00–7:30 /mi`**, **Recreational `7:30–10:00 /mi`**, **Endurance / Ultra `10:00–13:00 /mi`**, or **All Paces `5:00–13:00 /mi`**) and toggle **15 sec** or **30 sec** column increments. Each column header displays both **`min/mi`** and **`min/km`** equivalents.
+  - **2. Goal Pace Column Highlight:** Enable **Highlight Goal Pace** and set a target `min/mi` pace to highlight the nearest pace column in gold across every distance row.
