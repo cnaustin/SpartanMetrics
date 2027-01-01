@@ -19,7 +19,7 @@ namespace SpartanMetrics {
     /// Magazine-style tabular pace reference dialog showing dual min/mi and min/km
     /// pace columns and projected finish times across standard running distances.
     /// </summary>
-    public sealed class RunningPaceMatrixForm : Form {
+    internal sealed class RunningPaceMatrixForm : Form {
         private const double MilesToKm = 1.609344;
         private readonly ThemePalette palette;
         private readonly ComboBox cmbBracket = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 250 };

@@ -17,7 +17,7 @@ namespace SpartanMetrics {
     /// Standalone multi-sport calculator dialog displaying live target pace, speed,
     /// KPI cards, and checkpoint splits under the Training menu.
     /// </summary>
-    public sealed class RacePaceCalculatorForm : Form {
+    internal sealed class RacePaceCalculatorForm : Form {
         private const double MilesToKm = 1.609344, MetersPerMile = 1609.344, YardsPerMile = 1760.0;
         private readonly ThemePalette palette;
         private readonly bool isMetric;
