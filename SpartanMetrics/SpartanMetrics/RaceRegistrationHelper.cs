@@ -116,7 +116,7 @@ namespace SpartanMetrics {
                 MessageBox.Show(owner, $"Unable to open website: {ex.Message}", "Race Website", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-    
+
         /// <summary>
         /// Gets the calendar grid pill background color for a target race,
         /// distinguishing registered races in emerald green from unregistered races in crimson.
@@ -155,7 +155,7 @@ namespace SpartanMetrics {
 
             return race.IsRegistered ? $"✓ Registered Race: {race.Name}" : $"Target Race: {race.Name}";
         }
-    
+
         /// <summary>
         /// Updates the enabled state of Add, Update, and Remove buttons so
         /// <c>+ Add Race</c> is disabled while an existing race is selected.
@@ -180,7 +180,7 @@ namespace SpartanMetrics {
             btnUpd.Invalidate();
             btnRem.Invalidate();
         }
-    
+
         /// <summary>
         /// Converts a stored swim mileage value into rounded yards (Imperial) or meters (Metric)
         /// for display in editor inputs and grid cells.
@@ -241,7 +241,7 @@ namespace SpartanMetrics {
 
             return race.DistanceMiles > 0 ? $"{race.DistanceMiles * f:F2} {u}" : "--";
         }
-    
+
         /// <summary>
         /// Sorts a sequence of <see cref="TargetRaceEntry"/> records by the specified
         /// grid column name and direction, using chronological and numeric comparisons
@@ -251,10 +251,10 @@ namespace SpartanMetrics {
         /// <param name="columnName">The clicked <see cref="DataGridViewColumn.Name"/>.</param>
         /// <param name="ascending">True for ascending order; false for descending order.</param>
         /// <returns>A sorted list of <see cref="TargetRaceEntry"/> items.</returns>
-                public static System.Collections.Generic.List<TargetRaceEntry> SortRaceEntries(
-            System.Collections.Generic.IEnumerable<TargetRaceEntry> races,
-            string? columnName,
-            bool ascending) {
+        public static System.Collections.Generic.List<TargetRaceEntry> SortRaceEntries(
+    System.Collections.Generic.IEnumerable<TargetRaceEntry> races,
+    string? columnName,
+    bool ascending) {
             if(races == null)
                 return new System.Collections.Generic.List<TargetRaceEntry>();
 

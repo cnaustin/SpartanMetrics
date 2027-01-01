@@ -242,7 +242,11 @@ namespace SpartanMetrics {
             plannedWorkouts = CalendarWorkoutScheduleHelper.LoadPlannedWorkouts();
             lblMonth.Text = displayedMonth.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
             isSyncingJumpDate = true;
-            try { if(dtpJumpDate.Value.Date != selectedDate.Date) dtpJumpDate.Value = selectedDate.Date; } finally { isSyncingJumpDate = false; }
+            try {
+                if(dtpJumpDate.Value.Date != selectedDate.Date)
+                    dtpJumpDate.Value = selectedDate.Date;
+            }
+            finally { isSyncingJumpDate = false; }
             lblMonth.Invalidate();
             lblMonth.Invalidate();
             Chip(btnAll, activeFilter == "All", palette.PrimaryAccent);
@@ -326,7 +330,8 @@ namespace SpartanMetrics {
                     foreach(var w in workouts.Where(x => x.Date.Date == d.Date)) {
                         if(drawn++ >= max)
                             break;
-                        string distTxt = CalendarWorkoutScheduleHelper.FormatDistance(w.Sport, w.DistanceMiles, isMetric, 1); string lbl = !string.IsNullOrEmpty(distTxt) ? $"{ShortSport(w.Sport)}: {distTxt}" : ShortSport(w.Sport);
+                        string distTxt = CalendarWorkoutScheduleHelper.FormatDistance(w.Sport, w.DistanceMiles, isMetric, 1);
+                        string lbl = !string.IsNullOrEmpty(distTxt) ? $"{ShortSport(w.Sport)}: {distTxt}" : ShortSport(w.Sport);
                         DrawPill(g, pf, new RectangleF(r.X + 4, py, r.Width - 8, 17), lbl, SportColor(w.Sport), false);
                         py += 19;
                     }
@@ -385,6 +390,7 @@ namespace SpartanMetrics {
 
             if(!string.IsNullOrWhiteSpace(txtTitle.Text))
                 editingItem.Title = txtTitle.Text.Trim();
+
             editingItem.Category = cmbCat.Text;
             editingItem.IsAllDay = chkAllDay.Checked;
             editingItem.TimeOfDay = dtpTime.Value.TimeOfDay;
@@ -454,7 +460,8 @@ namespace SpartanMetrics {
                 e.Graphics.FillRectangle(sb, r.X + 5, r.Y + 6, 4, r.Height - 12);
                 using var tf = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
                 using var tb = new SolidBrush(palette.TextFg);
-                string distTxt = CalendarWorkoutScheduleHelper.FormatDistance(wk.Sport, wk.DistanceMiles, isMetric, 2); string dStr = !string.IsNullOrEmpty(distTxt) ? $"{distTxt} • " : "";
+                string distTxt = CalendarWorkoutScheduleHelper.FormatDistance(wk.Sport, wk.DistanceMiles, isMetric, 2);
+                string dStr = !string.IsNullOrEmpty(distTxt) ? $"{distTxt} • " : "";
                 e.Graphics.DrawString($"Workout: {ShortSport(wk.Sport)} ({dStr}{wk.Duration:hh\\:mm\\:ss})", tf, tb, r.X + 14, r.Y + 9);
                 return;
             }

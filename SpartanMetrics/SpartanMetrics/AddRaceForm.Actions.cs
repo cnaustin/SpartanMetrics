@@ -42,7 +42,13 @@ namespace SpartanMetrics {
             dgvRaces.DataBindingComplete += (_, _) => {
                 if(dgvRaces.Columns.Contains("Website"))
                     dgvRaces.Columns["Website"].FillWeight = 185f;
-                foreach(DataGridViewColumn col in dgvRaces.Columns) { bool sortable = col.Name is "Event" or "Date" or "Status"; col.SortMode = sortable ? DataGridViewColumnSortMode.Programmatic : DataGridViewColumnSortMode.NotSortable; col.HeaderCell.SortGlyphDirection = SortOrder.None; col.HeaderText = sortable && col.Name == sortColumn ? $"{col.Name} {(sortAscending ? "▲" : "▼")}" : col.Name; }
+
+                foreach(DataGridViewColumn col in dgvRaces.Columns) {
+                    bool sortable = col.Name is "Event" or "Date" or "Status";
+                    col.SortMode = sortable ? DataGridViewColumnSortMode.Programmatic : DataGridViewColumnSortMode.NotSortable;
+                    col.HeaderCell.SortGlyphDirection = SortOrder.None;
+                    col.HeaderText = sortable && col.Name == sortColumn ? $"{col.Name} {(sortAscending ? "▲" : "▼")}" : col.Name;
+                }
                 if(dgvRaces.Columns.Contains("Distance"))
                     dgvRaces.Columns["Distance"].FillWeight = 145f;
 
@@ -61,116 +67,184 @@ namespace SpartanMetrics {
             dgvRaces.ClearSelection();
             dgvRaces.ClearSelection();
             hasUnsavedChanges = false;
-                                    StyleBtn(btnAdd, "+ Add Race", 98); btnAdd.BackColor = palette.PrimaryAccent; btnAdd.ForeColor = Color.White; btnAdd.Click += (s, e) => SaveEntry(true);
-            StyleBtn(btnUpd, "Update", 78); btnUpd.Enabled = false;
+            StyleBtn(btnAdd, "+ Add Race", 98);
+            btnAdd.BackColor = palette.PrimaryAccent;
+            btnAdd.ForeColor = Color.White;
+            btnAdd.Click += (s, e) => SaveEntry(true);
+            StyleBtn(btnUpd, "Update", 78);
+            btnUpd.Enabled = false;
             btnUpd.Paint += (s, pe) => { if(!btnUpd.Enabled) { using var bg = new SolidBrush(Color.FromArgb(226, 232, 240)); pe.Graphics.FillRectangle(bg, btnUpd.ClientRectangle); TextRenderer.DrawText(pe.Graphics, btnUpd.Text, btnUpd.Font, btnUpd.ClientRectangle, Color.FromArgb(100, 116, 139), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter); } };
             btnUpd.Click += (s, e) => SaveEntry(false);
-            StyleBtn(btnClr, "Clear", 66); btnClr.Click += (s, e) => ClearEditor();
-            StyleBtn(btnRem, "Remove", 78); btnRem.Click += RemoveSelected;
+            StyleBtn(btnClr, "Clear", 66);
+            btnClr.Click += (s, e) => ClearEditor();
+            StyleBtn(btnRem, "Remove", 78);
+            btnRem.Click += RemoveSelected;
             var toolbar = AddRaceTopPanelBuilder.CreateActionToolbar(palette.CardBg, palette.TextFg, btnAdd, btnUpd, btnClr, btnRem, chkShowPast);
 
-                        var topCards = new TableLayoutPanel { Dock = DockStyle.Top, Height = 190, ColumnCount = 3, RowCount = 1, BackColor = palette.FormBg };
+            var topCards = new TableLayoutPanel { Dock = DockStyle.Top, Height = 190, ColumnCount = 3, RowCount = 1, BackColor = palette.FormBg };
             topCards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34f));
             topCards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33f));
             topCards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33f));
             Font lf = new Font("Segoe UI Semibold", 8.75f, FontStyle.Bold);
             Label FLbl(string s) => new Label { Text = s, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = palette.TextFg, Font = lf };
+
             TableLayoutPanel MakeRow(params (Control ctrl, SizeType st, float val)[] cols) {
                 var row = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = cols.Length, RowCount = 1, Margin = Padding.Empty, Padding = Padding.Empty };
                 row.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
                 for(int i = 0; i < cols.Length; i++) {
                     row.ColumnStyles.Add(new ColumnStyle(cols[i].st, cols[i].val));
                     row.Controls.Add(cols[i].ctrl, i, 0);
                 }
+
                 return row;
             }
 
             // Column 1: EVENT & GOAL
             var cardEvent = AddRaceTopPanelBuilder.CreateSectionCard("EVENT && GOAL", palette.CardBg, palette.HeaderBg, new Padding(0, 0, 5, 0), 76, out var eb);
-            txtRaceName.Dock = DockStyle.Fill; txtRaceName.Margin = new Padding(0, 3, 0, 3);
-            eb.Controls.Add(FLbl("Race Name:"), 0, 0); eb.Controls.Add(txtRaceName, 1, 0);
+            txtRaceName.Dock = DockStyle.Fill;
+            txtRaceName.Margin = new Padding(0, 3, 0, 3);
+            eb.Controls.Add(FLbl("Race Name:"), 0, 0);
+            eb.Controls.Add(txtRaceName, 1, 0);
 
-            cmbEvent.Dock = DockStyle.Fill; cmbEvent.Margin = new Padding(0, 3, 0, 3);
-            dtpRaceDate.Dock = DockStyle.Fill; dtpRaceDate.Margin = new Padding(0, 3, 0, 3);
+            cmbEvent.Dock = DockStyle.Fill;
+            cmbEvent.Margin = new Padding(0, 3, 0, 3);
+            dtpRaceDate.Dock = DockStyle.Fill;
+            dtpRaceDate.Margin = new Padding(0, 3, 0, 3);
             var rEvDate = MakeRow(
                 (cmbEvent, SizeType.Percent, 50f),
                 (new Label { Text = "Date:", AutoSize = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = palette.TextFg, Font = lf, Padding = new Padding(10, 0, 4, 0) }, SizeType.AutoSize, 0),
                 (dtpRaceDate, SizeType.Percent, 50f));
-            eb.Controls.Add(FLbl("Event:"), 0, 1); eb.Controls.Add(rEvDate, 1, 1);
+            eb.Controls.Add(FLbl("Event:"), 0, 1);
+            eb.Controls.Add(rEvDate, 1, 1);
 
-            lblDist.Dock = DockStyle.Fill; lblDist.TextAlign = ContentAlignment.MiddleLeft; lblDist.ForeColor = palette.TextFg; lblDist.Font = lf; lblDist.Padding = Padding.Empty;
-            pnlDistanceInputs.Dock = DockStyle.Fill; pnlDistanceInputs.AutoSize = false; pnlDistanceInputs.Margin = Padding.Empty; pnlDistanceInputs.Padding = new Padding(0, 2, 0, 0);
+            lblDist.Dock = DockStyle.Fill;
+            lblDist.TextAlign = ContentAlignment.MiddleLeft;
+            lblDist.ForeColor = palette.TextFg;
+            lblDist.Font = lf;
+            lblDist.Padding = Padding.Empty;
+            pnlDistanceInputs.Dock = DockStyle.Fill;
+            pnlDistanceInputs.AutoSize = false;
+            pnlDistanceInputs.Margin = Padding.Empty;
+            pnlDistanceInputs.Padding = new Padding(0, 2, 0, 0);
             eb.SizeChanged += (_, _) => RebuildDistanceBoxes();
-            eb.Controls.Add(lblDist, 0, 2); eb.Controls.Add(pnlDistanceInputs, 1, 2);
+            eb.Controls.Add(lblDist, 0, 2);
+            eb.Controls.Add(pnlDistanceInputs, 1, 2);
 
-            lblGoal.Dock = DockStyle.Fill; lblGoal.TextAlign = ContentAlignment.MiddleLeft; lblGoal.ForeColor = palette.TextFg; lblGoal.Font = lf; lblGoal.Padding = Padding.Empty;
-            lblFixedTime.ForeColor = palette.TextFg; lblFixedTime.Font = lf; chkFixedTime.ForeColor = palette.TextFg; chkFixedTime.Font = lf;
+            lblGoal.Dock = DockStyle.Fill;
+            lblGoal.TextAlign = ContentAlignment.MiddleLeft;
+            lblGoal.ForeColor = palette.TextFg;
+            lblGoal.Font = lf;
+            lblGoal.Padding = Padding.Empty;
+            lblFixedTime.ForeColor = palette.TextFg;
+            lblFixedTime.Font = lf;
+            chkFixedTime.ForeColor = palette.TextFg;
+            chkFixedTime.Font = lf;
             var rGoal = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Margin = Padding.Empty, Padding = new Padding(0, 3, 0, 0) };
             rGoal.Controls.AddRange(new Control[] { numHrs, new Label { Text = "h", AutoSize = true, ForeColor = Color.FromArgb(100, 116, 139), Padding = new Padding(1, 5, 4, 0) }, numMins, new Label { Text = "m", AutoSize = true, ForeColor = Color.FromArgb(100, 116, 139), Padding = new Padding(1, 5, 4, 0) }, numSecs, new Label { Text = "s", AutoSize = true, ForeColor = Color.FromArgb(100, 116, 139), Padding = new Padding(1, 5, 8, 0) }, chkFixedTime, lblFixedTime, numFixedHrs });
             rGoal.Controls.SetChildIndex(lblFixedTime, rGoal.Controls.GetChildIndex(numFixedHrs));
-            eb.Controls.Add(lblGoal, 0, 3); eb.Controls.Add(rGoal, 1, 3);
+            eb.Controls.Add(lblGoal, 0, 3);
+            eb.Controls.Add(rGoal, 1, 3);
 
             // Column 2: LOCATION & REGISTRATION
             var cardLoc = AddRaceTopPanelBuilder.CreateSectionCard("LOCATION && REGISTRATION", palette.CardBg, palette.HeaderBg, new Padding(5, 0, 5, 0), 74, out var lb);
-            lblRaceState.ForeColor = palette.TextFg; lblRaceState.Font = lf; lblRaceState.Dock = DockStyle.Fill; lblRaceState.TextAlign = ContentAlignment.MiddleLeft; lblRaceState.Padding = new Padding(10, 0, 4, 0);
-            txtCity.Dock = DockStyle.Fill; txtCity.Margin = new Padding(0, 3, 0, 3);
-            cmbState.Dock = DockStyle.Fill; cmbState.Margin = new Padding(0, 3, 0, 3);
+            lblRaceState.ForeColor = palette.TextFg;
+            lblRaceState.Font = lf;
+            lblRaceState.Dock = DockStyle.Fill;
+            lblRaceState.TextAlign = ContentAlignment.MiddleLeft;
+            lblRaceState.Padding = new Padding(10, 0, 4, 0);
+            txtCity.Dock = DockStyle.Fill;
+            txtCity.Margin = new Padding(0, 3, 0, 3);
+            cmbState.Dock = DockStyle.Fill;
+            cmbState.Margin = new Padding(0, 3, 0, 3);
             var rCitySt = MakeRow((txtCity, SizeType.Percent, 68f), (lblRaceState, SizeType.AutoSize, 0), (cmbState, SizeType.Percent, 32f));
-            lb.Controls.Add(FLbl("Race City:"), 0, 0); lb.Controls.Add(rCitySt, 1, 0);
+            lb.Controls.Add(FLbl("Race City:"), 0, 0);
+            lb.Controls.Add(rCitySt, 1, 0);
 
-            cmbCountry.Dock = DockStyle.Fill; cmbCountry.Margin = new Padding(0, 3, 0, 3);
-            txtZip.Dock = DockStyle.Fill; txtZip.Margin = new Padding(0, 3, 0, 3);
+            cmbCountry.Dock = DockStyle.Fill;
+            cmbCountry.Margin = new Padding(0, 3, 0, 3);
+            txtZip.Dock = DockStyle.Fill;
+            txtZip.Margin = new Padding(0, 3, 0, 3);
             var rCtryZip = MakeRow(
                 (cmbCountry, SizeType.Percent, 62f),
                 (new Label { Text = "Zip:", AutoSize = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = palette.TextFg, Font = lf, Padding = new Padding(10, 0, 4, 0) }, SizeType.AutoSize, 0),
                 (txtZip, SizeType.Percent, 38f));
-            lb.Controls.Add(FLbl("Country:"), 0, 1); lb.Controls.Add(rCtryZip, 1, 1);
+            lb.Controls.Add(FLbl("Country:"), 0, 1);
+            lb.Controls.Add(rCtryZip, 1, 1);
 
-            StyleBtn(btnOpenWebsite, "Open", 62); btnOpenWebsite.Dock = DockStyle.Fill; btnOpenWebsite.Margin = new Padding(6, 2, 0, 2); btnOpenWebsite.Click += (_, _) => RaceRegistrationHelper.OpenRaceWebsite(this, txtWebsite.Text);
-            txtWebsite.Dock = DockStyle.Fill; txtWebsite.Margin = new Padding(0, 3, 0, 3);
+            StyleBtn(btnOpenWebsite, "Open", 62);
+            btnOpenWebsite.Dock = DockStyle.Fill;
+            btnOpenWebsite.Margin = new Padding(6, 2, 0, 2);
+            btnOpenWebsite.Click += (_, _) => RaceRegistrationHelper.OpenRaceWebsite(this, txtWebsite.Text);
+            txtWebsite.Dock = DockStyle.Fill;
+            txtWebsite.Margin = new Padding(0, 3, 0, 3);
             var rWeb = MakeRow((txtWebsite, SizeType.Percent, 100f), (btnOpenWebsite, SizeType.Absolute, 68f));
-            lb.Controls.Add(FLbl("Website:"), 0, 2); lb.Controls.Add(rWeb, 1, 2);
-            chkRegistered.Dock = DockStyle.Fill; chkRegistered.TextAlign = ContentAlignment.MiddleLeft;
-            lb.Controls.Add(FLbl("Status:"), 0, 3); lb.Controls.Add(chkRegistered, 1, 3);
+            lb.Controls.Add(FLbl("Website:"), 0, 2);
+            lb.Controls.Add(rWeb, 1, 2);
+            chkRegistered.Dock = DockStyle.Fill;
+            chkRegistered.TextAlign = ContentAlignment.MiddleLeft;
+            lb.Controls.Add(FLbl("Status:"), 0, 3);
+            lb.Controls.Add(chkRegistered, 1, 3);
 
             // Column 3: TRAVEL & ROUTE
             var cardTravel = AddRaceTopPanelBuilder.CreateSectionCard("TRAVEL && ROUTE", palette.CardBg, palette.HeaderBg, new Padding(5, 0, 0, 0), 78, out var tb);
-            txtFromAddress.Dock = DockStyle.Fill; txtFromAddress.Margin = new Padding(0, 3, 0, 3);
-            tb.Controls.Add(FLbl("From Street:"), 0, 0); tb.Controls.Add(txtFromAddress, 1, 0);
+            txtFromAddress.Dock = DockStyle.Fill;
+            txtFromAddress.Margin = new Padding(0, 3, 0, 3);
+            tb.Controls.Add(FLbl("From Street:"), 0, 0);
+            tb.Controls.Add(txtFromAddress, 1, 0);
 
-            lblFromState.ForeColor = palette.TextFg; lblFromState.Font = lf; lblFromState.Dock = DockStyle.Fill; lblFromState.TextAlign = ContentAlignment.MiddleLeft; lblFromState.Padding = new Padding(8, 0, 4, 0);
-            txtFromCity.Dock = DockStyle.Fill; txtFromCity.Margin = new Padding(0, 3, 0, 3);
-            cmbFromState.Dock = DockStyle.Fill; cmbFromState.Margin = new Padding(0, 3, 0, 3);
-            txtFromZip.Dock = DockStyle.Fill; txtFromZip.Margin = new Padding(0, 3, 0, 3);
+            lblFromState.ForeColor = palette.TextFg;
+            lblFromState.Font = lf;
+            lblFromState.Dock = DockStyle.Fill;
+            lblFromState.TextAlign = ContentAlignment.MiddleLeft;
+            lblFromState.Padding = new Padding(8, 0, 4, 0);
+            txtFromCity.Dock = DockStyle.Fill;
+            txtFromCity.Margin = new Padding(0, 3, 0, 3);
+            cmbFromState.Dock = DockStyle.Fill;
+            cmbFromState.Margin = new Padding(0, 3, 0, 3);
+            txtFromZip.Dock = DockStyle.Fill;
+            txtFromZip.Margin = new Padding(0, 3, 0, 3);
             var rTC = MakeRow(
                 (txtFromCity, SizeType.Percent, 48f),
                 (lblFromState, SizeType.AutoSize, 0),
                 (cmbFromState, SizeType.Percent, 26f),
                 (new Label { Text = "Zip:", AutoSize = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = palette.TextFg, Font = lf, Padding = new Padding(8, 0, 4, 0) }, SizeType.AutoSize, 0),
                 (txtFromZip, SizeType.Percent, 26f));
-            tb.Controls.Add(FLbl("From City:"), 0, 1); tb.Controls.Add(rTC, 1, 1);
+            tb.Controls.Add(FLbl("From City:"), 0, 1);
+            tb.Controls.Add(rTC, 1, 1);
 
-            txtDistFrom.Dock = DockStyle.Fill; txtDistFrom.Margin = new Padding(0, 3, 0, 3);
-            StyleBtn(btnCalcDist, "Calc Dist", 84); btnCalcDist.Dock = DockStyle.Fill; btnCalcDist.Margin = new Padding(8, 2, 0, 2); btnCalcDist.Click += async (_, _) => await CalcTravelAsync();
-            StyleBtn(btnRouteMap, "Google Maps", 108); btnRouteMap.Dock = DockStyle.Fill; btnRouteMap.Margin = new Padding(6, 2, 0, 2); btnRouteMap.BackColor = Color.FromArgb(16, 185, 129); btnRouteMap.ForeColor = Color.White; btnRouteMap.Click += (_, _) => ShowRouteMap();
+            txtDistFrom.Dock = DockStyle.Fill;
+            txtDistFrom.Margin = new Padding(0, 3, 0, 3);
+            StyleBtn(btnCalcDist, "Calc Dist", 84);
+            btnCalcDist.Dock = DockStyle.Fill;
+            btnCalcDist.Margin = new Padding(8, 2, 0, 2);
+            btnCalcDist.Click += async (_, _) => await CalcTravelAsync();
+            StyleBtn(btnRouteMap, "Google Maps", 108);
+            btnRouteMap.Dock = DockStyle.Fill;
+            btnRouteMap.Margin = new Padding(6, 2, 0, 2);
+            btnRouteMap.BackColor = Color.FromArgb(16, 185, 129);
+            btnRouteMap.ForeColor = Color.White;
+            btnRouteMap.Click += (_, _) => ShowRouteMap();
             var rTD = MakeRow(
                 (txtDistFrom, SizeType.Percent, 100f),
                 (new Label { Text = isMetric ? "km" : "mi", AutoSize = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Color.FromArgb(100, 116, 139), Font = lf, Padding = new Padding(3, 0, 4, 0) }, SizeType.AutoSize, 0),
                 (btnCalcDist, SizeType.Absolute, 92f),
                 (btnRouteMap, SizeType.Absolute, 114f));
-            tb.Controls.Add(FLbl("Distance:"), 0, 2); tb.Controls.Add(rTD, 1, 2);
+            tb.Controls.Add(FLbl("Distance:"), 0, 2);
+            tb.Controls.Add(rTD, 1, 2);
 
-            topCards.Controls.Add(cardEvent, 0, 0); topCards.Controls.Add(cardLoc, 1, 0); topCards.Controls.Add(cardTravel, 2, 0);
+            topCards.Controls.Add(cardEvent, 0, 0);
+            topCards.Controls.Add(cardLoc, 1, 0);
+            topCards.Controls.Add(cardTravel, 2, 0);
             UpdateCountryRegionMode();
-
-            
 
             var bot = new Panel { Dock = DockStyle.Bottom, Height = 52, Padding = new Padding(0, 10, 0, 0) };
             var botFlow = new FlowLayoutPanel { Dock = DockStyle.Right, AutoSize = true, FlowDirection = FlowDirection.RightToLeft, WrapContents = false, Padding = Padding.Empty, Margin = Padding.Empty };
             StyleBtn(btnClose, "Close", 88);
             btnClose.Click += (s, e) => Close();
             StyleBtn(btnSave, "Save", 88);
-            btnSave.Enabled = true; btnSave.Text = "Save";
+            btnSave.Enabled = true;
+            btnSave.Text = "Save";
             btnSave.Click += (s, e) => {
                 if(!string.IsNullOrWhiteSpace(txtRaceName.Text))
                     SaveEntry(editingRace == null);
@@ -232,10 +306,18 @@ namespace SpartanMetrics {
                     dgvRaces.Cursor = Cursors.Default;
             };
             dgvRaces.SelectionChanged += (s, e) => { if(!isInitializing && dgvRaces.Focused && dgvRaces.CurrentRow != null) LoadSelected(dgvRaces.CurrentRow.Index); };
-            this.Shown += (_, _) => { if(dgvRaces.Rows.Count > 0) { dgvRaces.Rows[0].Selected = true; LoadSelected(0); txtFromZip.Clear(); txtDistFrom.Clear();
-            txtWebsite.Clear();
-            RaceRegistrationHelper.ApplyRegistrationToggleState(chkRegistered, false);
-            chkRegistered.ForeColor = palette.TextFg; hasUnsavedChanges = false; } };
+            this.Shown += (_, _) => {
+                if(dgvRaces.Rows.Count > 0) {
+                    dgvRaces.Rows[0].Selected = true;
+                    LoadSelected(0);
+                    txtFromZip.Clear();
+                    txtDistFrom.Clear();
+                    txtWebsite.Clear();
+                    RaceRegistrationHelper.ApplyRegistrationToggleState(chkRegistered, false);
+                    chkRegistered.ForeColor = palette.TextFg;
+                    hasUnsavedChanges = false;
+                }
+            };
 
             var contentHost = new Panel { Dock = DockStyle.Fill, Padding = new Padding(14, 12, 14, 12), BackColor = palette.FormBg };
             var sp1 = new Panel { Dock = DockStyle.Top, Height = 8 };
@@ -255,7 +337,8 @@ namespace SpartanMetrics {
             Controls.Add(contentHost);
             Controls.Add(hdr);
             contentHost.BringToFront();
-                        void MarkEdited() {
+
+            void MarkEdited() {
                 if(isInitializing)
                     return;
 
@@ -321,6 +404,7 @@ namespace SpartanMetrics {
                 string.Equals(r.Name.Trim(), txtRaceName.Text.Trim(), StringComparison.OrdinalIgnoreCase) &&
                 r.RaceDate.Date == dtpRaceDate.Value.Date)) {
                 MessageBox.Show(this, "A race with this name and date already exists. Click Update to modify it or Clear to enter a new race.", "Duplicate Race", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 return;
             }
 
@@ -328,7 +412,9 @@ namespace SpartanMetrics {
             string ev = cmbEvent.SelectedItem?.ToString() ?? "Run";
             ;
             bool fixedMode = chkFixedTime.Checked;
-            double swimFactor = isMetric ? 1609.344 : 1760.0; double d1Factor = ev is "Swim" or "Triathlon" or "Aquathlon" ? swimFactor : f; double d1 = !fixedMode && double.TryParse(txtDist1.Text, out double v1) ? v1 / d1Factor : 0, d2 = !fixedMode && double.TryParse(txtDist2.Text, out double v2) ? v2 / f : 0, d3 = !fixedMode && double.TryParse(txtDist3.Text, out double v3) ? v3 / f : 0;
+            double swimFactor = isMetric ? 1609.344 : 1760.0;
+            double d1Factor = ev is "Swim" or "Triathlon" or "Aquathlon" ? swimFactor : f;
+            double d1 = !fixedMode && double.TryParse(txtDist1.Text, out double v1) ? v1 / d1Factor : 0, d2 = !fixedMode && double.TryParse(txtDist2.Text, out double v2) ? v2 / f : 0, d3 = !fixedMode && double.TryParse(txtDist3.Text, out double v3) ? v3 / f : 0;
             TargetRaceEntry t = isNew || editingRace == null ? new TargetRaceEntry() : editingRace;
             t.Name = txtRaceName.Text.Trim();
             t.Sport = ev;
@@ -352,7 +438,8 @@ namespace SpartanMetrics {
             WorkoutHelper.Save(dataStore);
             RefreshGrid();
             hasUnsavedChanges = false;
-            btnSave.Enabled = true; btnSave.Text = "Save";
+            btnSave.Enabled = true;
+            btnSave.Text = "Save";
 
             if(isNew) {
                 dgvRaces.ClearSelection();

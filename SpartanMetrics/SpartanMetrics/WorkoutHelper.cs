@@ -339,7 +339,7 @@ namespace SpartanMetrics {
         /// <summary>
         /// Gets or sets the driving distance in miles from <see cref="FromAddress"/> to <see cref="Location"/>.
         /// </summary>
-                public double DistanceFromMiles {
+        public double DistanceFromMiles {
             get; set;
         }
 

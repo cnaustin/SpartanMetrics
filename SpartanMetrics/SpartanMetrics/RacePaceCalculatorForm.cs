@@ -35,28 +35,45 @@ namespace SpartanMetrics {
         private bool isResetting;
 
         public RacePaceCalculatorForm(ThemePalette activePalette, bool useMetric = false) {
-            palette = activePalette; isMetric = useMetric;
-            Text = "Race Pace & Split Calculator"; Size = new Size(1040, 585); MinimumSize = new Size(960, 540);
-            StartPosition = FormStartPosition.CenterParent; BackColor = palette.FormBg; ForeColor = palette.TextFg;
+            palette = activePalette;
+            isMetric = useMetric;
+            Text = "Race Pace & Split Calculator";
+            Size = new Size(1040, 585);
+            MinimumSize = new Size(960, 540);
+            StartPosition = FormStartPosition.CenterParent;
+            BackColor = palette.FormBg;
+            ForeColor = palette.TextFg;
             Icon = Icon.FromHandle(CreateCalculatorBitmap().GetHicon());
-            BuildUi(); ApplyPresetSelection();
+            BuildUi();
+            ApplyPresetSelection();
         }
 
         public static Bitmap CreateCalculatorBitmap() {
             var bmp = new Bitmap(28, 28);
-            using var g = Graphics.FromImage(bmp); g.SmoothingMode = SmoothingMode.AntiAlias;
-            using var bg = new SolidBrush(Color.FromArgb(14, 165, 233)); using var ring = new Pen(Color.White, 2.2f); using var hand = new Pen(Color.FromArgb(250, 204, 21), 2.2f);
-            g.FillEllipse(bg, 1, 1, 26, 26); g.DrawEllipse(ring, 6, 7, 16, 16); g.DrawLine(ring, 11, 4, 17, 4); g.DrawLine(hand, 14, 15, 14, 10); g.DrawLine(hand, 14, 15, 18, 15);
+            using var g = Graphics.FromImage(bmp);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            using var bg = new SolidBrush(Color.FromArgb(14, 165, 233));
+            using var ring = new Pen(Color.White, 2.2f);
+            using var hand = new Pen(Color.FromArgb(250, 204, 21), 2.2f);
+            g.FillEllipse(bg, 1, 1, 26, 26);
+            g.DrawEllipse(ring, 6, 7, 16, 16);
+            g.DrawLine(ring, 11, 4, 17, 4);
+            g.DrawLine(hand, 14, 15, 14, 10);
+            g.DrawLine(hand, 14, 15, 18, 15);
             return bmp;
         }
+
         private void BuildUi() {
             string u = isMetric ? "km" : "mi", swimU = isMetric ? "m" : "yd";
             double f = isMetric ? MilesToKm : 1.0;
             Font lf = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
             lblSingleDist.ForeColor = lblSwim.ForeColor = lblBike.ForeColor = lblRun.ForeColor = palette.TextFg;
             lblSingleDist.Font = lblSwim.Font = lblBike.Font = lblRun.Font = lf;
-            lblSwim.Text = $"Swim ({swimU}):"; lblBike.Text = $"Bike ({u}):"; lblRun.Text = $"Run ({u}):";
-            lblFixedNote.ForeColor = Color.FromArgb(100, 116, 139); lblFixedNote.Font = new Font("Segoe UI", 8.75f, FontStyle.Italic);
+            lblSwim.Text = $"Swim ({swimU}):";
+            lblBike.Text = $"Bike ({u}):";
+            lblRun.Text = $"Run ({u}):";
+            lblFixedNote.ForeColor = Color.FromArgb(100, 116, 139);
+            lblFixedNote.Font = new Font("Segoe UI", 8.75f, FontStyle.Italic);
 
             var hdr = new Panel { Dock = DockStyle.Top, Height = 52, BackColor = palette.HeaderBg };
             hdr.Controls.Add(new Label { Text = "RACE PACE, SPEED && SPLIT CALCULATOR", ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 11f, FontStyle.Bold), AutoSize = true, Location = new Point(16, 7) });
@@ -68,8 +85,11 @@ namespace SpartanMetrics {
                 $"50K Ultra ({31.07 * f:F2} {u})", $"50 Mile Ultra ({50.00 * f:F2} {u})", $"100K Ultra ({62.14 * f:F2} {u})", $"100 Mile Ultra ({100.00 * f:F2} {u})",
                 $"Spartathlon ({152.86 * f:F2} {u})", $"Metric Century Ride ({62.14 * f:F2} {u})", $"Century Ride ({100.00 * f:F2} {u})", "Open Water Swim"
             });
-            cmbPreset.SelectedIndex = 0; cmbPreset.SelectedIndexChanged += (_, _) => ApplyPresetSelection();
-            chkFixedTime.ForeColor = palette.TextFg; chkFixedTime.Font = lf; chkFixedTime.CheckedChanged += (_, _) => { if(!isResetting) OnFixedTimeToggled(); };
+            cmbPreset.SelectedIndex = 0;
+            cmbPreset.SelectedIndexChanged += (_, _) => ApplyPresetSelection();
+            chkFixedTime.ForeColor = palette.TextFg;
+            chkFixedTime.Font = lf;
+            chkFixedTime.CheckedChanged += (_, _) => { if(!isResetting) OnFixedTimeToggled(); };
 
             foreach(NumericUpDown n in new[] { numMiles, numSwim, numBike, numRun, numHrs, numMins, numSecs }) {
                 n.ValueChanged += (_, _) => { if(!isResetting) CalculatePaces(); };
@@ -77,7 +97,12 @@ namespace SpartanMetrics {
                 n.MouseUp += (_, _) => { if(n.Controls.Count > 1 && n.Controls[1] is TextBox tb && tb.SelectionLength == 0) n.Select(0, n.Text.Length); };
             }
 
-            btnPaces.FlatStyle = FlatStyle.Flat; btnPaces.FlatAppearance.BorderSize = 0; btnPaces.BackColor = palette.PrimaryAccent; btnPaces.ForeColor = Color.White; btnPaces.Font = lf; btnPaces.Cursor = Cursors.Hand;
+            btnPaces.FlatStyle = FlatStyle.Flat;
+            btnPaces.FlatAppearance.BorderSize = 0;
+            btnPaces.BackColor = palette.PrimaryAccent;
+            btnPaces.ForeColor = Color.White;
+            btnPaces.Font = lf;
+            btnPaces.Cursor = Cursors.Hand;
             btnPaces.Click += (_, _) => CalculatePaces();
 
             Panel MakeInputCard(string sectionTitle, Color stripeColor, Padding margin, Control content) {
@@ -96,6 +121,7 @@ namespace SpartanMetrics {
             TableLayoutPanel MakeCenteredRow(params Control[] items) {
                 var row = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = items.Length, RowCount = 1, Margin = Padding.Empty, BackColor = palette.CardBg };
                 row.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+
                 for(int i = 0; i < items.Length; i++) {
                     row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
                     items[i].Dock = DockStyle.None;
@@ -103,6 +129,7 @@ namespace SpartanMetrics {
                     items[i].Margin = new Padding(0, 0, i == items.Length - 1 ? 0 : 6, 0);
                     row.Controls.Add(items[i], i, 0);
                 }
+
                 return row;
             }
 
@@ -123,24 +150,35 @@ namespace SpartanMetrics {
             singleFlowHost.Controls.Add(singleRow);
 
             triGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-            for(int c = 0; c < 6; c++) triGrid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+
+            for(int c = 0; c < 6; c++)
+                triGrid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+
             lblSwim.Dock = lblBike.Dock = lblRun.Dock = DockStyle.None;
             lblSwim.Anchor = lblBike.Anchor = lblRun.Anchor = AnchorStyles.Left;
             lblSwim.Margin = new Padding(0, 0, 6, 0);
             lblBike.Margin = new Padding(28, 0, 6, 0);
             lblRun.Margin = new Padding(28, 0, 6, 0);
-            numSwim.Width = 84; numBike.Width = 84; numRun.Width = 84;
+            numSwim.Width = 84;
+            numBike.Width = 84;
+            numRun.Width = 84;
             numSwim.Dock = numBike.Dock = numRun.Dock = DockStyle.None;
             numSwim.Anchor = numBike.Anchor = numRun.Anchor = AnchorStyles.Left;
             numSwim.Margin = numBike.Margin = numRun.Margin = Padding.Empty;
-            triGrid.Controls.Add(lblSwim, 0, 0); triGrid.Controls.Add(numSwim, 1, 0);
-            triGrid.Controls.Add(lblBike, 2, 0); triGrid.Controls.Add(numBike, 3, 0);
-            triGrid.Controls.Add(lblRun, 4, 0); triGrid.Controls.Add(numRun, 5, 0);
+            triGrid.Controls.Add(lblSwim, 0, 0);
+            triGrid.Controls.Add(numSwim, 1, 0);
+            triGrid.Controls.Add(lblBike, 2, 0);
+            triGrid.Controls.Add(numBike, 3, 0);
+            triGrid.Controls.Add(lblRun, 4, 0);
+            triGrid.Controls.Add(numRun, 5, 0);
 
             var distHost = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
-            distHost.Controls.Add(triGrid); distHost.Controls.Add(singleFlowHost);
+            distHost.Controls.Add(triGrid);
+            distHost.Controls.Add(singleFlowHost);
 
-            numHrs.Width = 56; numMins.Width = 54; numSecs.Width = 54;
+            numHrs.Width = 56;
+            numMins.Width = 54;
+            numSecs.Width = 54;
             var lblH = new Label { Text = "h", AutoSize = true, ForeColor = Color.FromArgb(100, 116, 139), Font = lf, Margin = new Padding(0, 0, 8, 0) };
             var lblM = new Label { Text = "m", AutoSize = true, ForeColor = Color.FromArgb(100, 116, 139), Font = lf, Margin = new Padding(0, 0, 8, 0) };
             var lblS = new Label { Text = "s", AutoSize = true, ForeColor = Color.FromArgb(100, 116, 139), Font = lf, Margin = new Padding(0, 0, 16, 0) };
@@ -154,55 +192,99 @@ namespace SpartanMetrics {
             editorCard.Controls.Add(cardTime, 1, 0);
             editorCard.Controls.Add(cardDist, 0, 1);
             editorCard.SetColumnSpan(cardDist, 2);
+
             Panel MakeKpi(Color accent, Padding margin, Label tLbl, Label vLbl, Label sLbl) {
                 var c = new Panel { Dock = DockStyle.Fill, BackColor = palette.CardBg, Margin = margin, BorderStyle = BorderStyle.FixedSingle };
                 var bar = new Panel { Dock = DockStyle.Left, Width = 4, BackColor = accent };
                 var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12, 7, 10, 7), BackColor = palette.CardBg };
-                tLbl.Dock = DockStyle.Top; tLbl.Height = 17; tLbl.Font = new Font("Segoe UI Semibold", 8f, FontStyle.Bold); tLbl.ForeColor = Color.FromArgb(100, 116, 139);
-                vLbl.Dock = DockStyle.Top; vLbl.Height = 30; vLbl.Font = new Font("Segoe UI", 14.5f, FontStyle.Bold); vLbl.ForeColor = palette.TextFg;
-                sLbl.Dock = DockStyle.Fill; sLbl.Font = new Font("Segoe UI", 8.25f); sLbl.ForeColor = accent;
-                body.Controls.Add(sLbl); body.Controls.Add(vLbl); body.Controls.Add(tLbl);
-                c.Controls.Add(body); c.Controls.Add(bar); return c;
+                tLbl.Dock = DockStyle.Top;
+                tLbl.Height = 17;
+                tLbl.Font = new Font("Segoe UI Semibold", 8f, FontStyle.Bold);
+                tLbl.ForeColor = Color.FromArgb(100, 116, 139);
+                vLbl.Dock = DockStyle.Top;
+                vLbl.Height = 30;
+                vLbl.Font = new Font("Segoe UI", 14.5f, FontStyle.Bold);
+                vLbl.ForeColor = palette.TextFg;
+                sLbl.Dock = DockStyle.Fill;
+                sLbl.Font = new Font("Segoe UI", 8.25f);
+                sLbl.ForeColor = accent;
+                body.Controls.Add(sLbl);
+                body.Controls.Add(vLbl);
+                body.Controls.Add(tLbl);
+                c.Controls.Add(body);
+                c.Controls.Add(bar);
+                return c;
             }
 
             var kpiStrip = new TableLayoutPanel { Dock = DockStyle.Top, Height = 92, ColumnCount = 3, RowCount = 1, BackColor = palette.FormBg, Margin = Padding.Empty, Padding = new Padding(0, 0, 0, 2) };
             kpiStrip.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-            kpiStrip.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f)); kpiStrip.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34f)); kpiStrip.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
+            kpiStrip.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
+            kpiStrip.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34f));
+            kpiStrip.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
             kpiStrip.Controls.Add(MakeKpi(palette.PrimaryAccent, new Padding(0, 0, 5, 0), lblKpi1Title, lblKpi1Val, lblKpi1Sub), 0, 0);
             kpiStrip.Controls.Add(MakeKpi(Color.FromArgb(13, 148, 136), new Padding(5, 0, 5, 0), lblKpi2Title, lblKpi2Val, lblKpi2Sub), 1, 0);
             kpiStrip.Controls.Add(MakeKpi(Color.FromArgb(217, 119, 6), new Padding(5, 0, 0, 0), lblKpi3Title, lblKpi3Val, lblKpi3Sub), 2, 0);
 
             var gridCard = new Panel { Dock = DockStyle.Fill, BackColor = palette.CardBg, BorderStyle = BorderStyle.FixedSingle };
-            dgvSplits.BackgroundColor = palette.CardBg; dgvSplits.GridColor = Color.FromArgb(226, 232, 240); dgvSplits.EnableHeadersVisualStyles = false;
+            dgvSplits.BackgroundColor = palette.CardBg;
+            dgvSplits.GridColor = Color.FromArgb(226, 232, 240);
+            dgvSplits.EnableHeadersVisualStyles = false;
             dgvSplits.ColumnHeadersDefaultCellStyle.BackColor = palette.HeaderBg;
-            dgvSplits.ColumnHeadersDefaultCellStyle.SelectionBackColor = palette.HeaderBg; dgvSplits.ColumnHeadersDefaultCellStyle.ForeColor = Color.White; dgvSplits.ColumnHeadersDefaultCellStyle.Font = lf; dgvSplits.ColumnHeadersHeight = 26;
-            dgvSplits.DefaultCellStyle.BackColor = palette.CardBg; dgvSplits.DefaultCellStyle.ForeColor = palette.TextFg; dgvSplits.DefaultCellStyle.Font = new Font("Segoe UI", 9.25f); dgvSplits.RowTemplate.Height = 23;
+            dgvSplits.ColumnHeadersDefaultCellStyle.SelectionBackColor = palette.HeaderBg;
+            dgvSplits.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvSplits.ColumnHeadersDefaultCellStyle.Font = lf;
+            dgvSplits.ColumnHeadersHeight = 26;
+            dgvSplits.DefaultCellStyle.BackColor = palette.CardBg;
+            dgvSplits.DefaultCellStyle.ForeColor = palette.TextFg;
+            dgvSplits.DefaultCellStyle.Font = new Font("Segoe UI", 9.25f);
+            dgvSplits.RowTemplate.Height = 23;
             dgvSplits.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
             dgvSplits.DefaultCellStyle.SelectionBackColor = palette.CardBg;
             dgvSplits.DefaultCellStyle.SelectionForeColor = palette.TextFg;
             dgvSplits.AlternatingRowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(248, 250, 252);
             dgvSplits.AlternatingRowsDefaultCellStyle.SelectionForeColor = palette.TextFg;
             dgvSplits.DataBindingComplete += (_, _) => {
-                if(dgvSplits.Columns.Contains("TargetPaceOrSpeed")) dgvSplits.Columns["TargetPaceOrSpeed"].HeaderText = "Target Pace / Speed";
-                if(dgvSplits.Columns.Contains("Checkpoint")) dgvSplits.Columns["Checkpoint"].FillWeight = 20f;
-                if(dgvSplits.Columns.Contains("TargetPaceOrSpeed")) { dgvSplits.Columns["TargetPaceOrSpeed"].HeaderText = "Target Pace / Speed"; dgvSplits.Columns["TargetPaceOrSpeed"].FillWeight = 28f; }
-                if(dgvSplits.Columns.Contains("ElapsedSplit")) { dgvSplits.Columns["ElapsedSplit"].HeaderText = "Elapsed Split"; dgvSplits.Columns["ElapsedSplit"].FillWeight = 52f; }
+                if(dgvSplits.Columns.Contains("TargetPaceOrSpeed"))
+                    dgvSplits.Columns["TargetPaceOrSpeed"].HeaderText = "Target Pace / Speed";
+
+                if(dgvSplits.Columns.Contains("Checkpoint"))
+                    dgvSplits.Columns["Checkpoint"].FillWeight = 20f;
+
+                if(dgvSplits.Columns.Contains("TargetPaceOrSpeed")) {
+                    dgvSplits.Columns["TargetPaceOrSpeed"].HeaderText = "Target Pace / Speed";
+                    dgvSplits.Columns["TargetPaceOrSpeed"].FillWeight = 28f;
+                }
+                if(dgvSplits.Columns.Contains("ElapsedSplit")) {
+                    dgvSplits.Columns["ElapsedSplit"].HeaderText = "Elapsed Split";
+                    dgvSplits.Columns["ElapsedSplit"].FillWeight = 52f;
+                }
             };
             gridCard.Controls.Add(dgvSplits);
 
             string helpText = "1. LIVE CALCULATION & PRESETS\r\n• Select a discipline or race preset; changing presets resets inputs automatically.\r\n• Press Tab between fields to highlight the value and type immediately—KPI cards and splits update live.\r\n\r\n2. EXAMPLES BY DISCIPLINE\r\n• Run (10-Mile Race): Run, Distance = 10.00 mi, Time = 1 h 25 m 0 s -> 8:30 /mi (7.06 mph) with splits at 1 mi, 5K, 10K, and Finish.\r\n• Bike (Metric Century): Metric Century Ride (62.14 mi), Time = 3 h 15 m 0 s -> 19.12 mph with splits at 10, 25, 40, 50 mi, and Finish.\r\n• Swim (Open Water Swim): Open Water Swim, Distance = 2000 yd, Time = 0 h 30 m 0 s -> 1:30 /100yd with splits at 100, 250, 500, 1000 yd, 1 Mile, and Finish.\r\n• Triathlon (Olympic): Olympic Triathlon (1640 yd Swim / 24.80 mi Bike / 6.20 mi Run), Time = 2 h 30 m 0 s -> leg split times & paces.\r\n• Fixed-Time (12-Hour Ultra): Run or Bike + check Fixed Time, Time = 12 h 0 m 0 s -> required pace/speed milestones.";
 
             var bot = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 44, FlowDirection = FlowDirection.RightToLeft, Padding = new Padding(0, 8, 0, 0) };
-            btnClose.FlatStyle = FlatStyle.Flat; btnClose.FlatAppearance.BorderSize = 0; btnClose.BackColor = palette.SecondaryAccent; btnClose.ForeColor = Color.White; btnClose.Font = lf; btnClose.Cursor = Cursors.Hand; btnClose.Click += (_, _) => Close();
+            btnClose.FlatStyle = FlatStyle.Flat;
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.BackColor = palette.SecondaryAccent;
+            btnClose.ForeColor = Color.White;
+            btnClose.Font = lf;
+            btnClose.Cursor = Cursors.Hand;
+            btnClose.Click += (_, _) => Close();
             bot.Controls.Add(btnClose);
             bot.Controls.Add(FormHelpDialog.CreateHelpButton(this, palette, "Race Pace & Split Calculator — Guide & Examples", "HOW TO USE THE RACE PACE & SPLIT CALCULATOR", helpText));
 
             var host = new Panel { Dock = DockStyle.Fill, Padding = new Padding(14, 10, 14, 10) };
-            host.Controls.Add(gridCard); host.Controls.Add(new Panel { Dock = DockStyle.Top, Height = 10 });
-            host.Controls.Add(kpiStrip); host.Controls.Add(new Panel { Dock = DockStyle.Top, Height = 10 });
-            host.Controls.Add(editorCard); host.Controls.Add(bot);
-            Controls.Add(host); Controls.Add(hdr);
+            host.Controls.Add(gridCard);
+            host.Controls.Add(new Panel { Dock = DockStyle.Top, Height = 10 });
+            host.Controls.Add(kpiStrip);
+            host.Controls.Add(new Panel { Dock = DockStyle.Top, Height = 10 });
+            host.Controls.Add(editorCard);
+            host.Controls.Add(bot);
+            Controls.Add(host);
+            Controls.Add(hdr);
         }
+
         private void ApplyPresetSelection() {
             isResetting = true;
             try {
@@ -211,7 +293,10 @@ namespace SpartanMetrics {
                 numMiles.Value = numSwim.Value = numBike.Value = numRun.Value = 0;
                 bool supportsFixed = idx == 0 || idx == 1;
                 chkFixedTime.Visible = supportsFixed;
-                if(!supportsFixed) chkFixedTime.Checked = false;
+
+                if(!supportsFixed)
+                    chkFixedTime.Checked = false;
+
                 OnFixedTimeToggled();
             }
             finally { isResetting = false; }
@@ -224,33 +309,68 @@ namespace SpartanMetrics {
             string landU = isMetric ? "km" : "mi", swimU = isMetric ? "m" : "yd";
             decimal landF = isMetric ? (decimal)MilesToKm : 1.0m;
 
-            triGrid.Visible = isTri; singleFlowHost.Visible = !isTri;
+            triGrid.Visible = isTri;
+            singleFlowHost.Visible = !isTri;
             lblSingleDist.Visible = numMiles.Visible = !isTri && !isFixed;
             lblFixedNote.Text = idx == 1 ? "Fixed-time Bike — enter duration above." : "Fixed-time Run — enter duration above.";
             lblFixedNote.Visible = isFixed;
 
             if(isTri) {
                 (decimal swimYd, decimal swimM, decimal bikeMi, decimal runMi) = idx switch {
-                    4 => (400m, 366m, 12.00m, 3.10m), 5 => (1640m, 1500m, 24.80m, 6.20m),
-                    6 => (2112m, 1931m, 56.00m, 13.10m), 7 => (4224m, 3862m, 112.00m, 26.20m), _ => (0m, 0m, 0m, 0m)
+                    4 => (400m, 366m, 12.00m, 3.10m),
+                    5 => (1640m, 1500m, 24.80m, 6.20m),
+                    6 => (2112m, 1931m, 56.00m, 13.10m),
+                    7 => (4224m, 3862m, 112.00m, 26.20m),
+                    _ => (0m, 0m, 0m, 0m)
                 };
-                numSwim.Value = isMetric ? swimM : swimYd; numBike.Value = Math.Round(bikeMi * landF, 2); numRun.Value = Math.Round(runMi * landF, 2);
+                numSwim.Value = isMetric ? swimM : swimYd;
+                numBike.Value = Math.Round(bikeMi * landF, 2);
+                numRun.Value = Math.Round(runMi * landF, 2);
             }
-            else if(isSwim) { lblSingleDist.Text = $"Distance ({swimU}):"; numMiles.DecimalPlaces = 0; numMiles.Increment = 50m; numMiles.Value = 0m; }
+            else if(isSwim) {
+                lblSingleDist.Text = $"Distance ({swimU}):";
+                numMiles.DecimalPlaces = 0;
+                numMiles.Increment = 50m;
+                numMiles.Value = 0m;
+            }
             else if(!isFixed) {
-                lblSingleDist.Text = $"Distance ({landU}):"; numMiles.DecimalPlaces = 2; numMiles.Increment = 1m;
-                decimal baseMi = idx switch { 8 => 3.11m, 9 => 6.21m, 10 => 13.11m, 11 => 26.22m, 12 => 31.07m, 13 => 50.00m, 14 => 62.14m, 15 => 100.00m, 16 => 152.86m, 17 => 62.14m, 18 => 100.00m, _ => 0m };
+                lblSingleDist.Text = $"Distance ({landU}):";
+                numMiles.DecimalPlaces = 2;
+                numMiles.Increment = 1m;
+
+                decimal baseMi = idx switch {
+                    8 => 3.11m,
+                    9 => 6.21m,
+                    10 => 13.11m,
+                    11 => 26.22m,
+                    12 => 31.07m,
+                    13 => 50.00m,
+                    14 => 62.14m,
+                    15 => 100.00m,
+                    16 => 152.86m,
+                    17 => 62.14m,
+                    18 => 100.00m,
+                    _ => 0m
+                };
                 numMiles.Value = Math.Round(baseMi * landF, 2);
             }
 
-            if(!isResetting) CalculatePaces();
+            if(!isResetting)
+                CalculatePaces();
         }
 
         private void SetKpis(string t1, string v1, string s1, string t2, string v2, string s2, string t3, string v3, string s3) {
-            lblKpi1Title.Text = t1; lblKpi1Val.Text = v1; lblKpi1Sub.Text = s1;
-            lblKpi2Title.Text = t2; lblKpi2Val.Text = v2; lblKpi2Sub.Text = s2;
-            lblKpi3Title.Text = t3; lblKpi3Val.Text = v3; lblKpi3Sub.Text = s3;
+            lblKpi1Title.Text = t1;
+            lblKpi1Val.Text = v1;
+            lblKpi1Sub.Text = s1;
+            lblKpi2Title.Text = t2;
+            lblKpi2Val.Text = v2;
+            lblKpi2Sub.Text = s2;
+            lblKpi3Title.Text = t3;
+            lblKpi3Val.Text = v3;
+            lblKpi3Sub.Text = s3;
         }
+
         private void CalculatePaces() {
             int idx = cmbPreset.SelectedIndex;
             bool isTri = idx >= 3 && idx <= 7, isSwim = idx == 2 || idx == 19, isBike = idx == 1 || idx == 17 || idx == 18, isFixed = (idx == 0 || idx == 1) && chkFixedTime.Checked;
@@ -264,7 +384,8 @@ namespace SpartanMetrics {
             if(isFixed) {
                 if(totalSec <= 0) {
                     SetKpis("MODE", idx == 1 ? "Fixed-Time Bike" : "Fixed-Time Run", "Time-only target", "FIXED DURATION", "0:00:00", "Enter H : M : S", "MILESTONES", "--", "Awaiting time");
-                    dgvSplits.DataSource = new List<object> { new { Checkpoint = "--", TargetPaceOrSpeed = "--", ElapsedSplit = "--" } }; return;
+                    dgvSplits.DataSource = new List<object> { new { Checkpoint = "--", TargetPaceOrSpeed = "--", ElapsedSplit = "--" } };
+                    return;
                 }
                 double hrs = totalSec / 3600.0;
                 double[] targets = idx == 1 ? (isMetric ? new[] { 60.0, 100.0, 140.0, 160.934, 200.0, 250.0 } : new[] { 40.0, 60.0, 80.0, 100.0, 125.0, 150.0 }) : (isMetric ? new[] { 40.0, 50.0, 80.0, 100.0, 120.0, 160.934 } : new[] { 25.0, 40.0, 50.0, 62.1371, 75.0, 100.0 });
@@ -287,16 +408,23 @@ namespace SpartanMetrics {
                         }
                     }
 
-                    if(pts.Count == 0) pts.Add($"Halfway ({d / 2.0:F1} {u}): {FormatHms(totalSec / 2.0)}");
-                    rows.Add(new { Checkpoint = lbl, TargetPaceOrSpeed = req, ElapsedSplit = string.Join("  •  ", pts) });
+                    if(pts.Count == 0)
+                        pts.Add($"Halfway ({d / 2.0:F1} {u}): {FormatHms(totalSec / 2.0)}");
+                    rows.Add(new {
+                        Checkpoint = lbl,
+                        TargetPaceOrSpeed = req,
+                        ElapsedSplit = string.Join("  •  ", pts)
+                    });
                 }
                 SetKpis("EVENT MODE", idx == 1 ? "Fixed-Time Bike" : "Fixed-Time Run", "Duration-capped", "FIXED DURATION", FormatHms(totalSec), $"{hrs:F2} hours", "TARGET BENCHMARKS", $"{targets.Length} Milestones", "See table below");
-                dgvSplits.DataSource = rows; return;
+                dgvSplits.DataSource = rows;
+                return;
             }
 
             if(distMi <= 0 || totalSec <= 0) {
                 SetKpis("TARGET PACE", "--", "Enter distance && time", "AVERAGE SPEED", "--", "Live calculation", "DISTANCE && GOAL", "--", "Select preset above");
-                dgvSplits.DataSource = new List<object> { new { Checkpoint = "--", TargetPaceOrSpeed = "--", ElapsedSplit = "--" } }; return;
+                dgvSplits.DataSource = new List<object> { new { Checkpoint = "--", TargetPaceOrSpeed = "--", ElapsedSplit = "--" } };
+                return;
             }
 
             RacePlanSummary plan = DashboardLogic.CalculateRacePlan(new TargetRaceEntry { Name = "Calc", Sport = "Multi-Sport", RaceDate = DateTime.Today, DistanceMiles = distMi, GoalDurationSeconds = totalSec }, DateTime.Today);
@@ -307,25 +435,62 @@ namespace SpartanMetrics {
                 double sSec = totalSec * 0.12, bSec = totalSec * 0.53, rSec = totalSec - sSec - bSec;
                 double sPace = sMi > 0 ? (sSec / 60.0) / ((sMi * swimF) / 100.0) : 0, bSpd = bSec > 0 ? (bMi * f) / (bSec / 3600.0) : 0, rPace = rMi > 0 ? (rSec / 60.0) / (rMi * f) : 0;
                 SetKpis("TRIATHLON AVG SPEED", spd, altSpd, "RUN LEG TARGET", $"{DashboardLogic.FormatPaceMinutes(rPace)} /{u}", $"Bike: {bSpd:F1} {(isMetric ? "km/h" : "mph")}", "TOTAL DISTANCE", $"{entered:F2} {u}", $"Goal: {FormatHms(totalSec)}");
-                rows.Add(new { Checkpoint = $"Swim ({numSwim.Value:F0} {swimU})", TargetPaceOrSpeed = $"{DashboardLogic.FormatPaceMinutes(sPace)} /100{swimU}", ElapsedSplit = FormatHms(sSec) });
-                rows.Add(new { Checkpoint = $"Bike ({numBike.Value:F1} {u})", TargetPaceOrSpeed = $"{bSpd:F1} {(isMetric ? "km/h" : "mph")}", ElapsedSplit = FormatHms(bSec) });
-                rows.Add(new { Checkpoint = $"Run ({numRun.Value:F1} {u})", TargetPaceOrSpeed = $"{DashboardLogic.FormatPaceMinutes(rPace)} /{u}", ElapsedSplit = FormatHms(rSec) });
-                rows.Add(new { Checkpoint = "Total Finish", TargetPaceOrSpeed = spd, ElapsedSplit = FormatHms(totalSec) });
-                dgvSplits.DataSource = rows; return;
+                rows.Add(new {
+                    Checkpoint = $"Swim ({numSwim.Value:F0} {swimU})",
+                    TargetPaceOrSpeed = $"{DashboardLogic.FormatPaceMinutes(sPace)} /100{swimU}",
+                    ElapsedSplit = FormatHms(sSec)
+                });
+                rows.Add(new {
+                    Checkpoint = $"Bike ({numBike.Value:F1} {u})",
+                    TargetPaceOrSpeed = $"{bSpd:F1} {(isMetric ? "km/h" : "mph")}",
+                    ElapsedSplit = FormatHms(bSec)
+                });
+                rows.Add(new {
+                    Checkpoint = $"Run ({numRun.Value:F1} {u})",
+                    TargetPaceOrSpeed = $"{DashboardLogic.FormatPaceMinutes(rPace)} /{u}",
+                    ElapsedSplit = FormatHms(rSec)
+                });
+                rows.Add(new {
+                    Checkpoint = "Total Finish",
+                    TargetPaceOrSpeed = spd,
+                    ElapsedSplit = FormatHms(totalSec)
+                });
+                dgvSplits.DataSource = rows;
+                return;
             }
 
             void AddLandRows(double pacePerU, string paceText, params (string lbl, double d)[] markers) {
-                foreach(var m in markers) if(m.d > 0 && m.d < entered - 0.001) rows.Add(new { Checkpoint = m.lbl, TargetPaceOrSpeed = paceText, ElapsedSplit = FormatSplit(pacePerU, m.d) });
-                if(rows.Count == 0) foreach(double pct in new[] { 0.25, 0.50, 0.75 }) rows.Add(new { Checkpoint = $"{entered * pct:F2} {u}", TargetPaceOrSpeed = paceText, ElapsedSplit = FormatSplit(pacePerU, entered * pct) });
-                rows.Add(new { Checkpoint = $"Finish ({entered:F2} {u})", TargetPaceOrSpeed = paceText, ElapsedSplit = FormatHms(totalSec) });
+                foreach(var m in markers)
+                if(m.d > 0 && m.d < entered - 0.001)
+                    rows.Add(new {
+                        Checkpoint = m.lbl,
+                        TargetPaceOrSpeed = paceText,
+                        ElapsedSplit = FormatSplit(pacePerU, m.d)
+                    });
+
+                if(rows.Count == 0)
+                foreach(double pct in new[] { 0.25, 0.50, 0.75 })
+                    rows.Add(new {
+                        Checkpoint = $"{entered * pct:F2} {u}",
+                        TargetPaceOrSpeed = paceText,
+                        ElapsedSplit = FormatSplit(pacePerU, entered * pct)
+                    });
+
+                rows.Add(new {
+                    Checkpoint = $"Finish ({entered:F2} {u})",
+                    TargetPaceOrSpeed = paceText,
+                    ElapsedSplit = FormatHms(totalSec)
+                });
                 dgvSplits.DataSource = rows;
             }
 
             if(isBike) {
                 string bPace = $"{DashboardLogic.FormatPaceMinutes(isMetric ? plan.RequiredPaceMinPerKm : plan.RequiredPaceMinPerMile)} /{u}";
                 SetKpis("CYCLING SPEED", spd, altSpd, "EQUIVALENT PACE", bPace, "Steady effort", "DISTANCE && GOAL", $"{entered:F2} {u}", $"Goal: {FormatHms(totalSec)}");
-                if(isMetric) AddLandRows(plan.RequiredPaceMinPerKm, spd, ("10 km", 10), ("20 km", 20), ("40 km", 40), ("50 km", 50), ("100 km", 100));
-                else AddLandRows(plan.RequiredPaceMinPerMile, spd, ("10 mi", 10), ("25 mi", 25), ("40 mi", 40), ("50 mi", 50), ("100K (62.1 mi)", 62.1371), ("100 mi", 100));
+                if(isMetric)
+                    AddLandRows(plan.RequiredPaceMinPerKm, spd, ("10 km", 10), ("20 km", 20), ("40 km", 40), ("50 km", 50), ("100 km", 100));
+                else
+                    AddLandRows(plan.RequiredPaceMinPerMile, spd, ("10 mi", 10), ("25 mi", 25), ("40 mi", 40), ("50 mi", 50), ("100K (62.1 mi)", 62.1371), ("100 mi", 100));
                 return;
             }
 
@@ -334,15 +499,28 @@ namespace SpartanMetrics {
                 string swPaceTxt = isMetric ? $"{DashboardLogic.FormatPaceMinutes(p100m)} /100m" : $"{DashboardLogic.FormatPaceMinutes(plan.RequiredPacePer100Yards)} /100yd";
                 SetKpis("SWIM TARGET PACE", swPaceTxt, "Per 100" + swimU, "AVERAGE SPEED", spd, altSpd, "SWIM DISTANCE", $"{totalSwim:F0} {swimU}", $"Goal: {FormatHms(totalSec)}");
                 foreach(double m in isMetric ? new[] { 100.0, 200.0, 400.0, 800.0, 1500.0, 3000.0 } : new[] { 100.0, 250.0, 500.0, 1000.0, 1760.0, 3520.0 })
-                    if(m < totalSwim - 1.0) rows.Add(new { Checkpoint = $"{m:F0} {swimU}", TargetPaceOrSpeed = swPaceTxt, ElapsedSplit = FormatHms((isMetric ? p100m : plan.RequiredPacePer100Yards) * (m / 100.0) * 60.0) });
-                rows.Add(new { Checkpoint = $"Finish ({totalSwim:F0} {swimU})", TargetPaceOrSpeed = swPaceTxt, ElapsedSplit = FormatHms(totalSec) });
-                dgvSplits.DataSource = rows; return;
+                    if(m < totalSwim - 1.0)
+                        rows.Add(new {
+                            Checkpoint = $"{m:F0} {swimU}",
+                            TargetPaceOrSpeed = swPaceTxt,
+                            ElapsedSplit = FormatHms((isMetric ? p100m : plan.RequiredPacePer100Yards) * (m / 100.0) * 60.0)
+                        });
+                rows.Add(new {
+                    Checkpoint = $"Finish ({totalSwim:F0} {swimU})",
+                    TargetPaceOrSpeed = swPaceTxt,
+                    ElapsedSplit = FormatHms(totalSec)
+                });
+                dgvSplits.DataSource = rows;
+                return;
             }
 
             string rPaceTxt = isMetric ? $"{DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerKm)} /km" : $"{DashboardLogic.FormatPaceMinutes(plan.RequiredPaceMinPerMile)} /mi";
             SetKpis("RUN TARGET PACE", rPaceTxt, "Required average", "AVERAGE SPEED", spd, altSpd, "RUN DISTANCE", $"{entered:F2} {u}", $"Goal: {FormatHms(totalSec)}");
-            if(isMetric) AddLandRows(plan.RequiredPaceMinPerKm, rPaceTxt, ("1 km", 1), ("5K", 5), ("10K", 10), ("Half Marathon", 21.0975), ("Marathon", 42.195), ("50K", 50), ("100K", 100));
-            else AddLandRows(plan.RequiredPaceMinPerMile, rPaceTxt, ("1 mi", 1), ("5K", 3.10686), ("10K", 6.21371), ("Half Marathon", 13.1094), ("Marathon", 26.2188), ("50K", 31.0686), ("50 mi", 50), ("100K", 62.1371), ("100 mi", 100));
+
+            if(isMetric)
+                AddLandRows(plan.RequiredPaceMinPerKm, rPaceTxt, ("1 km", 1), ("5K", 5), ("10K", 10), ("Half Marathon", 21.0975), ("Marathon", 42.195), ("50K", 50), ("100K", 100));
+            else
+                AddLandRows(plan.RequiredPaceMinPerMile, rPaceTxt, ("1 mi", 1), ("5K", 3.10686), ("10K", 6.21371), ("Half Marathon", 13.1094), ("Marathon", 26.2188), ("50K", 31.0686), ("50 mi", 50), ("100K", 62.1371), ("100 mi", 100));
         }
 
         private static string FormatHms(double s) => s <= 0 ? "--" : $"{(int)TimeSpan.FromSeconds(s).TotalHours}:{TimeSpan.FromSeconds(s).Minutes:D2}:{TimeSpan.FromSeconds(s).Seconds:D2}";
