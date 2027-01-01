@@ -1,0 +1,736 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.FormHelpDialog
+  commentId: T:SpartanMetrics.FormHelpDialog
+  id: FormHelpDialog
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.FormHelpDialog.ApplyToForm(System.Windows.Forms.Form,SpartanMetrics.ThemePalette)
+  - SpartanMetrics.FormHelpDialog.CreateHelpButton(System.Windows.Forms.Form,SpartanMetrics.ThemePalette,System.String,System.String,System.String)
+  - SpartanMetrics.FormHelpDialog.ResolveButtonAccent(SpartanMetrics.ThemePalette)
+  - SpartanMetrics.FormHelpDialog.ResolveHighlightAccent(SpartanMetrics.ThemePalette)
+  - SpartanMetrics.FormHelpDialog.Show(System.Windows.Forms.Form,SpartanMetrics.ThemePalette,System.String,System.String,System.String)
+  - SpartanMetrics.FormHelpDialog.StyleDialogButton(System.Windows.Forms.Button,SpartanMetrics.ThemePalette)
+  - SpartanMetrics.FormHelpDialog.StyleRecursive(System.Windows.Forms.Control,SpartanMetrics.ThemePalette)
+  langs:
+  - csharp
+  - vb
+  name: FormHelpDialog
+  nameWithType: FormHelpDialog
+  fullName: SpartanMetrics.FormHelpDialog
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormHelpDialog
+    path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+    startLine: 9
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents the <xref href="SpartanMetrics.FormHelpDialog" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: internal static class FormHelpDialog
+    content.vb: Friend Module FormHelpDialog
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.FormHelpDialog.ResolveButtonAccent(SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.FormHelpDialog.ResolveButtonAccent(SpartanMetrics.ThemePalette)
+  id: ResolveButtonAccent(SpartanMetrics.ThemePalette)
+  parent: SpartanMetrics.FormHelpDialog
+  langs:
+  - csharp
+  - vb
+  name: ResolveButtonAccent(ThemePalette?)
+  nameWithType: FormHelpDialog.ResolveButtonAccent(ThemePalette?)
+  fullName: SpartanMetrics.FormHelpDialog.ResolveButtonAccent(SpartanMetrics.ThemePalette?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ResolveButtonAccent
+    path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the <code>ResolveButtonAccent</code> operation.
+  example: []
+  syntax:
+    content: private static Color ResolveButtonAccent(ThemePalette? pal)
+    parameters:
+    - id: pal
+      type: SpartanMetrics.ThemePalette
+      description: The pal parameter.
+    return:
+      type: System.Drawing.Color
+      description: The resulting value.
+    content.vb: Private Shared Function ResolveButtonAccent(pal As ThemePalette) As Color
+  overload: SpartanMetrics.FormHelpDialog.ResolveButtonAccent*
+  nameWithType.vb: FormHelpDialog.ResolveButtonAccent(ThemePalette)
+  fullName.vb: SpartanMetrics.FormHelpDialog.ResolveButtonAccent(SpartanMetrics.ThemePalette)
+  name.vb: ResolveButtonAccent(ThemePalette)
+- uid: SpartanMetrics.FormHelpDialog.ResolveHighlightAccent(SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.FormHelpDialog.ResolveHighlightAccent(SpartanMetrics.ThemePalette)
+  id: ResolveHighlightAccent(SpartanMetrics.ThemePalette)
+  parent: SpartanMetrics.FormHelpDialog
+  langs:
+  - csharp
+  - vb
+  name: ResolveHighlightAccent(ThemePalette)
+  nameWithType: FormHelpDialog.ResolveHighlightAccent(ThemePalette)
+  fullName: SpartanMetrics.FormHelpDialog.ResolveHighlightAccent(SpartanMetrics.ThemePalette)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ResolveHighlightAccent
+    path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+    startLine: 25
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the <code>ResolveHighlightAccent</code> operation.
+  example: []
+  syntax:
+    content: private static Color ResolveHighlightAccent(ThemePalette palette)
+    parameters:
+    - id: palette
+      type: SpartanMetrics.ThemePalette
+      description: The palette parameter.
+    return:
+      type: System.Drawing.Color
+      description: The resulting value.
+    content.vb: Private Shared Function ResolveHighlightAccent(palette As ThemePalette) As Color
+  overload: SpartanMetrics.FormHelpDialog.ResolveHighlightAccent*
+- uid: SpartanMetrics.FormHelpDialog.ApplyToForm(System.Windows.Forms.Form,SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.FormHelpDialog.ApplyToForm(System.Windows.Forms.Form,SpartanMetrics.ThemePalette)
+  id: ApplyToForm(System.Windows.Forms.Form,SpartanMetrics.ThemePalette)
+  parent: SpartanMetrics.FormHelpDialog
+  langs:
+  - csharp
+  - vb
+  name: ApplyToForm(Form, ThemePalette?)
+  nameWithType: FormHelpDialog.ApplyToForm(Form, ThemePalette?)
+  fullName: SpartanMetrics.FormHelpDialog.ApplyToForm(System.Windows.Forms.Form, SpartanMetrics.ThemePalette?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ApplyToForm
+    path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+    startLine: 39
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the <code>ApplyToForm</code> operation.
+  example: []
+  syntax:
+    content: public static void ApplyToForm(Form form, ThemePalette? pal = null)
+    parameters:
+    - id: form
+      type: System.Windows.Forms.Form
+      description: The form parameter.
+    - id: pal
+      type: SpartanMetrics.ThemePalette
+      description: The pal parameter.
+    content.vb: Public Shared Sub ApplyToForm(form As Form, pal As ThemePalette = Nothing)
+  overload: SpartanMetrics.FormHelpDialog.ApplyToForm*
+  nameWithType.vb: FormHelpDialog.ApplyToForm(Form, ThemePalette)
+  fullName.vb: SpartanMetrics.FormHelpDialog.ApplyToForm(System.Windows.Forms.Form, SpartanMetrics.ThemePalette)
+  name.vb: ApplyToForm(Form, ThemePalette)
+- uid: SpartanMetrics.FormHelpDialog.StyleRecursive(System.Windows.Forms.Control,SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.FormHelpDialog.StyleRecursive(System.Windows.Forms.Control,SpartanMetrics.ThemePalette)
+  id: StyleRecursive(System.Windows.Forms.Control,SpartanMetrics.ThemePalette)
+  parent: SpartanMetrics.FormHelpDialog
+  langs:
+  - csharp
+  - vb
+  name: StyleRecursive(Control, ThemePalette?)
+  nameWithType: FormHelpDialog.StyleRecursive(Control, ThemePalette?)
+  fullName: SpartanMetrics.FormHelpDialog.StyleRecursive(System.Windows.Forms.Control, SpartanMetrics.ThemePalette?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StyleRecursive
+    path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+    startLine: 51
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the <code>StyleRecursive</code> operation.
+  example: []
+  syntax:
+    content: private static void StyleRecursive(Control c, ThemePalette? pal)
+    parameters:
+    - id: c
+      type: System.Windows.Forms.Control
+      description: The c parameter.
+    - id: pal
+      type: SpartanMetrics.ThemePalette
+      description: The pal parameter.
+    content.vb: Private Shared Sub StyleRecursive(c As Control, pal As ThemePalette)
+  overload: SpartanMetrics.FormHelpDialog.StyleRecursive*
+  nameWithType.vb: FormHelpDialog.StyleRecursive(Control, ThemePalette)
+  fullName.vb: SpartanMetrics.FormHelpDialog.StyleRecursive(System.Windows.Forms.Control, SpartanMetrics.ThemePalette)
+  name.vb: StyleRecursive(Control, ThemePalette)
+- uid: SpartanMetrics.FormHelpDialog.StyleDialogButton(System.Windows.Forms.Button,SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.FormHelpDialog.StyleDialogButton(System.Windows.Forms.Button,SpartanMetrics.ThemePalette)
+  id: StyleDialogButton(System.Windows.Forms.Button,SpartanMetrics.ThemePalette)
+  parent: SpartanMetrics.FormHelpDialog
+  langs:
+  - csharp
+  - vb
+  name: StyleDialogButton(Button, ThemePalette?)
+  nameWithType: FormHelpDialog.StyleDialogButton(Button, ThemePalette?)
+  fullName: SpartanMetrics.FormHelpDialog.StyleDialogButton(System.Windows.Forms.Button, SpartanMetrics.ThemePalette?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StyleDialogButton
+    path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+    startLine: 64
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the <code>StyleDialogButton</code> operation.
+  example: []
+  syntax:
+    content: public static void StyleDialogButton(Button btn, ThemePalette? pal = null)
+    parameters:
+    - id: btn
+      type: System.Windows.Forms.Button
+      description: The btn parameter.
+    - id: pal
+      type: SpartanMetrics.ThemePalette
+      description: The pal parameter.
+    content.vb: Public Shared Sub StyleDialogButton(btn As Button, pal As ThemePalette = Nothing)
+  overload: SpartanMetrics.FormHelpDialog.StyleDialogButton*
+  nameWithType.vb: FormHelpDialog.StyleDialogButton(Button, ThemePalette)
+  fullName.vb: SpartanMetrics.FormHelpDialog.StyleDialogButton(System.Windows.Forms.Button, SpartanMetrics.ThemePalette)
+  name.vb: StyleDialogButton(Button, ThemePalette)
+- uid: SpartanMetrics.FormHelpDialog.CreateHelpButton(System.Windows.Forms.Form,SpartanMetrics.ThemePalette,System.String,System.String,System.String)
+  commentId: M:SpartanMetrics.FormHelpDialog.CreateHelpButton(System.Windows.Forms.Form,SpartanMetrics.ThemePalette,System.String,System.String,System.String)
+  id: CreateHelpButton(System.Windows.Forms.Form,SpartanMetrics.ThemePalette,System.String,System.String,System.String)
+  parent: SpartanMetrics.FormHelpDialog
+  langs:
+  - csharp
+  - vb
+  name: CreateHelpButton(Form, ThemePalette, string, string, string)
+  nameWithType: FormHelpDialog.CreateHelpButton(Form, ThemePalette, string, string, string)
+  fullName: SpartanMetrics.FormHelpDialog.CreateHelpButton(System.Windows.Forms.Form, SpartanMetrics.ThemePalette, string, string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateHelpButton
+    path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+    startLine: 128
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the <code>CreateHelpButton</code> operation.
+  example: []
+  syntax:
+    content: public static Button CreateHelpButton(Form owner, ThemePalette palette, string title, string banner, string body)
+    parameters:
+    - id: owner
+      type: System.Windows.Forms.Form
+      description: The owner parameter.
+    - id: palette
+      type: SpartanMetrics.ThemePalette
+      description: The palette parameter.
+    - id: title
+      type: System.String
+      description: The title parameter.
+    - id: banner
+      type: System.String
+      description: The banner parameter.
+    - id: body
+      type: System.String
+      description: The body parameter.
+    return:
+      type: System.Windows.Forms.Button
+      description: The resulting value.
+    content.vb: Public Shared Function CreateHelpButton(owner As Form, palette As ThemePalette, title As String, banner As String, body As String) As Button
+  overload: SpartanMetrics.FormHelpDialog.CreateHelpButton*
+  nameWithType.vb: FormHelpDialog.CreateHelpButton(Form, ThemePalette, String, String, String)
+  fullName.vb: SpartanMetrics.FormHelpDialog.CreateHelpButton(System.Windows.Forms.Form, SpartanMetrics.ThemePalette, String, String, String)
+  name.vb: CreateHelpButton(Form, ThemePalette, String, String, String)
+- uid: SpartanMetrics.FormHelpDialog.Show(System.Windows.Forms.Form,SpartanMetrics.ThemePalette,System.String,System.String,System.String)
+  commentId: M:SpartanMetrics.FormHelpDialog.Show(System.Windows.Forms.Form,SpartanMetrics.ThemePalette,System.String,System.String,System.String)
+  id: Show(System.Windows.Forms.Form,SpartanMetrics.ThemePalette,System.String,System.String,System.String)
+  parent: SpartanMetrics.FormHelpDialog
+  langs:
+  - csharp
+  - vb
+  name: Show(Form, ThemePalette, string, string, string)
+  nameWithType: FormHelpDialog.Show(Form, ThemePalette, string, string, string)
+  fullName: SpartanMetrics.FormHelpDialog.Show(System.Windows.Forms.Form, SpartanMetrics.ThemePalette, string, string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Show
+    path: SpartanMetrics/SpartanMetrics/FormHelpDialog.cs
+    startLine: 145
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the <code>Show</code> operation.
+  example: []
+  syntax:
+    content: public static void Show(Form owner, ThemePalette palette, string title, string banner, string body)
+    parameters:
+    - id: owner
+      type: System.Windows.Forms.Form
+      description: The owner parameter.
+    - id: palette
+      type: SpartanMetrics.ThemePalette
+      description: The palette parameter.
+    - id: title
+      type: System.String
+      description: The title parameter.
+    - id: banner
+      type: System.String
+      description: The banner parameter.
+    - id: body
+      type: System.String
+      description: The body parameter.
+    content.vb: Public Shared Sub Show(owner As Form, palette As ThemePalette, title As String, banner As String, body As String)
+  overload: SpartanMetrics.FormHelpDialog.Show*
+  nameWithType.vb: FormHelpDialog.Show(Form, ThemePalette, String, String, String)
+  fullName.vb: SpartanMetrics.FormHelpDialog.Show(System.Windows.Forms.Form, SpartanMetrics.ThemePalette, String, String, String)
+  name.vb: Show(Form, ThemePalette, String, String, String)
+references:
+- uid: SpartanMetrics.FormHelpDialog
+  commentId: T:SpartanMetrics.FormHelpDialog
+  href: SpartanMetrics.FormHelpDialog.html
+  name: FormHelpDialog
+  nameWithType: FormHelpDialog
+  fullName: SpartanMetrics.FormHelpDialog
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.FormHelpDialog.ResolveButtonAccent*
+  commentId: Overload:SpartanMetrics.FormHelpDialog.ResolveButtonAccent
+  href: SpartanMetrics.FormHelpDialog.html#SpartanMetrics_FormHelpDialog_ResolveButtonAccent_SpartanMetrics_ThemePalette_
+  name: ResolveButtonAccent
+  nameWithType: FormHelpDialog.ResolveButtonAccent
+  fullName: SpartanMetrics.FormHelpDialog.ResolveButtonAccent
+- uid: SpartanMetrics.ThemePalette
+  commentId: T:SpartanMetrics.ThemePalette
+  parent: SpartanMetrics
+  href: SpartanMetrics.ThemePalette.html
+  name: ThemePalette
+  nameWithType: ThemePalette
+  fullName: SpartanMetrics.ThemePalette
+- uid: System.Drawing.Color
+  commentId: T:System.Drawing.Color
+  parent: System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.drawing.color
+  name: Color
+  nameWithType: Color
+  fullName: System.Drawing.Color
+- uid: System.Drawing
+  commentId: N:System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Drawing
+  nameWithType: System.Drawing
+  fullName: System.Drawing
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+- uid: SpartanMetrics.FormHelpDialog.ResolveHighlightAccent*
+  commentId: Overload:SpartanMetrics.FormHelpDialog.ResolveHighlightAccent
+  href: SpartanMetrics.FormHelpDialog.html#SpartanMetrics_FormHelpDialog_ResolveHighlightAccent_SpartanMetrics_ThemePalette_
+  name: ResolveHighlightAccent
+  nameWithType: FormHelpDialog.ResolveHighlightAccent
+  fullName: SpartanMetrics.FormHelpDialog.ResolveHighlightAccent
+- uid: SpartanMetrics.FormHelpDialog.ApplyToForm*
+  commentId: Overload:SpartanMetrics.FormHelpDialog.ApplyToForm
+  href: SpartanMetrics.FormHelpDialog.html#SpartanMetrics_FormHelpDialog_ApplyToForm_System_Windows_Forms_Form_SpartanMetrics_ThemePalette_
+  name: ApplyToForm
+  nameWithType: FormHelpDialog.ApplyToForm
+  fullName: SpartanMetrics.FormHelpDialog.ApplyToForm
+- uid: System.Windows.Forms.Form
+  commentId: T:System.Windows.Forms.Form
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.form
+  name: Form
+  nameWithType: Form
+  fullName: System.Windows.Forms.Form
+- uid: System.Windows.Forms
+  commentId: N:System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Windows.Forms
+  nameWithType: System.Windows.Forms
+  fullName: System.Windows.Forms
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+- uid: SpartanMetrics.FormHelpDialog.StyleRecursive*
+  commentId: Overload:SpartanMetrics.FormHelpDialog.StyleRecursive
+  href: SpartanMetrics.FormHelpDialog.html#SpartanMetrics_FormHelpDialog_StyleRecursive_System_Windows_Forms_Control_SpartanMetrics_ThemePalette_
+  name: StyleRecursive
+  nameWithType: FormHelpDialog.StyleRecursive
+  fullName: SpartanMetrics.FormHelpDialog.StyleRecursive
+- uid: System.Windows.Forms.Control
+  commentId: T:System.Windows.Forms.Control
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.control
+  name: Control
+  nameWithType: Control
+  fullName: System.Windows.Forms.Control
+- uid: SpartanMetrics.FormHelpDialog.StyleDialogButton*
+  commentId: Overload:SpartanMetrics.FormHelpDialog.StyleDialogButton
+  href: SpartanMetrics.FormHelpDialog.html#SpartanMetrics_FormHelpDialog_StyleDialogButton_System_Windows_Forms_Button_SpartanMetrics_ThemePalette_
+  name: StyleDialogButton
+  nameWithType: FormHelpDialog.StyleDialogButton
+  fullName: SpartanMetrics.FormHelpDialog.StyleDialogButton
+- uid: System.Windows.Forms.Button
+  commentId: T:System.Windows.Forms.Button
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.button
+  name: Button
+  nameWithType: Button
+  fullName: System.Windows.Forms.Button
+- uid: SpartanMetrics.FormHelpDialog.CreateHelpButton*
+  commentId: Overload:SpartanMetrics.FormHelpDialog.CreateHelpButton
+  href: SpartanMetrics.FormHelpDialog.html#SpartanMetrics_FormHelpDialog_CreateHelpButton_System_Windows_Forms_Form_SpartanMetrics_ThemePalette_System_String_System_String_System_String_
+  name: CreateHelpButton
+  nameWithType: FormHelpDialog.CreateHelpButton
+  fullName: SpartanMetrics.FormHelpDialog.CreateHelpButton
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.FormHelpDialog.Show*
+  commentId: Overload:SpartanMetrics.FormHelpDialog.Show
+  href: SpartanMetrics.FormHelpDialog.html#SpartanMetrics_FormHelpDialog_Show_System_Windows_Forms_Form_SpartanMetrics_ThemePalette_System_String_System_String_System_String_
+  name: Show
+  nameWithType: FormHelpDialog.Show
+  fullName: SpartanMetrics.FormHelpDialog.Show

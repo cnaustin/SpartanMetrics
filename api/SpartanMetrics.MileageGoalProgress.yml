@@ -1,0 +1,497 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.MileageGoalProgress
+  commentId: T:SpartanMetrics.MileageGoalProgress
+  id: MileageGoalProgress
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.MileageGoalProgress.AnnualGoalMiles
+  - SpartanMetrics.MileageGoalProgress.AnnualPercent
+  - SpartanMetrics.MileageGoalProgress.CurrentWeekMiles
+  - SpartanMetrics.MileageGoalProgress.CurrentYearMiles
+  - SpartanMetrics.MileageGoalProgress.WeeklyGoalMiles
+  - SpartanMetrics.MileageGoalProgress.WeeklyPercent
+  langs:
+  - csharp
+  - vb
+  name: MileageGoalProgress
+  nameWithType: MileageGoalProgress
+  fullName: SpartanMetrics.MileageGoalProgress
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MileageGoalProgress
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 188
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Holds current weekly and annual mileage progress against configured athlete goals.
+  example: []
+  syntax:
+    content: internal sealed class MileageGoalProgress
+    content.vb: Friend NotInheritable Class MileageGoalProgress
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.MileageGoalProgress.CurrentWeekMiles
+  commentId: P:SpartanMetrics.MileageGoalProgress.CurrentWeekMiles
+  id: CurrentWeekMiles
+  parent: SpartanMetrics.MileageGoalProgress
+  langs:
+  - csharp
+  - vb
+  name: CurrentWeekMiles
+  nameWithType: MileageGoalProgress.CurrentWeekMiles
+  fullName: SpartanMetrics.MileageGoalProgress.CurrentWeekMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CurrentWeekMiles
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 193
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets actual deduplicated miles logged in the current Monday–Sunday week.
+  example: []
+  syntax:
+    content: public double CurrentWeekMiles { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CurrentWeekMiles As Double
+  overload: SpartanMetrics.MileageGoalProgress.CurrentWeekMiles*
+- uid: SpartanMetrics.MileageGoalProgress.WeeklyGoalMiles
+  commentId: P:SpartanMetrics.MileageGoalProgress.WeeklyGoalMiles
+  id: WeeklyGoalMiles
+  parent: SpartanMetrics.MileageGoalProgress
+  langs:
+  - csharp
+  - vb
+  name: WeeklyGoalMiles
+  nameWithType: MileageGoalProgress.WeeklyGoalMiles
+  fullName: SpartanMetrics.MileageGoalProgress.WeeklyGoalMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WeeklyGoalMiles
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 200
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the target weekly mileage goal in miles.
+  example: []
+  syntax:
+    content: public double WeeklyGoalMiles { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WeeklyGoalMiles As Double
+  overload: SpartanMetrics.MileageGoalProgress.WeeklyGoalMiles*
+- uid: SpartanMetrics.MileageGoalProgress.WeeklyPercent
+  commentId: P:SpartanMetrics.MileageGoalProgress.WeeklyPercent
+  id: WeeklyPercent
+  parent: SpartanMetrics.MileageGoalProgress
+  langs:
+  - csharp
+  - vb
+  name: WeeklyPercent
+  nameWithType: MileageGoalProgress.WeeklyPercent
+  fullName: SpartanMetrics.MileageGoalProgress.WeeklyPercent
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WeeklyPercent
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 207
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets weekly goal completion percentage (0–100+, or 0 when no weekly goal is set).
+  example: []
+  syntax:
+    content: public double WeeklyPercent { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WeeklyPercent As Double
+  overload: SpartanMetrics.MileageGoalProgress.WeeklyPercent*
+- uid: SpartanMetrics.MileageGoalProgress.CurrentYearMiles
+  commentId: P:SpartanMetrics.MileageGoalProgress.CurrentYearMiles
+  id: CurrentYearMiles
+  parent: SpartanMetrics.MileageGoalProgress
+  langs:
+  - csharp
+  - vb
+  name: CurrentYearMiles
+  nameWithType: MileageGoalProgress.CurrentYearMiles
+  fullName: SpartanMetrics.MileageGoalProgress.CurrentYearMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CurrentYearMiles
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 214
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets actual deduplicated miles logged in the current calendar year.
+  example: []
+  syntax:
+    content: public double CurrentYearMiles { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CurrentYearMiles As Double
+  overload: SpartanMetrics.MileageGoalProgress.CurrentYearMiles*
+- uid: SpartanMetrics.MileageGoalProgress.AnnualGoalMiles
+  commentId: P:SpartanMetrics.MileageGoalProgress.AnnualGoalMiles
+  id: AnnualGoalMiles
+  parent: SpartanMetrics.MileageGoalProgress
+  langs:
+  - csharp
+  - vb
+  name: AnnualGoalMiles
+  nameWithType: MileageGoalProgress.AnnualGoalMiles
+  fullName: SpartanMetrics.MileageGoalProgress.AnnualGoalMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AnnualGoalMiles
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 221
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the target annual mileage goal in miles.
+  example: []
+  syntax:
+    content: public double AnnualGoalMiles { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AnnualGoalMiles As Double
+  overload: SpartanMetrics.MileageGoalProgress.AnnualGoalMiles*
+- uid: SpartanMetrics.MileageGoalProgress.AnnualPercent
+  commentId: P:SpartanMetrics.MileageGoalProgress.AnnualPercent
+  id: AnnualPercent
+  parent: SpartanMetrics.MileageGoalProgress
+  langs:
+  - csharp
+  - vb
+  name: AnnualPercent
+  nameWithType: MileageGoalProgress.AnnualPercent
+  fullName: SpartanMetrics.MileageGoalProgress.AnnualPercent
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AnnualPercent
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 228
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets annual goal completion percentage (0–100+, or 0 when no annual goal is set).
+  example: []
+  syntax:
+    content: public double AnnualPercent { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AnnualPercent As Double
+  overload: SpartanMetrics.MileageGoalProgress.AnnualPercent*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.MileageGoalProgress.CurrentWeekMiles*
+  commentId: Overload:SpartanMetrics.MileageGoalProgress.CurrentWeekMiles
+  href: SpartanMetrics.MileageGoalProgress.html#SpartanMetrics_MileageGoalProgress_CurrentWeekMiles
+  name: CurrentWeekMiles
+  nameWithType: MileageGoalProgress.CurrentWeekMiles
+  fullName: SpartanMetrics.MileageGoalProgress.CurrentWeekMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.MileageGoalProgress.WeeklyGoalMiles*
+  commentId: Overload:SpartanMetrics.MileageGoalProgress.WeeklyGoalMiles
+  href: SpartanMetrics.MileageGoalProgress.html#SpartanMetrics_MileageGoalProgress_WeeklyGoalMiles
+  name: WeeklyGoalMiles
+  nameWithType: MileageGoalProgress.WeeklyGoalMiles
+  fullName: SpartanMetrics.MileageGoalProgress.WeeklyGoalMiles
+- uid: SpartanMetrics.MileageGoalProgress.WeeklyPercent*
+  commentId: Overload:SpartanMetrics.MileageGoalProgress.WeeklyPercent
+  href: SpartanMetrics.MileageGoalProgress.html#SpartanMetrics_MileageGoalProgress_WeeklyPercent
+  name: WeeklyPercent
+  nameWithType: MileageGoalProgress.WeeklyPercent
+  fullName: SpartanMetrics.MileageGoalProgress.WeeklyPercent
+- uid: SpartanMetrics.MileageGoalProgress.CurrentYearMiles*
+  commentId: Overload:SpartanMetrics.MileageGoalProgress.CurrentYearMiles
+  href: SpartanMetrics.MileageGoalProgress.html#SpartanMetrics_MileageGoalProgress_CurrentYearMiles
+  name: CurrentYearMiles
+  nameWithType: MileageGoalProgress.CurrentYearMiles
+  fullName: SpartanMetrics.MileageGoalProgress.CurrentYearMiles
+- uid: SpartanMetrics.MileageGoalProgress.AnnualGoalMiles*
+  commentId: Overload:SpartanMetrics.MileageGoalProgress.AnnualGoalMiles
+  href: SpartanMetrics.MileageGoalProgress.html#SpartanMetrics_MileageGoalProgress_AnnualGoalMiles
+  name: AnnualGoalMiles
+  nameWithType: MileageGoalProgress.AnnualGoalMiles
+  fullName: SpartanMetrics.MileageGoalProgress.AnnualGoalMiles
+- uid: SpartanMetrics.MileageGoalProgress.AnnualPercent*
+  commentId: Overload:SpartanMetrics.MileageGoalProgress.AnnualPercent
+  href: SpartanMetrics.MileageGoalProgress.html#SpartanMetrics_MileageGoalProgress_AnnualPercent
+  name: AnnualPercent
+  nameWithType: MileageGoalProgress.AnnualPercent
+  fullName: SpartanMetrics.MileageGoalProgress.AnnualPercent

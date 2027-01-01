@@ -1,0 +1,159 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CourseCheckpointCategory
+  commentId: T:SpartanMetrics.CourseCheckpointCategory
+  id: CourseCheckpointCategory
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CourseCheckpointCategory.Finish
+  - SpartanMetrics.CourseCheckpointCategory.MajorAidOrCrew
+  - SpartanMetrics.CourseCheckpointCategory.StandardAid
+  - SpartanMetrics.CourseCheckpointCategory.Start
+  langs:
+  - csharp
+  - vb
+  name: CourseCheckpointCategory
+  nameWithType: CourseCheckpointCategory
+  fullName: SpartanMetrics.CourseCheckpointCategory
+  type: Enum
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CourseCheckpointCategory
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+    startLine: 26
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Categorizes checkpoints or split markers along a GPX course.
+  example: []
+  syntax:
+    content: public enum CourseCheckpointCategory
+    content.vb: Public Enum CourseCheckpointCategory
+- uid: SpartanMetrics.CourseCheckpointCategory.Start
+  commentId: F:SpartanMetrics.CourseCheckpointCategory.Start
+  id: Start
+  parent: SpartanMetrics.CourseCheckpointCategory
+  langs:
+  - csharp
+  - vb
+  name: Start
+  nameWithType: CourseCheckpointCategory.Start
+  fullName: SpartanMetrics.CourseCheckpointCategory.Start
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Start
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+    startLine: 30
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Official race start line.
+  example: []
+  syntax:
+    content: Start = 0
+    return:
+      type: SpartanMetrics.CourseCheckpointCategory
+- uid: SpartanMetrics.CourseCheckpointCategory.StandardAid
+  commentId: F:SpartanMetrics.CourseCheckpointCategory.StandardAid
+  id: StandardAid
+  parent: SpartanMetrics.CourseCheckpointCategory
+  langs:
+  - csharp
+  - vb
+  name: StandardAid
+  nameWithType: CourseCheckpointCategory.StandardAid
+  fullName: SpartanMetrics.CourseCheckpointCategory.StandardAid
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StandardAid
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+    startLine: 35
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Standard hydration or minor aid checkpoint.
+  example: []
+  syntax:
+    content: StandardAid = 1
+    return:
+      type: SpartanMetrics.CourseCheckpointCategory
+- uid: SpartanMetrics.CourseCheckpointCategory.MajorAidOrCrew
+  commentId: F:SpartanMetrics.CourseCheckpointCategory.MajorAidOrCrew
+  id: MajorAidOrCrew
+  parent: SpartanMetrics.CourseCheckpointCategory
+  langs:
+  - csharp
+  - vb
+  name: MajorAidOrCrew
+  nameWithType: CourseCheckpointCategory.MajorAidOrCrew
+  fullName: SpartanMetrics.CourseCheckpointCategory.MajorAidOrCrew
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MajorAidOrCrew
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+    startLine: 40
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Major crew access, drop bag, or medical checkpoint.
+  example: []
+  syntax:
+    content: MajorAidOrCrew = 2
+    return:
+      type: SpartanMetrics.CourseCheckpointCategory
+- uid: SpartanMetrics.CourseCheckpointCategory.Finish
+  commentId: F:SpartanMetrics.CourseCheckpointCategory.Finish
+  id: Finish
+  parent: SpartanMetrics.CourseCheckpointCategory
+  langs:
+  - csharp
+  - vb
+  name: Finish
+  nameWithType: CourseCheckpointCategory.Finish
+  fullName: SpartanMetrics.CourseCheckpointCategory.Finish
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Finish
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+    startLine: 45
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Official race finish line.
+  example: []
+  syntax:
+    content: Finish = 3
+    return:
+      type: SpartanMetrics.CourseCheckpointCategory
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: SpartanMetrics.CourseCheckpointCategory
+  commentId: T:SpartanMetrics.CourseCheckpointCategory
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseCheckpointCategory.html
+  name: CourseCheckpointCategory
+  nameWithType: CourseCheckpointCategory
+  fullName: SpartanMetrics.CourseCheckpointCategory

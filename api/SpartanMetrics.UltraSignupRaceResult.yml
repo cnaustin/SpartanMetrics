@@ -1,0 +1,769 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.UltraSignupRaceResult
+  commentId: T:SpartanMetrics.UltraSignupRaceResult
+  id: UltraSignupRaceResult
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.UltraSignupRaceResult.DistanceCategory
+  - SpartanMetrics.UltraSignupRaceResult.DistanceMiles
+  - SpartanMetrics.UltraSignupRaceResult.EventName
+  - SpartanMetrics.UltraSignupRaceResult.FinishTime
+  - SpartanMetrics.UltraSignupRaceResult.FormattedFinishTime
+  - SpartanMetrics.UltraSignupRaceResult.GenderPlace
+  - SpartanMetrics.UltraSignupRaceResult.IsFixedTimeEvent
+  - SpartanMetrics.UltraSignupRaceResult.OverallPlace
+  - SpartanMetrics.UltraSignupRaceResult.RaceDate
+  - SpartanMetrics.UltraSignupRaceResult.RankPercent
+  - SpartanMetrics.UltraSignupRaceResult.RawDistance
+  - SpartanMetrics.UltraSignupRaceResult.RunnerProfile
+  langs:
+  - csharp
+  - vb
+  name: UltraSignupRaceResult
+  nameWithType: UltraSignupRaceResult
+  fullName: SpartanMetrics.UltraSignupRaceResult
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: UltraSignupRaceResult
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 27
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents a single official race finish retrieved from UltraSignup.
+  example: []
+  syntax:
+    content: public sealed class UltraSignupRaceResult
+    content.vb: Public NotInheritable Class UltraSignupRaceResult
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.UltraSignupRaceResult.RunnerProfile
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.RunnerProfile
+  id: RunnerProfile
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: RunnerProfile
+  nameWithType: UltraSignupRaceResult.RunnerProfile
+  fullName: SpartanMetrics.UltraSignupRaceResult.RunnerProfile
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RunnerProfile
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 32
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the runner profile header (name, age, city/state) associated with this result.
+  example: []
+  syntax:
+    content: public string RunnerProfile { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property RunnerProfile As String
+  overload: SpartanMetrics.UltraSignupRaceResult.RunnerProfile*
+- uid: SpartanMetrics.UltraSignupRaceResult.EventName
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.EventName
+  id: EventName
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: EventName
+  nameWithType: UltraSignupRaceResult.EventName
+  fullName: SpartanMetrics.UltraSignupRaceResult.EventName
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EventName
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 37
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the official event name.
+  example: []
+  syntax:
+    content: public string EventName { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property EventName As String
+  overload: SpartanMetrics.UltraSignupRaceResult.EventName*
+- uid: SpartanMetrics.UltraSignupRaceResult.RaceDate
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.RaceDate
+  id: RaceDate
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: RaceDate
+  nameWithType: UltraSignupRaceResult.RaceDate
+  fullName: SpartanMetrics.UltraSignupRaceResult.RaceDate
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceDate
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 42
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the race calendar date.
+  example: []
+  syntax:
+    content: public DateTime RaceDate { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property RaceDate As Date
+  overload: SpartanMetrics.UltraSignupRaceResult.RaceDate*
+- uid: SpartanMetrics.UltraSignupRaceResult.RawDistance
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.RawDistance
+  id: RawDistance
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: RawDistance
+  nameWithType: UltraSignupRaceResult.RawDistance
+  fullName: SpartanMetrics.UltraSignupRaceResult.RawDistance
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RawDistance
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 49
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the raw distance or timed-event label reported by UltraSignup (for example, "50K" or "100 Miles").
+  example: []
+  syntax:
+    content: public string RawDistance { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property RawDistance As String
+  overload: SpartanMetrics.UltraSignupRaceResult.RawDistance*
+- uid: SpartanMetrics.UltraSignupRaceResult.DistanceCategory
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.DistanceCategory
+  id: DistanceCategory
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: DistanceCategory
+  nameWithType: UltraSignupRaceResult.DistanceCategory
+  fullName: SpartanMetrics.UltraSignupRaceResult.DistanceCategory
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DistanceCategory
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 54
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the normalized PR bucket category (for example, "50K", "50 Mile", "100K", "100 Mile", or "24 Hour").
+  example: []
+  syntax:
+    content: public string DistanceCategory { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property DistanceCategory As String
+  overload: SpartanMetrics.UltraSignupRaceResult.DistanceCategory*
+- uid: SpartanMetrics.UltraSignupRaceResult.DistanceMiles
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.DistanceMiles
+  id: DistanceMiles
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: DistanceMiles
+  nameWithType: UltraSignupRaceResult.DistanceMiles
+  fullName: SpartanMetrics.UltraSignupRaceResult.DistanceMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DistanceMiles
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 59
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the converted race distance in miles (0 when unknown).
+  example: []
+  syntax:
+    content: public double DistanceMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property DistanceMiles As Double
+  overload: SpartanMetrics.UltraSignupRaceResult.DistanceMiles*
+- uid: SpartanMetrics.UltraSignupRaceResult.IsFixedTimeEvent
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.IsFixedTimeEvent
+  id: IsFixedTimeEvent
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: IsFixedTimeEvent
+  nameWithType: UltraSignupRaceResult.IsFixedTimeEvent
+  fullName: SpartanMetrics.UltraSignupRaceResult.IsFixedTimeEvent
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: IsFixedTimeEvent
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 67
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Gets or sets a value indicating whether the event is a fixed-time race (for example, 12H or 24H)
+
+    where PRs are ranked by maximum distance rather than fastest finish time.
+  example: []
+  syntax:
+    content: public bool IsFixedTimeEvent { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsFixedTimeEvent As Boolean
+  overload: SpartanMetrics.UltraSignupRaceResult.IsFixedTimeEvent*
+- uid: SpartanMetrics.UltraSignupRaceResult.FinishTime
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.FinishTime
+  id: FinishTime
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: FinishTime
+  nameWithType: UltraSignupRaceResult.FinishTime
+  fullName: SpartanMetrics.UltraSignupRaceResult.FinishTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FinishTime
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 74
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the official chip finish duration.
+  example: []
+  syntax:
+    content: public TimeSpan FinishTime { get; set; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property FinishTime As TimeSpan
+  overload: SpartanMetrics.UltraSignupRaceResult.FinishTime*
+- uid: SpartanMetrics.UltraSignupRaceResult.FormattedFinishTime
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.FormattedFinishTime
+  id: FormattedFinishTime
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: FormattedFinishTime
+  nameWithType: UltraSignupRaceResult.FormattedFinishTime
+  fullName: SpartanMetrics.UltraSignupRaceResult.FormattedFinishTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormattedFinishTime
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 81
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the formatted finish time string from UltraSignup.
+  example: []
+  syntax:
+    content: public string FormattedFinishTime { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FormattedFinishTime As String
+  overload: SpartanMetrics.UltraSignupRaceResult.FormattedFinishTime*
+- uid: SpartanMetrics.UltraSignupRaceResult.OverallPlace
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.OverallPlace
+  id: OverallPlace
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: OverallPlace
+  nameWithType: UltraSignupRaceResult.OverallPlace
+  fullName: SpartanMetrics.UltraSignupRaceResult.OverallPlace
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: OverallPlace
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 86
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the overall placement string (for example, "12 / 145").
+  example: []
+  syntax:
+    content: public string OverallPlace { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property OverallPlace As String
+  overload: SpartanMetrics.UltraSignupRaceResult.OverallPlace*
+- uid: SpartanMetrics.UltraSignupRaceResult.GenderPlace
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.GenderPlace
+  id: GenderPlace
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: GenderPlace
+  nameWithType: UltraSignupRaceResult.GenderPlace
+  fullName: SpartanMetrics.UltraSignupRaceResult.GenderPlace
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GenderPlace
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 91
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the gender placement string.
+  example: []
+  syntax:
+    content: public string GenderPlace { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property GenderPlace As String
+  overload: SpartanMetrics.UltraSignupRaceResult.GenderPlace*
+- uid: SpartanMetrics.UltraSignupRaceResult.RankPercent
+  commentId: P:SpartanMetrics.UltraSignupRaceResult.RankPercent
+  id: RankPercent
+  parent: SpartanMetrics.UltraSignupRaceResult
+  langs:
+  - csharp
+  - vb
+  name: RankPercent
+  nameWithType: UltraSignupRaceResult.RankPercent
+  fullName: SpartanMetrics.UltraSignupRaceResult.RankPercent
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RankPercent
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 96
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the UltraSignup runner rank percentage for the event.
+  example: []
+  syntax:
+    content: public double RankPercent { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RankPercent As Double
+  overload: SpartanMetrics.UltraSignupRaceResult.RankPercent*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.UltraSignupRaceResult.RunnerProfile*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.RunnerProfile
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_RunnerProfile
+  name: RunnerProfile
+  nameWithType: UltraSignupRaceResult.RunnerProfile
+  fullName: SpartanMetrics.UltraSignupRaceResult.RunnerProfile
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.UltraSignupRaceResult.EventName*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.EventName
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_EventName
+  name: EventName
+  nameWithType: UltraSignupRaceResult.EventName
+  fullName: SpartanMetrics.UltraSignupRaceResult.EventName
+- uid: SpartanMetrics.UltraSignupRaceResult.RaceDate*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.RaceDate
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_RaceDate
+  name: RaceDate
+  nameWithType: UltraSignupRaceResult.RaceDate
+  fullName: SpartanMetrics.UltraSignupRaceResult.RaceDate
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.UltraSignupRaceResult.RawDistance*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.RawDistance
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_RawDistance
+  name: RawDistance
+  nameWithType: UltraSignupRaceResult.RawDistance
+  fullName: SpartanMetrics.UltraSignupRaceResult.RawDistance
+- uid: SpartanMetrics.UltraSignupRaceResult.DistanceCategory*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.DistanceCategory
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_DistanceCategory
+  name: DistanceCategory
+  nameWithType: UltraSignupRaceResult.DistanceCategory
+  fullName: SpartanMetrics.UltraSignupRaceResult.DistanceCategory
+- uid: SpartanMetrics.UltraSignupRaceResult.DistanceMiles*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.DistanceMiles
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_DistanceMiles
+  name: DistanceMiles
+  nameWithType: UltraSignupRaceResult.DistanceMiles
+  fullName: SpartanMetrics.UltraSignupRaceResult.DistanceMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.UltraSignupRaceResult.IsFixedTimeEvent*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.IsFixedTimeEvent
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_IsFixedTimeEvent
+  name: IsFixedTimeEvent
+  nameWithType: UltraSignupRaceResult.IsFixedTimeEvent
+  fullName: SpartanMetrics.UltraSignupRaceResult.IsFixedTimeEvent
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: SpartanMetrics.UltraSignupRaceResult.FinishTime*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.FinishTime
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_FinishTime
+  name: FinishTime
+  nameWithType: UltraSignupRaceResult.FinishTime
+  fullName: SpartanMetrics.UltraSignupRaceResult.FinishTime
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: SpartanMetrics.UltraSignupRaceResult.FormattedFinishTime*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.FormattedFinishTime
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_FormattedFinishTime
+  name: FormattedFinishTime
+  nameWithType: UltraSignupRaceResult.FormattedFinishTime
+  fullName: SpartanMetrics.UltraSignupRaceResult.FormattedFinishTime
+- uid: SpartanMetrics.UltraSignupRaceResult.OverallPlace*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.OverallPlace
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_OverallPlace
+  name: OverallPlace
+  nameWithType: UltraSignupRaceResult.OverallPlace
+  fullName: SpartanMetrics.UltraSignupRaceResult.OverallPlace
+- uid: SpartanMetrics.UltraSignupRaceResult.GenderPlace*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.GenderPlace
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_GenderPlace
+  name: GenderPlace
+  nameWithType: UltraSignupRaceResult.GenderPlace
+  fullName: SpartanMetrics.UltraSignupRaceResult.GenderPlace
+- uid: SpartanMetrics.UltraSignupRaceResult.RankPercent*
+  commentId: Overload:SpartanMetrics.UltraSignupRaceResult.RankPercent
+  href: SpartanMetrics.UltraSignupRaceResult.html#SpartanMetrics_UltraSignupRaceResult_RankPercent
+  name: RankPercent
+  nameWithType: UltraSignupRaceResult.RankPercent
+  fullName: SpartanMetrics.UltraSignupRaceResult.RankPercent

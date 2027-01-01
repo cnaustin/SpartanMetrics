@@ -1,0 +1,211 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.ReportCategory
+  commentId: T:SpartanMetrics.ReportCategory
+  id: ReportCategory
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.ReportCategory.GearMileage
+  - SpartanMetrics.ReportCategory.HealthStatus
+  - SpartanMetrics.ReportCategory.PersonalRecords
+  - SpartanMetrics.ReportCategory.RaceReadiness
+  - SpartanMetrics.ReportCategory.TrainingLog
+  - SpartanMetrics.ReportCategory.VolumeDistribution
+  langs:
+  - csharp
+  - vb
+  name: ReportCategory
+  nameWithType: ReportCategory
+  fullName: SpartanMetrics.ReportCategory
+  type: Enum
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ReportCategory
+    path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Identifies the report type displayed in <xref href="SpartanMetrics.ReportsForm" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: internal enum ReportCategory
+    content.vb: Friend Enum ReportCategory
+- uid: SpartanMetrics.ReportCategory.TrainingLog
+  commentId: F:SpartanMetrics.ReportCategory.TrainingLog
+  id: TrainingLog
+  parent: SpartanMetrics.ReportCategory
+  langs:
+  - csharp
+  - vb
+  name: TrainingLog
+  nameWithType: ReportCategory.TrainingLog
+  fullName: SpartanMetrics.ReportCategory.TrainingLog
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TrainingLog
+    path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: TrainingLog = 0
+    return:
+      type: SpartanMetrics.ReportCategory
+- uid: SpartanMetrics.ReportCategory.HealthStatus
+  commentId: F:SpartanMetrics.ReportCategory.HealthStatus
+  id: HealthStatus
+  parent: SpartanMetrics.ReportCategory
+  langs:
+  - csharp
+  - vb
+  name: HealthStatus
+  nameWithType: ReportCategory.HealthStatus
+  fullName: SpartanMetrics.ReportCategory.HealthStatus
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: HealthStatus
+    path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: HealthStatus = 1
+    return:
+      type: SpartanMetrics.ReportCategory
+- uid: SpartanMetrics.ReportCategory.RaceReadiness
+  commentId: F:SpartanMetrics.ReportCategory.RaceReadiness
+  id: RaceReadiness
+  parent: SpartanMetrics.ReportCategory
+  langs:
+  - csharp
+  - vb
+  name: RaceReadiness
+  nameWithType: ReportCategory.RaceReadiness
+  fullName: SpartanMetrics.ReportCategory.RaceReadiness
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceReadiness
+    path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: RaceReadiness = 2
+    return:
+      type: SpartanMetrics.ReportCategory
+- uid: SpartanMetrics.ReportCategory.VolumeDistribution
+  commentId: F:SpartanMetrics.ReportCategory.VolumeDistribution
+  id: VolumeDistribution
+  parent: SpartanMetrics.ReportCategory
+  langs:
+  - csharp
+  - vb
+  name: VolumeDistribution
+  nameWithType: ReportCategory.VolumeDistribution
+  fullName: SpartanMetrics.ReportCategory.VolumeDistribution
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: VolumeDistribution
+    path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: VolumeDistribution = 3
+    return:
+      type: SpartanMetrics.ReportCategory
+- uid: SpartanMetrics.ReportCategory.GearMileage
+  commentId: F:SpartanMetrics.ReportCategory.GearMileage
+  id: GearMileage
+  parent: SpartanMetrics.ReportCategory
+  langs:
+  - csharp
+  - vb
+  name: GearMileage
+  nameWithType: ReportCategory.GearMileage
+  fullName: SpartanMetrics.ReportCategory.GearMileage
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GearMileage
+    path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: GearMileage = 4
+    return:
+      type: SpartanMetrics.ReportCategory
+- uid: SpartanMetrics.ReportCategory.PersonalRecords
+  commentId: F:SpartanMetrics.ReportCategory.PersonalRecords
+  id: PersonalRecords
+  parent: SpartanMetrics.ReportCategory
+  langs:
+  - csharp
+  - vb
+  name: PersonalRecords
+  nameWithType: ReportCategory.PersonalRecords
+  fullName: SpartanMetrics.ReportCategory.PersonalRecords
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PersonalRecords
+    path: SpartanMetrics/SpartanMetrics/ReportsForm.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: PersonalRecords = 5
+    return:
+      type: SpartanMetrics.ReportCategory
+references:
+- uid: SpartanMetrics.ReportsForm
+  commentId: T:SpartanMetrics.ReportsForm
+  href: SpartanMetrics.ReportsForm.html
+  name: ReportsForm
+  nameWithType: ReportsForm
+  fullName: SpartanMetrics.ReportsForm
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: SpartanMetrics.ReportCategory
+  commentId: T:SpartanMetrics.ReportCategory
+  parent: SpartanMetrics
+  href: SpartanMetrics.ReportCategory.html
+  name: ReportCategory
+  nameWithType: ReportCategory
+  fullName: SpartanMetrics.ReportCategory

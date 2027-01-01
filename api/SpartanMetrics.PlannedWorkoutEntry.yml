@@ -1,0 +1,720 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.PlannedWorkoutEntry
+  commentId: T:SpartanMetrics.PlannedWorkoutEntry
+  id: PlannedWorkoutEntry
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.PlannedWorkoutEntry.CompletedDistanceMiles
+  - SpartanMetrics.PlannedWorkoutEntry.CompletedDurationSeconds
+  - SpartanMetrics.PlannedWorkoutEntry.Date
+  - SpartanMetrics.PlannedWorkoutEntry.Id
+  - SpartanMetrics.PlannedWorkoutEntry.IsManualCompletionOverride
+  - SpartanMetrics.PlannedWorkoutEntry.PlannedDistanceMiles
+  - SpartanMetrics.PlannedWorkoutEntry.PlannedDurationSeconds
+  - SpartanMetrics.PlannedWorkoutEntry.Sport
+  - SpartanMetrics.PlannedWorkoutEntry.Status
+  - SpartanMetrics.PlannedWorkoutEntry.Title
+  - SpartanMetrics.PlannedWorkoutEntry.WorkoutType
+  langs:
+  - csharp
+  - vb
+  name: PlannedWorkoutEntry
+  nameWithType: PlannedWorkoutEntry
+  fullName: SpartanMetrics.PlannedWorkoutEntry
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PlannedWorkoutEntry
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents a single planned and/or completed training session on a specific calendar date.
+  example: []
+  syntax:
+    content: public sealed class PlannedWorkoutEntry
+    content.vb: Public NotInheritable Class PlannedWorkoutEntry
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.PlannedWorkoutEntry.Id
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.Id
+  id: Id
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: PlannedWorkoutEntry.Id
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Id
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Id
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 29
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the unique identifier for this scheduled workout card.
+  example: []
+  syntax:
+    content: public string Id { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Id As String
+  overload: SpartanMetrics.PlannedWorkoutEntry.Id*
+- uid: SpartanMetrics.PlannedWorkoutEntry.Date
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.Date
+  id: Date
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: Date
+  nameWithType: PlannedWorkoutEntry.Date
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Date
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Date
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 34
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the calendar date on which the session is scheduled.
+  example: []
+  syntax:
+    content: public DateTime Date { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property [Date] As Date
+  overload: SpartanMetrics.PlannedWorkoutEntry.Date*
+- uid: SpartanMetrics.PlannedWorkoutEntry.Sport
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.Sport
+  id: Sport
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: Sport
+  nameWithType: PlannedWorkoutEntry.Sport
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Sport
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Sport
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 39
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the activity discipline (for example, Run, Bike, Mountain Bike, Swim, or Strength).
+  example: []
+  syntax:
+    content: public string Sport { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Sport As String
+  overload: SpartanMetrics.PlannedWorkoutEntry.Sport*
+- uid: SpartanMetrics.PlannedWorkoutEntry.WorkoutType
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.WorkoutType
+  id: WorkoutType
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: WorkoutType
+  nameWithType: PlannedWorkoutEntry.WorkoutType
+  fullName: SpartanMetrics.PlannedWorkoutEntry.WorkoutType
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WorkoutType
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 44
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the structured workout category (Easy, Aerobic, Tempo, Long, etc.).
+  example: []
+  syntax:
+    content: public string WorkoutType { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property WorkoutType As String
+  overload: SpartanMetrics.PlannedWorkoutEntry.WorkoutType*
+- uid: SpartanMetrics.PlannedWorkoutEntry.Title
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.Title
+  id: Title
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: Title
+  nameWithType: PlannedWorkoutEntry.Title
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Title
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Title
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 49
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the workout title or target focus (for example, Tempo 2x15m @ LT).
+  example: []
+  syntax:
+    content: public string Title { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Title As String
+  overload: SpartanMetrics.PlannedWorkoutEntry.Title*
+- uid: SpartanMetrics.PlannedWorkoutEntry.PlannedDistanceMiles
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.PlannedDistanceMiles
+  id: PlannedDistanceMiles
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: PlannedDistanceMiles
+  nameWithType: PlannedWorkoutEntry.PlannedDistanceMiles
+  fullName: SpartanMetrics.PlannedWorkoutEntry.PlannedDistanceMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PlannedDistanceMiles
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 54
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the planned distance in canonical miles.
+  example: []
+  syntax:
+    content: public double PlannedDistanceMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property PlannedDistanceMiles As Double
+  overload: SpartanMetrics.PlannedWorkoutEntry.PlannedDistanceMiles*
+- uid: SpartanMetrics.PlannedWorkoutEntry.PlannedDurationSeconds
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.PlannedDurationSeconds
+  id: PlannedDurationSeconds
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: PlannedDurationSeconds
+  nameWithType: PlannedWorkoutEntry.PlannedDurationSeconds
+  fullName: SpartanMetrics.PlannedWorkoutEntry.PlannedDurationSeconds
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PlannedDurationSeconds
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 61
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the planned workout duration in total seconds.
+  example: []
+  syntax:
+    content: public double PlannedDurationSeconds { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property PlannedDurationSeconds As Double
+  overload: SpartanMetrics.PlannedWorkoutEntry.PlannedDurationSeconds*
+- uid: SpartanMetrics.PlannedWorkoutEntry.CompletedDistanceMiles
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.CompletedDistanceMiles
+  id: CompletedDistanceMiles
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: CompletedDistanceMiles
+  nameWithType: PlannedWorkoutEntry.CompletedDistanceMiles
+  fullName: SpartanMetrics.PlannedWorkoutEntry.CompletedDistanceMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CompletedDistanceMiles
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 68
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the completed distance in canonical miles.
+  example: []
+  syntax:
+    content: public double CompletedDistanceMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CompletedDistanceMiles As Double
+  overload: SpartanMetrics.PlannedWorkoutEntry.CompletedDistanceMiles*
+- uid: SpartanMetrics.PlannedWorkoutEntry.CompletedDurationSeconds
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.CompletedDurationSeconds
+  id: CompletedDurationSeconds
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: CompletedDurationSeconds
+  nameWithType: PlannedWorkoutEntry.CompletedDurationSeconds
+  fullName: SpartanMetrics.PlannedWorkoutEntry.CompletedDurationSeconds
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CompletedDurationSeconds
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 75
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the completed workout duration in total seconds.
+  example: []
+  syntax:
+    content: public double CompletedDurationSeconds { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CompletedDurationSeconds As Double
+  overload: SpartanMetrics.PlannedWorkoutEntry.CompletedDurationSeconds*
+- uid: SpartanMetrics.PlannedWorkoutEntry.Status
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.Status
+  id: Status
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: Status
+  nameWithType: PlannedWorkoutEntry.Status
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Status
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Status
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 82
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the completion status (Planned, Completed, Partial, or Missed).
+  example: []
+  syntax:
+    content: public string Status { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Status As String
+  overload: SpartanMetrics.PlannedWorkoutEntry.Status*
+- uid: SpartanMetrics.PlannedWorkoutEntry.IsManualCompletionOverride
+  commentId: P:SpartanMetrics.PlannedWorkoutEntry.IsManualCompletionOverride
+  id: IsManualCompletionOverride
+  parent: SpartanMetrics.PlannedWorkoutEntry
+  langs:
+  - csharp
+  - vb
+  name: IsManualCompletionOverride
+  nameWithType: PlannedWorkoutEntry.IsManualCompletionOverride
+  fullName: SpartanMetrics.PlannedWorkoutEntry.IsManualCompletionOverride
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: IsManualCompletionOverride
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 87
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets a value indicating whether the user manually overrode the completed values.
+  example: []
+  syntax:
+    content: public bool IsManualCompletionOverride { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsManualCompletionOverride As Boolean
+  overload: SpartanMetrics.PlannedWorkoutEntry.IsManualCompletionOverride*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.PlannedWorkoutEntry.Id*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.Id
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_Id
+  name: Id
+  nameWithType: PlannedWorkoutEntry.Id
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Id
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.PlannedWorkoutEntry.Date*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.Date
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_Date
+  name: Date
+  nameWithType: PlannedWorkoutEntry.Date
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Date
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.PlannedWorkoutEntry.Sport*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.Sport
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_Sport
+  name: Sport
+  nameWithType: PlannedWorkoutEntry.Sport
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Sport
+- uid: SpartanMetrics.PlannedWorkoutEntry.WorkoutType*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.WorkoutType
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_WorkoutType
+  name: WorkoutType
+  nameWithType: PlannedWorkoutEntry.WorkoutType
+  fullName: SpartanMetrics.PlannedWorkoutEntry.WorkoutType
+- uid: SpartanMetrics.PlannedWorkoutEntry.Title*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.Title
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_Title
+  name: Title
+  nameWithType: PlannedWorkoutEntry.Title
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Title
+- uid: SpartanMetrics.PlannedWorkoutEntry.PlannedDistanceMiles*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.PlannedDistanceMiles
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_PlannedDistanceMiles
+  name: PlannedDistanceMiles
+  nameWithType: PlannedWorkoutEntry.PlannedDistanceMiles
+  fullName: SpartanMetrics.PlannedWorkoutEntry.PlannedDistanceMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.PlannedWorkoutEntry.PlannedDurationSeconds*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.PlannedDurationSeconds
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_PlannedDurationSeconds
+  name: PlannedDurationSeconds
+  nameWithType: PlannedWorkoutEntry.PlannedDurationSeconds
+  fullName: SpartanMetrics.PlannedWorkoutEntry.PlannedDurationSeconds
+- uid: SpartanMetrics.PlannedWorkoutEntry.CompletedDistanceMiles*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.CompletedDistanceMiles
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_CompletedDistanceMiles
+  name: CompletedDistanceMiles
+  nameWithType: PlannedWorkoutEntry.CompletedDistanceMiles
+  fullName: SpartanMetrics.PlannedWorkoutEntry.CompletedDistanceMiles
+- uid: SpartanMetrics.PlannedWorkoutEntry.CompletedDurationSeconds*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.CompletedDurationSeconds
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_CompletedDurationSeconds
+  name: CompletedDurationSeconds
+  nameWithType: PlannedWorkoutEntry.CompletedDurationSeconds
+  fullName: SpartanMetrics.PlannedWorkoutEntry.CompletedDurationSeconds
+- uid: SpartanMetrics.PlannedWorkoutEntry.Status*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.Status
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_Status
+  name: Status
+  nameWithType: PlannedWorkoutEntry.Status
+  fullName: SpartanMetrics.PlannedWorkoutEntry.Status
+- uid: SpartanMetrics.PlannedWorkoutEntry.IsManualCompletionOverride*
+  commentId: Overload:SpartanMetrics.PlannedWorkoutEntry.IsManualCompletionOverride
+  href: SpartanMetrics.PlannedWorkoutEntry.html#SpartanMetrics_PlannedWorkoutEntry_IsManualCompletionOverride
+  name: IsManualCompletionOverride
+  nameWithType: PlannedWorkoutEntry.IsManualCompletionOverride
+  fullName: SpartanMetrics.PlannedWorkoutEntry.IsManualCompletionOverride
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

@@ -1,0 +1,468 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.ReadinessSummary
+  commentId: T:SpartanMetrics.ReadinessSummary
+  id: ReadinessSummary
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.ReadinessSummary.Date
+  - SpartanMetrics.ReadinessSummary.GuidanceNote
+  - SpartanMetrics.ReadinessSummary.Score
+  - SpartanMetrics.ReadinessSummary.StatusLabel
+  langs:
+  - csharp
+  - vb
+  name: ReadinessSummary
+  nameWithType: ReadinessSummary
+  fullName: SpartanMetrics.ReadinessSummary
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ReadinessSummary
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 54
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents the synthesized daily readiness result displayed on the dashboard.
+  example: []
+  syntax:
+    content: public class ReadinessSummary
+    content.vb: Public Class ReadinessSummary
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.ReadinessSummary.Date
+  commentId: P:SpartanMetrics.ReadinessSummary.Date
+  id: Date
+  parent: SpartanMetrics.ReadinessSummary
+  langs:
+  - csharp
+  - vb
+  name: Date
+  nameWithType: ReadinessSummary.Date
+  fullName: SpartanMetrics.ReadinessSummary.Date
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Date
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 58
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the calendar date evaluated for readiness.
+  example: []
+  syntax:
+    content: public DateTime Date { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property [Date] As Date
+  overload: SpartanMetrics.ReadinessSummary.Date*
+- uid: SpartanMetrics.ReadinessSummary.Score
+  commentId: P:SpartanMetrics.ReadinessSummary.Score
+  id: Score
+  parent: SpartanMetrics.ReadinessSummary
+  langs:
+  - csharp
+  - vb
+  name: Score
+  nameWithType: ReadinessSummary.Score
+  fullName: SpartanMetrics.ReadinessSummary.Score
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Score
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 65
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the calculated readiness score from 1 to 100.
+  example: []
+  syntax:
+    content: public int Score { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Score As Integer
+  overload: SpartanMetrics.ReadinessSummary.Score*
+- uid: SpartanMetrics.ReadinessSummary.StatusLabel
+  commentId: P:SpartanMetrics.ReadinessSummary.StatusLabel
+  id: StatusLabel
+  parent: SpartanMetrics.ReadinessSummary
+  langs:
+  - csharp
+  - vb
+  name: StatusLabel
+  nameWithType: ReadinessSummary.StatusLabel
+  fullName: SpartanMetrics.ReadinessSummary.StatusLabel
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StatusLabel
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 72
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the readiness tier label such as Green, Yellow, or Red.
+  example: []
+  syntax:
+    content: public string StatusLabel { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property StatusLabel As String
+  overload: SpartanMetrics.ReadinessSummary.StatusLabel*
+- uid: SpartanMetrics.ReadinessSummary.GuidanceNote
+  commentId: P:SpartanMetrics.ReadinessSummary.GuidanceNote
+  id: GuidanceNote
+  parent: SpartanMetrics.ReadinessSummary
+  langs:
+  - csharp
+  - vb
+  name: GuidanceNote
+  nameWithType: ReadinessSummary.GuidanceNote
+  fullName: SpartanMetrics.ReadinessSummary.GuidanceNote
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GuidanceNote
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 77
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets actionable training guidance derived from biometric and load trends.
+  example: []
+  syntax:
+    content: public string GuidanceNote { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property GuidanceNote As String
+  overload: SpartanMetrics.ReadinessSummary.GuidanceNote*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.ReadinessSummary.Date*
+  commentId: Overload:SpartanMetrics.ReadinessSummary.Date
+  href: SpartanMetrics.ReadinessSummary.html#SpartanMetrics_ReadinessSummary_Date
+  name: Date
+  nameWithType: ReadinessSummary.Date
+  fullName: SpartanMetrics.ReadinessSummary.Date
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.ReadinessSummary.Score*
+  commentId: Overload:SpartanMetrics.ReadinessSummary.Score
+  href: SpartanMetrics.ReadinessSummary.html#SpartanMetrics_ReadinessSummary_Score
+  name: Score
+  nameWithType: ReadinessSummary.Score
+  fullName: SpartanMetrics.ReadinessSummary.Score
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.ReadinessSummary.StatusLabel*
+  commentId: Overload:SpartanMetrics.ReadinessSummary.StatusLabel
+  href: SpartanMetrics.ReadinessSummary.html#SpartanMetrics_ReadinessSummary_StatusLabel
+  name: StatusLabel
+  nameWithType: ReadinessSummary.StatusLabel
+  fullName: SpartanMetrics.ReadinessSummary.StatusLabel
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.ReadinessSummary.GuidanceNote*
+  commentId: Overload:SpartanMetrics.ReadinessSummary.GuidanceNote
+  href: SpartanMetrics.ReadinessSummary.html#SpartanMetrics_ReadinessSummary_GuidanceNote
+  name: GuidanceNote
+  nameWithType: ReadinessSummary.GuidanceNote
+  fullName: SpartanMetrics.ReadinessSummary.GuidanceNote

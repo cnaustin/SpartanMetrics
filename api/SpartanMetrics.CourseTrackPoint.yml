@@ -1,0 +1,571 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CourseTrackPoint
+  commentId: T:SpartanMetrics.CourseTrackPoint
+  id: CourseTrackPoint
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CourseTrackPoint.CumulativeDistanceKm
+  - SpartanMetrics.CourseTrackPoint.Gradient
+  - SpartanMetrics.CourseTrackPoint.HasElevation
+  - SpartanMetrics.CourseTrackPoint.Latitude
+  - SpartanMetrics.CourseTrackPoint.Longitude
+  - SpartanMetrics.CourseTrackPoint.RawElevationMeters
+  - SpartanMetrics.CourseTrackPoint.SmoothedElevationMeters
+  langs:
+  - csharp
+  - vb
+  name: CourseTrackPoint
+  nameWithType: CourseTrackPoint
+  fullName: SpartanMetrics.CourseTrackPoint
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CourseTrackPoint
+    path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+    startLine: 14
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents a single geographic trackpoint along a parsed GPX route.
+  example: []
+  syntax:
+    content: public class CourseTrackPoint
+    content.vb: Public Class CourseTrackPoint
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.CourseTrackPoint.Latitude
+  commentId: P:SpartanMetrics.CourseTrackPoint.Latitude
+  id: Latitude
+  parent: SpartanMetrics.CourseTrackPoint
+  langs:
+  - csharp
+  - vb
+  name: Latitude
+  nameWithType: CourseTrackPoint.Latitude
+  fullName: SpartanMetrics.CourseTrackPoint.Latitude
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Latitude
+    path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets latitude in decimal degrees.
+  example: []
+  syntax:
+    content: public double Latitude { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Latitude As Double
+  overload: SpartanMetrics.CourseTrackPoint.Latitude*
+- uid: SpartanMetrics.CourseTrackPoint.Longitude
+  commentId: P:SpartanMetrics.CourseTrackPoint.Longitude
+  id: Longitude
+  parent: SpartanMetrics.CourseTrackPoint
+  langs:
+  - csharp
+  - vb
+  name: Longitude
+  nameWithType: CourseTrackPoint.Longitude
+  fullName: SpartanMetrics.CourseTrackPoint.Longitude
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Longitude
+    path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+    startLine: 25
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets longitude in decimal degrees.
+  example: []
+  syntax:
+    content: public double Longitude { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Longitude As Double
+  overload: SpartanMetrics.CourseTrackPoint.Longitude*
+- uid: SpartanMetrics.CourseTrackPoint.RawElevationMeters
+  commentId: P:SpartanMetrics.CourseTrackPoint.RawElevationMeters
+  id: RawElevationMeters
+  parent: SpartanMetrics.CourseTrackPoint
+  langs:
+  - csharp
+  - vb
+  name: RawElevationMeters
+  nameWithType: CourseTrackPoint.RawElevationMeters
+  fullName: SpartanMetrics.CourseTrackPoint.RawElevationMeters
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RawElevationMeters
+    path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+    startLine: 32
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets raw elevation in meters.
+  example: []
+  syntax:
+    content: public double RawElevationMeters { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RawElevationMeters As Double
+  overload: SpartanMetrics.CourseTrackPoint.RawElevationMeters*
+- uid: SpartanMetrics.CourseTrackPoint.SmoothedElevationMeters
+  commentId: P:SpartanMetrics.CourseTrackPoint.SmoothedElevationMeters
+  id: SmoothedElevationMeters
+  parent: SpartanMetrics.CourseTrackPoint
+  langs:
+  - csharp
+  - vb
+  name: SmoothedElevationMeters
+  nameWithType: CourseTrackPoint.SmoothedElevationMeters
+  fullName: SpartanMetrics.CourseTrackPoint.SmoothedElevationMeters
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SmoothedElevationMeters
+    path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+    startLine: 39
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets smoothed elevation in meters.
+  example: []
+  syntax:
+    content: public double SmoothedElevationMeters { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property SmoothedElevationMeters As Double
+  overload: SpartanMetrics.CourseTrackPoint.SmoothedElevationMeters*
+- uid: SpartanMetrics.CourseTrackPoint.CumulativeDistanceKm
+  commentId: P:SpartanMetrics.CourseTrackPoint.CumulativeDistanceKm
+  id: CumulativeDistanceKm
+  parent: SpartanMetrics.CourseTrackPoint
+  langs:
+  - csharp
+  - vb
+  name: CumulativeDistanceKm
+  nameWithType: CourseTrackPoint.CumulativeDistanceKm
+  fullName: SpartanMetrics.CourseTrackPoint.CumulativeDistanceKm
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CumulativeDistanceKm
+    path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+    startLine: 46
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets cumulative distance from start in kilometers.
+  example: []
+  syntax:
+    content: public double CumulativeDistanceKm { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CumulativeDistanceKm As Double
+  overload: SpartanMetrics.CourseTrackPoint.CumulativeDistanceKm*
+- uid: SpartanMetrics.CourseTrackPoint.Gradient
+  commentId: P:SpartanMetrics.CourseTrackPoint.Gradient
+  id: Gradient
+  parent: SpartanMetrics.CourseTrackPoint
+  langs:
+  - csharp
+  - vb
+  name: Gradient
+  nameWithType: CourseTrackPoint.Gradient
+  fullName: SpartanMetrics.CourseTrackPoint.Gradient
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Gradient
+    path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+    startLine: 53
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets local segment gradient ratio.
+  example: []
+  syntax:
+    content: public double Gradient { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Gradient As Double
+  overload: SpartanMetrics.CourseTrackPoint.Gradient*
+- uid: SpartanMetrics.CourseTrackPoint.HasElevation
+  commentId: P:SpartanMetrics.CourseTrackPoint.HasElevation
+  id: HasElevation
+  parent: SpartanMetrics.CourseTrackPoint
+  langs:
+  - csharp
+  - vb
+  name: HasElevation
+  nameWithType: CourseTrackPoint.HasElevation
+  fullName: SpartanMetrics.CourseTrackPoint.HasElevation
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: HasElevation
+    path: SpartanMetrics/SpartanMetrics/CourseTrackModels.cs
+    startLine: 60
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets whether elevation data is available.
+  example: []
+  syntax:
+    content: public bool HasElevation { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property HasElevation As Boolean
+  overload: SpartanMetrics.CourseTrackPoint.HasElevation*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.CourseTrackPoint.Latitude*
+  commentId: Overload:SpartanMetrics.CourseTrackPoint.Latitude
+  href: SpartanMetrics.CourseTrackPoint.html#SpartanMetrics_CourseTrackPoint_Latitude
+  name: Latitude
+  nameWithType: CourseTrackPoint.Latitude
+  fullName: SpartanMetrics.CourseTrackPoint.Latitude
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.CourseTrackPoint.Longitude*
+  commentId: Overload:SpartanMetrics.CourseTrackPoint.Longitude
+  href: SpartanMetrics.CourseTrackPoint.html#SpartanMetrics_CourseTrackPoint_Longitude
+  name: Longitude
+  nameWithType: CourseTrackPoint.Longitude
+  fullName: SpartanMetrics.CourseTrackPoint.Longitude
+- uid: SpartanMetrics.CourseTrackPoint.RawElevationMeters*
+  commentId: Overload:SpartanMetrics.CourseTrackPoint.RawElevationMeters
+  href: SpartanMetrics.CourseTrackPoint.html#SpartanMetrics_CourseTrackPoint_RawElevationMeters
+  name: RawElevationMeters
+  nameWithType: CourseTrackPoint.RawElevationMeters
+  fullName: SpartanMetrics.CourseTrackPoint.RawElevationMeters
+- uid: SpartanMetrics.CourseTrackPoint.SmoothedElevationMeters*
+  commentId: Overload:SpartanMetrics.CourseTrackPoint.SmoothedElevationMeters
+  href: SpartanMetrics.CourseTrackPoint.html#SpartanMetrics_CourseTrackPoint_SmoothedElevationMeters
+  name: SmoothedElevationMeters
+  nameWithType: CourseTrackPoint.SmoothedElevationMeters
+  fullName: SpartanMetrics.CourseTrackPoint.SmoothedElevationMeters
+- uid: SpartanMetrics.CourseTrackPoint.CumulativeDistanceKm*
+  commentId: Overload:SpartanMetrics.CourseTrackPoint.CumulativeDistanceKm
+  href: SpartanMetrics.CourseTrackPoint.html#SpartanMetrics_CourseTrackPoint_CumulativeDistanceKm
+  name: CumulativeDistanceKm
+  nameWithType: CourseTrackPoint.CumulativeDistanceKm
+  fullName: SpartanMetrics.CourseTrackPoint.CumulativeDistanceKm
+- uid: SpartanMetrics.CourseTrackPoint.Gradient*
+  commentId: Overload:SpartanMetrics.CourseTrackPoint.Gradient
+  href: SpartanMetrics.CourseTrackPoint.html#SpartanMetrics_CourseTrackPoint_Gradient
+  name: Gradient
+  nameWithType: CourseTrackPoint.Gradient
+  fullName: SpartanMetrics.CourseTrackPoint.Gradient
+- uid: SpartanMetrics.CourseTrackPoint.HasElevation*
+  commentId: Overload:SpartanMetrics.CourseTrackPoint.HasElevation
+  href: SpartanMetrics.CourseTrackPoint.html#SpartanMetrics_CourseTrackPoint_HasElevation
+  name: HasElevation
+  nameWithType: CourseTrackPoint.HasElevation
+  fullName: SpartanMetrics.CourseTrackPoint.HasElevation
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

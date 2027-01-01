@@ -1,0 +1,728 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.RacePlanSummary
+  commentId: T:SpartanMetrics.RacePlanSummary
+  id: RacePlanSummary
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.RacePlanSummary.DaysRemaining
+  - SpartanMetrics.RacePlanSummary.DistanceMiles
+  - SpartanMetrics.RacePlanSummary.GoalDuration
+  - SpartanMetrics.RacePlanSummary.Name
+  - SpartanMetrics.RacePlanSummary.RaceDate
+  - SpartanMetrics.RacePlanSummary.RecommendedTaperStart
+  - SpartanMetrics.RacePlanSummary.RequiredPaceMinPerKm
+  - SpartanMetrics.RacePlanSummary.RequiredPaceMinPerMile
+  - SpartanMetrics.RacePlanSummary.RequiredPacePer100Yards
+  - SpartanMetrics.RacePlanSummary.RequiredSpeedMph
+  - SpartanMetrics.RacePlanSummary.Sport
+  langs:
+  - csharp
+  - vb
+  name: RacePlanSummary
+  nameWithType: RacePlanSummary
+  fullName: SpartanMetrics.RacePlanSummary
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RacePlanSummary
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 109
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Holds computed pace, speed, countdown, and taper guidance for a target race.
+  example: []
+  syntax:
+    content: internal sealed class RacePlanSummary
+    content.vb: Friend NotInheritable Class RacePlanSummary
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.RacePlanSummary.Name
+  commentId: P:SpartanMetrics.RacePlanSummary.Name
+  id: Name
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: RacePlanSummary.Name
+  fullName: SpartanMetrics.RacePlanSummary.Name
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Name
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 114
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the race display name.
+  example: []
+  syntax:
+    content: public string Name { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Name As String
+  overload: SpartanMetrics.RacePlanSummary.Name*
+- uid: SpartanMetrics.RacePlanSummary.Sport
+  commentId: P:SpartanMetrics.RacePlanSummary.Sport
+  id: Sport
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: Sport
+  nameWithType: RacePlanSummary.Sport
+  fullName: SpartanMetrics.RacePlanSummary.Sport
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Sport
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 119
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the race discipline (for example, <code>"Running"</code>, <code>"Triathlon"</code>, <code>"Cycling"</code>, or <code>"Swimming"</code>).
+  example: []
+  syntax:
+    content: public string Sport { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Sport As String
+  overload: SpartanMetrics.RacePlanSummary.Sport*
+- uid: SpartanMetrics.RacePlanSummary.RaceDate
+  commentId: P:SpartanMetrics.RacePlanSummary.RaceDate
+  id: RaceDate
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: RaceDate
+  nameWithType: RacePlanSummary.RaceDate
+  fullName: SpartanMetrics.RacePlanSummary.RaceDate
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceDate
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 124
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the scheduled race date.
+  example: []
+  syntax:
+    content: public DateTime RaceDate { get; init; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property RaceDate As Date
+  overload: SpartanMetrics.RacePlanSummary.RaceDate*
+- uid: SpartanMetrics.RacePlanSummary.DaysRemaining
+  commentId: P:SpartanMetrics.RacePlanSummary.DaysRemaining
+  id: DaysRemaining
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: DaysRemaining
+  nameWithType: RacePlanSummary.DaysRemaining
+  fullName: SpartanMetrics.RacePlanSummary.DaysRemaining
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DaysRemaining
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 131
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the whole number of calendar days remaining until race day (0 on race day, negative if past).
+  example: []
+  syntax:
+    content: public int DaysRemaining { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property DaysRemaining As Integer
+  overload: SpartanMetrics.RacePlanSummary.DaysRemaining*
+- uid: SpartanMetrics.RacePlanSummary.DistanceMiles
+  commentId: P:SpartanMetrics.RacePlanSummary.DistanceMiles
+  id: DistanceMiles
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: DistanceMiles
+  nameWithType: RacePlanSummary.DistanceMiles
+  fullName: SpartanMetrics.RacePlanSummary.DistanceMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DistanceMiles
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 138
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the race distance in miles.
+  example: []
+  syntax:
+    content: public double DistanceMiles { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property DistanceMiles As Double
+  overload: SpartanMetrics.RacePlanSummary.DistanceMiles*
+- uid: SpartanMetrics.RacePlanSummary.GoalDuration
+  commentId: P:SpartanMetrics.RacePlanSummary.GoalDuration
+  id: GoalDuration
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: GoalDuration
+  nameWithType: RacePlanSummary.GoalDuration
+  fullName: SpartanMetrics.RacePlanSummary.GoalDuration
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GoalDuration
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 145
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the target finish duration.
+  example: []
+  syntax:
+    content: public TimeSpan GoalDuration { get; init; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property GoalDuration As TimeSpan
+  overload: SpartanMetrics.RacePlanSummary.GoalDuration*
+- uid: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerMile
+  commentId: P:SpartanMetrics.RacePlanSummary.RequiredPaceMinPerMile
+  id: RequiredPaceMinPerMile
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: RequiredPaceMinPerMile
+  nameWithType: RacePlanSummary.RequiredPaceMinPerMile
+  fullName: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerMile
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RequiredPaceMinPerMile
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 152
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the required average pace in minutes per mile.
+  example: []
+  syntax:
+    content: public double RequiredPaceMinPerMile { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RequiredPaceMinPerMile As Double
+  overload: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerMile*
+- uid: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerKm
+  commentId: P:SpartanMetrics.RacePlanSummary.RequiredPaceMinPerKm
+  id: RequiredPaceMinPerKm
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: RequiredPaceMinPerKm
+  nameWithType: RacePlanSummary.RequiredPaceMinPerKm
+  fullName: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerKm
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RequiredPaceMinPerKm
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 159
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the required average pace in minutes per kilometer.
+  example: []
+  syntax:
+    content: public double RequiredPaceMinPerKm { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RequiredPaceMinPerKm As Double
+  overload: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerKm*
+- uid: SpartanMetrics.RacePlanSummary.RequiredPacePer100Yards
+  commentId: P:SpartanMetrics.RacePlanSummary.RequiredPacePer100Yards
+  id: RequiredPacePer100Yards
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: RequiredPacePer100Yards
+  nameWithType: RacePlanSummary.RequiredPacePer100Yards
+  fullName: SpartanMetrics.RacePlanSummary.RequiredPacePer100Yards
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RequiredPacePer100Yards
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 166
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the required average swimming pace in minutes per 100 yards.
+  example: []
+  syntax:
+    content: public double RequiredPacePer100Yards { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RequiredPacePer100Yards As Double
+  overload: SpartanMetrics.RacePlanSummary.RequiredPacePer100Yards*
+- uid: SpartanMetrics.RacePlanSummary.RequiredSpeedMph
+  commentId: P:SpartanMetrics.RacePlanSummary.RequiredSpeedMph
+  id: RequiredSpeedMph
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: RequiredSpeedMph
+  nameWithType: RacePlanSummary.RequiredSpeedMph
+  fullName: SpartanMetrics.RacePlanSummary.RequiredSpeedMph
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RequiredSpeedMph
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 173
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the required average speed in miles per hour.
+  example: []
+  syntax:
+    content: public double RequiredSpeedMph { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RequiredSpeedMph As Double
+  overload: SpartanMetrics.RacePlanSummary.RequiredSpeedMph*
+- uid: SpartanMetrics.RacePlanSummary.RecommendedTaperStart
+  commentId: P:SpartanMetrics.RacePlanSummary.RecommendedTaperStart
+  id: RecommendedTaperStart
+  parent: SpartanMetrics.RacePlanSummary
+  langs:
+  - csharp
+  - vb
+  name: RecommendedTaperStart
+  nameWithType: RacePlanSummary.RecommendedTaperStart
+  fullName: SpartanMetrics.RacePlanSummary.RecommendedTaperStart
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RecommendedTaperStart
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 180
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the recommended taper start date based on race discipline and distance.
+  example: []
+  syntax:
+    content: public DateTime RecommendedTaperStart { get; init; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property RecommendedTaperStart As Date
+  overload: SpartanMetrics.RacePlanSummary.RecommendedTaperStart*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.RacePlanSummary.Name*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.Name
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_Name
+  name: Name
+  nameWithType: RacePlanSummary.Name
+  fullName: SpartanMetrics.RacePlanSummary.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.RacePlanSummary.Sport*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.Sport
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_Sport
+  name: Sport
+  nameWithType: RacePlanSummary.Sport
+  fullName: SpartanMetrics.RacePlanSummary.Sport
+- uid: SpartanMetrics.RacePlanSummary.RaceDate*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.RaceDate
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_RaceDate
+  name: RaceDate
+  nameWithType: RacePlanSummary.RaceDate
+  fullName: SpartanMetrics.RacePlanSummary.RaceDate
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.RacePlanSummary.DaysRemaining*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.DaysRemaining
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_DaysRemaining
+  name: DaysRemaining
+  nameWithType: RacePlanSummary.DaysRemaining
+  fullName: SpartanMetrics.RacePlanSummary.DaysRemaining
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.RacePlanSummary.DistanceMiles*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.DistanceMiles
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_DistanceMiles
+  name: DistanceMiles
+  nameWithType: RacePlanSummary.DistanceMiles
+  fullName: SpartanMetrics.RacePlanSummary.DistanceMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.RacePlanSummary.GoalDuration*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.GoalDuration
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_GoalDuration
+  name: GoalDuration
+  nameWithType: RacePlanSummary.GoalDuration
+  fullName: SpartanMetrics.RacePlanSummary.GoalDuration
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerMile*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.RequiredPaceMinPerMile
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_RequiredPaceMinPerMile
+  name: RequiredPaceMinPerMile
+  nameWithType: RacePlanSummary.RequiredPaceMinPerMile
+  fullName: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerMile
+- uid: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerKm*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.RequiredPaceMinPerKm
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_RequiredPaceMinPerKm
+  name: RequiredPaceMinPerKm
+  nameWithType: RacePlanSummary.RequiredPaceMinPerKm
+  fullName: SpartanMetrics.RacePlanSummary.RequiredPaceMinPerKm
+- uid: SpartanMetrics.RacePlanSummary.RequiredPacePer100Yards*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.RequiredPacePer100Yards
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_RequiredPacePer100Yards
+  name: RequiredPacePer100Yards
+  nameWithType: RacePlanSummary.RequiredPacePer100Yards
+  fullName: SpartanMetrics.RacePlanSummary.RequiredPacePer100Yards
+- uid: SpartanMetrics.RacePlanSummary.RequiredSpeedMph*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.RequiredSpeedMph
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_RequiredSpeedMph
+  name: RequiredSpeedMph
+  nameWithType: RacePlanSummary.RequiredSpeedMph
+  fullName: SpartanMetrics.RacePlanSummary.RequiredSpeedMph
+- uid: SpartanMetrics.RacePlanSummary.RecommendedTaperStart*
+  commentId: Overload:SpartanMetrics.RacePlanSummary.RecommendedTaperStart
+  href: SpartanMetrics.RacePlanSummary.html#SpartanMetrics_RacePlanSummary_RecommendedTaperStart
+  name: RecommendedTaperStart
+  nameWithType: RacePlanSummary.RecommendedTaperStart
+  fullName: SpartanMetrics.RacePlanSummary.RecommendedTaperStart

@@ -1,0 +1,1131 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.WorkoutDataStore
+  commentId: T:SpartanMetrics.WorkoutDataStore
+  id: WorkoutDataStore
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.WorkoutDataStore.ActiveGoalDisciplines
+  - SpartanMetrics.WorkoutDataStore.AnnualBikeGoal
+  - SpartanMetrics.WorkoutDataStore.AnnualHikeGoal
+  - SpartanMetrics.WorkoutDataStore.AnnualMileageGoal
+  - SpartanMetrics.WorkoutDataStore.AnnualSwimGoal
+  - SpartanMetrics.WorkoutDataStore.AnnualWalkGoal
+  - SpartanMetrics.WorkoutDataStore.CalendarItems
+  - SpartanMetrics.WorkoutDataStore.GearList
+  - SpartanMetrics.WorkoutDataStore.NotesByKey
+  - SpartanMetrics.WorkoutDataStore.TargetRaces
+  - SpartanMetrics.WorkoutDataStore.WeeklyBikeGoal
+  - SpartanMetrics.WorkoutDataStore.WeeklyHikeGoal
+  - SpartanMetrics.WorkoutDataStore.WeeklyMileageGoal
+  - SpartanMetrics.WorkoutDataStore.WeeklySwimGoal
+  - SpartanMetrics.WorkoutDataStore.WeeklyWalkGoal
+  langs:
+  - csharp
+  - vb
+  name: WorkoutDataStore
+  nameWithType: WorkoutDataStore
+  fullName: SpartanMetrics.WorkoutDataStore
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WorkoutDataStore
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 106
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Root JSON container persisted to <code>%AppData%\SpartanMetrics\workout_notes.json</code>.
+  example: []
+  syntax:
+    content: public sealed class WorkoutDataStore
+    content.vb: Public NotInheritable Class WorkoutDataStore
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.WorkoutDataStore.NotesByKey
+  commentId: P:SpartanMetrics.WorkoutDataStore.NotesByKey
+  id: NotesByKey
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: NotesByKey
+  nameWithType: WorkoutDataStore.NotesByKey
+  fullName: SpartanMetrics.WorkoutDataStore.NotesByKey
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NotesByKey
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 111
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the dictionary mapping unique workout keys to their corresponding <xref href="SpartanMetrics.WorkoutNoteEntry" data-throw-if-not-resolved="false"></xref> metadata.
+  example: []
+  syntax:
+    content: public Dictionary<string, WorkoutNoteEntry> NotesByKey { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,SpartanMetrics.WorkoutNoteEntry}
+    content.vb: Public Property NotesByKey As Dictionary(Of String, WorkoutNoteEntry)
+  overload: SpartanMetrics.WorkoutDataStore.NotesByKey*
+- uid: SpartanMetrics.WorkoutDataStore.GearList
+  commentId: P:SpartanMetrics.WorkoutDataStore.GearList
+  id: GearList
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: GearList
+  nameWithType: WorkoutDataStore.GearList
+  fullName: SpartanMetrics.WorkoutDataStore.GearList
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GearList
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 116
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the List of WorkoutSummary of tracked <xref href="SpartanMetrics.GearItem" data-throw-if-not-resolved="false"></xref> entries.
+  example: []
+  syntax:
+    content: public List<GearItem> GearList { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.GearItem}
+    content.vb: Public Property GearList As List(Of GearItem)
+  overload: SpartanMetrics.WorkoutDataStore.GearList*
+- uid: SpartanMetrics.WorkoutDataStore.WeeklyMileageGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.WeeklyMileageGoal
+  id: WeeklyMileageGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: WeeklyMileageGoal
+  nameWithType: WorkoutDataStore.WeeklyMileageGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklyMileageGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WeeklyMileageGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 121
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the athlete's target weekly distance goal in miles (0 disables weekly goal tracking).
+  example: []
+  syntax:
+    content: public double WeeklyMileageGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WeeklyMileageGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.WeeklyMileageGoal*
+- uid: SpartanMetrics.WorkoutDataStore.AnnualMileageGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.AnnualMileageGoal
+  id: AnnualMileageGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: AnnualMileageGoal
+  nameWithType: WorkoutDataStore.AnnualMileageGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualMileageGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AnnualMileageGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 126
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the athlete's target annual distance goal in miles (0 disables annual goal tracking).
+  example: []
+  syntax:
+    content: public double AnnualMileageGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AnnualMileageGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.AnnualMileageGoal*
+- uid: SpartanMetrics.WorkoutDataStore.TargetRaces
+  commentId: P:SpartanMetrics.WorkoutDataStore.TargetRaces
+  id: TargetRaces
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: TargetRaces
+  nameWithType: WorkoutDataStore.TargetRaces
+  fullName: SpartanMetrics.WorkoutDataStore.TargetRaces
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TargetRaces
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 131
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the List of WorkoutSummary of upcoming target races for countdown and pace planning.
+  example: []
+  syntax:
+    content: public List<TargetRaceEntry> TargetRaces { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.TargetRaceEntry}
+    content.vb: Public Property TargetRaces As List(Of TargetRaceEntry)
+  overload: SpartanMetrics.WorkoutDataStore.TargetRaces*
+- uid: SpartanMetrics.WorkoutDataStore.CalendarItems
+  commentId: P:SpartanMetrics.WorkoutDataStore.CalendarItems
+  id: CalendarItems
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: CalendarItems
+  nameWithType: WorkoutDataStore.CalendarItems
+  fullName: SpartanMetrics.WorkoutDataStore.CalendarItems
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalendarItems
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 136
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets personal errands, appointments, and chores.
+  example: []
+  syntax:
+    content: public List<CalendarItemEntry> CalendarItems { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.CalendarItemEntry}
+    content.vb: Public Property CalendarItems As List(Of CalendarItemEntry)
+  overload: SpartanMetrics.WorkoutDataStore.CalendarItems*
+- uid: SpartanMetrics.WorkoutDataStore.WeeklyBikeGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.WeeklyBikeGoal
+  id: WeeklyBikeGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: WeeklyBikeGoal
+  nameWithType: WorkoutDataStore.WeeklyBikeGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklyBikeGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WeeklyBikeGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 141
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the athlete's target weekly cycling mileage goal in miles.
+  example: []
+  syntax:
+    content: public double WeeklyBikeGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WeeklyBikeGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.WeeklyBikeGoal*
+- uid: SpartanMetrics.WorkoutDataStore.AnnualBikeGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.AnnualBikeGoal
+  id: AnnualBikeGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: AnnualBikeGoal
+  nameWithType: WorkoutDataStore.AnnualBikeGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualBikeGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AnnualBikeGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 146
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the athlete's target annual cycling mileage goal in miles.
+  example: []
+  syntax:
+    content: public double AnnualBikeGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AnnualBikeGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.AnnualBikeGoal*
+- uid: SpartanMetrics.WorkoutDataStore.WeeklySwimGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.WeeklySwimGoal
+  id: WeeklySwimGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: WeeklySwimGoal
+  nameWithType: WorkoutDataStore.WeeklySwimGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklySwimGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WeeklySwimGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 151
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the athlete's target weekly swimming mileage goal in miles.
+  example: []
+  syntax:
+    content: public double WeeklySwimGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WeeklySwimGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.WeeklySwimGoal*
+- uid: SpartanMetrics.WorkoutDataStore.AnnualSwimGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.AnnualSwimGoal
+  id: AnnualSwimGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: AnnualSwimGoal
+  nameWithType: WorkoutDataStore.AnnualSwimGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualSwimGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AnnualSwimGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 156
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the athlete's target annual swimming mileage goal in miles.
+  example: []
+  syntax:
+    content: public double AnnualSwimGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AnnualSwimGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.AnnualSwimGoal*
+- uid: SpartanMetrics.WorkoutDataStore.WeeklyWalkGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.WeeklyWalkGoal
+  id: WeeklyWalkGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: WeeklyWalkGoal
+  nameWithType: WorkoutDataStore.WeeklyWalkGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklyWalkGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WeeklyWalkGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 161
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the weekly walking mileage goal.
+  example: []
+  syntax:
+    content: public double WeeklyWalkGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WeeklyWalkGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.WeeklyWalkGoal*
+- uid: SpartanMetrics.WorkoutDataStore.AnnualWalkGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.AnnualWalkGoal
+  id: AnnualWalkGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: AnnualWalkGoal
+  nameWithType: WorkoutDataStore.AnnualWalkGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualWalkGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AnnualWalkGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 168
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the annual walking mileage goal.
+  example: []
+  syntax:
+    content: public double AnnualWalkGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AnnualWalkGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.AnnualWalkGoal*
+- uid: SpartanMetrics.WorkoutDataStore.WeeklyHikeGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.WeeklyHikeGoal
+  id: WeeklyHikeGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: WeeklyHikeGoal
+  nameWithType: WorkoutDataStore.WeeklyHikeGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklyHikeGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WeeklyHikeGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 175
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the weekly hiking mileage goal.
+  example: []
+  syntax:
+    content: public double WeeklyHikeGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WeeklyHikeGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.WeeklyHikeGoal*
+- uid: SpartanMetrics.WorkoutDataStore.AnnualHikeGoal
+  commentId: P:SpartanMetrics.WorkoutDataStore.AnnualHikeGoal
+  id: AnnualHikeGoal
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: AnnualHikeGoal
+  nameWithType: WorkoutDataStore.AnnualHikeGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualHikeGoal
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AnnualHikeGoal
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 182
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the annual hiking mileage goal.
+  example: []
+  syntax:
+    content: public double AnnualHikeGoal { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AnnualHikeGoal As Double
+  overload: SpartanMetrics.WorkoutDataStore.AnnualHikeGoal*
+- uid: SpartanMetrics.WorkoutDataStore.ActiveGoalDisciplines
+  commentId: P:SpartanMetrics.WorkoutDataStore.ActiveGoalDisciplines
+  id: ActiveGoalDisciplines
+  parent: SpartanMetrics.WorkoutDataStore
+  langs:
+  - csharp
+  - vb
+  name: ActiveGoalDisciplines
+  nameWithType: WorkoutDataStore.ActiveGoalDisciplines
+  fullName: SpartanMetrics.WorkoutDataStore.ActiveGoalDisciplines
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ActiveGoalDisciplines
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 189
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the list of active goal disciplines displayed in GoalsForm.
+  example: []
+  syntax:
+    content: public List<string> ActiveGoalDisciplines { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: Public Property ActiveGoalDisciplines As List(Of String)
+  overload: SpartanMetrics.WorkoutDataStore.ActiveGoalDisciplines*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.WorkoutNoteEntry
+  commentId: T:SpartanMetrics.WorkoutNoteEntry
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutNoteEntry.html
+  name: WorkoutNoteEntry
+  nameWithType: WorkoutNoteEntry
+  fullName: SpartanMetrics.WorkoutNoteEntry
+- uid: SpartanMetrics.WorkoutDataStore.NotesByKey*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.NotesByKey
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_NotesByKey
+  name: NotesByKey
+  nameWithType: WorkoutDataStore.NotesByKey
+  fullName: SpartanMetrics.WorkoutDataStore.NotesByKey
+- uid: System.Collections.Generic.Dictionary{System.String,SpartanMetrics.WorkoutNoteEntry}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,SpartanMetrics.WorkoutNoteEntry}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, WorkoutNoteEntry>
+  nameWithType: Dictionary<string, WorkoutNoteEntry>
+  fullName: System.Collections.Generic.Dictionary<string, SpartanMetrics.WorkoutNoteEntry>
+  nameWithType.vb: Dictionary(Of String, WorkoutNoteEntry)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, SpartanMetrics.WorkoutNoteEntry)
+  name.vb: Dictionary(Of String, WorkoutNoteEntry)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: SpartanMetrics.WorkoutNoteEntry
+    name: WorkoutNoteEntry
+    href: SpartanMetrics.WorkoutNoteEntry.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: SpartanMetrics.WorkoutNoteEntry
+    name: WorkoutNoteEntry
+    href: SpartanMetrics.WorkoutNoteEntry.html
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.GearItem
+  commentId: T:SpartanMetrics.GearItem
+  parent: SpartanMetrics
+  href: SpartanMetrics.GearItem.html
+  name: GearItem
+  nameWithType: GearItem
+  fullName: SpartanMetrics.GearItem
+- uid: SpartanMetrics.WorkoutDataStore.GearList*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.GearList
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_GearList
+  name: GearList
+  nameWithType: WorkoutDataStore.GearList
+  fullName: SpartanMetrics.WorkoutDataStore.GearList
+- uid: System.Collections.Generic.List{SpartanMetrics.GearItem}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.GearItem}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<GearItem>
+  nameWithType: List<GearItem>
+  fullName: System.Collections.Generic.List<SpartanMetrics.GearItem>
+  nameWithType.vb: List(Of GearItem)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.GearItem)
+  name.vb: List(Of GearItem)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.GearItem
+    name: GearItem
+    href: SpartanMetrics.GearItem.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.GearItem
+    name: GearItem
+    href: SpartanMetrics.GearItem.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.WorkoutDataStore.WeeklyMileageGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.WeeklyMileageGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_WeeklyMileageGoal
+  name: WeeklyMileageGoal
+  nameWithType: WorkoutDataStore.WeeklyMileageGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklyMileageGoal
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.WorkoutDataStore.AnnualMileageGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.AnnualMileageGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_AnnualMileageGoal
+  name: AnnualMileageGoal
+  nameWithType: WorkoutDataStore.AnnualMileageGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualMileageGoal
+- uid: SpartanMetrics.WorkoutDataStore.TargetRaces*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.TargetRaces
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_TargetRaces
+  name: TargetRaces
+  nameWithType: WorkoutDataStore.TargetRaces
+  fullName: SpartanMetrics.WorkoutDataStore.TargetRaces
+- uid: System.Collections.Generic.List{SpartanMetrics.TargetRaceEntry}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.TargetRaceEntry}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<TargetRaceEntry>
+  nameWithType: List<TargetRaceEntry>
+  fullName: System.Collections.Generic.List<SpartanMetrics.TargetRaceEntry>
+  nameWithType.vb: List(Of TargetRaceEntry)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.TargetRaceEntry)
+  name.vb: List(Of TargetRaceEntry)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.TargetRaceEntry
+    name: TargetRaceEntry
+    href: SpartanMetrics.TargetRaceEntry.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.TargetRaceEntry
+    name: TargetRaceEntry
+    href: SpartanMetrics.TargetRaceEntry.html
+  - name: )
+- uid: SpartanMetrics.WorkoutDataStore.CalendarItems*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.CalendarItems
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_CalendarItems
+  name: CalendarItems
+  nameWithType: WorkoutDataStore.CalendarItems
+  fullName: SpartanMetrics.WorkoutDataStore.CalendarItems
+- uid: System.Collections.Generic.List{SpartanMetrics.CalendarItemEntry}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.CalendarItemEntry}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<CalendarItemEntry>
+  nameWithType: List<CalendarItemEntry>
+  fullName: System.Collections.Generic.List<SpartanMetrics.CalendarItemEntry>
+  nameWithType.vb: List(Of CalendarItemEntry)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.CalendarItemEntry)
+  name.vb: List(Of CalendarItemEntry)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.CalendarItemEntry
+    name: CalendarItemEntry
+    href: SpartanMetrics.CalendarItemEntry.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.CalendarItemEntry
+    name: CalendarItemEntry
+    href: SpartanMetrics.CalendarItemEntry.html
+  - name: )
+- uid: SpartanMetrics.WorkoutDataStore.WeeklyBikeGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.WeeklyBikeGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_WeeklyBikeGoal
+  name: WeeklyBikeGoal
+  nameWithType: WorkoutDataStore.WeeklyBikeGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklyBikeGoal
+- uid: SpartanMetrics.WorkoutDataStore.AnnualBikeGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.AnnualBikeGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_AnnualBikeGoal
+  name: AnnualBikeGoal
+  nameWithType: WorkoutDataStore.AnnualBikeGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualBikeGoal
+- uid: SpartanMetrics.WorkoutDataStore.WeeklySwimGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.WeeklySwimGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_WeeklySwimGoal
+  name: WeeklySwimGoal
+  nameWithType: WorkoutDataStore.WeeklySwimGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklySwimGoal
+- uid: SpartanMetrics.WorkoutDataStore.AnnualSwimGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.AnnualSwimGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_AnnualSwimGoal
+  name: AnnualSwimGoal
+  nameWithType: WorkoutDataStore.AnnualSwimGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualSwimGoal
+- uid: SpartanMetrics.WorkoutDataStore.WeeklyWalkGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.WeeklyWalkGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_WeeklyWalkGoal
+  name: WeeklyWalkGoal
+  nameWithType: WorkoutDataStore.WeeklyWalkGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklyWalkGoal
+- uid: SpartanMetrics.WorkoutDataStore.AnnualWalkGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.AnnualWalkGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_AnnualWalkGoal
+  name: AnnualWalkGoal
+  nameWithType: WorkoutDataStore.AnnualWalkGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualWalkGoal
+- uid: SpartanMetrics.WorkoutDataStore.WeeklyHikeGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.WeeklyHikeGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_WeeklyHikeGoal
+  name: WeeklyHikeGoal
+  nameWithType: WorkoutDataStore.WeeklyHikeGoal
+  fullName: SpartanMetrics.WorkoutDataStore.WeeklyHikeGoal
+- uid: SpartanMetrics.WorkoutDataStore.AnnualHikeGoal*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.AnnualHikeGoal
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_AnnualHikeGoal
+  name: AnnualHikeGoal
+  nameWithType: WorkoutDataStore.AnnualHikeGoal
+  fullName: SpartanMetrics.WorkoutDataStore.AnnualHikeGoal
+- uid: SpartanMetrics.WorkoutDataStore.ActiveGoalDisciplines*
+  commentId: Overload:SpartanMetrics.WorkoutDataStore.ActiveGoalDisciplines
+  href: SpartanMetrics.WorkoutDataStore.html#SpartanMetrics_WorkoutDataStore_ActiveGoalDisciplines
+  name: ActiveGoalDisciplines
+  nameWithType: WorkoutDataStore.ActiveGoalDisciplines
+  fullName: SpartanMetrics.WorkoutDataStore.ActiveGoalDisciplines
+- uid: System.Collections.Generic.List{System.String}
+  commentId: T:System.Collections.Generic.List{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<string>
+  nameWithType: List<string>
+  fullName: System.Collections.Generic.List<string>
+  nameWithType.vb: List(Of String)
+  fullName.vb: System.Collections.Generic.List(Of String)
+  name.vb: List(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )

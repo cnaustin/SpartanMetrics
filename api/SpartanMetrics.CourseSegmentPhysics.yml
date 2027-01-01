@@ -1,0 +1,406 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CourseSegmentPhysics
+  commentId: T:SpartanMetrics.CourseSegmentPhysics
+  id: CourseSegmentPhysics
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh(SpartanMetrics.CourseSimulationParameters,System.Double,System.Double,System.Double)
+  - SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC(SpartanMetrics.CourseSimulationParameters,System.Double,System.Double)
+  langs:
+  - csharp
+  - vb
+  name: CourseSegmentPhysics
+  nameWithType: CourseSegmentPhysics
+  fullName: SpartanMetrics.CourseSegmentPhysics
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSegmentPhysics.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CourseSegmentPhysics
+    path: SpartanMetrics/SpartanMetrics/CourseSegmentPhysics.cs
+    startLine: 14
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Computes segment speeds and environmental temperatures for endurance courses.
+  example: []
+  syntax:
+    content: public static class CourseSegmentPhysics
+    content.vb: Public Module CourseSegmentPhysics
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh(SpartanMetrics.CourseSimulationParameters,System.Double,System.Double,System.Double)
+  commentId: M:SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh(SpartanMetrics.CourseSimulationParameters,System.Double,System.Double,System.Double)
+  id: CalculateSegmentSpeedKmh(SpartanMetrics.CourseSimulationParameters,System.Double,System.Double,System.Double)
+  parent: SpartanMetrics.CourseSegmentPhysics
+  langs:
+  - csharp
+  - vb
+  name: CalculateSegmentSpeedKmh(CourseSimulationParameters, double, double, double)
+  nameWithType: CourseSegmentPhysics.CalculateSegmentSpeedKmh(CourseSimulationParameters, double, double, double)
+  fullName: SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh(SpartanMetrics.CourseSimulationParameters, double, double, double)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSegmentPhysics.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalculateSegmentSpeedKmh
+    path: SpartanMetrics/SpartanMetrics/CourseSegmentPhysics.cs
+    startLine: 23
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Calculates effective moving speed in km/h for a single track segment.
+  example: []
+  syntax:
+    content: public static double CalculateSegmentSpeedKmh(CourseSimulationParameters p, double gradient, double progressFraction, double elevationMeters)
+    parameters:
+    - id: p
+      type: SpartanMetrics.CourseSimulationParameters
+      description: Simulation parameters.
+    - id: gradient
+      type: System.Double
+      description: Segment slope ratio (rise/run).
+    - id: progressFraction
+      type: System.Double
+      description: Normalized course progress from 0.0 to 1.0.
+    - id: elevationMeters
+      type: System.Double
+      description: Segment altitude in meters.
+    return:
+      type: System.Double
+      description: Effective speed in kilometers per hour.
+    content.vb: Public Shared Function CalculateSegmentSpeedKmh(p As CourseSimulationParameters, gradient As Double, progressFraction As Double, elevationMeters As Double) As Double
+  overload: SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh*
+  nameWithType.vb: CourseSegmentPhysics.CalculateSegmentSpeedKmh(CourseSimulationParameters, Double, Double, Double)
+  fullName.vb: SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh(SpartanMetrics.CourseSimulationParameters, Double, Double, Double)
+  name.vb: CalculateSegmentSpeedKmh(CourseSimulationParameters, Double, Double, Double)
+- uid: SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC(SpartanMetrics.CourseSimulationParameters,System.Double,System.Double)
+  commentId: M:SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC(SpartanMetrics.CourseSimulationParameters,System.Double,System.Double)
+  id: EstimateAmbientTempC(SpartanMetrics.CourseSimulationParameters,System.Double,System.Double)
+  parent: SpartanMetrics.CourseSegmentPhysics
+  langs:
+  - csharp
+  - vb
+  name: EstimateAmbientTempC(CourseSimulationParameters, double, double)
+  nameWithType: CourseSegmentPhysics.EstimateAmbientTempC(CourseSimulationParameters, double, double)
+  fullName: SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC(SpartanMetrics.CourseSimulationParameters, double, double)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSegmentPhysics.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EstimateAmbientTempC
+    path: SpartanMetrics/SpartanMetrics/CourseSegmentPhysics.cs
+    startLine: 74
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Estimates ambient air temperature in Celsius using a diurnal curve and altitude lapse rate.
+  example: []
+  syntax:
+    content: public static double EstimateAmbientTempC(CourseSimulationParameters p, double hourOfDay, double elevationMeters)
+    parameters:
+    - id: p
+      type: SpartanMetrics.CourseSimulationParameters
+      description: Simulation parameters.
+    - id: hourOfDay
+      type: System.Double
+      description: Local hour of day (0.0 to 24.0).
+    - id: elevationMeters
+      type: System.Double
+      description: Altitude in meters.
+    return:
+      type: System.Double
+      description: Estimated temperature in degrees Celsius.
+    content.vb: Public Shared Function EstimateAmbientTempC(p As CourseSimulationParameters, hourOfDay As Double, elevationMeters As Double) As Double
+  overload: SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC*
+  nameWithType.vb: CourseSegmentPhysics.EstimateAmbientTempC(CourseSimulationParameters, Double, Double)
+  fullName.vb: SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC(SpartanMetrics.CourseSimulationParameters, Double, Double)
+  name.vb: EstimateAmbientTempC(CourseSimulationParameters, Double, Double)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh*
+  commentId: Overload:SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh
+  href: SpartanMetrics.CourseSegmentPhysics.html#SpartanMetrics_CourseSegmentPhysics_CalculateSegmentSpeedKmh_SpartanMetrics_CourseSimulationParameters_System_Double_System_Double_System_Double_
+  name: CalculateSegmentSpeedKmh
+  nameWithType: CourseSegmentPhysics.CalculateSegmentSpeedKmh
+  fullName: SpartanMetrics.CourseSegmentPhysics.CalculateSegmentSpeedKmh
+- uid: SpartanMetrics.CourseSimulationParameters
+  commentId: T:SpartanMetrics.CourseSimulationParameters
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSimulationParameters.html
+  name: CourseSimulationParameters
+  nameWithType: CourseSimulationParameters
+  fullName: SpartanMetrics.CourseSimulationParameters
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC*
+  commentId: Overload:SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC
+  href: SpartanMetrics.CourseSegmentPhysics.html#SpartanMetrics_CourseSegmentPhysics_EstimateAmbientTempC_SpartanMetrics_CourseSimulationParameters_System_Double_System_Double_
+  name: EstimateAmbientTempC
+  nameWithType: CourseSegmentPhysics.EstimateAmbientTempC
+  fullName: SpartanMetrics.CourseSegmentPhysics.EstimateAmbientTempC

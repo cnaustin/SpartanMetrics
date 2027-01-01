@@ -1,0 +1,101 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CourseSportMode
+  commentId: T:SpartanMetrics.CourseSportMode
+  id: CourseSportMode
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CourseSportMode.Cycling
+  - SpartanMetrics.CourseSportMode.RunningAndUltra
+  langs:
+  - csharp
+  - vb
+  name: CourseSportMode
+  nameWithType: CourseSportMode
+  fullName: SpartanMetrics.CourseSportMode
+  type: Enum
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CourseSportMode
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+    startLine: 11
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Supported endurance disciplines for GPX course simulation.
+  example: []
+  syntax:
+    content: public enum CourseSportMode
+    content.vb: Public Enum CourseSportMode
+- uid: SpartanMetrics.CourseSportMode.RunningAndUltra
+  commentId: F:SpartanMetrics.CourseSportMode.RunningAndUltra
+  id: RunningAndUltra
+  parent: SpartanMetrics.CourseSportMode
+  langs:
+  - csharp
+  - vb
+  name: RunningAndUltra
+  nameWithType: CourseSportMode.RunningAndUltra
+  fullName: SpartanMetrics.CourseSportMode.RunningAndUltra
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RunningAndUltra
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Road, trail, or ultra running using Minetti Grade-Adjusted Pace.
+  example: []
+  syntax:
+    content: RunningAndUltra = 0
+    return:
+      type: SpartanMetrics.CourseSportMode
+- uid: SpartanMetrics.CourseSportMode.Cycling
+  commentId: F:SpartanMetrics.CourseSportMode.Cycling
+  id: Cycling
+  parent: SpartanMetrics.CourseSportMode
+  langs:
+  - csharp
+  - vb
+  name: Cycling
+  nameWithType: CourseSportMode.Cycling
+  fullName: SpartanMetrics.CourseSportMode.Cycling
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Cycling
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationEnums.cs
+    startLine: 20
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Cycling using aerodynamic and gravitational power equilibrium.
+  example: []
+  syntax:
+    content: Cycling = 1
+    return:
+      type: SpartanMetrics.CourseSportMode
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: SpartanMetrics.CourseSportMode
+  commentId: T:SpartanMetrics.CourseSportMode
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSportMode.html
+  name: CourseSportMode
+  nameWithType: CourseSportMode
+  fullName: SpartanMetrics.CourseSportMode

@@ -1,0 +1,714 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  commentId: T:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  id: StructuredWorkoutEngine.WorkoutStep
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.#ctor(SpartanMetrics.StructuredWorkoutEngine.StepKind,System.String,System.Double,System.Int32,System.Int32,System.Double,System.Int32)
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Kind
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Minutes
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Name
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffMinutes
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffPctFtp
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.PctFtp
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Repeats
+  langs:
+  - csharp
+  - vb
+  name: StructuredWorkoutEngine.WorkoutStep
+  nameWithType: StructuredWorkoutEngine.WorkoutStep
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WorkoutStep
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents a single structured workout segment or interval block.
+  example: []
+  syntax:
+    content: 'public sealed record StructuredWorkoutEngine.WorkoutStep : IEquatable<StructuredWorkoutEngine.WorkoutStep>'
+    content.vb: Public NotInheritable Class StructuredWorkoutEngine.WorkoutStep Implements IEquatable(Of StructuredWorkoutEngine.WorkoutStep)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{SpartanMetrics.StructuredWorkoutEngine.WorkoutStep}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.#ctor(SpartanMetrics.StructuredWorkoutEngine.StepKind,System.String,System.Double,System.Int32,System.Int32,System.Double,System.Int32)
+  commentId: M:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.#ctor(SpartanMetrics.StructuredWorkoutEngine.StepKind,System.String,System.Double,System.Int32,System.Int32,System.Double,System.Int32)
+  id: '#ctor(SpartanMetrics.StructuredWorkoutEngine.StepKind,System.String,System.Double,System.Int32,System.Int32,System.Double,System.Int32)'
+  parent: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  langs:
+  - csharp
+  - vb
+  name: WorkoutStep(StepKind, string, double, int, int, double, int)
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.WorkoutStep(StructuredWorkoutEngine.StepKind, string, double, int, int, double, int)
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.WorkoutStep(SpartanMetrics.StructuredWorkoutEngine.StepKind, string, double, int, int, double, int)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents a single structured workout segment or interval block.
+  example: []
+  syntax:
+    content: public WorkoutStep(StructuredWorkoutEngine.StepKind Kind, string Name, double Minutes, int PctFtp, int Repeats = 1, double OffMinutes = 0, int OffPctFtp = 55)
+    parameters:
+    - id: Kind
+      type: SpartanMetrics.StructuredWorkoutEngine.StepKind
+      description: Segment type.
+    - id: Name
+      type: System.String
+      description: Display label.
+    - id: Minutes
+      type: System.Double
+      description: Work duration in minutes.
+    - id: PctFtp
+      type: System.Int32
+      description: Target intensity as % FTP or % Threshold.
+    - id: Repeats
+      type: System.Int32
+      description: Repeat count for intervals.
+    - id: OffMinutes
+      type: System.Double
+      description: Recovery duration in minutes.
+    - id: OffPctFtp
+      type: System.Int32
+      description: Recovery intensity percentage.
+    content.vb: Public Sub New(Kind As StructuredWorkoutEngine.StepKind, Name As String, Minutes As Double, PctFtp As Integer, Repeats As Integer = 1, OffMinutes As Double = 0, OffPctFtp As Integer = 55)
+  overload: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.#ctor*
+  nameWithType.vb: StructuredWorkoutEngine.WorkoutStep.New(StructuredWorkoutEngine.StepKind, String, Double, Integer, Integer, Double, Integer)
+  fullName.vb: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.New(SpartanMetrics.StructuredWorkoutEngine.StepKind, String, Double, Integer, Integer, Double, Integer)
+  name.vb: New(StepKind, String, Double, Integer, Integer, Double, Integer)
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Kind
+  commentId: P:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Kind
+  id: Kind
+  parent: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  langs:
+  - csharp
+  - vb
+  name: Kind
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.Kind
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Kind
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Kind
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Segment type.
+  example: []
+  syntax:
+    content: public StructuredWorkoutEngine.StepKind Kind { get; init; }
+    parameters: []
+    return:
+      type: SpartanMetrics.StructuredWorkoutEngine.StepKind
+    content.vb: Public Property Kind As StructuredWorkoutEngine.StepKind
+  overload: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Kind*
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Name
+  commentId: P:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Name
+  id: Name
+  parent: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.Name
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Name
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Name
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Display label.
+  example: []
+  syntax:
+    content: public string Name { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Name As String
+  overload: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Name*
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Minutes
+  commentId: P:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Minutes
+  id: Minutes
+  parent: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  langs:
+  - csharp
+  - vb
+  name: Minutes
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.Minutes
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Minutes
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Minutes
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Work duration in minutes.
+  example: []
+  syntax:
+    content: public double Minutes { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Minutes As Double
+  overload: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Minutes*
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.PctFtp
+  commentId: P:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.PctFtp
+  id: PctFtp
+  parent: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  langs:
+  - csharp
+  - vb
+  name: PctFtp
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.PctFtp
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.PctFtp
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PctFtp
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Target intensity as % FTP or % Threshold.
+  example: []
+  syntax:
+    content: public int PctFtp { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property PctFtp As Integer
+  overload: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.PctFtp*
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Repeats
+  commentId: P:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Repeats
+  id: Repeats
+  parent: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  langs:
+  - csharp
+  - vb
+  name: Repeats
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.Repeats
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Repeats
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Repeats
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Repeat count for intervals.
+  example: []
+  syntax:
+    content: public int Repeats { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Repeats As Integer
+  overload: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Repeats*
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffMinutes
+  commentId: P:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffMinutes
+  id: OffMinutes
+  parent: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  langs:
+  - csharp
+  - vb
+  name: OffMinutes
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.OffMinutes
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffMinutes
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: OffMinutes
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Recovery duration in minutes.
+  example: []
+  syntax:
+    content: public double OffMinutes { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property OffMinutes As Double
+  overload: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffMinutes*
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffPctFtp
+  commentId: P:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffPctFtp
+  id: OffPctFtp
+  parent: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  langs:
+  - csharp
+  - vb
+  name: OffPctFtp
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.OffPctFtp
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffPctFtp
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: OffPctFtp
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Recovery intensity percentage.
+  example: []
+  syntax:
+    content: public int OffPctFtp { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property OffPctFtp As Integer
+  overload: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffPctFtp*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{SpartanMetrics.StructuredWorkoutEngine.WorkoutStep}
+  commentId: T:System.IEquatable{SpartanMetrics.StructuredWorkoutEngine.WorkoutStep}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<StructuredWorkoutEngine.WorkoutStep>
+  nameWithType: IEquatable<StructuredWorkoutEngine.WorkoutStep>
+  fullName: System.IEquatable<SpartanMetrics.StructuredWorkoutEngine.WorkoutStep>
+  nameWithType.vb: IEquatable(Of StructuredWorkoutEngine.WorkoutStep)
+  fullName.vb: System.IEquatable(Of SpartanMetrics.StructuredWorkoutEngine.WorkoutStep)
+  name.vb: IEquatable(Of StructuredWorkoutEngine.WorkoutStep)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+    name: WorkoutStep
+    href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+    name: WorkoutStep
+    href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.#ctor*
+  commentId: Overload:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.#ctor
+  href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html#SpartanMetrics_StructuredWorkoutEngine_WorkoutStep__ctor_SpartanMetrics_StructuredWorkoutEngine_StepKind_System_String_System_Double_System_Int32_System_Int32_System_Double_System_Int32_
+  name: WorkoutStep
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.WorkoutStep
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.WorkoutStep
+  nameWithType.vb: StructuredWorkoutEngine.WorkoutStep.New
+  fullName.vb: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.New
+  name.vb: New
+- uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  commentId: T:SpartanMetrics.StructuredWorkoutEngine.StepKind
+  parent: SpartanMetrics
+  href: SpartanMetrics.StructuredWorkoutEngine.html
+  name: StructuredWorkoutEngine.StepKind
+  nameWithType: StructuredWorkoutEngine.StepKind
+  fullName: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  spec.csharp:
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+    name: StepKind
+    href: SpartanMetrics.StructuredWorkoutEngine.StepKind.html
+  spec.vb:
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+    name: StepKind
+    href: SpartanMetrics.StructuredWorkoutEngine.StepKind.html
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Kind*
+  commentId: Overload:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Kind
+  href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html#SpartanMetrics_StructuredWorkoutEngine_WorkoutStep_Kind
+  name: Kind
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.Kind
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Kind
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Name*
+  commentId: Overload:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Name
+  href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html#SpartanMetrics_StructuredWorkoutEngine_WorkoutStep_Name
+  name: Name
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.Name
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Name
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Minutes*
+  commentId: Overload:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Minutes
+  href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html#SpartanMetrics_StructuredWorkoutEngine_WorkoutStep_Minutes
+  name: Minutes
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.Minutes
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Minutes
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.PctFtp*
+  commentId: Overload:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.PctFtp
+  href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html#SpartanMetrics_StructuredWorkoutEngine_WorkoutStep_PctFtp
+  name: PctFtp
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.PctFtp
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.PctFtp
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Repeats*
+  commentId: Overload:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Repeats
+  href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html#SpartanMetrics_StructuredWorkoutEngine_WorkoutStep_Repeats
+  name: Repeats
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.Repeats
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.Repeats
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffMinutes*
+  commentId: Overload:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffMinutes
+  href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html#SpartanMetrics_StructuredWorkoutEngine_WorkoutStep_OffMinutes
+  name: OffMinutes
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.OffMinutes
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffMinutes
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffPctFtp*
+  commentId: Overload:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffPctFtp
+  href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html#SpartanMetrics_StructuredWorkoutEngine_WorkoutStep_OffPctFtp
+  name: OffPctFtp
+  nameWithType: StructuredWorkoutEngine.WorkoutStep.OffPctFtp
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.OffPctFtp

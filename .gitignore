@@ -43,7 +43,6 @@ artifacts/
 ## DocFX Generated Site & Metadata
 _site/
 _site_*/
-api/*.yml
 !api/index.md
 !api/.manifest
 obj/.cache/

@@ -1,0 +1,557 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.WorkoutNoteEntry
+  commentId: T:SpartanMetrics.WorkoutNoteEntry
+  id: WorkoutNoteEntry
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.WorkoutNoteEntry.GearName
+  - SpartanMetrics.WorkoutNoteEntry.IsRaceOrKeyWorkout
+  - SpartanMetrics.WorkoutNoteEntry.Notes
+  - SpartanMetrics.WorkoutNoteEntry.Nutrition
+  - SpartanMetrics.WorkoutNoteEntry.Rpe
+  - SpartanMetrics.WorkoutNoteEntry.Weather
+  - SpartanMetrics.WorkoutNoteEntry.WorkoutKey
+  langs:
+  - csharp
+  - vb
+  name: WorkoutNoteEntry
+  nameWithType: WorkoutNoteEntry
+  fullName: SpartanMetrics.WorkoutNoteEntry
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WorkoutNoteEntry
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 26
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Stores user-entered subjective context, gear assignment, and race flags for a single workout.
+  example: []
+  syntax:
+    content: public sealed class WorkoutNoteEntry
+    content.vb: Public NotInheritable Class WorkoutNoteEntry
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.WorkoutNoteEntry.WorkoutKey
+  commentId: P:SpartanMetrics.WorkoutNoteEntry.WorkoutKey
+  id: WorkoutKey
+  parent: SpartanMetrics.WorkoutNoteEntry
+  langs:
+  - csharp
+  - vb
+  name: WorkoutKey
+  nameWithType: WorkoutNoteEntry.WorkoutKey
+  fullName: SpartanMetrics.WorkoutNoteEntry.WorkoutKey
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WorkoutKey
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 31
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the unique identifier key used to track and deduplicate the workout record.
+  example: []
+  syntax:
+    content: public string WorkoutKey { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property WorkoutKey As String
+  overload: SpartanMetrics.WorkoutNoteEntry.WorkoutKey*
+- uid: SpartanMetrics.WorkoutNoteEntry.Rpe
+  commentId: P:SpartanMetrics.WorkoutNoteEntry.Rpe
+  id: Rpe
+  parent: SpartanMetrics.WorkoutNoteEntry
+  langs:
+  - csharp
+  - vb
+  name: Rpe
+  nameWithType: WorkoutNoteEntry.Rpe
+  fullName: SpartanMetrics.WorkoutNoteEntry.Rpe
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Rpe
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 36
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the Rate of Perceived Exertion (RPE) score for the workout.
+  example: []
+  syntax:
+    content: public int Rpe { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Rpe As Integer
+  overload: SpartanMetrics.WorkoutNoteEntry.Rpe*
+- uid: SpartanMetrics.WorkoutNoteEntry.GearName
+  commentId: P:SpartanMetrics.WorkoutNoteEntry.GearName
+  id: GearName
+  parent: SpartanMetrics.WorkoutNoteEntry
+  langs:
+  - csharp
+  - vb
+  name: GearName
+  nameWithType: WorkoutNoteEntry.GearName
+  fullName: SpartanMetrics.WorkoutNoteEntry.GearName
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GearName
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 43
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the name of the gear or equipment (such as shoes or bike) used during the workout.
+  example: []
+  syntax:
+    content: public string GearName { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property GearName As String
+  overload: SpartanMetrics.WorkoutNoteEntry.GearName*
+- uid: SpartanMetrics.WorkoutNoteEntry.Weather
+  commentId: P:SpartanMetrics.WorkoutNoteEntry.Weather
+  id: Weather
+  parent: SpartanMetrics.WorkoutNoteEntry
+  langs:
+  - csharp
+  - vb
+  name: Weather
+  nameWithType: WorkoutNoteEntry.Weather
+  fullName: SpartanMetrics.WorkoutNoteEntry.Weather
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Weather
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 48
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the weather conditions recorded during the workout.
+  example: []
+  syntax:
+    content: public string Weather { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Weather As String
+  overload: SpartanMetrics.WorkoutNoteEntry.Weather*
+- uid: SpartanMetrics.WorkoutNoteEntry.Nutrition
+  commentId: P:SpartanMetrics.WorkoutNoteEntry.Nutrition
+  id: Nutrition
+  parent: SpartanMetrics.WorkoutNoteEntry
+  langs:
+  - csharp
+  - vb
+  name: Nutrition
+  nameWithType: WorkoutNoteEntry.Nutrition
+  fullName: SpartanMetrics.WorkoutNoteEntry.Nutrition
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Nutrition
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 53
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the nutrition and hydration details logged for the workout.
+  example: []
+  syntax:
+    content: public string Nutrition { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Nutrition As String
+  overload: SpartanMetrics.WorkoutNoteEntry.Nutrition*
+- uid: SpartanMetrics.WorkoutNoteEntry.Notes
+  commentId: P:SpartanMetrics.WorkoutNoteEntry.Notes
+  id: Notes
+  parent: SpartanMetrics.WorkoutNoteEntry
+  langs:
+  - csharp
+  - vb
+  name: Notes
+  nameWithType: WorkoutNoteEntry.Notes
+  fullName: SpartanMetrics.WorkoutNoteEntry.Notes
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Notes
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 58
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets additional user notes or comments about the workout.
+  example: []
+  syntax:
+    content: public string Notes { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Notes As String
+  overload: SpartanMetrics.WorkoutNoteEntry.Notes*
+- uid: SpartanMetrics.WorkoutNoteEntry.IsRaceOrKeyWorkout
+  commentId: P:SpartanMetrics.WorkoutNoteEntry.IsRaceOrKeyWorkout
+  id: IsRaceOrKeyWorkout
+  parent: SpartanMetrics.WorkoutNoteEntry
+  langs:
+  - csharp
+  - vb
+  name: IsRaceOrKeyWorkout
+  nameWithType: WorkoutNoteEntry.IsRaceOrKeyWorkout
+  fullName: SpartanMetrics.WorkoutNoteEntry.IsRaceOrKeyWorkout
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: IsRaceOrKeyWorkout
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 63
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets a value indicating whether the workout was a race or key training session.
+  example: []
+  syntax:
+    content: public bool IsRaceOrKeyWorkout { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsRaceOrKeyWorkout As Boolean
+  overload: SpartanMetrics.WorkoutNoteEntry.IsRaceOrKeyWorkout*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.WorkoutNoteEntry.WorkoutKey*
+  commentId: Overload:SpartanMetrics.WorkoutNoteEntry.WorkoutKey
+  href: SpartanMetrics.WorkoutNoteEntry.html#SpartanMetrics_WorkoutNoteEntry_WorkoutKey
+  name: WorkoutKey
+  nameWithType: WorkoutNoteEntry.WorkoutKey
+  fullName: SpartanMetrics.WorkoutNoteEntry.WorkoutKey
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.WorkoutNoteEntry.Rpe*
+  commentId: Overload:SpartanMetrics.WorkoutNoteEntry.Rpe
+  href: SpartanMetrics.WorkoutNoteEntry.html#SpartanMetrics_WorkoutNoteEntry_Rpe
+  name: Rpe
+  nameWithType: WorkoutNoteEntry.Rpe
+  fullName: SpartanMetrics.WorkoutNoteEntry.Rpe
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.WorkoutNoteEntry.GearName*
+  commentId: Overload:SpartanMetrics.WorkoutNoteEntry.GearName
+  href: SpartanMetrics.WorkoutNoteEntry.html#SpartanMetrics_WorkoutNoteEntry_GearName
+  name: GearName
+  nameWithType: WorkoutNoteEntry.GearName
+  fullName: SpartanMetrics.WorkoutNoteEntry.GearName
+- uid: SpartanMetrics.WorkoutNoteEntry.Weather*
+  commentId: Overload:SpartanMetrics.WorkoutNoteEntry.Weather
+  href: SpartanMetrics.WorkoutNoteEntry.html#SpartanMetrics_WorkoutNoteEntry_Weather
+  name: Weather
+  nameWithType: WorkoutNoteEntry.Weather
+  fullName: SpartanMetrics.WorkoutNoteEntry.Weather
+- uid: SpartanMetrics.WorkoutNoteEntry.Nutrition*
+  commentId: Overload:SpartanMetrics.WorkoutNoteEntry.Nutrition
+  href: SpartanMetrics.WorkoutNoteEntry.html#SpartanMetrics_WorkoutNoteEntry_Nutrition
+  name: Nutrition
+  nameWithType: WorkoutNoteEntry.Nutrition
+  fullName: SpartanMetrics.WorkoutNoteEntry.Nutrition
+- uid: SpartanMetrics.WorkoutNoteEntry.Notes*
+  commentId: Overload:SpartanMetrics.WorkoutNoteEntry.Notes
+  href: SpartanMetrics.WorkoutNoteEntry.html#SpartanMetrics_WorkoutNoteEntry_Notes
+  name: Notes
+  nameWithType: WorkoutNoteEntry.Notes
+  fullName: SpartanMetrics.WorkoutNoteEntry.Notes
+- uid: SpartanMetrics.WorkoutNoteEntry.IsRaceOrKeyWorkout*
+  commentId: Overload:SpartanMetrics.WorkoutNoteEntry.IsRaceOrKeyWorkout
+  href: SpartanMetrics.WorkoutNoteEntry.html#SpartanMetrics_WorkoutNoteEntry_IsRaceOrKeyWorkout
+  name: IsRaceOrKeyWorkout
+  nameWithType: WorkoutNoteEntry.IsRaceOrKeyWorkout
+  fullName: SpartanMetrics.WorkoutNoteEntry.IsRaceOrKeyWorkout
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

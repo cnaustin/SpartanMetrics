@@ -1,0 +1,929 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.BiometricImporterMapper
+  commentId: T:SpartanMetrics.BiometricImporterMapper
+  id: BiometricImporterMapper
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.BiometricImporterMapper.BiometricsFilePath
+  - SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  - SpartanMetrics.BiometricImporterMapper.LoadBiometricHistory
+  - SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics(System.Collections.Generic.IEnumerable{SpartanMetrics.DailyBiometricRecord})
+  - SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile(System.String)
+  - SpartanMetrics.BiometricImporterMapper.ReadNullableDouble(System.Text.Json.JsonElement,System.String[])
+  - SpartanMetrics.BiometricImporterMapper.TryReadDate(System.Text.Json.JsonElement,System.DateTime@)
+  langs:
+  - csharp
+  - vb
+  name: BiometricImporterMapper
+  nameWithType: BiometricImporterMapper
+  fullName: SpartanMetrics.BiometricImporterMapper
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BiometricImporterMapper
+    path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Converts wearable recovery exports and workout history into normalized <xref href="SpartanMetrics.DailyBiometricRecord" data-throw-if-not-resolved="false"></xref> items.
+  example: []
+  syntax:
+    content: public static class BiometricImporterMapper
+    content.vb: Public Module BiometricImporterMapper
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.BiometricImporterMapper.BiometricsFilePath
+  commentId: F:SpartanMetrics.BiometricImporterMapper.BiometricsFilePath
+  id: BiometricsFilePath
+  parent: SpartanMetrics.BiometricImporterMapper
+  langs:
+  - csharp
+  - vb
+  name: BiometricsFilePath
+  nameWithType: BiometricImporterMapper.BiometricsFilePath
+  fullName: SpartanMetrics.BiometricImporterMapper.BiometricsFilePath
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BiometricsFilePath
+    path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string BiometricsFilePath
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly BiometricsFilePath As String
+- uid: SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  commentId: M:SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  id: BuildFallbackFromWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  parent: SpartanMetrics.BiometricImporterMapper
+  langs:
+  - csharp
+  - vb
+  name: BuildFallbackFromWorkouts(IEnumerable<WorkoutSummary>)
+  nameWithType: BiometricImporterMapper.BuildFallbackFromWorkouts(IEnumerable<WorkoutSummary>)
+  fullName: SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts(System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BuildFallbackFromWorkouts
+    path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+    startLine: 31
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Loads all persisted <xref href="SpartanMetrics.DailyBiometricRecord" data-throw-if-not-resolved="false"></xref> entries from local disk.
+  example: []
+  syntax:
+    content: public static List<DailyBiometricRecord> BuildFallbackFromWorkouts(IEnumerable<WorkoutSummary> workouts)
+    parameters:
+    - id: workouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.DailyBiometricRecord}
+      description: A chronologically sorted list of saved daily biometric records.
+    content.vb: Public Shared Function BuildFallbackFromWorkouts(workouts As IEnumerable(Of WorkoutSummary)) As List(Of DailyBiometricRecord)
+  overload: SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts*
+  nameWithType.vb: BiometricImporterMapper.BuildFallbackFromWorkouts(IEnumerable(Of WorkoutSummary))
+  fullName.vb: SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts(System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary))
+  name.vb: BuildFallbackFromWorkouts(IEnumerable(Of WorkoutSummary))
+- uid: SpartanMetrics.BiometricImporterMapper.LoadBiometricHistory
+  commentId: M:SpartanMetrics.BiometricImporterMapper.LoadBiometricHistory
+  id: LoadBiometricHistory
+  parent: SpartanMetrics.BiometricImporterMapper
+  langs:
+  - csharp
+  - vb
+  name: LoadBiometricHistory()
+  nameWithType: BiometricImporterMapper.LoadBiometricHistory()
+  fullName: SpartanMetrics.BiometricImporterMapper.LoadBiometricHistory()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LoadBiometricHistory
+    path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+    startLine: 42
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Loads persisted biometric recovery records from local storage.
+  example: []
+  syntax:
+    content: public static List<DailyBiometricRecord> LoadBiometricHistory()
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.DailyBiometricRecord}
+    content.vb: Public Shared Function LoadBiometricHistory() As List(Of DailyBiometricRecord)
+  overload: SpartanMetrics.BiometricImporterMapper.LoadBiometricHistory*
+- uid: SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics(System.Collections.Generic.IEnumerable{SpartanMetrics.DailyBiometricRecord})
+  commentId: M:SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics(System.Collections.Generic.IEnumerable{SpartanMetrics.DailyBiometricRecord})
+  id: MergeAndSaveBiometrics(System.Collections.Generic.IEnumerable{SpartanMetrics.DailyBiometricRecord})
+  parent: SpartanMetrics.BiometricImporterMapper
+  langs:
+  - csharp
+  - vb
+  name: MergeAndSaveBiometrics(IEnumerable<DailyBiometricRecord>)
+  nameWithType: BiometricImporterMapper.MergeAndSaveBiometrics(IEnumerable<DailyBiometricRecord>)
+  fullName: SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics(System.Collections.Generic.IEnumerable<SpartanMetrics.DailyBiometricRecord>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MergeAndSaveBiometrics
+    path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+    startLine: 56
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Merges incoming biometric records by calendar date and saves the updated history to disk.
+  example: []
+  syntax:
+    content: public static List<DailyBiometricRecord> MergeAndSaveBiometrics(IEnumerable<DailyBiometricRecord> incomingRecords)
+    parameters:
+    - id: incomingRecords
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.DailyBiometricRecord}
+      description: Newly imported daily biometric records to merge.
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.DailyBiometricRecord}
+      description: The complete merged and sorted list of <xref href="SpartanMetrics.DailyBiometricRecord" data-throw-if-not-resolved="false"></xref> entries.
+    content.vb: Public Shared Function MergeAndSaveBiometrics(incomingRecords As IEnumerable(Of DailyBiometricRecord)) As List(Of DailyBiometricRecord)
+  overload: SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics*
+  nameWithType.vb: BiometricImporterMapper.MergeAndSaveBiometrics(IEnumerable(Of DailyBiometricRecord))
+  fullName.vb: SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics(System.Collections.Generic.IEnumerable(Of SpartanMetrics.DailyBiometricRecord))
+  name.vb: MergeAndSaveBiometrics(IEnumerable(Of DailyBiometricRecord))
+- uid: SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile(System.String)
+  commentId: M:SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile(System.String)
+  id: ParseBiometricJsonFile(System.String)
+  parent: SpartanMetrics.BiometricImporterMapper
+  langs:
+  - csharp
+  - vb
+  name: ParseBiometricJsonFile(string)
+  nameWithType: BiometricImporterMapper.ParseBiometricJsonFile(string)
+  fullName: SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ParseBiometricJsonFile
+    path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+    startLine: 96
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Parses an Oura Ring or Apple Health JSON export file into <xref href="SpartanMetrics.DailyBiometricRecord" data-throw-if-not-resolved="false"></xref> items.
+  example: []
+  syntax:
+    content: public static List<DailyBiometricRecord> ParseBiometricJsonFile(string filePath)
+    parameters:
+    - id: filePath
+      type: System.String
+      description: Full path to the exported JSON recovery file.
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.DailyBiometricRecord}
+      description: A list of parsed <xref href="SpartanMetrics.DailyBiometricRecord" data-throw-if-not-resolved="false"></xref> entries.
+    content.vb: Public Shared Function ParseBiometricJsonFile(filePath As String) As List(Of DailyBiometricRecord)
+  overload: SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile*
+  nameWithType.vb: BiometricImporterMapper.ParseBiometricJsonFile(String)
+  fullName.vb: SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile(String)
+  name.vb: ParseBiometricJsonFile(String)
+- uid: SpartanMetrics.BiometricImporterMapper.TryReadDate(System.Text.Json.JsonElement,System.DateTime@)
+  commentId: M:SpartanMetrics.BiometricImporterMapper.TryReadDate(System.Text.Json.JsonElement,System.DateTime@)
+  id: TryReadDate(System.Text.Json.JsonElement,System.DateTime@)
+  parent: SpartanMetrics.BiometricImporterMapper
+  langs:
+  - csharp
+  - vb
+  name: TryReadDate(JsonElement, out DateTime)
+  nameWithType: BiometricImporterMapper.TryReadDate(JsonElement, out DateTime)
+  fullName: SpartanMetrics.BiometricImporterMapper.TryReadDate(System.Text.Json.JsonElement, out System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TryReadDate
+    path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+    startLine: 137
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Attempts to extract a valid calendar date from common JSON date property names.
+  example: []
+  syntax:
+    content: private static bool TryReadDate(JsonElement element, out DateTime date)
+    parameters:
+    - id: element
+      type: System.Text.Json.JsonElement
+      description: The JSON object representing a single daily record.
+    - id: date
+      type: System.DateTime
+      description: The parsed <xref href="System.DateTime" data-throw-if-not-resolved="false"></xref> if found.
+    return:
+      type: System.Boolean
+      description: <code>true</code> if a valid date was parsed; otherwise <code>false</code>.
+    content.vb: Private Shared Function TryReadDate(element As JsonElement, [date] As Date) As Boolean
+  overload: SpartanMetrics.BiometricImporterMapper.TryReadDate*
+  nameWithType.vb: BiometricImporterMapper.TryReadDate(JsonElement, Date)
+  fullName.vb: SpartanMetrics.BiometricImporterMapper.TryReadDate(System.Text.Json.JsonElement, Date)
+  name.vb: TryReadDate(JsonElement, Date)
+- uid: SpartanMetrics.BiometricImporterMapper.ReadNullableDouble(System.Text.Json.JsonElement,System.String[])
+  commentId: M:SpartanMetrics.BiometricImporterMapper.ReadNullableDouble(System.Text.Json.JsonElement,System.String[])
+  id: ReadNullableDouble(System.Text.Json.JsonElement,System.String[])
+  parent: SpartanMetrics.BiometricImporterMapper
+  langs:
+  - csharp
+  - vb
+  name: ReadNullableDouble(JsonElement, params string[])
+  nameWithType: BiometricImporterMapper.ReadNullableDouble(JsonElement, params string[])
+  fullName: SpartanMetrics.BiometricImporterMapper.ReadNullableDouble(System.Text.Json.JsonElement, params string[])
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ReadNullableDouble
+    path: SpartanMetrics/SpartanMetrics/BiometricImporterMapper.cs
+    startLine: 157
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Reads the first matching numeric property from a JSON element across candidate field names.
+  example: []
+  syntax:
+    content: private static double? ReadNullableDouble(JsonElement element, params string[] candidateKeys)
+    parameters:
+    - id: element
+      type: System.Text.Json.JsonElement
+      description: The JSON object to inspect.
+    - id: candidateKeys
+      type: System.String[]
+      description: Ordered property names to check.
+    return:
+      type: System.Nullable{System.Double}
+      description: The numeric value if present; otherwise <code>null</code>.
+    content.vb: Private Shared Function ReadNullableDouble(element As JsonElement, ParamArray candidateKeys As String()) As Double?
+  overload: SpartanMetrics.BiometricImporterMapper.ReadNullableDouble*
+  nameWithType.vb: BiometricImporterMapper.ReadNullableDouble(JsonElement, ParamArray String())
+  fullName.vb: SpartanMetrics.BiometricImporterMapper.ReadNullableDouble(System.Text.Json.JsonElement, ParamArray String())
+  name.vb: ReadNullableDouble(JsonElement, ParamArray String())
+references:
+- uid: SpartanMetrics.DailyBiometricRecord
+  commentId: T:SpartanMetrics.DailyBiometricRecord
+  parent: SpartanMetrics
+  href: SpartanMetrics.DailyBiometricRecord.html
+  name: DailyBiometricRecord
+  nameWithType: DailyBiometricRecord
+  fullName: SpartanMetrics.DailyBiometricRecord
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts*
+  commentId: Overload:SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts
+  href: SpartanMetrics.BiometricImporterMapper.html#SpartanMetrics_BiometricImporterMapper_BuildFallbackFromWorkouts_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__
+  name: BuildFallbackFromWorkouts
+  nameWithType: BiometricImporterMapper.BuildFallbackFromWorkouts
+  fullName: SpartanMetrics.BiometricImporterMapper.BuildFallbackFromWorkouts
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<WorkoutSummary>
+  nameWithType: IEnumerable<WorkoutSummary>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: IEnumerable(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary)
+  name.vb: IEnumerable(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.Collections.Generic.List{SpartanMetrics.DailyBiometricRecord}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.DailyBiometricRecord}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<DailyBiometricRecord>
+  nameWithType: List<DailyBiometricRecord>
+  fullName: System.Collections.Generic.List<SpartanMetrics.DailyBiometricRecord>
+  nameWithType.vb: List(Of DailyBiometricRecord)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.DailyBiometricRecord)
+  name.vb: List(Of DailyBiometricRecord)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.DailyBiometricRecord
+    name: DailyBiometricRecord
+    href: SpartanMetrics.DailyBiometricRecord.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.DailyBiometricRecord
+    name: DailyBiometricRecord
+    href: SpartanMetrics.DailyBiometricRecord.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.BiometricImporterMapper.LoadBiometricHistory*
+  commentId: Overload:SpartanMetrics.BiometricImporterMapper.LoadBiometricHistory
+  href: SpartanMetrics.BiometricImporterMapper.html#SpartanMetrics_BiometricImporterMapper_LoadBiometricHistory
+  name: LoadBiometricHistory
+  nameWithType: BiometricImporterMapper.LoadBiometricHistory
+  fullName: SpartanMetrics.BiometricImporterMapper.LoadBiometricHistory
+- uid: SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics*
+  commentId: Overload:SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics
+  href: SpartanMetrics.BiometricImporterMapper.html#SpartanMetrics_BiometricImporterMapper_MergeAndSaveBiometrics_System_Collections_Generic_IEnumerable_SpartanMetrics_DailyBiometricRecord__
+  name: MergeAndSaveBiometrics
+  nameWithType: BiometricImporterMapper.MergeAndSaveBiometrics
+  fullName: SpartanMetrics.BiometricImporterMapper.MergeAndSaveBiometrics
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.DailyBiometricRecord}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.DailyBiometricRecord}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<DailyBiometricRecord>
+  nameWithType: IEnumerable<DailyBiometricRecord>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.DailyBiometricRecord>
+  nameWithType.vb: IEnumerable(Of DailyBiometricRecord)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.DailyBiometricRecord)
+  name.vb: IEnumerable(Of DailyBiometricRecord)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.DailyBiometricRecord
+    name: DailyBiometricRecord
+    href: SpartanMetrics.DailyBiometricRecord.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.DailyBiometricRecord
+    name: DailyBiometricRecord
+    href: SpartanMetrics.DailyBiometricRecord.html
+  - name: )
+- uid: SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile*
+  commentId: Overload:SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile
+  href: SpartanMetrics.BiometricImporterMapper.html#SpartanMetrics_BiometricImporterMapper_ParseBiometricJsonFile_System_String_
+  name: ParseBiometricJsonFile
+  nameWithType: BiometricImporterMapper.ParseBiometricJsonFile
+  fullName: SpartanMetrics.BiometricImporterMapper.ParseBiometricJsonFile
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.BiometricImporterMapper.TryReadDate*
+  commentId: Overload:SpartanMetrics.BiometricImporterMapper.TryReadDate
+  href: SpartanMetrics.BiometricImporterMapper.html#SpartanMetrics_BiometricImporterMapper_TryReadDate_System_Text_Json_JsonElement_System_DateTime__
+  name: TryReadDate
+  nameWithType: BiometricImporterMapper.TryReadDate
+  fullName: SpartanMetrics.BiometricImporterMapper.TryReadDate
+- uid: System.Text.Json.JsonElement
+  commentId: T:System.Text.Json.JsonElement
+  parent: System.Text.Json
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement
+  name: JsonElement
+  nameWithType: JsonElement
+  fullName: System.Text.Json.JsonElement
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Text.Json
+  commentId: N:System.Text.Json
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Text.Json
+  nameWithType: System.Text.Json
+  fullName: System.Text.Json
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Text
+    name: Text
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.text
+  - name: .
+  - uid: System.Text.Json
+    name: Json
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.text.json
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Text
+    name: Text
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.text
+  - name: .
+  - uid: System.Text.Json
+    name: Json
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.text.json
+- uid: SpartanMetrics.BiometricImporterMapper.ReadNullableDouble*
+  commentId: Overload:SpartanMetrics.BiometricImporterMapper.ReadNullableDouble
+  href: SpartanMetrics.BiometricImporterMapper.html#SpartanMetrics_BiometricImporterMapper_ReadNullableDouble_System_Text_Json_JsonElement_System_String___
+  name: ReadNullableDouble
+  nameWithType: BiometricImporterMapper.ReadNullableDouble
+  fullName: SpartanMetrics.BiometricImporterMapper.ReadNullableDouble
+- uid: System.String[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string[]
+  nameWithType: string[]
+  fullName: string[]
+  nameWithType.vb: String()
+  fullName.vb: String()
+  name.vb: String()
+  spec.csharp:
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+- uid: System.Nullable{System.Double}
+  commentId: T:System.Nullable{System.Double}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double?
+  nameWithType: double?
+  fullName: double?
+  nameWithType.vb: Double?
+  fullName.vb: Double?
+  name.vb: Double?
+  spec.csharp:
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '?'
+  spec.vb:
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )

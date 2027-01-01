@@ -1,0 +1,492 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.ModernUiStyler
+  commentId: T:SpartanMetrics.ModernUiStyler
+  id: ModernUiStyler
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.ModernUiStyler.ApplyToForm(System.Windows.Forms.Form,SpartanMetrics.ThemePalette)
+  - SpartanMetrics.ModernUiStyler.StyleButton(System.Windows.Forms.Button,SpartanMetrics.ThemePalette)
+  - SpartanMetrics.ModernUiStyler.StyleControlTree(System.Windows.Forms.Control,SpartanMetrics.ThemePalette)
+  langs:
+  - csharp
+  - vb
+  name: ModernUiStyler
+  nameWithType: ModernUiStyler
+  fullName: SpartanMetrics.ModernUiStyler
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ModernUiStyler.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ModernUiStyler
+    path: SpartanMetrics/SpartanMetrics/ModernUiStyler.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Applies modern rounded pill geometry, hover transitions, and semantic colors
+
+    to Help, Save, Close, and Cancel buttons across <xref href="SpartanMetrics.MainForm" data-throw-if-not-resolved="false"></xref> and all dialogs.
+  example: []
+  syntax:
+    content: internal static class ModernUiStyler
+    content.vb: Friend Module ModernUiStyler
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.ModernUiStyler.ApplyToForm(System.Windows.Forms.Form,SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.ModernUiStyler.ApplyToForm(System.Windows.Forms.Form,SpartanMetrics.ThemePalette)
+  id: ApplyToForm(System.Windows.Forms.Form,SpartanMetrics.ThemePalette)
+  parent: SpartanMetrics.ModernUiStyler
+  langs:
+  - csharp
+  - vb
+  name: ApplyToForm(Form, ThemePalette)
+  nameWithType: ModernUiStyler.ApplyToForm(Form, ThemePalette)
+  fullName: SpartanMetrics.ModernUiStyler.ApplyToForm(System.Windows.Forms.Form, SpartanMetrics.ThemePalette)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ModernUiStyler.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ApplyToForm
+    path: SpartanMetrics/SpartanMetrics/ModernUiStyler.cs
+    startLine: 27
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Styles all Help, Save, Close, and Cancel buttons on <code class="paramref">form</code>
+
+    and attaches a listener for controls added dynamically afterward.
+  example: []
+  syntax:
+    content: public static void ApplyToForm(Form form, ThemePalette pal)
+    parameters:
+    - id: form
+      type: System.Windows.Forms.Form
+      description: The target <xref href="System.Windows.Forms.Form" data-throw-if-not-resolved="false"></xref> whose buttons should be styled.
+    - id: pal
+      type: SpartanMetrics.ThemePalette
+      description: The active <xref href="SpartanMetrics.ThemePalette" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Public Shared Sub ApplyToForm(form As Form, pal As ThemePalette)
+  overload: SpartanMetrics.ModernUiStyler.ApplyToForm*
+- uid: SpartanMetrics.ModernUiStyler.StyleControlTree(System.Windows.Forms.Control,SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.ModernUiStyler.StyleControlTree(System.Windows.Forms.Control,SpartanMetrics.ThemePalette)
+  id: StyleControlTree(System.Windows.Forms.Control,SpartanMetrics.ThemePalette)
+  parent: SpartanMetrics.ModernUiStyler
+  langs:
+  - csharp
+  - vb
+  name: StyleControlTree(Control, ThemePalette)
+  nameWithType: ModernUiStyler.StyleControlTree(Control, ThemePalette)
+  fullName: SpartanMetrics.ModernUiStyler.StyleControlTree(System.Windows.Forms.Control, SpartanMetrics.ThemePalette)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ModernUiStyler.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StyleControlTree
+    path: SpartanMetrics/SpartanMetrics/ModernUiStyler.cs
+    startLine: 48
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Recursively inspects <code class="paramref">c</code> and styles any Help, Save, Close, or Cancel buttons.
+  example: []
+  syntax:
+    content: public static void StyleControlTree(Control c, ThemePalette pal)
+    parameters:
+    - id: c
+      type: System.Windows.Forms.Control
+      description: The root <xref href="System.Windows.Forms.Control" data-throw-if-not-resolved="false"></xref> to traverse.
+    - id: pal
+      type: SpartanMetrics.ThemePalette
+      description: The active <xref href="SpartanMetrics.ThemePalette" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Public Shared Sub StyleControlTree(c As Control, pal As ThemePalette)
+  overload: SpartanMetrics.ModernUiStyler.StyleControlTree*
+- uid: SpartanMetrics.ModernUiStyler.StyleButton(System.Windows.Forms.Button,SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.ModernUiStyler.StyleButton(System.Windows.Forms.Button,SpartanMetrics.ThemePalette)
+  id: StyleButton(System.Windows.Forms.Button,SpartanMetrics.ThemePalette)
+  parent: SpartanMetrics.ModernUiStyler
+  langs:
+  - csharp
+  - vb
+  name: StyleButton(Button, ThemePalette)
+  nameWithType: ModernUiStyler.StyleButton(Button, ThemePalette)
+  fullName: SpartanMetrics.ModernUiStyler.StyleButton(System.Windows.Forms.Button, SpartanMetrics.ThemePalette)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ModernUiStyler.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StyleButton
+    path: SpartanMetrics/SpartanMetrics/ModernUiStyler.cs
+    startLine: 62
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Applies rounded pill styling and semantic role colors when <code class="paramref">btn</code>
+
+    is a Help, Save, Close, or Cancel button; leaves all other controls untouched.
+  example: []
+  syntax:
+    content: public static void StyleButton(Button btn, ThemePalette pal)
+    parameters:
+    - id: btn
+      type: System.Windows.Forms.Button
+      description: The <xref href="System.Windows.Forms.Button" data-throw-if-not-resolved="false"></xref> control to inspect and style.
+    - id: pal
+      type: SpartanMetrics.ThemePalette
+      description: The active <xref href="SpartanMetrics.ThemePalette" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Public Shared Sub StyleButton(btn As Button, pal As ThemePalette)
+  overload: SpartanMetrics.ModernUiStyler.StyleButton*
+references:
+- uid: SpartanMetrics.MainForm
+  commentId: T:SpartanMetrics.MainForm
+  href: SpartanMetrics.MainForm.html
+  name: MainForm
+  nameWithType: MainForm
+  fullName: SpartanMetrics.MainForm
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Windows.Forms.Form
+  commentId: T:System.Windows.Forms.Form
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.form
+  name: Form
+  nameWithType: Form
+  fullName: System.Windows.Forms.Form
+- uid: SpartanMetrics.ThemePalette
+  commentId: T:SpartanMetrics.ThemePalette
+  parent: SpartanMetrics
+  href: SpartanMetrics.ThemePalette.html
+  name: ThemePalette
+  nameWithType: ThemePalette
+  fullName: SpartanMetrics.ThemePalette
+- uid: SpartanMetrics.ModernUiStyler.ApplyToForm*
+  commentId: Overload:SpartanMetrics.ModernUiStyler.ApplyToForm
+  href: SpartanMetrics.ModernUiStyler.html#SpartanMetrics_ModernUiStyler_ApplyToForm_System_Windows_Forms_Form_SpartanMetrics_ThemePalette_
+  name: ApplyToForm
+  nameWithType: ModernUiStyler.ApplyToForm
+  fullName: SpartanMetrics.ModernUiStyler.ApplyToForm
+- uid: System.Windows.Forms
+  commentId: N:System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Windows.Forms
+  nameWithType: System.Windows.Forms
+  fullName: System.Windows.Forms
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+- uid: System.Windows.Forms.Control
+  commentId: T:System.Windows.Forms.Control
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.control
+  name: Control
+  nameWithType: Control
+  fullName: System.Windows.Forms.Control
+- uid: SpartanMetrics.ModernUiStyler.StyleControlTree*
+  commentId: Overload:SpartanMetrics.ModernUiStyler.StyleControlTree
+  href: SpartanMetrics.ModernUiStyler.html#SpartanMetrics_ModernUiStyler_StyleControlTree_System_Windows_Forms_Control_SpartanMetrics_ThemePalette_
+  name: StyleControlTree
+  nameWithType: ModernUiStyler.StyleControlTree
+  fullName: SpartanMetrics.ModernUiStyler.StyleControlTree
+- uid: System.Windows.Forms.Button
+  commentId: T:System.Windows.Forms.Button
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.button
+  name: Button
+  nameWithType: Button
+  fullName: System.Windows.Forms.Button
+- uid: SpartanMetrics.ModernUiStyler.StyleButton*
+  commentId: Overload:SpartanMetrics.ModernUiStyler.StyleButton
+  href: SpartanMetrics.ModernUiStyler.html#SpartanMetrics_ModernUiStyler_StyleButton_System_Windows_Forms_Button_SpartanMetrics_ThemePalette_
+  name: StyleButton
+  nameWithType: ModernUiStyler.StyleButton
+  fullName: SpartanMetrics.ModernUiStyler.StyleButton

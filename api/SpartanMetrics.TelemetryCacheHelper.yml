@@ -1,0 +1,486 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.TelemetryCacheHelper
+  commentId: T:SpartanMetrics.TelemetryCacheHelper
+  id: TelemetryCacheHelper
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.TelemetryCacheHelper.CacheDir
+  - SpartanMetrics.TelemetryCacheHelper.GetCachePath(SpartanMetrics.WorkoutSummary)
+  - SpartanMetrics.TelemetryCacheHelper.Save``1(SpartanMetrics.WorkoutSummary,``0)
+  - SpartanMetrics.TelemetryCacheHelper.TryLoad``1(SpartanMetrics.WorkoutSummary,``0)
+  langs:
+  - csharp
+  - vb
+  name: TelemetryCacheHelper
+  nameWithType: TelemetryCacheHelper
+  fullName: SpartanMetrics.TelemetryCacheHelper
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TelemetryCacheHelper
+    path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+    startLine: 20
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Provides local JSON disk caching for workout telemetry payloads.
+  example: []
+  syntax:
+    content: internal static class TelemetryCacheHelper
+    content.vb: Friend Module TelemetryCacheHelper
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.TelemetryCacheHelper.CacheDir
+  commentId: F:SpartanMetrics.TelemetryCacheHelper.CacheDir
+  id: CacheDir
+  parent: SpartanMetrics.TelemetryCacheHelper
+  langs:
+  - csharp
+  - vb
+  name: CacheDir
+  nameWithType: TelemetryCacheHelper.CacheDir
+  fullName: SpartanMetrics.TelemetryCacheHelper.CacheDir
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CacheDir
+    path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string CacheDir
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly CacheDir As String
+- uid: SpartanMetrics.TelemetryCacheHelper.GetCachePath(SpartanMetrics.WorkoutSummary)
+  commentId: M:SpartanMetrics.TelemetryCacheHelper.GetCachePath(SpartanMetrics.WorkoutSummary)
+  id: GetCachePath(SpartanMetrics.WorkoutSummary)
+  parent: SpartanMetrics.TelemetryCacheHelper
+  langs:
+  - csharp
+  - vb
+  name: GetCachePath(WorkoutSummary)
+  nameWithType: TelemetryCacheHelper.GetCachePath(WorkoutSummary)
+  fullName: SpartanMetrics.TelemetryCacheHelper.GetCachePath(SpartanMetrics.WorkoutSummary)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetCachePath
+    path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+    startLine: 31
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Computes a safe, deterministic cache file path for the specified <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: private static string GetCachePath(WorkoutSummary workout)
+    parameters:
+    - id: workout
+      type: SpartanMetrics.WorkoutSummary
+      description: The <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref> to build a cache path for.
+    return:
+      type: System.String
+      description: The full file path inside <xref href="SpartanMetrics.TelemetryCacheHelper.CacheDir" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Private Shared Function GetCachePath(workout As WorkoutSummary) As String
+  overload: SpartanMetrics.TelemetryCacheHelper.GetCachePath*
+- uid: SpartanMetrics.TelemetryCacheHelper.TryLoad``1(SpartanMetrics.WorkoutSummary,``0)
+  commentId: M:SpartanMetrics.TelemetryCacheHelper.TryLoad``1(SpartanMetrics.WorkoutSummary,``0)
+  id: TryLoad``1(SpartanMetrics.WorkoutSummary,``0)
+  parent: SpartanMetrics.TelemetryCacheHelper
+  langs:
+  - csharp
+  - vb
+  name: TryLoad<T>(WorkoutSummary, T?)
+  nameWithType: TelemetryCacheHelper.TryLoad<T>(WorkoutSummary, T?)
+  fullName: SpartanMetrics.TelemetryCacheHelper.TryLoad<T>(SpartanMetrics.WorkoutSummary, T?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TryLoad
+    path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+    startLine: 44
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Attempts to load cached telemetry of type <code class="typeparamref">T</code> for <code class="paramref">workout</code> from disk.
+  example: []
+  syntax:
+    content: 'public static T? TryLoad<T>(WorkoutSummary workout, T? template) where T : class'
+    parameters:
+    - id: workout
+      type: SpartanMetrics.WorkoutSummary
+      description: The <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref> whose telemetry is requested.
+    - id: template
+      type: '{T}'
+      description: Unused sample reference used for C# type inference.
+    typeParameters:
+    - id: T
+      description: The telemetry model type.
+    return:
+      type: '{T}'
+      description: The cached telemetry instance if available; otherwise <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.
+    content.vb: Public Shared Function TryLoad(Of T As Class)(workout As WorkoutSummary, template As T) As T
+  overload: SpartanMetrics.TelemetryCacheHelper.TryLoad*
+  nameWithType.vb: TelemetryCacheHelper.TryLoad(Of T)(WorkoutSummary, T)
+  fullName.vb: SpartanMetrics.TelemetryCacheHelper.TryLoad(Of T)(SpartanMetrics.WorkoutSummary, T)
+  name.vb: TryLoad(Of T)(WorkoutSummary, T)
+- uid: SpartanMetrics.TelemetryCacheHelper.Save``1(SpartanMetrics.WorkoutSummary,``0)
+  commentId: M:SpartanMetrics.TelemetryCacheHelper.Save``1(SpartanMetrics.WorkoutSummary,``0)
+  id: Save``1(SpartanMetrics.WorkoutSummary,``0)
+  parent: SpartanMetrics.TelemetryCacheHelper
+  langs:
+  - csharp
+  - vb
+  name: Save<T>(WorkoutSummary, T?)
+  nameWithType: TelemetryCacheHelper.Save<T>(WorkoutSummary, T?)
+  fullName: SpartanMetrics.TelemetryCacheHelper.Save<T>(SpartanMetrics.WorkoutSummary, T?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Save
+    path: SpartanMetrics/SpartanMetrics/TelemetryCacheHelper.cs
+    startLine: 62
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Saves downloaded telemetry of type <code class="typeparamref">T</code> for <code class="paramref">workout</code> to disk.
+  example: []
+  syntax:
+    content: 'public static void Save<T>(WorkoutSummary workout, T? details) where T : class'
+    parameters:
+    - id: workout
+      type: SpartanMetrics.WorkoutSummary
+      description: The <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref> associated with <code class="paramref">details</code>.
+    - id: details
+      type: '{T}'
+      description: The telemetry payload to cache.
+    typeParameters:
+    - id: T
+      description: The telemetry model type.
+    content.vb: Public Shared Sub Save(Of T As Class)(workout As WorkoutSummary, details As T)
+  overload: SpartanMetrics.TelemetryCacheHelper.Save*
+  nameWithType.vb: TelemetryCacheHelper.Save(Of T)(WorkoutSummary, T)
+  fullName.vb: SpartanMetrics.TelemetryCacheHelper.Save(Of T)(SpartanMetrics.WorkoutSummary, T)
+  name.vb: Save(Of T)(WorkoutSummary, T)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.WorkoutSummary
+  commentId: T:SpartanMetrics.WorkoutSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutSummary.html
+  name: WorkoutSummary
+  nameWithType: WorkoutSummary
+  fullName: SpartanMetrics.WorkoutSummary
+- uid: SpartanMetrics.TelemetryCacheHelper.CacheDir
+  commentId: F:SpartanMetrics.TelemetryCacheHelper.CacheDir
+  href: SpartanMetrics.TelemetryCacheHelper.html#SpartanMetrics_TelemetryCacheHelper_CacheDir
+  name: CacheDir
+  nameWithType: TelemetryCacheHelper.CacheDir
+  fullName: SpartanMetrics.TelemetryCacheHelper.CacheDir
+- uid: SpartanMetrics.TelemetryCacheHelper.GetCachePath*
+  commentId: Overload:SpartanMetrics.TelemetryCacheHelper.GetCachePath
+  href: SpartanMetrics.TelemetryCacheHelper.html#SpartanMetrics_TelemetryCacheHelper_GetCachePath_SpartanMetrics_WorkoutSummary_
+  name: GetCachePath
+  nameWithType: TelemetryCacheHelper.GetCachePath
+  fullName: SpartanMetrics.TelemetryCacheHelper.GetCachePath
+- uid: SpartanMetrics.TelemetryCacheHelper.TryLoad*
+  commentId: Overload:SpartanMetrics.TelemetryCacheHelper.TryLoad
+  href: SpartanMetrics.TelemetryCacheHelper.html#SpartanMetrics_TelemetryCacheHelper_TryLoad__1_SpartanMetrics_WorkoutSummary___0_
+  name: TryLoad
+  nameWithType: TelemetryCacheHelper.TryLoad
+  fullName: SpartanMetrics.TelemetryCacheHelper.TryLoad
+- uid: '{T}'
+  commentId: '!:T'
+  definition: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: SpartanMetrics.TelemetryCacheHelper.Save*
+  commentId: Overload:SpartanMetrics.TelemetryCacheHelper.Save
+  href: SpartanMetrics.TelemetryCacheHelper.html#SpartanMetrics_TelemetryCacheHelper_Save__1_SpartanMetrics_WorkoutSummary___0_
+  name: Save
+  nameWithType: TelemetryCacheHelper.Save
+  fullName: SpartanMetrics.TelemetryCacheHelper.Save

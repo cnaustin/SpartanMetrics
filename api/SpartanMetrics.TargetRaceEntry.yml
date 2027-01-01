@@ -1,0 +1,896 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.TargetRaceEntry
+  commentId: T:SpartanMetrics.TargetRaceEntry
+  id: TargetRaceEntry
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.TargetRaceEntry.BikeMiles
+  - SpartanMetrics.TargetRaceEntry.DistanceFromMiles
+  - SpartanMetrics.TargetRaceEntry.DistanceMiles
+  - SpartanMetrics.TargetRaceEntry.FixedTimeDiscipline
+  - SpartanMetrics.TargetRaceEntry.FromAddress
+  - SpartanMetrics.TargetRaceEntry.GoalDurationSeconds
+  - SpartanMetrics.TargetRaceEntry.IsRegistered
+  - SpartanMetrics.TargetRaceEntry.Location
+  - SpartanMetrics.TargetRaceEntry.Name
+  - SpartanMetrics.TargetRaceEntry.RaceDate
+  - SpartanMetrics.TargetRaceEntry.Run2Miles
+  - SpartanMetrics.TargetRaceEntry.RunMiles
+  - SpartanMetrics.TargetRaceEntry.Sport
+  - SpartanMetrics.TargetRaceEntry.SwimMiles
+  - SpartanMetrics.TargetRaceEntry.WebsiteUrl
+  langs:
+  - csharp
+  - vb
+  name: TargetRaceEntry
+  nameWithType: TargetRaceEntry
+  fullName: SpartanMetrics.TargetRaceEntry
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TargetRaceEntry
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 265
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents an upcoming target race configured by the athlete for countdown and pace planning.
+  example: []
+  syntax:
+    content: public sealed class TargetRaceEntry
+    content.vb: Public NotInheritable Class TargetRaceEntry
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.TargetRaceEntry.Name
+  commentId: P:SpartanMetrics.TargetRaceEntry.Name
+  id: Name
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: TargetRaceEntry.Name
+  fullName: SpartanMetrics.TargetRaceEntry.Name
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Name
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 270
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the display name of the target race (for example, <code>"Spartathlon"</code>).
+  example: []
+  syntax:
+    content: public string Name { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Name As String
+  overload: SpartanMetrics.TargetRaceEntry.Name*
+- uid: SpartanMetrics.TargetRaceEntry.RaceDate
+  commentId: P:SpartanMetrics.TargetRaceEntry.RaceDate
+  id: RaceDate
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: RaceDate
+  nameWithType: TargetRaceEntry.RaceDate
+  fullName: SpartanMetrics.TargetRaceEntry.RaceDate
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceDate
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 275
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the calendar date of the race.
+  example: []
+  syntax:
+    content: public DateTime RaceDate { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property RaceDate As Date
+  overload: SpartanMetrics.TargetRaceEntry.RaceDate*
+- uid: SpartanMetrics.TargetRaceEntry.DistanceMiles
+  commentId: P:SpartanMetrics.TargetRaceEntry.DistanceMiles
+  id: DistanceMiles
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: DistanceMiles
+  nameWithType: TargetRaceEntry.DistanceMiles
+  fullName: SpartanMetrics.TargetRaceEntry.DistanceMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DistanceMiles
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 280
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the race distance in miles.
+  example: []
+  syntax:
+    content: public double DistanceMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property DistanceMiles As Double
+  overload: SpartanMetrics.TargetRaceEntry.DistanceMiles*
+- uid: SpartanMetrics.TargetRaceEntry.GoalDurationSeconds
+  commentId: P:SpartanMetrics.TargetRaceEntry.GoalDurationSeconds
+  id: GoalDurationSeconds
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: GoalDurationSeconds
+  nameWithType: TargetRaceEntry.GoalDurationSeconds
+  fullName: SpartanMetrics.TargetRaceEntry.GoalDurationSeconds
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GoalDurationSeconds
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 285
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the target finish duration in total seconds (0 if no time goal is set).
+  example: []
+  syntax:
+    content: public double GoalDurationSeconds { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property GoalDurationSeconds As Double
+  overload: SpartanMetrics.TargetRaceEntry.GoalDurationSeconds*
+- uid: SpartanMetrics.TargetRaceEntry.Sport
+  commentId: P:SpartanMetrics.TargetRaceEntry.Sport
+  id: Sport
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: Sport
+  nameWithType: TargetRaceEntry.Sport
+  fullName: SpartanMetrics.TargetRaceEntry.Sport
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Sport
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 292
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the race discipline (for example, <code>"Running"</code>, <code>"Triathlon"</code>, <code>"Cycling"</code>, or <code>"Swimming"</code>).
+  example: []
+  syntax:
+    content: public string Sport { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Sport As String
+  overload: SpartanMetrics.TargetRaceEntry.Sport*
+- uid: SpartanMetrics.TargetRaceEntry.SwimMiles
+  commentId: P:SpartanMetrics.TargetRaceEntry.SwimMiles
+  id: SwimMiles
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: SwimMiles
+  nameWithType: TargetRaceEntry.SwimMiles
+  fullName: SpartanMetrics.TargetRaceEntry.SwimMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SwimMiles
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 297
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the swim leg distance in miles for triathlon events.
+  example: []
+  syntax:
+    content: public double SwimMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property SwimMiles As Double
+  overload: SpartanMetrics.TargetRaceEntry.SwimMiles*
+- uid: SpartanMetrics.TargetRaceEntry.BikeMiles
+  commentId: P:SpartanMetrics.TargetRaceEntry.BikeMiles
+  id: BikeMiles
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: BikeMiles
+  nameWithType: TargetRaceEntry.BikeMiles
+  fullName: SpartanMetrics.TargetRaceEntry.BikeMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BikeMiles
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 304
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the cycling leg distance in miles for triathlon events.
+  example: []
+  syntax:
+    content: public double BikeMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property BikeMiles As Double
+  overload: SpartanMetrics.TargetRaceEntry.BikeMiles*
+- uid: SpartanMetrics.TargetRaceEntry.RunMiles
+  commentId: P:SpartanMetrics.TargetRaceEntry.RunMiles
+  id: RunMiles
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: RunMiles
+  nameWithType: TargetRaceEntry.RunMiles
+  fullName: SpartanMetrics.TargetRaceEntry.RunMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RunMiles
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 311
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the run leg distance in miles for triathlon events.
+  example: []
+  syntax:
+    content: public double RunMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RunMiles As Double
+  overload: SpartanMetrics.TargetRaceEntry.RunMiles*
+- uid: SpartanMetrics.TargetRaceEntry.Run2Miles
+  commentId: P:SpartanMetrics.TargetRaceEntry.Run2Miles
+  id: Run2Miles
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: Run2Miles
+  nameWithType: TargetRaceEntry.Run2Miles
+  fullName: SpartanMetrics.TargetRaceEntry.Run2Miles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Run2Miles
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 318
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the second run leg distance in miles for duathlon events.
+  example: []
+  syntax:
+    content: public double Run2Miles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Run2Miles As Double
+  overload: SpartanMetrics.TargetRaceEntry.Run2Miles*
+- uid: SpartanMetrics.TargetRaceEntry.FixedTimeDiscipline
+  commentId: P:SpartanMetrics.TargetRaceEntry.FixedTimeDiscipline
+  id: FixedTimeDiscipline
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: FixedTimeDiscipline
+  nameWithType: TargetRaceEntry.FixedTimeDiscipline
+  fullName: SpartanMetrics.TargetRaceEntry.FixedTimeDiscipline
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FixedTimeDiscipline
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 326
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Gets or sets the underlying discipline (e.g., <code>"Run"</code>, <code>"Bike"</code>, <code>"Mountain Bike"</code>, or <code>"Swim"</code>)
+
+    when <xref href="SpartanMetrics.TargetRaceEntry.Sport" data-throw-if-not-resolved="false"></xref> is set to <code>"Fixed Time"</code>.
+  example: []
+  syntax:
+    content: public string FixedTimeDiscipline { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FixedTimeDiscipline As String
+  overload: SpartanMetrics.TargetRaceEntry.FixedTimeDiscipline*
+- uid: SpartanMetrics.TargetRaceEntry.Location
+  commentId: P:SpartanMetrics.TargetRaceEntry.Location
+  id: Location
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: Location
+  nameWithType: TargetRaceEntry.Location
+  fullName: SpartanMetrics.TargetRaceEntry.Location
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Location
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 331
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the race venue city, state, or address.
+  example: []
+  syntax:
+    content: public string Location { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Location As String
+  overload: SpartanMetrics.TargetRaceEntry.Location*
+- uid: SpartanMetrics.TargetRaceEntry.FromAddress
+  commentId: P:SpartanMetrics.TargetRaceEntry.FromAddress
+  id: FromAddress
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: FromAddress
+  nameWithType: TargetRaceEntry.FromAddress
+  fullName: SpartanMetrics.TargetRaceEntry.FromAddress
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FromAddress
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 336
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the athlete's starting address for travel distance and directions.
+  example: []
+  syntax:
+    content: public string FromAddress { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FromAddress As String
+  overload: SpartanMetrics.TargetRaceEntry.FromAddress*
+- uid: SpartanMetrics.TargetRaceEntry.DistanceFromMiles
+  commentId: P:SpartanMetrics.TargetRaceEntry.DistanceFromMiles
+  id: DistanceFromMiles
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: DistanceFromMiles
+  nameWithType: TargetRaceEntry.DistanceFromMiles
+  fullName: SpartanMetrics.TargetRaceEntry.DistanceFromMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DistanceFromMiles
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 341
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the driving distance in miles from <xref href="SpartanMetrics.TargetRaceEntry.FromAddress" data-throw-if-not-resolved="false"></xref> to <xref href="SpartanMetrics.TargetRaceEntry.Location" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public double DistanceFromMiles { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property DistanceFromMiles As Double
+  overload: SpartanMetrics.TargetRaceEntry.DistanceFromMiles*
+- uid: SpartanMetrics.TargetRaceEntry.IsRegistered
+  commentId: P:SpartanMetrics.TargetRaceEntry.IsRegistered
+  id: IsRegistered
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: IsRegistered
+  nameWithType: TargetRaceEntry.IsRegistered
+  fullName: SpartanMetrics.TargetRaceEntry.IsRegistered
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: IsRegistered
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 349
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Gets or sets a value indicating whether the athlete has registered for this race.
+
+    Once set to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, registration cannot be untoggled.
+  example: []
+  syntax:
+    content: public bool IsRegistered { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsRegistered As Boolean
+  overload: SpartanMetrics.TargetRaceEntry.IsRegistered*
+- uid: SpartanMetrics.TargetRaceEntry.WebsiteUrl
+  commentId: P:SpartanMetrics.TargetRaceEntry.WebsiteUrl
+  id: WebsiteUrl
+  parent: SpartanMetrics.TargetRaceEntry
+  langs:
+  - csharp
+  - vb
+  name: WebsiteUrl
+  nameWithType: TargetRaceEntry.WebsiteUrl
+  fullName: SpartanMetrics.TargetRaceEntry.WebsiteUrl
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WebsiteUrl
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 356
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the official website URL for the race.
+  example: []
+  syntax:
+    content: public string WebsiteUrl { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property WebsiteUrl As String
+  overload: SpartanMetrics.TargetRaceEntry.WebsiteUrl*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.TargetRaceEntry.Name*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.Name
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_Name
+  name: Name
+  nameWithType: TargetRaceEntry.Name
+  fullName: SpartanMetrics.TargetRaceEntry.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.TargetRaceEntry.RaceDate*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.RaceDate
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_RaceDate
+  name: RaceDate
+  nameWithType: TargetRaceEntry.RaceDate
+  fullName: SpartanMetrics.TargetRaceEntry.RaceDate
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.TargetRaceEntry.DistanceMiles*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.DistanceMiles
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_DistanceMiles
+  name: DistanceMiles
+  nameWithType: TargetRaceEntry.DistanceMiles
+  fullName: SpartanMetrics.TargetRaceEntry.DistanceMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.TargetRaceEntry.GoalDurationSeconds*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.GoalDurationSeconds
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_GoalDurationSeconds
+  name: GoalDurationSeconds
+  nameWithType: TargetRaceEntry.GoalDurationSeconds
+  fullName: SpartanMetrics.TargetRaceEntry.GoalDurationSeconds
+- uid: SpartanMetrics.TargetRaceEntry.Sport*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.Sport
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_Sport
+  name: Sport
+  nameWithType: TargetRaceEntry.Sport
+  fullName: SpartanMetrics.TargetRaceEntry.Sport
+- uid: SpartanMetrics.TargetRaceEntry.SwimMiles*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.SwimMiles
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_SwimMiles
+  name: SwimMiles
+  nameWithType: TargetRaceEntry.SwimMiles
+  fullName: SpartanMetrics.TargetRaceEntry.SwimMiles
+- uid: SpartanMetrics.TargetRaceEntry.BikeMiles*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.BikeMiles
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_BikeMiles
+  name: BikeMiles
+  nameWithType: TargetRaceEntry.BikeMiles
+  fullName: SpartanMetrics.TargetRaceEntry.BikeMiles
+- uid: SpartanMetrics.TargetRaceEntry.RunMiles*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.RunMiles
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_RunMiles
+  name: RunMiles
+  nameWithType: TargetRaceEntry.RunMiles
+  fullName: SpartanMetrics.TargetRaceEntry.RunMiles
+- uid: SpartanMetrics.TargetRaceEntry.Run2Miles*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.Run2Miles
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_Run2Miles
+  name: Run2Miles
+  nameWithType: TargetRaceEntry.Run2Miles
+  fullName: SpartanMetrics.TargetRaceEntry.Run2Miles
+- uid: SpartanMetrics.TargetRaceEntry.Sport
+  commentId: P:SpartanMetrics.TargetRaceEntry.Sport
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_Sport
+  name: Sport
+  nameWithType: TargetRaceEntry.Sport
+  fullName: SpartanMetrics.TargetRaceEntry.Sport
+- uid: SpartanMetrics.TargetRaceEntry.FixedTimeDiscipline*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.FixedTimeDiscipline
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_FixedTimeDiscipline
+  name: FixedTimeDiscipline
+  nameWithType: TargetRaceEntry.FixedTimeDiscipline
+  fullName: SpartanMetrics.TargetRaceEntry.FixedTimeDiscipline
+- uid: SpartanMetrics.TargetRaceEntry.Location*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.Location
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_Location
+  name: Location
+  nameWithType: TargetRaceEntry.Location
+  fullName: SpartanMetrics.TargetRaceEntry.Location
+- uid: SpartanMetrics.TargetRaceEntry.FromAddress*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.FromAddress
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_FromAddress
+  name: FromAddress
+  nameWithType: TargetRaceEntry.FromAddress
+  fullName: SpartanMetrics.TargetRaceEntry.FromAddress
+- uid: SpartanMetrics.TargetRaceEntry.FromAddress
+  commentId: P:SpartanMetrics.TargetRaceEntry.FromAddress
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_FromAddress
+  name: FromAddress
+  nameWithType: TargetRaceEntry.FromAddress
+  fullName: SpartanMetrics.TargetRaceEntry.FromAddress
+- uid: SpartanMetrics.TargetRaceEntry.Location
+  commentId: P:SpartanMetrics.TargetRaceEntry.Location
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_Location
+  name: Location
+  nameWithType: TargetRaceEntry.Location
+  fullName: SpartanMetrics.TargetRaceEntry.Location
+- uid: SpartanMetrics.TargetRaceEntry.DistanceFromMiles*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.DistanceFromMiles
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_DistanceFromMiles
+  name: DistanceFromMiles
+  nameWithType: TargetRaceEntry.DistanceFromMiles
+  fullName: SpartanMetrics.TargetRaceEntry.DistanceFromMiles
+- uid: SpartanMetrics.TargetRaceEntry.IsRegistered*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.IsRegistered
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_IsRegistered
+  name: IsRegistered
+  nameWithType: TargetRaceEntry.IsRegistered
+  fullName: SpartanMetrics.TargetRaceEntry.IsRegistered
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: SpartanMetrics.TargetRaceEntry.WebsiteUrl*
+  commentId: Overload:SpartanMetrics.TargetRaceEntry.WebsiteUrl
+  href: SpartanMetrics.TargetRaceEntry.html#SpartanMetrics_TargetRaceEntry_WebsiteUrl
+  name: WebsiteUrl
+  nameWithType: TargetRaceEntry.WebsiteUrl
+  fullName: SpartanMetrics.TargetRaceEntry.WebsiteUrl

@@ -1,0 +1,582 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.PeakPerformanceRecord
+  commentId: T:SpartanMetrics.PeakPerformanceRecord
+  id: PeakPerformanceRecord
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.PeakPerformanceRecord.AchievedDate
+  - SpartanMetrics.PeakPerformanceRecord.Category
+  - SpartanMetrics.PeakPerformanceRecord.FormattedValue
+  - SpartanMetrics.PeakPerformanceRecord.RawSortMetric
+  - SpartanMetrics.PeakPerformanceRecord.Sport
+  - SpartanMetrics.PeakPerformanceRecord.WindowLabel
+  - SpartanMetrics.PeakPerformanceRecord.WorkoutKey
+  langs:
+  - csharp
+  - vb
+  name: PeakPerformanceRecord
+  nameWithType: PeakPerformanceRecord
+  fullName: SpartanMetrics.PeakPerformanceRecord
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PeakPerformanceRecord
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 83
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents an automatically detected personal record across a specific time window.
+  example: []
+  syntax:
+    content: public class PeakPerformanceRecord
+    content.vb: Public Class PeakPerformanceRecord
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.PeakPerformanceRecord.Sport
+  commentId: P:SpartanMetrics.PeakPerformanceRecord.Sport
+  id: Sport
+  parent: SpartanMetrics.PeakPerformanceRecord
+  langs:
+  - csharp
+  - vb
+  name: Sport
+  nameWithType: PeakPerformanceRecord.Sport
+  fullName: SpartanMetrics.PeakPerformanceRecord.Sport
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Sport
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 87
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the sport discipline for the personal record.
+  example: []
+  syntax:
+    content: public string Sport { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Sport As String
+  overload: SpartanMetrics.PeakPerformanceRecord.Sport*
+- uid: SpartanMetrics.PeakPerformanceRecord.Category
+  commentId: P:SpartanMetrics.PeakPerformanceRecord.Category
+  id: Category
+  parent: SpartanMetrics.PeakPerformanceRecord
+  langs:
+  - csharp
+  - vb
+  name: Category
+  nameWithType: PeakPerformanceRecord.Category
+  fullName: SpartanMetrics.PeakPerformanceRecord.Category
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Category
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 92
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the benchmark category such as Best 5K+ Pace or Longest Distance.
+  example: []
+  syntax:
+    content: public string Category { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Category As String
+  overload: SpartanMetrics.PeakPerformanceRecord.Category*
+- uid: SpartanMetrics.PeakPerformanceRecord.WindowLabel
+  commentId: P:SpartanMetrics.PeakPerformanceRecord.WindowLabel
+  id: WindowLabel
+  parent: SpartanMetrics.PeakPerformanceRecord
+  langs:
+  - csharp
+  - vb
+  name: WindowLabel
+  nameWithType: PeakPerformanceRecord.WindowLabel
+  fullName: SpartanMetrics.PeakPerformanceRecord.WindowLabel
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WindowLabel
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 97
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the evaluation window label such as 90-Day, Yearly, or All-Time.
+  example: []
+  syntax:
+    content: public string WindowLabel { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property WindowLabel As String
+  overload: SpartanMetrics.PeakPerformanceRecord.WindowLabel*
+- uid: SpartanMetrics.PeakPerformanceRecord.FormattedValue
+  commentId: P:SpartanMetrics.PeakPerformanceRecord.FormattedValue
+  id: FormattedValue
+  parent: SpartanMetrics.PeakPerformanceRecord
+  langs:
+  - csharp
+  - vb
+  name: FormattedValue
+  nameWithType: PeakPerformanceRecord.FormattedValue
+  fullName: SpartanMetrics.PeakPerformanceRecord.FormattedValue
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormattedValue
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 102
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the human-readable formatted performance value.
+  example: []
+  syntax:
+    content: public string FormattedValue { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FormattedValue As String
+  overload: SpartanMetrics.PeakPerformanceRecord.FormattedValue*
+- uid: SpartanMetrics.PeakPerformanceRecord.RawSortMetric
+  commentId: P:SpartanMetrics.PeakPerformanceRecord.RawSortMetric
+  id: RawSortMetric
+  parent: SpartanMetrics.PeakPerformanceRecord
+  langs:
+  - csharp
+  - vb
+  name: RawSortMetric
+  nameWithType: PeakPerformanceRecord.RawSortMetric
+  fullName: SpartanMetrics.PeakPerformanceRecord.RawSortMetric
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RawSortMetric
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 107
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the numeric metric used for ranking records.
+  example: []
+  syntax:
+    content: public double RawSortMetric { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RawSortMetric As Double
+  overload: SpartanMetrics.PeakPerformanceRecord.RawSortMetric*
+- uid: SpartanMetrics.PeakPerformanceRecord.AchievedDate
+  commentId: P:SpartanMetrics.PeakPerformanceRecord.AchievedDate
+  id: AchievedDate
+  parent: SpartanMetrics.PeakPerformanceRecord
+  langs:
+  - csharp
+  - vb
+  name: AchievedDate
+  nameWithType: PeakPerformanceRecord.AchievedDate
+  fullName: SpartanMetrics.PeakPerformanceRecord.AchievedDate
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AchievedDate
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 114
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the date on which the personal record was achieved.
+  example: []
+  syntax:
+    content: public DateTime AchievedDate { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property AchievedDate As Date
+  overload: SpartanMetrics.PeakPerformanceRecord.AchievedDate*
+- uid: SpartanMetrics.PeakPerformanceRecord.WorkoutKey
+  commentId: P:SpartanMetrics.PeakPerformanceRecord.WorkoutKey
+  id: WorkoutKey
+  parent: SpartanMetrics.PeakPerformanceRecord
+  langs:
+  - csharp
+  - vb
+  name: WorkoutKey
+  nameWithType: PeakPerformanceRecord.WorkoutKey
+  fullName: SpartanMetrics.PeakPerformanceRecord.WorkoutKey
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WorkoutKey
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 121
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the unique key linking back to the source workout entry.
+  example: []
+  syntax:
+    content: public string WorkoutKey { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property WorkoutKey As String
+  overload: SpartanMetrics.PeakPerformanceRecord.WorkoutKey*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.PeakPerformanceRecord.Sport*
+  commentId: Overload:SpartanMetrics.PeakPerformanceRecord.Sport
+  href: SpartanMetrics.PeakPerformanceRecord.html#SpartanMetrics_PeakPerformanceRecord_Sport
+  name: Sport
+  nameWithType: PeakPerformanceRecord.Sport
+  fullName: SpartanMetrics.PeakPerformanceRecord.Sport
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.PeakPerformanceRecord.Category*
+  commentId: Overload:SpartanMetrics.PeakPerformanceRecord.Category
+  href: SpartanMetrics.PeakPerformanceRecord.html#SpartanMetrics_PeakPerformanceRecord_Category
+  name: Category
+  nameWithType: PeakPerformanceRecord.Category
+  fullName: SpartanMetrics.PeakPerformanceRecord.Category
+- uid: SpartanMetrics.PeakPerformanceRecord.WindowLabel*
+  commentId: Overload:SpartanMetrics.PeakPerformanceRecord.WindowLabel
+  href: SpartanMetrics.PeakPerformanceRecord.html#SpartanMetrics_PeakPerformanceRecord_WindowLabel
+  name: WindowLabel
+  nameWithType: PeakPerformanceRecord.WindowLabel
+  fullName: SpartanMetrics.PeakPerformanceRecord.WindowLabel
+- uid: SpartanMetrics.PeakPerformanceRecord.FormattedValue*
+  commentId: Overload:SpartanMetrics.PeakPerformanceRecord.FormattedValue
+  href: SpartanMetrics.PeakPerformanceRecord.html#SpartanMetrics_PeakPerformanceRecord_FormattedValue
+  name: FormattedValue
+  nameWithType: PeakPerformanceRecord.FormattedValue
+  fullName: SpartanMetrics.PeakPerformanceRecord.FormattedValue
+- uid: SpartanMetrics.PeakPerformanceRecord.RawSortMetric*
+  commentId: Overload:SpartanMetrics.PeakPerformanceRecord.RawSortMetric
+  href: SpartanMetrics.PeakPerformanceRecord.html#SpartanMetrics_PeakPerformanceRecord_RawSortMetric
+  name: RawSortMetric
+  nameWithType: PeakPerformanceRecord.RawSortMetric
+  fullName: SpartanMetrics.PeakPerformanceRecord.RawSortMetric
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.PeakPerformanceRecord.AchievedDate*
+  commentId: Overload:SpartanMetrics.PeakPerformanceRecord.AchievedDate
+  href: SpartanMetrics.PeakPerformanceRecord.html#SpartanMetrics_PeakPerformanceRecord_AchievedDate
+  name: AchievedDate
+  nameWithType: PeakPerformanceRecord.AchievedDate
+  fullName: SpartanMetrics.PeakPerformanceRecord.AchievedDate
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.PeakPerformanceRecord.WorkoutKey*
+  commentId: Overload:SpartanMetrics.PeakPerformanceRecord.WorkoutKey
+  href: SpartanMetrics.PeakPerformanceRecord.html#SpartanMetrics_PeakPerformanceRecord_WorkoutKey
+  name: WorkoutKey
+  nameWithType: PeakPerformanceRecord.WorkoutKey
+  fullName: SpartanMetrics.PeakPerformanceRecord.WorkoutKey

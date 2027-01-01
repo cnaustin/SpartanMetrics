@@ -1,0 +1,1064 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.StateAndCountryThemes
+  commentId: T:SpartanMetrics.StateAndCountryThemes
+  id: StateAndCountryThemes
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.StateAndCountryThemes.Build
+  - SpartanMetrics.StateAndCountryThemes.CreateFlagIcon(SpartanMetrics.AppTheme,System.Int32)
+  - SpartanMetrics.StateAndCountryThemes.Defs
+  - SpartanMetrics.StateAndCountryThemes.FlagHttp
+  - SpartanMetrics.StateAndCountryThemes.GetContinentCountries(System.String)
+  - SpartanMetrics.StateAndCountryThemes.GetStatesAlphabetical
+  - SpartanMetrics.StateAndCountryThemes.GetStatesByRegion(System.String)
+  - SpartanMetrics.StateAndCountryThemes.Map
+  - SpartanMetrics.StateAndCountryThemes.StatePostal
+  - SpartanMetrics.StateAndCountryThemes.TryGet(SpartanMetrics.AppTheme,System.Boolean)
+  langs:
+  - csharp
+  - vb
+  name: StateAndCountryThemes
+  nameWithType: StateAndCountryThemes
+  fullName: SpartanMetrics.StateAndCountryThemes
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StateAndCountryThemes
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Provides continent-grouped country themes and all 50 U.S. state themes.
+  example: []
+  syntax:
+    content: internal static class StateAndCountryThemes
+    content.vb: Friend Module StateAndCountryThemes
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.StateAndCountryThemes.Defs
+  commentId: F:SpartanMetrics.StateAndCountryThemes.Defs
+  id: Defs
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: Defs
+  nameWithType: StateAndCountryThemes.Defs
+  fullName: SpartanMetrics.StateAndCountryThemes.Defs
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Defs
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 26
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: All parsed state and country definitions.
+  example: []
+  syntax:
+    content: private static readonly StateAndCountryThemes.GeoDef[] Defs
+    return:
+      type: SpartanMetrics.StateAndCountryThemes.GeoDef[]
+    content.vb: Private Shared ReadOnly Defs As StateAndCountryThemes.GeoDef()
+- uid: SpartanMetrics.StateAndCountryThemes.Map
+  commentId: F:SpartanMetrics.StateAndCountryThemes.Map
+  id: Map
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: Map
+  nameWithType: StateAndCountryThemes.Map
+  fullName: SpartanMetrics.StateAndCountryThemes.Map
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Map
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 31
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Lookup table keyed by <xref href="SpartanMetrics.AppTheme" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: private static readonly Dictionary<AppTheme, StateAndCountryThemes.GeoDef> Map
+    return:
+      type: System.Collections.Generic.Dictionary{SpartanMetrics.AppTheme,SpartanMetrics.StateAndCountryThemes.GeoDef}
+    content.vb: Private Shared ReadOnly Map As Dictionary(Of AppTheme, StateAndCountryThemes.GeoDef)
+- uid: SpartanMetrics.StateAndCountryThemes.Build
+  commentId: M:SpartanMetrics.StateAndCountryThemes.Build
+  id: Build
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: Build()
+  nameWithType: StateAndCountryThemes.Build()
+  fullName: SpartanMetrics.StateAndCountryThemes.Build()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Build
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 36
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Builds all 50 state and 195 country definitions.
+  example: []
+  syntax:
+    content: private static StateAndCountryThemes.GeoDef[] Build()
+    return:
+      type: SpartanMetrics.StateAndCountryThemes.GeoDef[]
+    content.vb: Private Shared Function Build() As StateAndCountryThemes.GeoDef()
+  overload: SpartanMetrics.StateAndCountryThemes.Build*
+- uid: SpartanMetrics.StateAndCountryThemes.GetStatesAlphabetical
+  commentId: M:SpartanMetrics.StateAndCountryThemes.GetStatesAlphabetical
+  id: GetStatesAlphabetical
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: GetStatesAlphabetical()
+  nameWithType: StateAndCountryThemes.GetStatesAlphabetical()
+  fullName: SpartanMetrics.StateAndCountryThemes.GetStatesAlphabetical()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetStatesAlphabetical
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 62
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets all 50 U.S. states ordered alphabetically.
+  example: []
+  syntax:
+    content: public static IEnumerable<StateAndCountryThemes.GeoDef> GetStatesAlphabetical()
+    return:
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.StateAndCountryThemes.GeoDef}
+    content.vb: Public Shared Function GetStatesAlphabetical() As IEnumerable(Of StateAndCountryThemes.GeoDef)
+  overload: SpartanMetrics.StateAndCountryThemes.GetStatesAlphabetical*
+- uid: SpartanMetrics.StateAndCountryThemes.GetStatesByRegion(System.String)
+  commentId: M:SpartanMetrics.StateAndCountryThemes.GetStatesByRegion(System.String)
+  id: GetStatesByRegion(System.String)
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: GetStatesByRegion(string)
+  nameWithType: StateAndCountryThemes.GetStatesByRegion(string)
+  fullName: SpartanMetrics.StateAndCountryThemes.GetStatesByRegion(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetStatesByRegion
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 69
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets U.S. states belonging to the specified Census region (<code>Northeast</code>, <code>Midwest</code>, <code>South</code>, or <code>West</code>) ordered alphabetically.
+  example: []
+  syntax:
+    content: public static IEnumerable<StateAndCountryThemes.GeoDef> GetStatesByRegion(string region)
+    parameters:
+    - id: region
+      type: System.String
+      description: The U.S. region name.
+    return:
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.StateAndCountryThemes.GeoDef}
+      description: An ordered sequence of <xref href="SpartanMetrics.StateAndCountryThemes.GeoDef" data-throw-if-not-resolved="false"></xref> entries for <code class="paramref">region</code>.
+    content.vb: Public Shared Function GetStatesByRegion(region As String) As IEnumerable(Of StateAndCountryThemes.GeoDef)
+  overload: SpartanMetrics.StateAndCountryThemes.GetStatesByRegion*
+  nameWithType.vb: StateAndCountryThemes.GetStatesByRegion(String)
+  fullName.vb: SpartanMetrics.StateAndCountryThemes.GetStatesByRegion(String)
+  name.vb: GetStatesByRegion(String)
+- uid: SpartanMetrics.StateAndCountryThemes.GetContinentCountries(System.String)
+  commentId: M:SpartanMetrics.StateAndCountryThemes.GetContinentCountries(System.String)
+  id: GetContinentCountries(System.String)
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: GetContinentCountries(string)
+  nameWithType: StateAndCountryThemes.GetContinentCountries(string)
+  fullName: SpartanMetrics.StateAndCountryThemes.GetContinentCountries(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetContinentCountries
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 83
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets all countries belonging to the specified continent ordered alphabetically.
+  example: []
+  syntax:
+    content: public static IEnumerable<StateAndCountryThemes.GeoDef> GetContinentCountries(string continent)
+    parameters:
+    - id: continent
+      type: System.String
+    return:
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.StateAndCountryThemes.GeoDef}
+    content.vb: Public Shared Function GetContinentCountries(continent As String) As IEnumerable(Of StateAndCountryThemes.GeoDef)
+  overload: SpartanMetrics.StateAndCountryThemes.GetContinentCountries*
+  nameWithType.vb: StateAndCountryThemes.GetContinentCountries(String)
+  fullName.vb: SpartanMetrics.StateAndCountryThemes.GetContinentCountries(String)
+  name.vb: GetContinentCountries(String)
+- uid: SpartanMetrics.StateAndCountryThemes.TryGet(SpartanMetrics.AppTheme,System.Boolean)
+  commentId: M:SpartanMetrics.StateAndCountryThemes.TryGet(SpartanMetrics.AppTheme,System.Boolean)
+  id: TryGet(SpartanMetrics.AppTheme,System.Boolean)
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: TryGet(AppTheme, bool)
+  nameWithType: StateAndCountryThemes.TryGet(AppTheme, bool)
+  fullName: SpartanMetrics.StateAndCountryThemes.TryGet(SpartanMetrics.AppTheme, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TryGet
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 88
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the Light or Dark <xref href="SpartanMetrics.ThemePalette" data-throw-if-not-resolved="false"></xref> for a state or country theme.
+  example: []
+  syntax:
+    content: public static ThemePalette? TryGet(AppTheme theme, bool dark)
+    parameters:
+    - id: theme
+      type: SpartanMetrics.AppTheme
+    - id: dark
+      type: System.Boolean
+    return:
+      type: SpartanMetrics.ThemePalette
+    content.vb: Public Shared Function TryGet(theme As AppTheme, dark As Boolean) As ThemePalette
+  overload: SpartanMetrics.StateAndCountryThemes.TryGet*
+  nameWithType.vb: StateAndCountryThemes.TryGet(AppTheme, Boolean)
+  fullName.vb: SpartanMetrics.StateAndCountryThemes.TryGet(SpartanMetrics.AppTheme, Boolean)
+  name.vb: TryGet(AppTheme, Boolean)
+- uid: SpartanMetrics.StateAndCountryThemes.FlagHttp
+  commentId: F:SpartanMetrics.StateAndCountryThemes.FlagHttp
+  id: FlagHttp
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: FlagHttp
+  nameWithType: StateAndCountryThemes.FlagHttp
+  fullName: SpartanMetrics.StateAndCountryThemes.FlagHttp
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FlagHttp
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 151
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Renders a 28x28 flag icon for the specified state or country theme.
+  example: []
+  syntax:
+    content: private static readonly HttpClient FlagHttp
+    return:
+      type: System.Net.Http.HttpClient
+    content.vb: Private Shared ReadOnly FlagHttp As HttpClient
+- uid: SpartanMetrics.StateAndCountryThemes.StatePostal
+  commentId: F:SpartanMetrics.StateAndCountryThemes.StatePostal
+  id: StatePostal
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: StatePostal
+  nameWithType: StateAndCountryThemes.StatePostal
+  fullName: SpartanMetrics.StateAndCountryThemes.StatePostal
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StatePostal
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 152
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly Dictionary<string, string> StatePostal
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,System.String}
+    content.vb: Private Shared ReadOnly StatePostal As Dictionary(Of String, String)
+- uid: SpartanMetrics.StateAndCountryThemes.CreateFlagIcon(SpartanMetrics.AppTheme,System.Int32)
+  commentId: M:SpartanMetrics.StateAndCountryThemes.CreateFlagIcon(SpartanMetrics.AppTheme,System.Int32)
+  id: CreateFlagIcon(SpartanMetrics.AppTheme,System.Int32)
+  parent: SpartanMetrics.StateAndCountryThemes
+  langs:
+  - csharp
+  - vb
+  name: CreateFlagIcon(AppTheme, int)
+  nameWithType: StateAndCountryThemes.CreateFlagIcon(AppTheme, int)
+  fullName: SpartanMetrics.StateAndCountryThemes.CreateFlagIcon(SpartanMetrics.AppTheme, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateFlagIcon
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 211
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Renders a 28x28 flag icon using cached authentic state flag PNGs with procedural vector fallback.
+  example: []
+  syntax:
+    content: public static Bitmap CreateFlagIcon(AppTheme theme, int size = 28)
+    parameters:
+    - id: theme
+      type: SpartanMetrics.AppTheme
+      description: The target <xref href="SpartanMetrics.AppTheme" data-throw-if-not-resolved="false"></xref>.
+    - id: size
+      type: System.Int32
+      description: Icon dimensions in pixels.
+    return:
+      type: System.Drawing.Bitmap
+      description: A 28x28 <xref href="System.Drawing.Bitmap" data-throw-if-not-resolved="false"></xref> icon.
+    content.vb: Public Shared Function CreateFlagIcon(theme As AppTheme, size As Integer = 28) As Bitmap
+  overload: SpartanMetrics.StateAndCountryThemes.CreateFlagIcon*
+  nameWithType.vb: StateAndCountryThemes.CreateFlagIcon(AppTheme, Integer)
+  fullName.vb: SpartanMetrics.StateAndCountryThemes.CreateFlagIcon(SpartanMetrics.AppTheme, Integer)
+  name.vb: CreateFlagIcon(AppTheme, Integer)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef[]
+  isExternal: true
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  name: GeoDef[]
+  nameWithType: StateAndCountryThemes.GeoDef[]
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef[]
+  nameWithType.vb: StateAndCountryThemes.GeoDef()
+  fullName.vb: SpartanMetrics.StateAndCountryThemes.GeoDef()
+  name.vb: GeoDef()
+  spec.csharp:
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  - name: (
+  - name: )
+- uid: SpartanMetrics.AppTheme
+  commentId: T:SpartanMetrics.AppTheme
+  parent: SpartanMetrics
+  href: SpartanMetrics.AppTheme.html
+  name: AppTheme
+  nameWithType: AppTheme
+  fullName: SpartanMetrics.AppTheme
+- uid: System.Collections.Generic.Dictionary{SpartanMetrics.AppTheme,SpartanMetrics.StateAndCountryThemes.GeoDef}
+  commentId: T:System.Collections.Generic.Dictionary{SpartanMetrics.AppTheme,SpartanMetrics.StateAndCountryThemes.GeoDef}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<AppTheme, StateAndCountryThemes.GeoDef>
+  nameWithType: Dictionary<AppTheme, StateAndCountryThemes.GeoDef>
+  fullName: System.Collections.Generic.Dictionary<SpartanMetrics.AppTheme, SpartanMetrics.StateAndCountryThemes.GeoDef>
+  nameWithType.vb: Dictionary(Of AppTheme, StateAndCountryThemes.GeoDef)
+  fullName.vb: System.Collections.Generic.Dictionary(Of SpartanMetrics.AppTheme, SpartanMetrics.StateAndCountryThemes.GeoDef)
+  name.vb: Dictionary(Of AppTheme, StateAndCountryThemes.GeoDef)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: SpartanMetrics.AppTheme
+    name: AppTheme
+    href: SpartanMetrics.AppTheme.html
+  - name: ','
+  - name: " "
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.AppTheme
+    name: AppTheme
+    href: SpartanMetrics.AppTheme.html
+  - name: ','
+  - name: " "
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.StateAndCountryThemes.Build*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.Build
+  href: SpartanMetrics.StateAndCountryThemes.html#SpartanMetrics_StateAndCountryThemes_Build
+  name: Build
+  nameWithType: StateAndCountryThemes.Build
+  fullName: SpartanMetrics.StateAndCountryThemes.Build
+- uid: SpartanMetrics.StateAndCountryThemes.GetStatesAlphabetical*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GetStatesAlphabetical
+  href: SpartanMetrics.StateAndCountryThemes.html#SpartanMetrics_StateAndCountryThemes_GetStatesAlphabetical
+  name: GetStatesAlphabetical
+  nameWithType: StateAndCountryThemes.GetStatesAlphabetical
+  fullName: SpartanMetrics.StateAndCountryThemes.GetStatesAlphabetical
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.StateAndCountryThemes.GeoDef}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.StateAndCountryThemes.GeoDef}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<StateAndCountryThemes.GeoDef>
+  nameWithType: IEnumerable<StateAndCountryThemes.GeoDef>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.StateAndCountryThemes.GeoDef>
+  nameWithType.vb: IEnumerable(Of StateAndCountryThemes.GeoDef)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.StateAndCountryThemes.GeoDef)
+  name.vb: IEnumerable(Of StateAndCountryThemes.GeoDef)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+  commentId: T:SpartanMetrics.StateAndCountryThemes.GeoDef
+  href: SpartanMetrics.StateAndCountryThemes.html
+  name: StateAndCountryThemes.GeoDef
+  nameWithType: StateAndCountryThemes.GeoDef
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef
+  spec.csharp:
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  spec.vb:
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+- uid: SpartanMetrics.StateAndCountryThemes.GetStatesByRegion*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GetStatesByRegion
+  href: SpartanMetrics.StateAndCountryThemes.html#SpartanMetrics_StateAndCountryThemes_GetStatesByRegion_System_String_
+  name: GetStatesByRegion
+  nameWithType: StateAndCountryThemes.GetStatesByRegion
+  fullName: SpartanMetrics.StateAndCountryThemes.GetStatesByRegion
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.StateAndCountryThemes.GetContinentCountries*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GetContinentCountries
+  href: SpartanMetrics.StateAndCountryThemes.html#SpartanMetrics_StateAndCountryThemes_GetContinentCountries_System_String_
+  name: GetContinentCountries
+  nameWithType: StateAndCountryThemes.GetContinentCountries
+  fullName: SpartanMetrics.StateAndCountryThemes.GetContinentCountries
+- uid: SpartanMetrics.ThemePalette
+  commentId: T:SpartanMetrics.ThemePalette
+  parent: SpartanMetrics
+  href: SpartanMetrics.ThemePalette.html
+  name: ThemePalette
+  nameWithType: ThemePalette
+  fullName: SpartanMetrics.ThemePalette
+- uid: SpartanMetrics.StateAndCountryThemes.TryGet*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.TryGet
+  href: SpartanMetrics.StateAndCountryThemes.html#SpartanMetrics_StateAndCountryThemes_TryGet_SpartanMetrics_AppTheme_System_Boolean_
+  name: TryGet
+  nameWithType: StateAndCountryThemes.TryGet
+  fullName: SpartanMetrics.StateAndCountryThemes.TryGet
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Net.Http.HttpClient
+  commentId: T:System.Net.Http.HttpClient
+  parent: System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.httpclient
+  name: HttpClient
+  nameWithType: HttpClient
+  fullName: System.Net.Http.HttpClient
+- uid: System.Net.Http
+  commentId: N:System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Net.Http
+  nameWithType: System.Net.Http
+  fullName: System.Net.Http
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+- uid: System.Collections.Generic.Dictionary{System.String,System.String}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, string>
+  nameWithType: Dictionary<string, string>
+  fullName: System.Collections.Generic.Dictionary<string, string>
+  nameWithType.vb: Dictionary(Of String, String)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, String)
+  name.vb: Dictionary(Of String, String)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Drawing.Bitmap
+  commentId: T:System.Drawing.Bitmap
+  parent: System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.drawing.bitmap
+  name: Bitmap
+  nameWithType: Bitmap
+  fullName: System.Drawing.Bitmap
+- uid: SpartanMetrics.StateAndCountryThemes.CreateFlagIcon*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.CreateFlagIcon
+  href: SpartanMetrics.StateAndCountryThemes.html#SpartanMetrics_StateAndCountryThemes_CreateFlagIcon_SpartanMetrics_AppTheme_System_Int32_
+  name: CreateFlagIcon
+  nameWithType: StateAndCountryThemes.CreateFlagIcon
+  fullName: SpartanMetrics.StateAndCountryThemes.CreateFlagIcon
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Drawing
+  commentId: N:System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Drawing
+  nameWithType: System.Drawing
+  fullName: System.Drawing
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing

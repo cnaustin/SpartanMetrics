@@ -1,0 +1,1544 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.DashboardLogic
+  commentId: T:SpartanMetrics.DashboardLogic
+  id: DashboardLogic
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText(System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary})
+  - SpartanMetrics.DashboardLogic.CalculateDatePresetRange(System.String,System.DateTime,System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime)
+  - SpartanMetrics.DashboardLogic.CalculateKpiMetrics(System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary})
+  - SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Double,System.Double,System.DateTime)
+  - SpartanMetrics.DashboardLogic.CalculateRacePlan(SpartanMetrics.TargetRaceEntry,System.DateTime)
+  - SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.String,System.Double,System.Double,System.DateTime)
+  - SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime)
+  - SpartanMetrics.DashboardLogic.EstimateWorkoutTss(SpartanMetrics.WorkoutSummary,System.Int32,System.Int32,System.Int32)
+  - SpartanMetrics.DashboardLogic.FilterWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.String,System.String,System.DateTime,System.DateTime)
+  - SpartanMetrics.DashboardLogic.FormatPaceMinutes(System.Double)
+  - SpartanMetrics.DashboardLogic.GetHeartRateZoneColor(System.Int32)
+  - SpartanMetrics.DashboardLogic.GetMetricValue(SpartanMetrics.WorkoutSummary,System.String)
+  - SpartanMetrics.DashboardLogic.GetSportColor(System.String)
+  - SpartanMetrics.DashboardLogic.MergeStravaWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  langs:
+  - csharp
+  - vb
+  name: DashboardLogic
+  nameWithType: DashboardLogic
+  fullName: SpartanMetrics.DashboardLogic
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DashboardLogic
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 236
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Provides pure, unit-testable helper methods extracted from <xref href="SpartanMetrics.MainForm" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: internal static class DashboardLogic
+    content.vb: Friend Module DashboardLogic
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.DashboardLogic.CalculateDatePresetRange(System.String,System.DateTime,System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime)
+  commentId: M:SpartanMetrics.DashboardLogic.CalculateDatePresetRange(System.String,System.DateTime,System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime)
+  id: CalculateDatePresetRange(System.String,System.DateTime,System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: CalculateDatePresetRange(string, DateTime, IEnumerable<WorkoutSummary>, DateTime, DateTime)
+  nameWithType: DashboardLogic.CalculateDatePresetRange(string, DateTime, IEnumerable<WorkoutSummary>, DateTime, DateTime)
+  fullName: SpartanMetrics.DashboardLogic.CalculateDatePresetRange(string, System.DateTime, System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>, System.DateTime, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalculateDatePresetRange
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 248
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Resolves the inclusive start and end calendar dates for a named date range preset
+
+    relative to &lt;paramref name="referenceDate"/&gt;.
+  example: []
+  syntax:
+    content: public static (DateTime Start, DateTime End) CalculateDatePresetRange(string preset, DateTime referenceDate, IEnumerable<WorkoutSummary> allWorkouts, DateTime minPickerDate, DateTime maxPickerDate)
+    parameters:
+    - id: preset
+      type: System.String
+      description: The selected date preset label (for example, "This Week" or "All Time").
+    - id: referenceDate
+      type: System.DateTime
+      description: The anchor date used to compute relative ranges.
+    - id: allWorkouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: All loaded workouts, inspected when resolving "All Time" bounds.
+    - id: minPickerDate
+      type: System.DateTime
+      description: The minimum date supported by the UI DateTimePicker.
+    - id: maxPickerDate
+      type: System.DateTime
+      description: The maximum date supported by the UI DateTimePicker.
+    return:
+      type: System.ValueTuple{System.DateTime,System.DateTime}
+      description: A tuple containing the inclusive Start and End dates for the requested preset.
+    content.vb: Public Shared Function CalculateDatePresetRange(preset As String, referenceDate As Date, allWorkouts As IEnumerable(Of WorkoutSummary), minPickerDate As Date, maxPickerDate As Date) As (Start As Date, [End] As Date)
+  overload: SpartanMetrics.DashboardLogic.CalculateDatePresetRange*
+  nameWithType.vb: DashboardLogic.CalculateDatePresetRange(String, Date, IEnumerable(Of WorkoutSummary), Date, Date)
+  fullName.vb: SpartanMetrics.DashboardLogic.CalculateDatePresetRange(String, Date, System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary), Date, Date)
+  name.vb: CalculateDatePresetRange(String, Date, IEnumerable(Of WorkoutSummary), Date, Date)
+- uid: SpartanMetrics.DashboardLogic.FilterWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.String,System.String,System.DateTime,System.DateTime)
+  commentId: M:SpartanMetrics.DashboardLogic.FilterWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.String,System.String,System.DateTime,System.DateTime)
+  id: FilterWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.String,System.String,System.DateTime,System.DateTime)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: FilterWorkouts(IEnumerable<WorkoutSummary>, string, string, DateTime, DateTime)
+  nameWithType: DashboardLogic.FilterWorkouts(IEnumerable<WorkoutSummary>, string, string, DateTime, DateTime)
+  fullName: SpartanMetrics.DashboardLogic.FilterWorkouts(System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>, string, string, System.DateTime, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FilterWorkouts
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 314
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Filters workouts by platform source (suppressing Strava duplicates within 5 minutes and 0.15 miles
+
+    of a Garmin session when "All - No duplicates" is active), sport category, and inclusive date bounds.
+  example: []
+  syntax:
+    content: public static List<WorkoutSummary> FilterWorkouts(IEnumerable<WorkoutSummary> allWorkouts, string selectedSource, string selectedSport, DateTime startDate, DateTime endDate)
+    parameters:
+    - id: allWorkouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: The complete collection of loaded Garmin and Strava workouts.
+    - id: selectedSource
+      type: System.String
+      description: The selected source filter.
+    - id: selectedSport
+      type: System.String
+      description: The selected sport filter, or "All Activities" for all sports.
+    - id: startDate
+      type: System.DateTime
+      description: The inclusive start date of the filter window.
+    - id: endDate
+      type: System.DateTime
+      description: The inclusive end date of the filter window.
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+      description: A filtered <xref href="System.Collections.Generic.List%601" data-throw-if-not-resolved="false"></xref> matching all active criteria.
+    content.vb: Public Shared Function FilterWorkouts(allWorkouts As IEnumerable(Of WorkoutSummary), selectedSource As String, selectedSport As String, startDate As Date, endDate As Date) As List(Of WorkoutSummary)
+  overload: SpartanMetrics.DashboardLogic.FilterWorkouts*
+  nameWithType.vb: DashboardLogic.FilterWorkouts(IEnumerable(Of WorkoutSummary), String, String, Date, Date)
+  fullName.vb: SpartanMetrics.DashboardLogic.FilterWorkouts(System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary), String, String, Date, Date)
+  name.vb: FilterWorkouts(IEnumerable(Of WorkoutSummary), String, String, Date, Date)
+- uid: SpartanMetrics.DashboardLogic.MergeStravaWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  commentId: M:SpartanMetrics.DashboardLogic.MergeStravaWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  id: MergeStravaWorkouts(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: MergeStravaWorkouts(IEnumerable<WorkoutSummary>, IEnumerable<WorkoutSummary>)
+  nameWithType: DashboardLogic.MergeStravaWorkouts(IEnumerable<WorkoutSummary>, IEnumerable<WorkoutSummary>)
+  fullName: SpartanMetrics.DashboardLogic.MergeStravaWorkouts(System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>, System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MergeStravaWorkouts
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 356
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Merges incoming Strava workouts into an existing workout collection, skipping any
+
+    <xref href="SpartanMetrics.WorkoutSummary.StravaActivityId" data-throw-if-not-resolved="false"></xref> already present and sorting newest first.
+  example: []
+  syntax:
+    content: public static (List<WorkoutSummary> MergedList, int AddedCount) MergeStravaWorkouts(IEnumerable<WorkoutSummary> existingWorkouts, IEnumerable<WorkoutSummary> incomingStrava)
+    parameters:
+    - id: existingWorkouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: Existing workout collection to merge into.
+    - id: incomingStrava
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: Newly synced or imported Strava workouts to merge.
+    return:
+      type: System.ValueTuple{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.Int32}
+      description: A tuple containing the sorted merged <xref href="System.Collections.Generic.List%601" data-throw-if-not-resolved="false"></xref> and the count of newly added records.
+    content.vb: Public Shared Function MergeStravaWorkouts(existingWorkouts As IEnumerable(Of WorkoutSummary), incomingStrava As IEnumerable(Of WorkoutSummary)) As (MergedList As List(Of WorkoutSummary), AddedCount As Integer)
+  overload: SpartanMetrics.DashboardLogic.MergeStravaWorkouts*
+  nameWithType.vb: DashboardLogic.MergeStravaWorkouts(IEnumerable(Of WorkoutSummary), IEnumerable(Of WorkoutSummary))
+  fullName.vb: SpartanMetrics.DashboardLogic.MergeStravaWorkouts(System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary), System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary))
+  name.vb: MergeStravaWorkouts(IEnumerable(Of WorkoutSummary), IEnumerable(Of WorkoutSummary))
+- uid: SpartanMetrics.DashboardLogic.CalculateKpiMetrics(System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary})
+  commentId: M:SpartanMetrics.DashboardLogic.CalculateKpiMetrics(System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary})
+  id: CalculateKpiMetrics(System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary})
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: CalculateKpiMetrics(IReadOnlyCollection<WorkoutSummary>)
+  nameWithType: DashboardLogic.CalculateKpiMetrics(IReadOnlyCollection<WorkoutSummary>)
+  fullName: SpartanMetrics.DashboardLogic.CalculateKpiMetrics(System.Collections.Generic.IReadOnlyCollection<SpartanMetrics.WorkoutSummary>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalculateKpiMetrics
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 378
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Computes aggregate KPI card totals and averages from a filtered workout collection,
+
+    excluding zero-heart-rate sessions from the average heart-rate calculation.
+
+    The filtered collection of workouts to aggregate.
+
+    A populated  instance.
+  example: []
+  syntax:
+    content: public static DashboardKpiMetrics CalculateKpiMetrics(IReadOnlyCollection<WorkoutSummary> workouts)
+    parameters:
+    - id: workouts
+      type: System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary}
+    return:
+      type: SpartanMetrics.DashboardKpiMetrics
+    content.vb: Public Shared Function CalculateKpiMetrics(workouts As IReadOnlyCollection(Of WorkoutSummary)) As DashboardKpiMetrics
+  overload: SpartanMetrics.DashboardLogic.CalculateKpiMetrics*
+  nameWithType.vb: DashboardLogic.CalculateKpiMetrics(IReadOnlyCollection(Of WorkoutSummary))
+  fullName.vb: SpartanMetrics.DashboardLogic.CalculateKpiMetrics(System.Collections.Generic.IReadOnlyCollection(Of SpartanMetrics.WorkoutSummary))
+  name.vb: CalculateKpiMetrics(IReadOnlyCollection(Of WorkoutSummary))
+- uid: SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText(System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary})
+  commentId: M:SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText(System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary})
+  id: BuildPerformanceSummaryText(System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary})
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: BuildPerformanceSummaryText(IReadOnlyCollection<WorkoutSummary>)
+  nameWithType: DashboardLogic.BuildPerformanceSummaryText(IReadOnlyCollection<WorkoutSummary>)
+  fullName: SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText(System.Collections.Generic.IReadOnlyCollection<SpartanMetrics.WorkoutSummary>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BuildPerformanceSummaryText
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 405
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Builds the formatted multi-line performance report displayed in the Training Load and Summary tab.
+
+    The filtered collection of workouts to summarize.
+
+    A formatted summary report string, or a placeholder message when  is empty.
+  example: []
+  syntax:
+    content: public static string BuildPerformanceSummaryText(IReadOnlyCollection<WorkoutSummary> workouts)
+    parameters:
+    - id: workouts
+      type: System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary}
+    return:
+      type: System.String
+    content.vb: Public Shared Function BuildPerformanceSummaryText(workouts As IReadOnlyCollection(Of WorkoutSummary)) As String
+  overload: SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText*
+  nameWithType.vb: DashboardLogic.BuildPerformanceSummaryText(IReadOnlyCollection(Of WorkoutSummary))
+  fullName.vb: SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText(System.Collections.Generic.IReadOnlyCollection(Of SpartanMetrics.WorkoutSummary))
+  name.vb: BuildPerformanceSummaryText(IReadOnlyCollection(Of WorkoutSummary))
+- uid: SpartanMetrics.DashboardLogic.EstimateWorkoutTss(SpartanMetrics.WorkoutSummary,System.Int32,System.Int32,System.Int32)
+  commentId: M:SpartanMetrics.DashboardLogic.EstimateWorkoutTss(SpartanMetrics.WorkoutSummary,System.Int32,System.Int32,System.Int32)
+  id: EstimateWorkoutTss(SpartanMetrics.WorkoutSummary,System.Int32,System.Int32,System.Int32)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: EstimateWorkoutTss(WorkoutSummary, int, int, int)
+  nameWithType: DashboardLogic.EstimateWorkoutTss(WorkoutSummary, int, int, int)
+  fullName: SpartanMetrics.DashboardLogic.EstimateWorkoutTss(SpartanMetrics.WorkoutSummary, int, int, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EstimateWorkoutTss
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 443
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Estimates a single workout's Training Stress Score (TSS) using heart-rate reserve TRIMP
+
+    when heart-rate data is available, or sport-weighted duration when heart rate is absent.
+
+    The workout session to score.
+
+    Athlete resting heart rate in bpm (default 52).
+
+    Athlete lactate threshold heart rate in bpm (default 158).
+
+    Athlete maximum heart rate in bpm (default 178).
+
+    The estimated Training Stress Score (TSS) for the session.
+  example: []
+  syntax:
+    content: public static double EstimateWorkoutTss(WorkoutSummary workout, int restingHr = 52, int thresholdHr = 158, int maxHr = 178)
+    parameters:
+    - id: workout
+      type: SpartanMetrics.WorkoutSummary
+    - id: restingHr
+      type: System.Int32
+    - id: thresholdHr
+      type: System.Int32
+    - id: maxHr
+      type: System.Int32
+    return:
+      type: System.Double
+    content.vb: Public Shared Function EstimateWorkoutTss(workout As WorkoutSummary, restingHr As Integer = 52, thresholdHr As Integer = 158, maxHr As Integer = 178) As Double
+  overload: SpartanMetrics.DashboardLogic.EstimateWorkoutTss*
+  nameWithType.vb: DashboardLogic.EstimateWorkoutTss(WorkoutSummary, Integer, Integer, Integer)
+  fullName.vb: SpartanMetrics.DashboardLogic.EstimateWorkoutTss(SpartanMetrics.WorkoutSummary, Integer, Integer, Integer)
+  name.vb: EstimateWorkoutTss(WorkoutSummary, Integer, Integer, Integer)
+- uid: SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime)
+  commentId: M:SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime)
+  id: CalculateTrainingLoadSeries(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: CalculateTrainingLoadSeries(IEnumerable<WorkoutSummary>, DateTime, DateTime)
+  nameWithType: DashboardLogic.CalculateTrainingLoadSeries(IEnumerable<WorkoutSummary>, DateTime, DateTime)
+  fullName: SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries(System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>, System.DateTime, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalculateTrainingLoadSeries
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 476
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Computes daily Fitness (CTL, 42-day EWMA), Fatigue (ATL, 7-day EWMA), and Form (TSB = CTL - ATL)
+
+    across the requested date window, warming up the exponential averages over the prior 60 days.
+
+    All workouts matching the active source and sport filters (unbounded by date).
+
+    The first visible date on the chart.
+
+    The final visible date on the chart.
+
+    An ordered daily List of WorkoutSummary of  values from  to .
+  example: []
+  syntax:
+    content: public static List<TrainingLoadPoint> CalculateTrainingLoadSeries(IEnumerable<WorkoutSummary> sourceWorkouts, DateTime startDate, DateTime endDate)
+    parameters:
+    - id: sourceWorkouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+    - id: startDate
+      type: System.DateTime
+    - id: endDate
+      type: System.DateTime
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.TrainingLoadPoint}
+    content.vb: Public Shared Function CalculateTrainingLoadSeries(sourceWorkouts As IEnumerable(Of WorkoutSummary), startDate As Date, endDate As Date) As List(Of TrainingLoadPoint)
+  overload: SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries*
+  nameWithType.vb: DashboardLogic.CalculateTrainingLoadSeries(IEnumerable(Of WorkoutSummary), Date, Date)
+  fullName.vb: SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries(System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary), Date, Date)
+  name.vb: CalculateTrainingLoadSeries(IEnumerable(Of WorkoutSummary), Date, Date)
+- uid: SpartanMetrics.DashboardLogic.GetMetricValue(SpartanMetrics.WorkoutSummary,System.String)
+  commentId: M:SpartanMetrics.DashboardLogic.GetMetricValue(SpartanMetrics.WorkoutSummary,System.String)
+  id: GetMetricValue(SpartanMetrics.WorkoutSummary,System.String)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: GetMetricValue(WorkoutSummary, string)
+  nameWithType: DashboardLogic.GetMetricValue(WorkoutSummary, string)
+  fullName: SpartanMetrics.DashboardLogic.GetMetricValue(SpartanMetrics.WorkoutSummary, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetMetricValue
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 523
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Extracts and converts a workout's distance or duration into the requested chart unit.
+
+    The  to read.
+
+    The selected chart metric label.
+
+    The converted numeric value ready for plotting.
+  example: []
+  syntax:
+    content: public static double GetMetricValue(WorkoutSummary workout, string metric)
+    parameters:
+    - id: workout
+      type: SpartanMetrics.WorkoutSummary
+    - id: metric
+      type: System.String
+    return:
+      type: System.Double
+    content.vb: Public Shared Function GetMetricValue(workout As WorkoutSummary, metric As String) As Double
+  overload: SpartanMetrics.DashboardLogic.GetMetricValue*
+  nameWithType.vb: DashboardLogic.GetMetricValue(WorkoutSummary, String)
+  fullName.vb: SpartanMetrics.DashboardLogic.GetMetricValue(SpartanMetrics.WorkoutSummary, String)
+  name.vb: GetMetricValue(WorkoutSummary, String)
+- uid: SpartanMetrics.DashboardLogic.GetSportColor(System.String)
+  commentId: M:SpartanMetrics.DashboardLogic.GetSportColor(System.String)
+  id: GetSportColor(System.String)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: GetSportColor(string)
+  nameWithType: DashboardLogic.GetSportColor(string)
+  fullName: SpartanMetrics.DashboardLogic.GetSportColor(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetSportColor
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 537
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Returns a distinct, high-contrast  assigned to the specified sport category.
+
+    The normalized sport category name.
+
+    A  representing that sport across charts and legends.
+  example: []
+  syntax:
+    content: public static Color GetSportColor(string sport)
+    parameters:
+    - id: sport
+      type: System.String
+    return:
+      type: ScottPlot.Color
+    content.vb: Public Shared Function GetSportColor(sport As String) As Color
+  overload: SpartanMetrics.DashboardLogic.GetSportColor*
+  nameWithType.vb: DashboardLogic.GetSportColor(String)
+  fullName.vb: SpartanMetrics.DashboardLogic.GetSportColor(String)
+  name.vb: GetSportColor(String)
+- uid: SpartanMetrics.DashboardLogic.GetHeartRateZoneColor(System.Int32)
+  commentId: M:SpartanMetrics.DashboardLogic.GetHeartRateZoneColor(System.Int32)
+  id: GetHeartRateZoneColor(System.Int32)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: GetHeartRateZoneColor(int)
+  nameWithType: DashboardLogic.GetHeartRateZoneColor(int)
+  fullName: SpartanMetrics.DashboardLogic.GetHeartRateZoneColor(int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetHeartRateZoneColor
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 581
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Maps an instantaneous heart rate in beats per minute to its corresponding training zone color.
+
+    The instantaneous heart rate in bpm.
+
+    A  corresponding to the heart-rate intensity zone.
+  example: []
+  syntax:
+    content: public static Color GetHeartRateZoneColor(int heartRate)
+    parameters:
+    - id: heartRate
+      type: System.Int32
+    return:
+      type: ScottPlot.Color
+    content.vb: Public Shared Function GetHeartRateZoneColor(heartRate As Integer) As Color
+  overload: SpartanMetrics.DashboardLogic.GetHeartRateZoneColor*
+  nameWithType.vb: DashboardLogic.GetHeartRateZoneColor(Integer)
+  fullName.vb: SpartanMetrics.DashboardLogic.GetHeartRateZoneColor(Integer)
+  name.vb: GetHeartRateZoneColor(Integer)
+- uid: SpartanMetrics.DashboardLogic.CalculateRacePlan(SpartanMetrics.TargetRaceEntry,System.DateTime)
+  commentId: M:SpartanMetrics.DashboardLogic.CalculateRacePlan(SpartanMetrics.TargetRaceEntry,System.DateTime)
+  id: CalculateRacePlan(SpartanMetrics.TargetRaceEntry,System.DateTime)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: CalculateRacePlan(TargetRaceEntry, DateTime)
+  nameWithType: DashboardLogic.CalculateRacePlan(TargetRaceEntry, DateTime)
+  fullName: SpartanMetrics.DashboardLogic.CalculateRacePlan(SpartanMetrics.TargetRaceEntry, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalculateRacePlan
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 607
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Computes countdown days, required pace/speed across running, cycling, swimming, and triathlon,
+
+    and recommended taper start date for a target race.
+  example: []
+  syntax:
+    content: public static RacePlanSummary CalculateRacePlan(TargetRaceEntry race, DateTime referenceDate)
+    parameters:
+    - id: race
+      type: SpartanMetrics.TargetRaceEntry
+      description: The target race configuration.
+    - id: referenceDate
+      type: System.DateTime
+      description: The anchor date (typically <xref href="System.DateTime.Today" data-throw-if-not-resolved="false"></xref>).
+    return:
+      type: SpartanMetrics.RacePlanSummary
+      description: A populated <xref href="SpartanMetrics.RacePlanSummary" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Public Shared Function CalculateRacePlan(race As TargetRaceEntry, referenceDate As Date) As RacePlanSummary
+  overload: SpartanMetrics.DashboardLogic.CalculateRacePlan*
+  nameWithType.vb: DashboardLogic.CalculateRacePlan(TargetRaceEntry, Date)
+  fullName.vb: SpartanMetrics.DashboardLogic.CalculateRacePlan(SpartanMetrics.TargetRaceEntry, Date)
+  name.vb: CalculateRacePlan(TargetRaceEntry, Date)
+- uid: SpartanMetrics.DashboardLogic.FormatPaceMinutes(System.Double)
+  commentId: M:SpartanMetrics.DashboardLogic.FormatPaceMinutes(System.Double)
+  id: FormatPaceMinutes(System.Double)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: FormatPaceMinutes(double)
+  nameWithType: DashboardLogic.FormatPaceMinutes(double)
+  fullName: SpartanMetrics.DashboardLogic.FormatPaceMinutes(double)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormatPaceMinutes
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 651
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Formats a decimal minutes-per-unit pace (for example, <code>8.5</code>) as <code>mm:ss</code> (for example, <code>"8:30"</code>).
+  example: []
+  syntax:
+    content: public static string FormatPaceMinutes(double minutesPerUnit)
+    parameters:
+    - id: minutesPerUnit
+      type: System.Double
+      description: Pace in decimal minutes per mile or kilometer.
+    return:
+      type: System.String
+      description: A formatted <code>mm:ss</code> string, or <code>"--:--"</code> when pace is non-positive.
+    content.vb: Public Shared Function FormatPaceMinutes(minutesPerUnit As Double) As String
+  overload: SpartanMetrics.DashboardLogic.FormatPaceMinutes*
+  nameWithType.vb: DashboardLogic.FormatPaceMinutes(Double)
+  fullName.vb: SpartanMetrics.DashboardLogic.FormatPaceMinutes(Double)
+  name.vb: FormatPaceMinutes(Double)
+- uid: SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Double,System.Double,System.DateTime)
+  commentId: M:SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Double,System.Double,System.DateTime)
+  id: CalculateMileageGoalProgress(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Double,System.Double,System.DateTime)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: CalculateMileageGoalProgress(IEnumerable<WorkoutSummary>, double, double, DateTime)
+  nameWithType: DashboardLogic.CalculateMileageGoalProgress(IEnumerable<WorkoutSummary>, double, double, DateTime)
+  fullName: SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress(System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>, double, double, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalculateMileageGoalProgress
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 670
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Computes deduplicated current-week (Monday–Sunday) and year-to-date mileage progress
+
+    against the athlete's configured weekly and annual goals across all workout sources.
+  example: []
+  syntax:
+    content: public static MileageGoalProgress CalculateMileageGoalProgress(IEnumerable<WorkoutSummary> allWorkouts, double weeklyGoalMiles, double annualGoalMiles, DateTime referenceDate)
+    parameters:
+    - id: allWorkouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: The complete collection of loaded workouts across all sources.
+    - id: weeklyGoalMiles
+      type: System.Double
+      description: Target weekly distance in miles.
+    - id: annualGoalMiles
+      type: System.Double
+      description: Target annual distance in miles.
+    - id: referenceDate
+      type: System.DateTime
+      description: The anchor date (typically <xref href="System.DateTime.Today" data-throw-if-not-resolved="false"></xref>).
+    return:
+      type: SpartanMetrics.MileageGoalProgress
+      description: A populated <xref href="SpartanMetrics.MileageGoalProgress" data-throw-if-not-resolved="false"></xref> summary.
+    content.vb: Public Shared Function CalculateMileageGoalProgress(allWorkouts As IEnumerable(Of WorkoutSummary), weeklyGoalMiles As Double, annualGoalMiles As Double, referenceDate As Date) As MileageGoalProgress
+  overload: SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress*
+  nameWithType.vb: DashboardLogic.CalculateMileageGoalProgress(IEnumerable(Of WorkoutSummary), Double, Double, Date)
+  fullName.vb: SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress(System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary), Double, Double, Date)
+  name.vb: CalculateMileageGoalProgress(IEnumerable(Of WorkoutSummary), Double, Double, Date)
+- uid: SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.String,System.Double,System.Double,System.DateTime)
+  commentId: M:SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.String,System.Double,System.Double,System.DateTime)
+  id: CalculateSportMileageGoalProgress(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.String,System.Double,System.Double,System.DateTime)
+  parent: SpartanMetrics.DashboardLogic
+  langs:
+  - csharp
+  - vb
+  name: CalculateSportMileageGoalProgress(IEnumerable<WorkoutSummary>, string, double, double, DateTime)
+  nameWithType: DashboardLogic.CalculateSportMileageGoalProgress(IEnumerable<WorkoutSummary>, string, double, double, DateTime)
+  fullName: SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress(System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>, string, double, double, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalculateSportMileageGoalProgress
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 748
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Calculates deduplicated weekly (Monday–Sunday) and calendar-year mileage progress
+
+    filtered to a specific discipline (<code>"Run"</code>, <code>"Bike"</code>, or <code>"Swim"</code>).
+  example: []
+  syntax:
+    content: public static MileageGoalProgress CalculateSportMileageGoalProgress(IEnumerable<WorkoutSummary> allWorkouts, string discipline, double weeklyGoalMiles, double annualGoalMiles, DateTime today)
+    parameters:
+    - id: allWorkouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: Complete List of WorkoutSummary of loaded workouts across all sources.
+    - id: discipline
+      type: System.String
+      description: The target discipline (<code>"Run"</code>, <code>"Bike"</code>, or <code>"Swim"</code>).
+    - id: weeklyGoalMiles
+      type: System.Double
+      description: The athlete's target weekly distance in miles for that discipline.
+    - id: annualGoalMiles
+      type: System.Double
+      description: The athlete's target annual distance in miles for that discipline.
+    - id: today
+      type: System.DateTime
+      description: The reference date used to determine the active week and year.
+    return:
+      type: SpartanMetrics.MileageGoalProgress
+      description: A <xref href="SpartanMetrics.MileageGoalProgress" data-throw-if-not-resolved="false"></xref> summary containing logged distance and completion percentages.
+    content.vb: Public Shared Function CalculateSportMileageGoalProgress(allWorkouts As IEnumerable(Of WorkoutSummary), discipline As String, weeklyGoalMiles As Double, annualGoalMiles As Double, today As Date) As MileageGoalProgress
+  overload: SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress*
+  nameWithType.vb: DashboardLogic.CalculateSportMileageGoalProgress(IEnumerable(Of WorkoutSummary), String, Double, Double, Date)
+  fullName.vb: SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress(System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary), String, Double, Double, Date)
+  name.vb: CalculateSportMileageGoalProgress(IEnumerable(Of WorkoutSummary), String, Double, Double, Date)
+references:
+- uid: SpartanMetrics.MainForm
+  commentId: T:SpartanMetrics.MainForm
+  href: SpartanMetrics.MainForm.html
+  name: MainForm
+  nameWithType: MainForm
+  fullName: SpartanMetrics.MainForm
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.DashboardLogic.CalculateDatePresetRange*
+  commentId: Overload:SpartanMetrics.DashboardLogic.CalculateDatePresetRange
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_CalculateDatePresetRange_System_String_System_DateTime_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__System_DateTime_System_DateTime_
+  name: CalculateDatePresetRange
+  nameWithType: DashboardLogic.CalculateDatePresetRange
+  fullName: SpartanMetrics.DashboardLogic.CalculateDatePresetRange
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<WorkoutSummary>
+  nameWithType: IEnumerable<WorkoutSummary>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: IEnumerable(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary)
+  name.vb: IEnumerable(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.ValueTuple{System.DateTime,System.DateTime}
+  commentId: T:System.ValueTuple{System.DateTime,System.DateTime}
+  parent: System
+  definition: System.ValueTuple`2
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: (DateTime Start, DateTime End)
+  nameWithType: (DateTime Start, DateTime End)
+  fullName: (System.DateTime Start, System.DateTime End)
+  nameWithType.vb: (Start As Date, End As Date)
+  fullName.vb: (Start As Date, End As Date)
+  name.vb: (Start As Date, End As Date)
+  spec.csharp:
+  - name: (
+  - uid: System.DateTime
+    name: DateTime
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetime
+  - name: " "
+  - uid: System.ValueTuple{System.DateTime,System.DateTime}.Start
+    name: Start
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.datetime,system.datetime-.start
+  - name: ','
+  - name: " "
+  - uid: System.DateTime
+    name: DateTime
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetime
+  - name: " "
+  - uid: System.ValueTuple{System.DateTime,System.DateTime}.End
+    name: End
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.datetime,system.datetime-.end
+  - name: )
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.DateTime,System.DateTime}.Start
+    name: Start
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.datetime,system.datetime-.start
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.DateTime
+    name: Date
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetime
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.DateTime,System.DateTime}.End
+    name: End
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.datetime,system.datetime-.end
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.DateTime
+    name: Date
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetime
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.ValueTuple`2
+  commentId: T:System.ValueTuple`2
+  name: (T1, T2)
+  nameWithType: (T1, T2)
+  fullName: (T1, T2)
+  spec.csharp:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: )
+  spec.vb:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.DashboardLogic.FilterWorkouts*
+  commentId: Overload:SpartanMetrics.DashboardLogic.FilterWorkouts
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_FilterWorkouts_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__System_String_System_String_System_DateTime_System_DateTime_
+  name: FilterWorkouts
+  nameWithType: DashboardLogic.FilterWorkouts
+  fullName: SpartanMetrics.DashboardLogic.FilterWorkouts
+- uid: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<WorkoutSummary>
+  nameWithType: List<WorkoutSummary>
+  fullName: System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: List(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary)
+  name.vb: List(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: SpartanMetrics.WorkoutSummary.StravaActivityId
+  commentId: P:SpartanMetrics.WorkoutSummary.StravaActivityId
+  href: SpartanMetrics.WorkoutSummary.html#SpartanMetrics_WorkoutSummary_StravaActivityId
+  name: StravaActivityId
+  nameWithType: WorkoutSummary.StravaActivityId
+  fullName: SpartanMetrics.WorkoutSummary.StravaActivityId
+- uid: SpartanMetrics.DashboardLogic.MergeStravaWorkouts*
+  commentId: Overload:SpartanMetrics.DashboardLogic.MergeStravaWorkouts
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_MergeStravaWorkouts_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__
+  name: MergeStravaWorkouts
+  nameWithType: DashboardLogic.MergeStravaWorkouts
+  fullName: SpartanMetrics.DashboardLogic.MergeStravaWorkouts
+- uid: System.ValueTuple{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.Int32}
+  commentId: T:System.ValueTuple{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.Int32}
+  parent: System
+  definition: System.ValueTuple`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: (List<WorkoutSummary> MergedList, int AddedCount)
+  nameWithType: (List<WorkoutSummary> MergedList, int AddedCount)
+  fullName: (System.Collections.Generic.List<SpartanMetrics.WorkoutSummary> MergedList, int AddedCount)
+  nameWithType.vb: (MergedList As List(Of WorkoutSummary), AddedCount As Integer)
+  fullName.vb: (MergedList As System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary), AddedCount As Integer)
+  name.vb: (MergedList As List(Of WorkoutSummary), AddedCount As Integer)
+  spec.csharp:
+  - name: (
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  - name: " "
+  - uid: System.ValueTuple{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.Int32}.MergedList
+    name: MergedList
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.collections.generic.list-spartanmetrics.workoutsummary-,system.int32-.mergedlist
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: " "
+  - uid: System.ValueTuple{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.Int32}.AddedCount
+    name: AddedCount
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.collections.generic.list-spartanmetrics.workoutsummary-,system.int32-.addedcount
+  - name: )
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.Int32}.MergedList
+    name: MergedList
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.collections.generic.list-spartanmetrics.workoutsummary-,system.int32-.mergedlist
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.Int32}.AddedCount
+    name: AddedCount
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.collections.generic.list-spartanmetrics.workoutsummary-,system.int32-.addedcount
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: SpartanMetrics.DashboardLogic.CalculateKpiMetrics*
+  commentId: Overload:SpartanMetrics.DashboardLogic.CalculateKpiMetrics
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_CalculateKpiMetrics_System_Collections_Generic_IReadOnlyCollection_SpartanMetrics_WorkoutSummary__
+  name: CalculateKpiMetrics
+  nameWithType: DashboardLogic.CalculateKpiMetrics
+  fullName: SpartanMetrics.DashboardLogic.CalculateKpiMetrics
+- uid: System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.IReadOnlyCollection{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyCollection`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1
+  name: IReadOnlyCollection<WorkoutSummary>
+  nameWithType: IReadOnlyCollection<WorkoutSummary>
+  fullName: System.Collections.Generic.IReadOnlyCollection<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: IReadOnlyCollection(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.IReadOnlyCollection(Of SpartanMetrics.WorkoutSummary)
+  name.vb: IReadOnlyCollection(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyCollection`1
+    name: IReadOnlyCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyCollection`1
+    name: IReadOnlyCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: SpartanMetrics.DashboardKpiMetrics
+  commentId: T:SpartanMetrics.DashboardKpiMetrics
+  parent: SpartanMetrics
+  href: SpartanMetrics.DashboardKpiMetrics.html
+  name: DashboardKpiMetrics
+  nameWithType: DashboardKpiMetrics
+  fullName: SpartanMetrics.DashboardKpiMetrics
+- uid: System.Collections.Generic.IReadOnlyCollection`1
+  commentId: T:System.Collections.Generic.IReadOnlyCollection`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1
+  name: IReadOnlyCollection<T>
+  nameWithType: IReadOnlyCollection<T>
+  fullName: System.Collections.Generic.IReadOnlyCollection<T>
+  nameWithType.vb: IReadOnlyCollection(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyCollection(Of T)
+  name.vb: IReadOnlyCollection(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyCollection`1
+    name: IReadOnlyCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyCollection`1
+    name: IReadOnlyCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText*
+  commentId: Overload:SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_BuildPerformanceSummaryText_System_Collections_Generic_IReadOnlyCollection_SpartanMetrics_WorkoutSummary__
+  name: BuildPerformanceSummaryText
+  nameWithType: DashboardLogic.BuildPerformanceSummaryText
+  fullName: SpartanMetrics.DashboardLogic.BuildPerformanceSummaryText
+- uid: SpartanMetrics.DashboardLogic.EstimateWorkoutTss*
+  commentId: Overload:SpartanMetrics.DashboardLogic.EstimateWorkoutTss
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_EstimateWorkoutTss_SpartanMetrics_WorkoutSummary_System_Int32_System_Int32_System_Int32_
+  name: EstimateWorkoutTss
+  nameWithType: DashboardLogic.EstimateWorkoutTss
+  fullName: SpartanMetrics.DashboardLogic.EstimateWorkoutTss
+- uid: SpartanMetrics.WorkoutSummary
+  commentId: T:SpartanMetrics.WorkoutSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutSummary.html
+  name: WorkoutSummary
+  nameWithType: WorkoutSummary
+  fullName: SpartanMetrics.WorkoutSummary
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries*
+  commentId: Overload:SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_CalculateTrainingLoadSeries_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__System_DateTime_System_DateTime_
+  name: CalculateTrainingLoadSeries
+  nameWithType: DashboardLogic.CalculateTrainingLoadSeries
+  fullName: SpartanMetrics.DashboardLogic.CalculateTrainingLoadSeries
+- uid: System.Collections.Generic.List{SpartanMetrics.TrainingLoadPoint}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.TrainingLoadPoint}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<TrainingLoadPoint>
+  nameWithType: List<TrainingLoadPoint>
+  fullName: System.Collections.Generic.List<SpartanMetrics.TrainingLoadPoint>
+  nameWithType.vb: List(Of TrainingLoadPoint)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.TrainingLoadPoint)
+  name.vb: List(Of TrainingLoadPoint)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.TrainingLoadPoint
+    name: TrainingLoadPoint
+    href: SpartanMetrics.TrainingLoadPoint.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.TrainingLoadPoint
+    name: TrainingLoadPoint
+    href: SpartanMetrics.TrainingLoadPoint.html
+  - name: )
+- uid: SpartanMetrics.DashboardLogic.GetMetricValue*
+  commentId: Overload:SpartanMetrics.DashboardLogic.GetMetricValue
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_GetMetricValue_SpartanMetrics_WorkoutSummary_System_String_
+  name: GetMetricValue
+  nameWithType: DashboardLogic.GetMetricValue
+  fullName: SpartanMetrics.DashboardLogic.GetMetricValue
+- uid: SpartanMetrics.DashboardLogic.GetSportColor*
+  commentId: Overload:SpartanMetrics.DashboardLogic.GetSportColor
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_GetSportColor_System_String_
+  name: GetSportColor
+  nameWithType: DashboardLogic.GetSportColor
+  fullName: SpartanMetrics.DashboardLogic.GetSportColor
+- uid: ScottPlot.Color
+  commentId: T:ScottPlot.Color
+  parent: ScottPlot
+  isExternal: true
+  name: Color
+  nameWithType: Color
+  fullName: ScottPlot.Color
+- uid: ScottPlot
+  commentId: N:ScottPlot
+  isExternal: true
+  name: ScottPlot
+  nameWithType: ScottPlot
+  fullName: ScottPlot
+- uid: SpartanMetrics.DashboardLogic.GetHeartRateZoneColor*
+  commentId: Overload:SpartanMetrics.DashboardLogic.GetHeartRateZoneColor
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_GetHeartRateZoneColor_System_Int32_
+  name: GetHeartRateZoneColor
+  nameWithType: DashboardLogic.GetHeartRateZoneColor
+  fullName: SpartanMetrics.DashboardLogic.GetHeartRateZoneColor
+- uid: System.DateTime.Today
+  commentId: P:System.DateTime.Today
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime.today
+  name: Today
+  nameWithType: DateTime.Today
+  fullName: System.DateTime.Today
+  nameWithType.vb: Date.Today
+  fullName.vb: Date.Today
+- uid: SpartanMetrics.RacePlanSummary
+  commentId: T:SpartanMetrics.RacePlanSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.RacePlanSummary.html
+  name: RacePlanSummary
+  nameWithType: RacePlanSummary
+  fullName: SpartanMetrics.RacePlanSummary
+- uid: SpartanMetrics.DashboardLogic.CalculateRacePlan*
+  commentId: Overload:SpartanMetrics.DashboardLogic.CalculateRacePlan
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_CalculateRacePlan_SpartanMetrics_TargetRaceEntry_System_DateTime_
+  name: CalculateRacePlan
+  nameWithType: DashboardLogic.CalculateRacePlan
+  fullName: SpartanMetrics.DashboardLogic.CalculateRacePlan
+- uid: SpartanMetrics.TargetRaceEntry
+  commentId: T:SpartanMetrics.TargetRaceEntry
+  parent: SpartanMetrics
+  href: SpartanMetrics.TargetRaceEntry.html
+  name: TargetRaceEntry
+  nameWithType: TargetRaceEntry
+  fullName: SpartanMetrics.TargetRaceEntry
+- uid: SpartanMetrics.DashboardLogic.FormatPaceMinutes*
+  commentId: Overload:SpartanMetrics.DashboardLogic.FormatPaceMinutes
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_FormatPaceMinutes_System_Double_
+  name: FormatPaceMinutes
+  nameWithType: DashboardLogic.FormatPaceMinutes
+  fullName: SpartanMetrics.DashboardLogic.FormatPaceMinutes
+- uid: SpartanMetrics.MileageGoalProgress
+  commentId: T:SpartanMetrics.MileageGoalProgress
+  parent: SpartanMetrics
+  href: SpartanMetrics.MileageGoalProgress.html
+  name: MileageGoalProgress
+  nameWithType: MileageGoalProgress
+  fullName: SpartanMetrics.MileageGoalProgress
+- uid: SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress*
+  commentId: Overload:SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_CalculateMileageGoalProgress_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__System_Double_System_Double_System_DateTime_
+  name: CalculateMileageGoalProgress
+  nameWithType: DashboardLogic.CalculateMileageGoalProgress
+  fullName: SpartanMetrics.DashboardLogic.CalculateMileageGoalProgress
+- uid: SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress*
+  commentId: Overload:SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress
+  href: SpartanMetrics.DashboardLogic.html#SpartanMetrics_DashboardLogic_CalculateSportMileageGoalProgress_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__System_String_System_Double_System_Double_System_DateTime_
+  name: CalculateSportMileageGoalProgress
+  nameWithType: DashboardLogic.CalculateSportMileageGoalProgress
+  fullName: SpartanMetrics.DashboardLogic.CalculateSportMileageGoalProgress

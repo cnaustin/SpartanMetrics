@@ -1,0 +1,205 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.MapTerrainLayer
+  commentId: T:SpartanMetrics.MapTerrainLayer
+  id: MapTerrainLayer
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.MapTerrainLayer.CyclingTrail
+  - SpartanMetrics.MapTerrainLayer.DarkMode
+  - SpartanMetrics.MapTerrainLayer.Plain
+  - SpartanMetrics.MapTerrainLayer.Satellite
+  - SpartanMetrics.MapTerrainLayer.Street
+  - SpartanMetrics.MapTerrainLayer.Terrain
+  langs:
+  - csharp
+  - vb
+  name: MapTerrainLayer
+  nameWithType: MapTerrainLayer
+  fullName: SpartanMetrics.MapTerrainLayer
+  type: Enum
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MapTerrainLayer
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 25
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Supported background map terrain layers for the GPS Route plot.
+  example: []
+  syntax:
+    content: internal enum MapTerrainLayer
+    content.vb: Friend Enum MapTerrainLayer
+- uid: SpartanMetrics.MapTerrainLayer.Plain
+  commentId: F:SpartanMetrics.MapTerrainLayer.Plain
+  id: Plain
+  parent: SpartanMetrics.MapTerrainLayer
+  langs:
+  - csharp
+  - vb
+  name: Plain
+  nameWithType: MapTerrainLayer.Plain
+  fullName: SpartanMetrics.MapTerrainLayer.Plain
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Plain
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 26
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Plain = 0
+    return:
+      type: SpartanMetrics.MapTerrainLayer
+- uid: SpartanMetrics.MapTerrainLayer.Street
+  commentId: F:SpartanMetrics.MapTerrainLayer.Street
+  id: Street
+  parent: SpartanMetrics.MapTerrainLayer
+  langs:
+  - csharp
+  - vb
+  name: Street
+  nameWithType: MapTerrainLayer.Street
+  fullName: SpartanMetrics.MapTerrainLayer.Street
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Street
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 27
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Street = 1
+    return:
+      type: SpartanMetrics.MapTerrainLayer
+- uid: SpartanMetrics.MapTerrainLayer.Satellite
+  commentId: F:SpartanMetrics.MapTerrainLayer.Satellite
+  id: Satellite
+  parent: SpartanMetrics.MapTerrainLayer
+  langs:
+  - csharp
+  - vb
+  name: Satellite
+  nameWithType: MapTerrainLayer.Satellite
+  fullName: SpartanMetrics.MapTerrainLayer.Satellite
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Satellite
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 28
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Satellite = 2
+    return:
+      type: SpartanMetrics.MapTerrainLayer
+- uid: SpartanMetrics.MapTerrainLayer.Terrain
+  commentId: F:SpartanMetrics.MapTerrainLayer.Terrain
+  id: Terrain
+  parent: SpartanMetrics.MapTerrainLayer
+  langs:
+  - csharp
+  - vb
+  name: Terrain
+  nameWithType: MapTerrainLayer.Terrain
+  fullName: SpartanMetrics.MapTerrainLayer.Terrain
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Terrain
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 29
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Terrain = 3
+    return:
+      type: SpartanMetrics.MapTerrainLayer
+- uid: SpartanMetrics.MapTerrainLayer.CyclingTrail
+  commentId: F:SpartanMetrics.MapTerrainLayer.CyclingTrail
+  id: CyclingTrail
+  parent: SpartanMetrics.MapTerrainLayer
+  langs:
+  - csharp
+  - vb
+  name: CyclingTrail
+  nameWithType: MapTerrainLayer.CyclingTrail
+  fullName: SpartanMetrics.MapTerrainLayer.CyclingTrail
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CyclingTrail
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 30
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: CyclingTrail = 4
+    return:
+      type: SpartanMetrics.MapTerrainLayer
+- uid: SpartanMetrics.MapTerrainLayer.DarkMode
+  commentId: F:SpartanMetrics.MapTerrainLayer.DarkMode
+  id: DarkMode
+  parent: SpartanMetrics.MapTerrainLayer
+  langs:
+  - csharp
+  - vb
+  name: DarkMode
+  nameWithType: MapTerrainLayer.DarkMode
+  fullName: SpartanMetrics.MapTerrainLayer.DarkMode
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DarkMode
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 31
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: DarkMode = 5
+    return:
+      type: SpartanMetrics.MapTerrainLayer
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: SpartanMetrics.MapTerrainLayer
+  commentId: T:SpartanMetrics.MapTerrainLayer
+  parent: SpartanMetrics
+  href: SpartanMetrics.MapTerrainLayer.html
+  name: MapTerrainLayer
+  nameWithType: MapTerrainLayer
+  fullName: SpartanMetrics.MapTerrainLayer

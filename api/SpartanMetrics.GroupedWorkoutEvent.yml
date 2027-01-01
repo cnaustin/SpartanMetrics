@@ -1,0 +1,788 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.GroupedWorkoutEvent
+  commentId: T:SpartanMetrics.GroupedWorkoutEvent
+  id: GroupedWorkoutEvent
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.GroupedWorkoutEvent.ActiveTime
+  - SpartanMetrics.GroupedWorkoutEvent.Disciplines
+  - SpartanMetrics.GroupedWorkoutEvent.EndDate
+  - SpartanMetrics.GroupedWorkoutEvent.GroupType
+  - SpartanMetrics.GroupedWorkoutEvent.SegmentCount
+  - SpartanMetrics.GroupedWorkoutEvent.Segments
+  - SpartanMetrics.GroupedWorkoutEvent.StartDate
+  - SpartanMetrics.GroupedWorkoutEvent.TotalAscentFeet
+  - SpartanMetrics.GroupedWorkoutEvent.TotalMiles
+  - SpartanMetrics.GroupedWorkoutEvent.TransitionOrGapTime
+  langs:
+  - csharp
+  - vb
+  name: GroupedWorkoutEvent
+  nameWithType: GroupedWorkoutEvent
+  fullName: SpartanMetrics.GroupedWorkoutEvent
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GroupedWorkoutEvent
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 195
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents a grouped Multi-Sport Brick session (same-day back-to-back) or Multi-Day Stage block.
+  example: []
+  syntax:
+    content: public sealed class GroupedWorkoutEvent
+    content.vb: Public NotInheritable Class GroupedWorkoutEvent
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.GroupedWorkoutEvent.GroupType
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.GroupType
+  id: GroupType
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: GroupType
+  nameWithType: GroupedWorkoutEvent.GroupType
+  fullName: SpartanMetrics.GroupedWorkoutEvent.GroupType
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GroupType
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 200
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the classification or grouping type for the combined workout (for example, Triathlon or Brick).
+  example: []
+  syntax:
+    content: public string GroupType { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property GroupType As String
+  overload: SpartanMetrics.GroupedWorkoutEvent.GroupType*
+- uid: SpartanMetrics.GroupedWorkoutEvent.StartDate
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.StartDate
+  id: StartDate
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: StartDate
+  nameWithType: GroupedWorkoutEvent.StartDate
+  fullName: SpartanMetrics.GroupedWorkoutEvent.StartDate
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StartDate
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 205
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the start date and time of the first segment in the group.
+  example: []
+  syntax:
+    content: public DateTime StartDate { get; init; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property StartDate As Date
+  overload: SpartanMetrics.GroupedWorkoutEvent.StartDate*
+- uid: SpartanMetrics.GroupedWorkoutEvent.EndDate
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.EndDate
+  id: EndDate
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: EndDate
+  nameWithType: GroupedWorkoutEvent.EndDate
+  fullName: SpartanMetrics.GroupedWorkoutEvent.EndDate
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EndDate
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 212
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the end date and time of the final segment in the group.
+  example: []
+  syntax:
+    content: public DateTime EndDate { get; init; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property EndDate As Date
+  overload: SpartanMetrics.GroupedWorkoutEvent.EndDate*
+- uid: SpartanMetrics.GroupedWorkoutEvent.Disciplines
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.Disciplines
+  id: Disciplines
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: Disciplines
+  nameWithType: GroupedWorkoutEvent.Disciplines
+  fullName: SpartanMetrics.GroupedWorkoutEvent.Disciplines
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Disciplines
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 219
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets a formatted summary of the sport disciplines included in the group.
+  example: []
+  syntax:
+    content: public string Disciplines { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Disciplines As String
+  overload: SpartanMetrics.GroupedWorkoutEvent.Disciplines*
+- uid: SpartanMetrics.GroupedWorkoutEvent.SegmentCount
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.SegmentCount
+  id: SegmentCount
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: SegmentCount
+  nameWithType: GroupedWorkoutEvent.SegmentCount
+  fullName: SpartanMetrics.GroupedWorkoutEvent.SegmentCount
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SegmentCount
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 224
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the total number of individual workout segments in the group.
+  example: []
+  syntax:
+    content: public int SegmentCount { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property SegmentCount As Integer
+  overload: SpartanMetrics.GroupedWorkoutEvent.SegmentCount*
+- uid: SpartanMetrics.GroupedWorkoutEvent.TotalMiles
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.TotalMiles
+  id: TotalMiles
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: TotalMiles
+  nameWithType: GroupedWorkoutEvent.TotalMiles
+  fullName: SpartanMetrics.GroupedWorkoutEvent.TotalMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalMiles
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 231
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the cumulative distance in miles across all segments in the group.
+  example: []
+  syntax:
+    content: public double TotalMiles { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property TotalMiles As Double
+  overload: SpartanMetrics.GroupedWorkoutEvent.TotalMiles*
+- uid: SpartanMetrics.GroupedWorkoutEvent.ActiveTime
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.ActiveTime
+  id: ActiveTime
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: ActiveTime
+  nameWithType: GroupedWorkoutEvent.ActiveTime
+  fullName: SpartanMetrics.GroupedWorkoutEvent.ActiveTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ActiveTime
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 238
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the total active moving or elapsed workout duration across all segments.
+  example: []
+  syntax:
+    content: public TimeSpan ActiveTime { get; init; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property ActiveTime As TimeSpan
+  overload: SpartanMetrics.GroupedWorkoutEvent.ActiveTime*
+- uid: SpartanMetrics.GroupedWorkoutEvent.TransitionOrGapTime
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.TransitionOrGapTime
+  id: TransitionOrGapTime
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: TransitionOrGapTime
+  nameWithType: GroupedWorkoutEvent.TransitionOrGapTime
+  fullName: SpartanMetrics.GroupedWorkoutEvent.TransitionOrGapTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TransitionOrGapTime
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 245
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the total transition or rest gap duration between consecutive segments.
+  example: []
+  syntax:
+    content: public TimeSpan TransitionOrGapTime { get; init; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property TransitionOrGapTime As TimeSpan
+  overload: SpartanMetrics.GroupedWorkoutEvent.TransitionOrGapTime*
+- uid: SpartanMetrics.GroupedWorkoutEvent.TotalAscentFeet
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.TotalAscentFeet
+  id: TotalAscentFeet
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: TotalAscentFeet
+  nameWithType: GroupedWorkoutEvent.TotalAscentFeet
+  fullName: SpartanMetrics.GroupedWorkoutEvent.TotalAscentFeet
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalAscentFeet
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 252
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the cumulative elevation gain in feet across all segments in the group.
+  example: []
+  syntax:
+    content: public int TotalAscentFeet { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property TotalAscentFeet As Integer
+  overload: SpartanMetrics.GroupedWorkoutEvent.TotalAscentFeet*
+- uid: SpartanMetrics.GroupedWorkoutEvent.Segments
+  commentId: P:SpartanMetrics.GroupedWorkoutEvent.Segments
+  id: Segments
+  parent: SpartanMetrics.GroupedWorkoutEvent
+  langs:
+  - csharp
+  - vb
+  name: Segments
+  nameWithType: GroupedWorkoutEvent.Segments
+  fullName: SpartanMetrics.GroupedWorkoutEvent.Segments
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Segments
+    path: SpartanMetrics/SpartanMetrics/WorkoutHelper.cs
+    startLine: 259
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the collection of individual workout segments contained in the group.
+  example: []
+  syntax:
+    content: public List<WorkoutSummary> Segments { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+    content.vb: Public Property Segments As List(Of WorkoutSummary)
+  overload: SpartanMetrics.GroupedWorkoutEvent.Segments*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.GroupedWorkoutEvent.GroupType*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.GroupType
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_GroupType
+  name: GroupType
+  nameWithType: GroupedWorkoutEvent.GroupType
+  fullName: SpartanMetrics.GroupedWorkoutEvent.GroupType
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.GroupedWorkoutEvent.StartDate*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.StartDate
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_StartDate
+  name: StartDate
+  nameWithType: GroupedWorkoutEvent.StartDate
+  fullName: SpartanMetrics.GroupedWorkoutEvent.StartDate
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.GroupedWorkoutEvent.EndDate*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.EndDate
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_EndDate
+  name: EndDate
+  nameWithType: GroupedWorkoutEvent.EndDate
+  fullName: SpartanMetrics.GroupedWorkoutEvent.EndDate
+- uid: SpartanMetrics.GroupedWorkoutEvent.Disciplines*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.Disciplines
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_Disciplines
+  name: Disciplines
+  nameWithType: GroupedWorkoutEvent.Disciplines
+  fullName: SpartanMetrics.GroupedWorkoutEvent.Disciplines
+- uid: SpartanMetrics.GroupedWorkoutEvent.SegmentCount*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.SegmentCount
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_SegmentCount
+  name: SegmentCount
+  nameWithType: GroupedWorkoutEvent.SegmentCount
+  fullName: SpartanMetrics.GroupedWorkoutEvent.SegmentCount
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.GroupedWorkoutEvent.TotalMiles*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.TotalMiles
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_TotalMiles
+  name: TotalMiles
+  nameWithType: GroupedWorkoutEvent.TotalMiles
+  fullName: SpartanMetrics.GroupedWorkoutEvent.TotalMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.GroupedWorkoutEvent.ActiveTime*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.ActiveTime
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_ActiveTime
+  name: ActiveTime
+  nameWithType: GroupedWorkoutEvent.ActiveTime
+  fullName: SpartanMetrics.GroupedWorkoutEvent.ActiveTime
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: SpartanMetrics.GroupedWorkoutEvent.TransitionOrGapTime*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.TransitionOrGapTime
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_TransitionOrGapTime
+  name: TransitionOrGapTime
+  nameWithType: GroupedWorkoutEvent.TransitionOrGapTime
+  fullName: SpartanMetrics.GroupedWorkoutEvent.TransitionOrGapTime
+- uid: SpartanMetrics.GroupedWorkoutEvent.TotalAscentFeet*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.TotalAscentFeet
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_TotalAscentFeet
+  name: TotalAscentFeet
+  nameWithType: GroupedWorkoutEvent.TotalAscentFeet
+  fullName: SpartanMetrics.GroupedWorkoutEvent.TotalAscentFeet
+- uid: SpartanMetrics.GroupedWorkoutEvent.Segments*
+  commentId: Overload:SpartanMetrics.GroupedWorkoutEvent.Segments
+  href: SpartanMetrics.GroupedWorkoutEvent.html#SpartanMetrics_GroupedWorkoutEvent_Segments
+  name: Segments
+  nameWithType: GroupedWorkoutEvent.Segments
+  fullName: SpartanMetrics.GroupedWorkoutEvent.Segments
+- uid: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<WorkoutSummary>
+  nameWithType: List<WorkoutSummary>
+  fullName: System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: List(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary)
+  name.vb: List(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

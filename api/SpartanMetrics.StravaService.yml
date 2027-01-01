@@ -1,0 +1,1449 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.StravaService
+  commentId: T:SpartanMetrics.StravaService
+  id: StravaService
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.StravaService.#ctor
+  - SpartanMetrics.StravaService.AuthenticateAsync
+  - SpartanMetrics.StravaService.Config
+  - SpartanMetrics.StravaService.ConfigPath
+  - SpartanMetrics.StravaService.Disconnect
+  - SpartanMetrics.StravaService.ExchangeTokenAsync(System.Collections.Generic.Dictionary{System.String,System.String})
+  - SpartanMetrics.StravaService.FetchActivitiesAsync(System.Int32,System.Int32)
+  - SpartanMetrics.StravaService.GetValidAccessTokenAsync
+  - SpartanMetrics.StravaService.HasCredentials
+  - SpartanMetrics.StravaService.httpClient
+  - SpartanMetrics.StravaService.IsConnected
+  - SpartanMetrics.StravaService.LastError
+  - SpartanMetrics.StravaService.LoadConfig
+  - SpartanMetrics.StravaService.NormalizeStravaSport(System.String)
+  - SpartanMetrics.StravaService.ParseActivitiesJson(System.String)
+  - SpartanMetrics.StravaService.RedirectUri
+  - SpartanMetrics.StravaService.SaveConfig
+  - SpartanMetrics.StravaService.SaveCredentials(System.String,System.String)
+  langs:
+  - csharp
+  - vb
+  name: StravaService
+  nameWithType: StravaService
+  fullName: SpartanMetrics.StravaService
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StravaService
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 59
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Provides OAuth 2.0 authentication and activity retrieval from the Strava v3 REST API.
+  example: []
+  syntax:
+    content: public sealed class StravaService
+    content.vb: Public NotInheritable Class StravaService
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.StravaService.LastError
+  commentId: P:SpartanMetrics.StravaService.LastError
+  id: LastError
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: LastError
+  nameWithType: StravaService.LastError
+  fullName: SpartanMetrics.StravaService.LastError
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LastError
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 64
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the most recent error message recorded during OAuth authentication, token refresh, or activity sync.
+  example: []
+  syntax:
+    content: public string LastError { get; private set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property LastError As String
+  overload: SpartanMetrics.StravaService.LastError*
+- uid: SpartanMetrics.StravaService.ConfigPath
+  commentId: F:SpartanMetrics.StravaService.ConfigPath
+  id: ConfigPath
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: ConfigPath
+  nameWithType: StravaService.ConfigPath
+  fullName: SpartanMetrics.StravaService.ConfigPath
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ConfigPath
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 69
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Full file path to the persisted Strava OAuth configuration file (<code>%AppData%\SpartanMetrics\strava.json</code>).
+  example: []
+  syntax:
+    content: private static readonly string ConfigPath
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly ConfigPath As String
+- uid: SpartanMetrics.StravaService.RedirectUri
+  commentId: F:SpartanMetrics.StravaService.RedirectUri
+  id: RedirectUri
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: RedirectUri
+  nameWithType: StravaService.RedirectUri
+  fullName: SpartanMetrics.StravaService.RedirectUri
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RedirectUri
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 77
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Local loopback OAuth callback URI registered with the Strava API application.
+  example: []
+  syntax:
+    content: private const string RedirectUri = "http://localhost:8085/callback"
+    return:
+      type: System.String
+    content.vb: Private Const RedirectUri As String = "http://localhost:8085/callback"
+- uid: SpartanMetrics.StravaService.httpClient
+  commentId: F:SpartanMetrics.StravaService.httpClient
+  id: httpClient
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: httpClient
+  nameWithType: StravaService.httpClient
+  fullName: SpartanMetrics.StravaService.httpClient
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: httpClient
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 82
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Shared <xref href="System.Net.Http.HttpClient" data-throw-if-not-resolved="false"></xref> instance used for Strava token and activity REST API requests.
+  example: []
+  syntax:
+    content: private readonly HttpClient httpClient
+    return:
+      type: System.Net.Http.HttpClient
+    content.vb: Private ReadOnly httpClient As HttpClient
+- uid: SpartanMetrics.StravaService.Config
+  commentId: P:SpartanMetrics.StravaService.Config
+  id: Config
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: Config
+  nameWithType: StravaService.Config
+  fullName: SpartanMetrics.StravaService.Config
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Config
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 87
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the active Strava OAuth configuration and token state loaded from <xref href="SpartanMetrics.StravaService.ConfigPath" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public StravaConfig Config { get; private set; }
+    parameters: []
+    return:
+      type: SpartanMetrics.StravaConfig
+    content.vb: Public Property Config As StravaConfig
+  overload: SpartanMetrics.StravaService.Config*
+- uid: SpartanMetrics.StravaService.#ctor
+  commentId: M:SpartanMetrics.StravaService.#ctor
+  id: '#ctor'
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: StravaService()
+  nameWithType: StravaService.StravaService()
+  fullName: SpartanMetrics.StravaService.StravaService()
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 95
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Initializes a new instance of the <xref href="SpartanMetrics.StravaService" data-throw-if-not-resolved="false"></xref> class and loads any saved
+
+    OAuth credentials from disk.
+  example: []
+  syntax:
+    content: public StravaService()
+    content.vb: Public Sub New()
+  overload: SpartanMetrics.StravaService.#ctor*
+  nameWithType.vb: StravaService.New()
+  fullName.vb: SpartanMetrics.StravaService.New()
+  name.vb: New()
+- uid: SpartanMetrics.StravaService.HasCredentials
+  commentId: P:SpartanMetrics.StravaService.HasCredentials
+  id: HasCredentials
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: HasCredentials
+  nameWithType: StravaService.HasCredentials
+  fullName: SpartanMetrics.StravaService.HasCredentials
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: HasCredentials
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 102
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets a value indicating whether both a Strava OAuth Client ID and Client Secret have been configured.
+  example: []
+  syntax:
+    content: public bool HasCredentials { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasCredentials As Boolean
+  overload: SpartanMetrics.StravaService.HasCredentials*
+- uid: SpartanMetrics.StravaService.IsConnected
+  commentId: P:SpartanMetrics.StravaService.IsConnected
+  id: IsConnected
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: IsConnected
+  nameWithType: StravaService.IsConnected
+  fullName: SpartanMetrics.StravaService.IsConnected
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: IsConnected
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 109
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets a value indicating whether an active OAuth refresh token is stored for Strava API access.
+  example: []
+  syntax:
+    content: public bool IsConnected { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsConnected As Boolean
+  overload: SpartanMetrics.StravaService.IsConnected*
+- uid: SpartanMetrics.StravaService.SaveCredentials(System.String,System.String)
+  commentId: M:SpartanMetrics.StravaService.SaveCredentials(System.String,System.String)
+  id: SaveCredentials(System.String,System.String)
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: SaveCredentials(string, string)
+  nameWithType: StravaService.SaveCredentials(string, string)
+  fullName: SpartanMetrics.StravaService.SaveCredentials(string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SaveCredentials
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 116
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Trims and persists the Strava OAuth Client ID and Client Secret to disk.
+  example: []
+  syntax:
+    content: public void SaveCredentials(string clientId, string clientSecret)
+    parameters:
+    - id: clientId
+      type: System.String
+      description: The Strava API application Client ID.
+    - id: clientSecret
+      type: System.String
+      description: The Strava API application Client Secret.
+    content.vb: Public Sub SaveCredentials(clientId As String, clientSecret As String)
+  overload: SpartanMetrics.StravaService.SaveCredentials*
+  nameWithType.vb: StravaService.SaveCredentials(String, String)
+  fullName.vb: SpartanMetrics.StravaService.SaveCredentials(String, String)
+  name.vb: SaveCredentials(String, String)
+- uid: SpartanMetrics.StravaService.Disconnect
+  commentId: M:SpartanMetrics.StravaService.Disconnect
+  id: Disconnect
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: Disconnect()
+  nameWithType: StravaService.Disconnect()
+  fullName: SpartanMetrics.StravaService.Disconnect()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Disconnect
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 125
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Clears stored OAuth access and refresh tokens while preserving the configured Client ID and Client Secret.
+  example: []
+  syntax:
+    content: public void Disconnect()
+    content.vb: Public Sub Disconnect()
+  overload: SpartanMetrics.StravaService.Disconnect*
+- uid: SpartanMetrics.StravaService.LoadConfig
+  commentId: M:SpartanMetrics.StravaService.LoadConfig
+  id: LoadConfig
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: LoadConfig()
+  nameWithType: StravaService.LoadConfig()
+  fullName: SpartanMetrics.StravaService.LoadConfig()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LoadConfig
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 137
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Loads the persisted <xref href="SpartanMetrics.StravaConfig" data-throw-if-not-resolved="false"></xref> from <xref href="SpartanMetrics.StravaService.ConfigPath" data-throw-if-not-resolved="false"></xref>, returning a default
+
+    empty configuration if the file does not exist or cannot be deserialized.
+  example: []
+  syntax:
+    content: private static StravaConfig LoadConfig()
+    return:
+      type: SpartanMetrics.StravaConfig
+      description: The deserialized <xref href="SpartanMetrics.StravaConfig" data-throw-if-not-resolved="false"></xref> instance.
+    content.vb: Private Shared Function LoadConfig() As StravaConfig
+  overload: SpartanMetrics.StravaService.LoadConfig*
+- uid: SpartanMetrics.StravaService.SaveConfig
+  commentId: M:SpartanMetrics.StravaService.SaveConfig
+  id: SaveConfig
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: SaveConfig()
+  nameWithType: StravaService.SaveConfig()
+  fullName: SpartanMetrics.StravaService.SaveConfig()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SaveConfig
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 152
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the SaveConfig operation.
+  example: []
+  syntax:
+    content: private void SaveConfig()
+    content.vb: Private Sub SaveConfig()
+  overload: SpartanMetrics.StravaService.SaveConfig*
+- uid: SpartanMetrics.StravaService.AuthenticateAsync
+  commentId: M:SpartanMetrics.StravaService.AuthenticateAsync
+  id: AuthenticateAsync
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: AuthenticateAsync()
+  nameWithType: StravaService.AuthenticateAsync()
+  fullName: SpartanMetrics.StravaService.AuthenticateAsync()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AuthenticateAsync
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 171
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Launches the Strava OAuth authorization flow in the user's default browser, listens on
+
+    <xref href="SpartanMetrics.StravaService.RedirectUri" data-throw-if-not-resolved="false"></xref> for the authorization callback code, and exchanges it for access
+
+    and refresh tokens.
+  example: []
+  syntax:
+    content: public Task<bool> AuthenticateAsync()
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+      description: >-
+        <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if authorization succeeded and tokens were saved; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>
+
+        (with details recorded in <xref href="SpartanMetrics.StravaService.LastError" data-throw-if-not-resolved="false"></xref>).
+    content.vb: Public Function AuthenticateAsync() As Task(Of Boolean)
+  overload: SpartanMetrics.StravaService.AuthenticateAsync*
+- uid: SpartanMetrics.StravaService.GetValidAccessTokenAsync
+  commentId: M:SpartanMetrics.StravaService.GetValidAccessTokenAsync
+  id: GetValidAccessTokenAsync
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: GetValidAccessTokenAsync()
+  nameWithType: StravaService.GetValidAccessTokenAsync()
+  fullName: SpartanMetrics.StravaService.GetValidAccessTokenAsync()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetValidAccessTokenAsync
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 212
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the GetValidAccessTokenAsync operation.
+  example: []
+  syntax:
+    content: private Task<string?> GetValidAccessTokenAsync()
+    return:
+      type: System.Threading.Tasks.Task{System.String}
+      description: The result of GetValidAccessTokenAsync.
+    content.vb: Private Function GetValidAccessTokenAsync() As Task(Of String)
+  overload: SpartanMetrics.StravaService.GetValidAccessTokenAsync*
+- uid: SpartanMetrics.StravaService.ExchangeTokenAsync(System.Collections.Generic.Dictionary{System.String,System.String})
+  commentId: M:SpartanMetrics.StravaService.ExchangeTokenAsync(System.Collections.Generic.Dictionary{System.String,System.String})
+  id: ExchangeTokenAsync(System.Collections.Generic.Dictionary{System.String,System.String})
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: ExchangeTokenAsync(Dictionary<string, string>)
+  nameWithType: StravaService.ExchangeTokenAsync(Dictionary<string, string>)
+  fullName: SpartanMetrics.StravaService.ExchangeTokenAsync(System.Collections.Generic.Dictionary<string, string>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ExchangeTokenAsync
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 233
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  example: []
+  syntax:
+    content: private Task<bool> ExchangeTokenAsync(Dictionary<string, string> payload)
+    parameters:
+    - id: payload
+      type: System.Collections.Generic.Dictionary{System.String,System.String}
+      description: The payload parameter.
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+      description: The result of ExchangeTokenAsync.
+    content.vb: Private Function ExchangeTokenAsync(payload As Dictionary(Of String, String)) As Task(Of Boolean)
+  overload: SpartanMetrics.StravaService.ExchangeTokenAsync*
+  nameWithType.vb: StravaService.ExchangeTokenAsync(Dictionary(Of String, String))
+  fullName.vb: SpartanMetrics.StravaService.ExchangeTokenAsync(System.Collections.Generic.Dictionary(Of String, String))
+  name.vb: ExchangeTokenAsync(Dictionary(Of String, String))
+- uid: SpartanMetrics.StravaService.FetchActivitiesAsync(System.Int32,System.Int32)
+  commentId: M:SpartanMetrics.StravaService.FetchActivitiesAsync(System.Int32,System.Int32)
+  id: FetchActivitiesAsync(System.Int32,System.Int32)
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: FetchActivitiesAsync(int, int)
+  nameWithType: StravaService.FetchActivitiesAsync(int, int)
+  fullName: SpartanMetrics.StravaService.FetchActivitiesAsync(int, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FetchActivitiesAsync
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 269
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Retrieves a paginated page of athlete activities from the Strava v3 REST API, automatically
+
+    refreshing the OAuth access token first if needed.
+  example: []
+  syntax:
+    content: public Task<List<WorkoutSummary>?> FetchActivitiesAsync(int page = 1, int perPage = 200)
+    parameters:
+    - id: page
+      type: System.Int32
+      description: The 1-based page number to request from Strava's <code>/athlete/activities</code> endpoint (default <code>1</code>).
+    - id: perPage
+      type: System.Int32
+      description: The maximum number of activities to return per page, up to Strava's limit of <code>200</code> (default <code>200</code>).
+    return:
+      type: System.Threading.Tasks.Task{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}}
+      description: >-
+        A List of WorkoutSummary of normalized <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref> records on success, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+
+        if authentication or the HTTP request failed (with details recorded in <xref href="SpartanMetrics.StravaService.LastError" data-throw-if-not-resolved="false"></xref>).
+    content.vb: Public Function FetchActivitiesAsync(page As Integer = 1, perPage As Integer = 200) As Task(Of List(Of WorkoutSummary))
+  overload: SpartanMetrics.StravaService.FetchActivitiesAsync*
+  nameWithType.vb: StravaService.FetchActivitiesAsync(Integer, Integer)
+  fullName.vb: SpartanMetrics.StravaService.FetchActivitiesAsync(Integer, Integer)
+  name.vb: FetchActivitiesAsync(Integer, Integer)
+- uid: SpartanMetrics.StravaService.ParseActivitiesJson(System.String)
+  commentId: M:SpartanMetrics.StravaService.ParseActivitiesJson(System.String)
+  id: ParseActivitiesJson(System.String)
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: ParseActivitiesJson(string)
+  nameWithType: StravaService.ParseActivitiesJson(string)
+  fullName: SpartanMetrics.StravaService.ParseActivitiesJson(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ParseActivitiesJson
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 303
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the ParseActivitiesJson operation.
+  example: []
+  syntax:
+    content: private static List<WorkoutSummary> ParseActivitiesJson(string json)
+    parameters:
+    - id: json
+      type: System.String
+      description: The json parameter.
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+      description: The result of ParseActivitiesJson.
+    content.vb: Private Shared Function ParseActivitiesJson(json As String) As List(Of WorkoutSummary)
+  overload: SpartanMetrics.StravaService.ParseActivitiesJson*
+  nameWithType.vb: StravaService.ParseActivitiesJson(String)
+  fullName.vb: SpartanMetrics.StravaService.ParseActivitiesJson(String)
+  name.vb: ParseActivitiesJson(String)
+- uid: SpartanMetrics.StravaService.NormalizeStravaSport(System.String)
+  commentId: M:SpartanMetrics.StravaService.NormalizeStravaSport(System.String)
+  id: NormalizeStravaSport(System.String)
+  parent: SpartanMetrics.StravaService
+  langs:
+  - csharp
+  - vb
+  name: NormalizeStravaSport(string)
+  nameWithType: StravaService.NormalizeStravaSport(string)
+  fullName: SpartanMetrics.StravaService.NormalizeStravaSport(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaService.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NormalizeStravaSport
+    path: SpartanMetrics/SpartanMetrics/StravaService.cs
+    startLine: 369
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the NormalizeStravaSport operation.
+  example: []
+  syntax:
+    content: private static string NormalizeStravaSport(string stravaSport)
+    parameters:
+    - id: stravaSport
+      type: System.String
+      description: The stravaSport parameter.
+    return:
+      type: System.String
+      description: The result of NormalizeStravaSport.
+    content.vb: Private Shared Function NormalizeStravaSport(stravaSport As String) As String
+  overload: SpartanMetrics.StravaService.NormalizeStravaSport*
+  nameWithType.vb: StravaService.NormalizeStravaSport(String)
+  fullName.vb: SpartanMetrics.StravaService.NormalizeStravaSport(String)
+  name.vb: NormalizeStravaSport(String)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.StravaService.LastError*
+  commentId: Overload:SpartanMetrics.StravaService.LastError
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_LastError
+  name: LastError
+  nameWithType: StravaService.LastError
+  fullName: SpartanMetrics.StravaService.LastError
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Net.Http.HttpClient
+  commentId: T:System.Net.Http.HttpClient
+  parent: System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.httpclient
+  name: HttpClient
+  nameWithType: HttpClient
+  fullName: System.Net.Http.HttpClient
+- uid: System.Net.Http
+  commentId: N:System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Net.Http
+  nameWithType: System.Net.Http
+  fullName: System.Net.Http
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+- uid: SpartanMetrics.StravaService.ConfigPath
+  commentId: F:SpartanMetrics.StravaService.ConfigPath
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_ConfigPath
+  name: ConfigPath
+  nameWithType: StravaService.ConfigPath
+  fullName: SpartanMetrics.StravaService.ConfigPath
+- uid: SpartanMetrics.StravaService.Config*
+  commentId: Overload:SpartanMetrics.StravaService.Config
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_Config
+  name: Config
+  nameWithType: StravaService.Config
+  fullName: SpartanMetrics.StravaService.Config
+- uid: SpartanMetrics.StravaConfig
+  commentId: T:SpartanMetrics.StravaConfig
+  parent: SpartanMetrics
+  href: SpartanMetrics.StravaConfig.html
+  name: StravaConfig
+  nameWithType: StravaConfig
+  fullName: SpartanMetrics.StravaConfig
+- uid: SpartanMetrics.StravaService
+  commentId: T:SpartanMetrics.StravaService
+  href: SpartanMetrics.StravaService.html
+  name: StravaService
+  nameWithType: StravaService
+  fullName: SpartanMetrics.StravaService
+- uid: SpartanMetrics.StravaService.#ctor*
+  commentId: Overload:SpartanMetrics.StravaService.#ctor
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService__ctor
+  name: StravaService
+  nameWithType: StravaService.StravaService
+  fullName: SpartanMetrics.StravaService.StravaService
+  nameWithType.vb: StravaService.New
+  fullName.vb: SpartanMetrics.StravaService.New
+  name.vb: New
+- uid: SpartanMetrics.StravaService.HasCredentials*
+  commentId: Overload:SpartanMetrics.StravaService.HasCredentials
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_HasCredentials
+  name: HasCredentials
+  nameWithType: StravaService.HasCredentials
+  fullName: SpartanMetrics.StravaService.HasCredentials
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: SpartanMetrics.StravaService.IsConnected*
+  commentId: Overload:SpartanMetrics.StravaService.IsConnected
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_IsConnected
+  name: IsConnected
+  nameWithType: StravaService.IsConnected
+  fullName: SpartanMetrics.StravaService.IsConnected
+- uid: SpartanMetrics.StravaService.SaveCredentials*
+  commentId: Overload:SpartanMetrics.StravaService.SaveCredentials
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_SaveCredentials_System_String_System_String_
+  name: SaveCredentials
+  nameWithType: StravaService.SaveCredentials
+  fullName: SpartanMetrics.StravaService.SaveCredentials
+- uid: SpartanMetrics.StravaService.Disconnect*
+  commentId: Overload:SpartanMetrics.StravaService.Disconnect
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_Disconnect
+  name: Disconnect
+  nameWithType: StravaService.Disconnect
+  fullName: SpartanMetrics.StravaService.Disconnect
+- uid: SpartanMetrics.StravaService.LoadConfig*
+  commentId: Overload:SpartanMetrics.StravaService.LoadConfig
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_LoadConfig
+  name: LoadConfig
+  nameWithType: StravaService.LoadConfig
+  fullName: SpartanMetrics.StravaService.LoadConfig
+- uid: SpartanMetrics.StravaService.SaveConfig*
+  commentId: Overload:SpartanMetrics.StravaService.SaveConfig
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_SaveConfig
+  name: SaveConfig
+  nameWithType: StravaService.SaveConfig
+  fullName: SpartanMetrics.StravaService.SaveConfig
+- uid: SpartanMetrics.StravaService.RedirectUri
+  commentId: F:SpartanMetrics.StravaService.RedirectUri
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_RedirectUri
+  name: RedirectUri
+  nameWithType: StravaService.RedirectUri
+  fullName: SpartanMetrics.StravaService.RedirectUri
+- uid: SpartanMetrics.StravaService.LastError
+  commentId: P:SpartanMetrics.StravaService.LastError
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_LastError
+  name: LastError
+  nameWithType: StravaService.LastError
+  fullName: SpartanMetrics.StravaService.LastError
+- uid: SpartanMetrics.StravaService.AuthenticateAsync*
+  commentId: Overload:SpartanMetrics.StravaService.AuthenticateAsync
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_AuthenticateAsync
+  name: AuthenticateAsync
+  nameWithType: StravaService.AuthenticateAsync
+  fullName: SpartanMetrics.StravaService.AuthenticateAsync
+- uid: System.Threading.Tasks.Task{System.Boolean}
+  commentId: T:System.Threading.Tasks.Task{System.Boolean}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<bool>
+  nameWithType: Task<bool>
+  fullName: System.Threading.Tasks.Task<bool>
+  nameWithType.vb: Task(Of Boolean)
+  fullName.vb: System.Threading.Tasks.Task(Of Boolean)
+  name.vb: Task(Of Boolean)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: SpartanMetrics.StravaService.GetValidAccessTokenAsync*
+  commentId: Overload:SpartanMetrics.StravaService.GetValidAccessTokenAsync
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_GetValidAccessTokenAsync
+  name: GetValidAccessTokenAsync
+  nameWithType: StravaService.GetValidAccessTokenAsync
+  fullName: SpartanMetrics.StravaService.GetValidAccessTokenAsync
+- uid: System.Threading.Tasks.Task{System.String}
+  commentId: T:System.Threading.Tasks.Task{System.String}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<string>
+  nameWithType: Task<string>
+  fullName: System.Threading.Tasks.Task<string>
+  nameWithType.vb: Task(Of String)
+  fullName.vb: System.Threading.Tasks.Task(Of String)
+  name.vb: Task(Of String)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: SpartanMetrics.StravaService.ExchangeTokenAsync*
+  commentId: Overload:SpartanMetrics.StravaService.ExchangeTokenAsync
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_ExchangeTokenAsync_System_Collections_Generic_Dictionary_System_String_System_String__
+  name: ExchangeTokenAsync
+  nameWithType: StravaService.ExchangeTokenAsync
+  fullName: SpartanMetrics.StravaService.ExchangeTokenAsync
+- uid: System.Collections.Generic.Dictionary{System.String,System.String}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, string>
+  nameWithType: Dictionary<string, string>
+  fullName: System.Collections.Generic.Dictionary<string, string>
+  nameWithType.vb: Dictionary(Of String, String)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, String)
+  name.vb: Dictionary(Of String, String)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.WorkoutSummary
+  commentId: T:SpartanMetrics.WorkoutSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutSummary.html
+  name: WorkoutSummary
+  nameWithType: WorkoutSummary
+  fullName: SpartanMetrics.WorkoutSummary
+- uid: SpartanMetrics.StravaService.FetchActivitiesAsync*
+  commentId: Overload:SpartanMetrics.StravaService.FetchActivitiesAsync
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_FetchActivitiesAsync_System_Int32_System_Int32_
+  name: FetchActivitiesAsync
+  nameWithType: StravaService.FetchActivitiesAsync
+  fullName: SpartanMetrics.StravaService.FetchActivitiesAsync
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Threading.Tasks.Task{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}}
+  commentId: T:System.Threading.Tasks.Task{System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<List<WorkoutSummary>>
+  nameWithType: Task<List<WorkoutSummary>>
+  fullName: System.Threading.Tasks.Task<System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>>
+  nameWithType.vb: Task(Of List(Of WorkoutSummary))
+  fullName.vb: System.Threading.Tasks.Task(Of System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary))
+  name.vb: Task(Of List(Of WorkoutSummary))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+  - name: )
+- uid: SpartanMetrics.StravaService.ParseActivitiesJson*
+  commentId: Overload:SpartanMetrics.StravaService.ParseActivitiesJson
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_ParseActivitiesJson_System_String_
+  name: ParseActivitiesJson
+  nameWithType: StravaService.ParseActivitiesJson
+  fullName: SpartanMetrics.StravaService.ParseActivitiesJson
+- uid: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<WorkoutSummary>
+  nameWithType: List<WorkoutSummary>
+  fullName: System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: List(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary)
+  name.vb: List(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.StravaService.NormalizeStravaSport*
+  commentId: Overload:SpartanMetrics.StravaService.NormalizeStravaSport
+  href: SpartanMetrics.StravaService.html#SpartanMetrics_StravaService_NormalizeStravaSport_System_String_
+  name: NormalizeStravaSport
+  nameWithType: StravaService.NormalizeStravaSport
+  fullName: SpartanMetrics.StravaService.NormalizeStravaSport

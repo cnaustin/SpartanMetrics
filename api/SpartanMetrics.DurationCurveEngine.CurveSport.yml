@@ -1,0 +1,140 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.DurationCurveEngine.CurveSport
+  commentId: T:SpartanMetrics.DurationCurveEngine.CurveSport
+  id: DurationCurveEngine.CurveSport
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.DurationCurveEngine.CurveSport.Cycling
+  - SpartanMetrics.DurationCurveEngine.CurveSport.Running
+  - SpartanMetrics.DurationCurveEngine.CurveSport.Swimming
+  langs:
+  - csharp
+  - vb
+  name: DurationCurveEngine.CurveSport
+  nameWithType: DurationCurveEngine.CurveSport
+  fullName: SpartanMetrics.DurationCurveEngine.CurveSport
+  type: Enum
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CurveSport
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 12
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Supported endurance disciplines for duration curve analysis.
+  example: []
+  syntax:
+    content: public enum DurationCurveEngine.CurveSport
+    content.vb: Public Enum DurationCurveEngine.CurveSport
+- uid: SpartanMetrics.DurationCurveEngine.CurveSport.Running
+  commentId: F:SpartanMetrics.DurationCurveEngine.CurveSport.Running
+  id: Running
+  parent: SpartanMetrics.DurationCurveEngine.CurveSport
+  langs:
+  - csharp
+  - vb
+  name: Running
+  nameWithType: DurationCurveEngine.CurveSport.Running
+  fullName: SpartanMetrics.DurationCurveEngine.CurveSport.Running
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Running
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Running = 0
+    return:
+      type: SpartanMetrics.DurationCurveEngine.CurveSport
+- uid: SpartanMetrics.DurationCurveEngine.CurveSport.Cycling
+  commentId: F:SpartanMetrics.DurationCurveEngine.CurveSport.Cycling
+  id: Cycling
+  parent: SpartanMetrics.DurationCurveEngine.CurveSport
+  langs:
+  - csharp
+  - vb
+  name: Cycling
+  nameWithType: DurationCurveEngine.CurveSport.Cycling
+  fullName: SpartanMetrics.DurationCurveEngine.CurveSport.Cycling
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Cycling
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Cycling = 1
+    return:
+      type: SpartanMetrics.DurationCurveEngine.CurveSport
+- uid: SpartanMetrics.DurationCurveEngine.CurveSport.Swimming
+  commentId: F:SpartanMetrics.DurationCurveEngine.CurveSport.Swimming
+  id: Swimming
+  parent: SpartanMetrics.DurationCurveEngine.CurveSport
+  langs:
+  - csharp
+  - vb
+  name: Swimming
+  nameWithType: DurationCurveEngine.CurveSport.Swimming
+  fullName: SpartanMetrics.DurationCurveEngine.CurveSport.Swimming
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Swimming
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Swimming = 2
+    return:
+      type: SpartanMetrics.DurationCurveEngine.CurveSport
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: SpartanMetrics.DurationCurveEngine.CurveSport
+  commentId: T:SpartanMetrics.DurationCurveEngine.CurveSport
+  parent: SpartanMetrics
+  href: SpartanMetrics.DurationCurveEngine.html
+  name: DurationCurveEngine.CurveSport
+  nameWithType: DurationCurveEngine.CurveSport
+  fullName: SpartanMetrics.DurationCurveEngine.CurveSport
+  spec.csharp:
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveSport
+    name: CurveSport
+    href: SpartanMetrics.DurationCurveEngine.CurveSport.html
+  spec.vb:
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveSport
+    name: CurveSport
+    href: SpartanMetrics.DurationCurveEngine.CurveSport.html

@@ -1,0 +1,535 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.DailyBiometricRecord
+  commentId: T:SpartanMetrics.DailyBiometricRecord
+  id: DailyBiometricRecord
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.DailyBiometricRecord.Date
+  - SpartanMetrics.DailyBiometricRecord.HrvMs
+  - SpartanMetrics.DailyBiometricRecord.RestingHeartRate
+  - SpartanMetrics.DailyBiometricRecord.SleepHours
+  - SpartanMetrics.DailyBiometricRecord.SleepScore
+  langs:
+  - csharp
+  - vb
+  name: DailyBiometricRecord
+  nameWithType: DailyBiometricRecord
+  fullName: SpartanMetrics.DailyBiometricRecord
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DailyBiometricRecord
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 14
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents daily biometric recovery data imported from Oura Ring, Apple Watch, or Garmin.
+  example: []
+  syntax:
+    content: public class DailyBiometricRecord
+    content.vb: Public Class DailyBiometricRecord
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.DailyBiometricRecord.Date
+  commentId: P:SpartanMetrics.DailyBiometricRecord.Date
+  id: Date
+  parent: SpartanMetrics.DailyBiometricRecord
+  langs:
+  - csharp
+  - vb
+  name: Date
+  nameWithType: DailyBiometricRecord.Date
+  fullName: SpartanMetrics.DailyBiometricRecord.Date
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Date
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the calendar date for the biometric measurements.
+  example: []
+  syntax:
+    content: public DateTime Date { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property [Date] As Date
+  overload: SpartanMetrics.DailyBiometricRecord.Date*
+- uid: SpartanMetrics.DailyBiometricRecord.HrvMs
+  commentId: P:SpartanMetrics.DailyBiometricRecord.HrvMs
+  id: HrvMs
+  parent: SpartanMetrics.DailyBiometricRecord
+  langs:
+  - csharp
+  - vb
+  name: HrvMs
+  nameWithType: DailyBiometricRecord.HrvMs
+  fullName: SpartanMetrics.DailyBiometricRecord.HrvMs
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: HrvMs
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 25
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the overnight or morning heart rate variability in milliseconds.
+  example: []
+  syntax:
+    content: public double? HrvMs { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Double}
+    content.vb: Public Property HrvMs As Double?
+  overload: SpartanMetrics.DailyBiometricRecord.HrvMs*
+- uid: SpartanMetrics.DailyBiometricRecord.RestingHeartRate
+  commentId: P:SpartanMetrics.DailyBiometricRecord.RestingHeartRate
+  id: RestingHeartRate
+  parent: SpartanMetrics.DailyBiometricRecord
+  langs:
+  - csharp
+  - vb
+  name: RestingHeartRate
+  nameWithType: DailyBiometricRecord.RestingHeartRate
+  fullName: SpartanMetrics.DailyBiometricRecord.RestingHeartRate
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RestingHeartRate
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 32
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the resting heart rate in beats per minute.
+  example: []
+  syntax:
+    content: public double? RestingHeartRate { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Double}
+    content.vb: Public Property RestingHeartRate As Double?
+  overload: SpartanMetrics.DailyBiometricRecord.RestingHeartRate*
+- uid: SpartanMetrics.DailyBiometricRecord.SleepScore
+  commentId: P:SpartanMetrics.DailyBiometricRecord.SleepScore
+  id: SleepScore
+  parent: SpartanMetrics.DailyBiometricRecord
+  langs:
+  - csharp
+  - vb
+  name: SleepScore
+  nameWithType: DailyBiometricRecord.SleepScore
+  fullName: SpartanMetrics.DailyBiometricRecord.SleepScore
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SleepScore
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 39
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the normalized sleep quality score on a 0 to 100 scale.
+  example: []
+  syntax:
+    content: public double? SleepScore { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Double}
+    content.vb: Public Property SleepScore As Double?
+  overload: SpartanMetrics.DailyBiometricRecord.SleepScore*
+- uid: SpartanMetrics.DailyBiometricRecord.SleepHours
+  commentId: P:SpartanMetrics.DailyBiometricRecord.SleepHours
+  id: SleepHours
+  parent: SpartanMetrics.DailyBiometricRecord
+  langs:
+  - csharp
+  - vb
+  name: SleepHours
+  nameWithType: DailyBiometricRecord.SleepHours
+  fullName: SpartanMetrics.DailyBiometricRecord.SleepHours
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SleepHours
+    path: SpartanMetrics/SpartanMetrics/PerformanceAnalyticsModels.cs
+    startLine: 46
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets the total sleep duration in hours.
+  example: []
+  syntax:
+    content: public double? SleepHours { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Double}
+    content.vb: Public Property SleepHours As Double?
+  overload: SpartanMetrics.DailyBiometricRecord.SleepHours*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.DailyBiometricRecord.Date*
+  commentId: Overload:SpartanMetrics.DailyBiometricRecord.Date
+  href: SpartanMetrics.DailyBiometricRecord.html#SpartanMetrics_DailyBiometricRecord_Date
+  name: Date
+  nameWithType: DailyBiometricRecord.Date
+  fullName: SpartanMetrics.DailyBiometricRecord.Date
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.DailyBiometricRecord.HrvMs*
+  commentId: Overload:SpartanMetrics.DailyBiometricRecord.HrvMs
+  href: SpartanMetrics.DailyBiometricRecord.html#SpartanMetrics_DailyBiometricRecord_HrvMs
+  name: HrvMs
+  nameWithType: DailyBiometricRecord.HrvMs
+  fullName: SpartanMetrics.DailyBiometricRecord.HrvMs
+- uid: System.Nullable{System.Double}
+  commentId: T:System.Nullable{System.Double}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double?
+  nameWithType: double?
+  fullName: double?
+  nameWithType.vb: Double?
+  fullName.vb: Double?
+  name.vb: Double?
+  spec.csharp:
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '?'
+  spec.vb:
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.DailyBiometricRecord.RestingHeartRate*
+  commentId: Overload:SpartanMetrics.DailyBiometricRecord.RestingHeartRate
+  href: SpartanMetrics.DailyBiometricRecord.html#SpartanMetrics_DailyBiometricRecord_RestingHeartRate
+  name: RestingHeartRate
+  nameWithType: DailyBiometricRecord.RestingHeartRate
+  fullName: SpartanMetrics.DailyBiometricRecord.RestingHeartRate
+- uid: SpartanMetrics.DailyBiometricRecord.SleepScore*
+  commentId: Overload:SpartanMetrics.DailyBiometricRecord.SleepScore
+  href: SpartanMetrics.DailyBiometricRecord.html#SpartanMetrics_DailyBiometricRecord_SleepScore
+  name: SleepScore
+  nameWithType: DailyBiometricRecord.SleepScore
+  fullName: SpartanMetrics.DailyBiometricRecord.SleepScore
+- uid: SpartanMetrics.DailyBiometricRecord.SleepHours*
+  commentId: Overload:SpartanMetrics.DailyBiometricRecord.SleepHours
+  href: SpartanMetrics.DailyBiometricRecord.html#SpartanMetrics_DailyBiometricRecord_SleepHours
+  name: SleepHours
+  nameWithType: DailyBiometricRecord.SleepHours
+  fullName: SpartanMetrics.DailyBiometricRecord.SleepHours

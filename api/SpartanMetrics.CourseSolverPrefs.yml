@@ -1,0 +1,918 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CourseSolverPrefs
+  commentId: T:SpartanMetrics.CourseSolverPrefs
+  id: CourseSolverPrefs
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CourseSolverPrefs.CarbsPerHr
+  - SpartanMetrics.CourseSolverPrefs.DayTempC
+  - SpartanMetrics.CourseSolverPrefs.FatigueDrift
+  - SpartanMetrics.CourseSolverPrefs.FluidPerHr
+  - SpartanMetrics.CourseSolverPrefs.HasSavedValues
+  - SpartanMetrics.CourseSolverPrefs.Humidity
+  - SpartanMetrics.CourseSolverPrefs.Load
+  - SpartanMetrics.CourseSolverPrefs.MajorStopMin
+  - SpartanMetrics.CourseSolverPrefs.NightTempC
+  - SpartanMetrics.CourseSolverPrefs.PaceOrWatts
+  - SpartanMetrics.CourseSolverPrefs.PrefsPath
+  - SpartanMetrics.CourseSolverPrefs.Save
+  - SpartanMetrics.CourseSolverPrefs.SodiumPerHr
+  - SpartanMetrics.CourseSolverPrefs.StdStopMin
+  - SpartanMetrics.CourseSolverPrefs.TargetHours
+  - SpartanMetrics.CourseSolverPrefs.TargetMinutes
+  langs:
+  - csharp
+  - vb
+  name: CourseSolverPrefs
+  nameWithType: CourseSolverPrefs
+  fullName: SpartanMetrics.CourseSolverPrefs
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CourseSolverPrefs
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Stores and restores user preferences for the GPX Course Solver.
+  example: []
+  syntax:
+    content: public class CourseSolverPrefs
+    content.vb: Public Class CourseSolverPrefs
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.CourseSolverPrefs.HasSavedValues
+  commentId: P:SpartanMetrics.CourseSolverPrefs.HasSavedValues
+  id: HasSavedValues
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: HasSavedValues
+  nameWithType: CourseSolverPrefs.HasSavedValues
+  fullName: SpartanMetrics.CourseSolverPrefs.HasSavedValues
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: HasSavedValues
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets whether the user has saved custom values previously.
+  example: []
+  syntax:
+    content: public bool HasSavedValues { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property HasSavedValues As Boolean
+  overload: SpartanMetrics.CourseSolverPrefs.HasSavedValues*
+- uid: SpartanMetrics.CourseSolverPrefs.TargetHours
+  commentId: P:SpartanMetrics.CourseSolverPrefs.TargetHours
+  id: TargetHours
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: TargetHours
+  nameWithType: CourseSolverPrefs.TargetHours
+  fullName: SpartanMetrics.CourseSolverPrefs.TargetHours
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TargetHours
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 26
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved target finish hours.
+  example: []
+  syntax:
+    content: public decimal TargetHours { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property TargetHours As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.TargetHours*
+- uid: SpartanMetrics.CourseSolverPrefs.TargetMinutes
+  commentId: P:SpartanMetrics.CourseSolverPrefs.TargetMinutes
+  id: TargetMinutes
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: TargetMinutes
+  nameWithType: CourseSolverPrefs.TargetMinutes
+  fullName: SpartanMetrics.CourseSolverPrefs.TargetMinutes
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TargetMinutes
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 33
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved target finish minutes.
+  example: []
+  syntax:
+    content: public decimal TargetMinutes { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property TargetMinutes As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.TargetMinutes*
+- uid: SpartanMetrics.CourseSolverPrefs.PaceOrWatts
+  commentId: P:SpartanMetrics.CourseSolverPrefs.PaceOrWatts
+  id: PaceOrWatts
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: PaceOrWatts
+  nameWithType: CourseSolverPrefs.PaceOrWatts
+  fullName: SpartanMetrics.CourseSolverPrefs.PaceOrWatts
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PaceOrWatts
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 40
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved target pace or wattage.
+  example: []
+  syntax:
+    content: public decimal PaceOrWatts { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property PaceOrWatts As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.PaceOrWatts*
+- uid: SpartanMetrics.CourseSolverPrefs.FatigueDrift
+  commentId: P:SpartanMetrics.CourseSolverPrefs.FatigueDrift
+  id: FatigueDrift
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: FatigueDrift
+  nameWithType: CourseSolverPrefs.FatigueDrift
+  fullName: SpartanMetrics.CourseSolverPrefs.FatigueDrift
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FatigueDrift
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 47
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved fatigue drift percentage.
+  example: []
+  syntax:
+    content: public decimal FatigueDrift { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property FatigueDrift As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.FatigueDrift*
+- uid: SpartanMetrics.CourseSolverPrefs.StdStopMin
+  commentId: P:SpartanMetrics.CourseSolverPrefs.StdStopMin
+  id: StdStopMin
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: StdStopMin
+  nameWithType: CourseSolverPrefs.StdStopMin
+  fullName: SpartanMetrics.CourseSolverPrefs.StdStopMin
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StdStopMin
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 54
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved standard aid stop minutes.
+  example: []
+  syntax:
+    content: public decimal StdStopMin { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property StdStopMin As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.StdStopMin*
+- uid: SpartanMetrics.CourseSolverPrefs.MajorStopMin
+  commentId: P:SpartanMetrics.CourseSolverPrefs.MajorStopMin
+  id: MajorStopMin
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: MajorStopMin
+  nameWithType: CourseSolverPrefs.MajorStopMin
+  fullName: SpartanMetrics.CourseSolverPrefs.MajorStopMin
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MajorStopMin
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 61
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved major/crew stop minutes.
+  example: []
+  syntax:
+    content: public decimal MajorStopMin { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property MajorStopMin As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.MajorStopMin*
+- uid: SpartanMetrics.CourseSolverPrefs.DayTempC
+  commentId: P:SpartanMetrics.CourseSolverPrefs.DayTempC
+  id: DayTempC
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: DayTempC
+  nameWithType: CourseSolverPrefs.DayTempC
+  fullName: SpartanMetrics.CourseSolverPrefs.DayTempC
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DayTempC
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 68
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved daytime peak temperature in Celsius.
+  example: []
+  syntax:
+    content: public decimal DayTempC { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property DayTempC As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.DayTempC*
+- uid: SpartanMetrics.CourseSolverPrefs.NightTempC
+  commentId: P:SpartanMetrics.CourseSolverPrefs.NightTempC
+  id: NightTempC
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: NightTempC
+  nameWithType: CourseSolverPrefs.NightTempC
+  fullName: SpartanMetrics.CourseSolverPrefs.NightTempC
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NightTempC
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 75
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved overnight low temperature in Celsius.
+  example: []
+  syntax:
+    content: public decimal NightTempC { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property NightTempC As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.NightTempC*
+- uid: SpartanMetrics.CourseSolverPrefs.Humidity
+  commentId: P:SpartanMetrics.CourseSolverPrefs.Humidity
+  id: Humidity
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: Humidity
+  nameWithType: CourseSolverPrefs.Humidity
+  fullName: SpartanMetrics.CourseSolverPrefs.Humidity
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Humidity
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 82
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved humidity percentage.
+  example: []
+  syntax:
+    content: public decimal Humidity { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property Humidity As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.Humidity*
+- uid: SpartanMetrics.CourseSolverPrefs.CarbsPerHr
+  commentId: P:SpartanMetrics.CourseSolverPrefs.CarbsPerHr
+  id: CarbsPerHr
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: CarbsPerHr
+  nameWithType: CourseSolverPrefs.CarbsPerHr
+  fullName: SpartanMetrics.CourseSolverPrefs.CarbsPerHr
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CarbsPerHr
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 89
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved hourly carbs in grams.
+  example: []
+  syntax:
+    content: public decimal CarbsPerHr { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property CarbsPerHr As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.CarbsPerHr*
+- uid: SpartanMetrics.CourseSolverPrefs.FluidPerHr
+  commentId: P:SpartanMetrics.CourseSolverPrefs.FluidPerHr
+  id: FluidPerHr
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: FluidPerHr
+  nameWithType: CourseSolverPrefs.FluidPerHr
+  fullName: SpartanMetrics.CourseSolverPrefs.FluidPerHr
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FluidPerHr
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 96
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved hourly fluid in milliliters.
+  example: []
+  syntax:
+    content: public decimal FluidPerHr { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property FluidPerHr As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.FluidPerHr*
+- uid: SpartanMetrics.CourseSolverPrefs.SodiumPerHr
+  commentId: P:SpartanMetrics.CourseSolverPrefs.SodiumPerHr
+  id: SodiumPerHr
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: SodiumPerHr
+  nameWithType: CourseSolverPrefs.SodiumPerHr
+  fullName: SpartanMetrics.CourseSolverPrefs.SodiumPerHr
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SodiumPerHr
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 103
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets saved hourly sodium in milligrams.
+  example: []
+  syntax:
+    content: public decimal SodiumPerHr { get; set; }
+    parameters: []
+    return:
+      type: System.Decimal
+    content.vb: Public Property SodiumPerHr As Decimal
+  overload: SpartanMetrics.CourseSolverPrefs.SodiumPerHr*
+- uid: SpartanMetrics.CourseSolverPrefs.PrefsPath
+  commentId: F:SpartanMetrics.CourseSolverPrefs.PrefsPath
+  id: PrefsPath
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: PrefsPath
+  nameWithType: CourseSolverPrefs.PrefsPath
+  fullName: SpartanMetrics.CourseSolverPrefs.PrefsPath
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PrefsPath
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 107
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string PrefsPath
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly PrefsPath As String
+- uid: SpartanMetrics.CourseSolverPrefs.Load
+  commentId: M:SpartanMetrics.CourseSolverPrefs.Load
+  id: Load
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: Load()
+  nameWithType: CourseSolverPrefs.Load()
+  fullName: SpartanMetrics.CourseSolverPrefs.Load()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Load
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 115
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Loads saved solver preferences from disk, or returns an empty default instance.
+  example: []
+  syntax:
+    content: public static CourseSolverPrefs Load()
+    return:
+      type: SpartanMetrics.CourseSolverPrefs
+      description: Loaded <xref href="SpartanMetrics.CourseSolverPrefs" data-throw-if-not-resolved="false"></xref> instance.
+    content.vb: Public Shared Function Load() As CourseSolverPrefs
+  overload: SpartanMetrics.CourseSolverPrefs.Load*
+- uid: SpartanMetrics.CourseSolverPrefs.Save
+  commentId: M:SpartanMetrics.CourseSolverPrefs.Save
+  id: Save
+  parent: SpartanMetrics.CourseSolverPrefs
+  langs:
+  - csharp
+  - vb
+  name: Save()
+  nameWithType: CourseSolverPrefs.Save()
+  fullName: SpartanMetrics.CourseSolverPrefs.Save()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Save
+    path: SpartanMetrics/SpartanMetrics/CourseSolverPrefs.cs
+    startLine: 127
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Saves current solver preferences to disk for future sessions.
+  example: []
+  syntax:
+    content: public void Save()
+    content.vb: Public Sub Save()
+  overload: SpartanMetrics.CourseSolverPrefs.Save*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.CourseSolverPrefs.HasSavedValues*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.HasSavedValues
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_HasSavedValues
+  name: HasSavedValues
+  nameWithType: CourseSolverPrefs.HasSavedValues
+  fullName: SpartanMetrics.CourseSolverPrefs.HasSavedValues
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: SpartanMetrics.CourseSolverPrefs.TargetHours*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.TargetHours
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_TargetHours
+  name: TargetHours
+  nameWithType: CourseSolverPrefs.TargetHours
+  fullName: SpartanMetrics.CourseSolverPrefs.TargetHours
+- uid: System.Decimal
+  commentId: T:System.Decimal
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.decimal
+  name: decimal
+  nameWithType: decimal
+  fullName: decimal
+  nameWithType.vb: Decimal
+  fullName.vb: Decimal
+  name.vb: Decimal
+- uid: SpartanMetrics.CourseSolverPrefs.TargetMinutes*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.TargetMinutes
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_TargetMinutes
+  name: TargetMinutes
+  nameWithType: CourseSolverPrefs.TargetMinutes
+  fullName: SpartanMetrics.CourseSolverPrefs.TargetMinutes
+- uid: SpartanMetrics.CourseSolverPrefs.PaceOrWatts*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.PaceOrWatts
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_PaceOrWatts
+  name: PaceOrWatts
+  nameWithType: CourseSolverPrefs.PaceOrWatts
+  fullName: SpartanMetrics.CourseSolverPrefs.PaceOrWatts
+- uid: SpartanMetrics.CourseSolverPrefs.FatigueDrift*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.FatigueDrift
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_FatigueDrift
+  name: FatigueDrift
+  nameWithType: CourseSolverPrefs.FatigueDrift
+  fullName: SpartanMetrics.CourseSolverPrefs.FatigueDrift
+- uid: SpartanMetrics.CourseSolverPrefs.StdStopMin*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.StdStopMin
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_StdStopMin
+  name: StdStopMin
+  nameWithType: CourseSolverPrefs.StdStopMin
+  fullName: SpartanMetrics.CourseSolverPrefs.StdStopMin
+- uid: SpartanMetrics.CourseSolverPrefs.MajorStopMin*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.MajorStopMin
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_MajorStopMin
+  name: MajorStopMin
+  nameWithType: CourseSolverPrefs.MajorStopMin
+  fullName: SpartanMetrics.CourseSolverPrefs.MajorStopMin
+- uid: SpartanMetrics.CourseSolverPrefs.DayTempC*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.DayTempC
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_DayTempC
+  name: DayTempC
+  nameWithType: CourseSolverPrefs.DayTempC
+  fullName: SpartanMetrics.CourseSolverPrefs.DayTempC
+- uid: SpartanMetrics.CourseSolverPrefs.NightTempC*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.NightTempC
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_NightTempC
+  name: NightTempC
+  nameWithType: CourseSolverPrefs.NightTempC
+  fullName: SpartanMetrics.CourseSolverPrefs.NightTempC
+- uid: SpartanMetrics.CourseSolverPrefs.Humidity*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.Humidity
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_Humidity
+  name: Humidity
+  nameWithType: CourseSolverPrefs.Humidity
+  fullName: SpartanMetrics.CourseSolverPrefs.Humidity
+- uid: SpartanMetrics.CourseSolverPrefs.CarbsPerHr*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.CarbsPerHr
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_CarbsPerHr
+  name: CarbsPerHr
+  nameWithType: CourseSolverPrefs.CarbsPerHr
+  fullName: SpartanMetrics.CourseSolverPrefs.CarbsPerHr
+- uid: SpartanMetrics.CourseSolverPrefs.FluidPerHr*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.FluidPerHr
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_FluidPerHr
+  name: FluidPerHr
+  nameWithType: CourseSolverPrefs.FluidPerHr
+  fullName: SpartanMetrics.CourseSolverPrefs.FluidPerHr
+- uid: SpartanMetrics.CourseSolverPrefs.SodiumPerHr*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.SodiumPerHr
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_SodiumPerHr
+  name: SodiumPerHr
+  nameWithType: CourseSolverPrefs.SodiumPerHr
+  fullName: SpartanMetrics.CourseSolverPrefs.SodiumPerHr
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.CourseSolverPrefs
+  commentId: T:SpartanMetrics.CourseSolverPrefs
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSolverPrefs.html
+  name: CourseSolverPrefs
+  nameWithType: CourseSolverPrefs
+  fullName: SpartanMetrics.CourseSolverPrefs
+- uid: SpartanMetrics.CourseSolverPrefs.Load*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.Load
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_Load
+  name: Load
+  nameWithType: CourseSolverPrefs.Load
+  fullName: SpartanMetrics.CourseSolverPrefs.Load
+- uid: SpartanMetrics.CourseSolverPrefs.Save*
+  commentId: Overload:SpartanMetrics.CourseSolverPrefs.Save
+  href: SpartanMetrics.CourseSolverPrefs.html#SpartanMetrics_CourseSolverPrefs_Save
+  name: Save
+  nameWithType: CourseSolverPrefs.Save
+  fullName: SpartanMetrics.CourseSolverPrefs.Save

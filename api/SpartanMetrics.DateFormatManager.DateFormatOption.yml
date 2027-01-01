@@ -1,0 +1,534 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption
+  commentId: T:SpartanMetrics.DateFormatManager.DateFormatOption
+  id: DateFormatManager.DateFormatOption
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.DateFormatManager.DateFormatOption.#ctor(System.String,System.String,System.String,System.String)
+  - SpartanMetrics.DateFormatManager.DateFormatOption.Badge
+  - SpartanMetrics.DateFormatManager.DateFormatOption.Id
+  - SpartanMetrics.DateFormatManager.DateFormatOption.Label
+  - SpartanMetrics.DateFormatManager.DateFormatOption.Pattern
+  langs:
+  - csharp
+  - vb
+  name: DateFormatManager.DateFormatOption
+  nameWithType: DateFormatManager.DateFormatOption
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DateFormatOption
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>DateFormatOption</code>.
+  example: []
+  syntax:
+    content: 'public sealed record DateFormatManager.DateFormatOption : IEquatable<DateFormatManager.DateFormatOption>'
+    content.vb: Public NotInheritable Class DateFormatManager.DateFormatOption Implements IEquatable(Of DateFormatManager.DateFormatOption)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{SpartanMetrics.DateFormatManager.DateFormatOption}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.#ctor(System.String,System.String,System.String,System.String)
+  commentId: M:SpartanMetrics.DateFormatManager.DateFormatOption.#ctor(System.String,System.String,System.String,System.String)
+  id: '#ctor(System.String,System.String,System.String,System.String)'
+  parent: SpartanMetrics.DateFormatManager.DateFormatOption
+  langs:
+  - csharp
+  - vb
+  name: DateFormatOption(string, string, string, string)
+  nameWithType: DateFormatManager.DateFormatOption.DateFormatOption(string, string, string, string)
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.DateFormatOption(string, string, string, string)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>DateFormatOption</code>.
+  example: []
+  syntax:
+    content: public DateFormatOption(string Id, string Pattern, string Label, string Badge)
+    parameters:
+    - id: Id
+      type: System.String
+    - id: Pattern
+      type: System.String
+    - id: Label
+      type: System.String
+    - id: Badge
+      type: System.String
+    content.vb: Public Sub New(Id As String, Pattern As String, Label As String, Badge As String)
+  overload: SpartanMetrics.DateFormatManager.DateFormatOption.#ctor*
+  nameWithType.vb: DateFormatManager.DateFormatOption.New(String, String, String, String)
+  fullName.vb: SpartanMetrics.DateFormatManager.DateFormatOption.New(String, String, String, String)
+  name.vb: New(String, String, String, String)
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.Id
+  commentId: P:SpartanMetrics.DateFormatManager.DateFormatOption.Id
+  id: Id
+  parent: SpartanMetrics.DateFormatManager.DateFormatOption
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: DateFormatManager.DateFormatOption.Id
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.Id
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Id
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string Id { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Id As String
+  overload: SpartanMetrics.DateFormatManager.DateFormatOption.Id*
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.Pattern
+  commentId: P:SpartanMetrics.DateFormatManager.DateFormatOption.Pattern
+  id: Pattern
+  parent: SpartanMetrics.DateFormatManager.DateFormatOption
+  langs:
+  - csharp
+  - vb
+  name: Pattern
+  nameWithType: DateFormatManager.DateFormatOption.Pattern
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.Pattern
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Pattern
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string Pattern { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Pattern As String
+  overload: SpartanMetrics.DateFormatManager.DateFormatOption.Pattern*
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.Label
+  commentId: P:SpartanMetrics.DateFormatManager.DateFormatOption.Label
+  id: Label
+  parent: SpartanMetrics.DateFormatManager.DateFormatOption
+  langs:
+  - csharp
+  - vb
+  name: Label
+  nameWithType: DateFormatManager.DateFormatOption.Label
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.Label
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Label
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string Label { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Label As String
+  overload: SpartanMetrics.DateFormatManager.DateFormatOption.Label*
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.Badge
+  commentId: P:SpartanMetrics.DateFormatManager.DateFormatOption.Badge
+  id: Badge
+  parent: SpartanMetrics.DateFormatManager.DateFormatOption
+  langs:
+  - csharp
+  - vb
+  name: Badge
+  nameWithType: DateFormatManager.DateFormatOption.Badge
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.Badge
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Badge
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string Badge { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Badge As String
+  overload: SpartanMetrics.DateFormatManager.DateFormatOption.Badge*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{SpartanMetrics.DateFormatManager.DateFormatOption}
+  commentId: T:System.IEquatable{SpartanMetrics.DateFormatManager.DateFormatOption}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<DateFormatManager.DateFormatOption>
+  nameWithType: IEquatable<DateFormatManager.DateFormatOption>
+  fullName: System.IEquatable<SpartanMetrics.DateFormatManager.DateFormatOption>
+  nameWithType.vb: IEquatable(Of DateFormatManager.DateFormatOption)
+  fullName.vb: System.IEquatable(Of SpartanMetrics.DateFormatManager.DateFormatOption)
+  name.vb: IEquatable(Of DateFormatManager.DateFormatOption)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: SpartanMetrics.DateFormatManager
+    name: DateFormatManager
+    href: SpartanMetrics.DateFormatManager.html
+  - name: .
+  - uid: SpartanMetrics.DateFormatManager.DateFormatOption
+    name: DateFormatOption
+    href: SpartanMetrics.DateFormatManager.DateFormatOption.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.DateFormatManager
+    name: DateFormatManager
+    href: SpartanMetrics.DateFormatManager.html
+  - name: .
+  - uid: SpartanMetrics.DateFormatManager.DateFormatOption
+    name: DateFormatOption
+    href: SpartanMetrics.DateFormatManager.DateFormatOption.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.#ctor*
+  commentId: Overload:SpartanMetrics.DateFormatManager.DateFormatOption.#ctor
+  href: SpartanMetrics.DateFormatManager.DateFormatOption.html#SpartanMetrics_DateFormatManager_DateFormatOption__ctor_System_String_System_String_System_String_System_String_
+  name: DateFormatOption
+  nameWithType: DateFormatManager.DateFormatOption.DateFormatOption
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.DateFormatOption
+  nameWithType.vb: DateFormatManager.DateFormatOption.New
+  fullName.vb: SpartanMetrics.DateFormatManager.DateFormatOption.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.Id*
+  commentId: Overload:SpartanMetrics.DateFormatManager.DateFormatOption.Id
+  href: SpartanMetrics.DateFormatManager.DateFormatOption.html#SpartanMetrics_DateFormatManager_DateFormatOption_Id
+  name: Id
+  nameWithType: DateFormatManager.DateFormatOption.Id
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.Id
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.Pattern*
+  commentId: Overload:SpartanMetrics.DateFormatManager.DateFormatOption.Pattern
+  href: SpartanMetrics.DateFormatManager.DateFormatOption.html#SpartanMetrics_DateFormatManager_DateFormatOption_Pattern
+  name: Pattern
+  nameWithType: DateFormatManager.DateFormatOption.Pattern
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.Pattern
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.Label*
+  commentId: Overload:SpartanMetrics.DateFormatManager.DateFormatOption.Label
+  href: SpartanMetrics.DateFormatManager.DateFormatOption.html#SpartanMetrics_DateFormatManager_DateFormatOption_Label
+  name: Label
+  nameWithType: DateFormatManager.DateFormatOption.Label
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.Label
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption.Badge*
+  commentId: Overload:SpartanMetrics.DateFormatManager.DateFormatOption.Badge
+  href: SpartanMetrics.DateFormatManager.DateFormatOption.html#SpartanMetrics_DateFormatManager_DateFormatOption_Badge
+  name: Badge
+  nameWithType: DateFormatManager.DateFormatOption.Badge
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption.Badge

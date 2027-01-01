@@ -1,0 +1,876 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.LocalDocsServer
+  commentId: T:SpartanMetrics.LocalDocsServer
+  id: LocalDocsServer
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.LocalDocsServer.activeBaseUrl
+  - SpartanMetrics.LocalDocsServer.activeSiteRoot
+  - SpartanMetrics.LocalDocsServer.FindSiteDirectory
+  - SpartanMetrics.LocalDocsServer.GetFreeTcpPort
+  - SpartanMetrics.LocalDocsServer.listener
+  - SpartanMetrics.LocalDocsServer.MimeTypes
+  - SpartanMetrics.LocalDocsServer.OpenDocumentation(System.String)
+  - SpartanMetrics.LocalDocsServer.ServeLoopAsync(System.Net.HttpListener,System.String)
+  - SpartanMetrics.LocalDocsServer.Stop
+  langs:
+  - csharp
+  - vb
+  name: LocalDocsServer
+  nameWithType: LocalDocsServer
+  fullName: SpartanMetrics.LocalDocsServer
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LocalDocsServer
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 31
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Serves the bundled DocFX <code>_site</code> folder on <code>http://127.0.0.1</code> so users can
+
+    view the interactive documentation, navigation sidebar, and search index offline from inside the application.
+  example: []
+  syntax:
+    content: internal static class LocalDocsServer
+    content.vb: Friend Module LocalDocsServer
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.LocalDocsServer.listener
+  commentId: F:SpartanMetrics.LocalDocsServer.listener
+  id: listener
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: listener
+  nameWithType: LocalDocsServer.listener
+  fullName: SpartanMetrics.LocalDocsServer.listener
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: listener
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 36
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Active loopback HTTP listener serving static files from <xref href="SpartanMetrics.LocalDocsServer.activeSiteRoot" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: private static HttpListener? listener
+    return:
+      type: System.Net.HttpListener
+    content.vb: Private Shared listener As HttpListener
+- uid: SpartanMetrics.LocalDocsServer.activeBaseUrl
+  commentId: F:SpartanMetrics.LocalDocsServer.activeBaseUrl
+  id: activeBaseUrl
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: activeBaseUrl
+  nameWithType: LocalDocsServer.activeBaseUrl
+  fullName: SpartanMetrics.LocalDocsServer.activeBaseUrl
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: activeBaseUrl
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 41
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Loopback base URL (including dynamically assigned port) for the active documentation server.
+  example: []
+  syntax:
+    content: private static string activeBaseUrl
+    return:
+      type: System.String
+    content.vb: Private Shared activeBaseUrl As String
+- uid: SpartanMetrics.LocalDocsServer.activeSiteRoot
+  commentId: F:SpartanMetrics.LocalDocsServer.activeSiteRoot
+  id: activeSiteRoot
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: activeSiteRoot
+  nameWithType: LocalDocsServer.activeSiteRoot
+  fullName: SpartanMetrics.LocalDocsServer.activeSiteRoot
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: activeSiteRoot
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 46
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Absolute directory path of the resolved DocFX <code>_site</code> output folder.
+  example: []
+  syntax:
+    content: private static string activeSiteRoot
+    return:
+      type: System.String
+    content.vb: Private Shared activeSiteRoot As String
+- uid: SpartanMetrics.LocalDocsServer.MimeTypes
+  commentId: F:SpartanMetrics.LocalDocsServer.MimeTypes
+  id: MimeTypes
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: MimeTypes
+  nameWithType: LocalDocsServer.MimeTypes
+  fullName: SpartanMetrics.LocalDocsServer.MimeTypes
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MimeTypes
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 51
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Maps common web asset file extensions to their corresponding HTTP <code>Content-Type</code> MIME headers.
+  example: []
+  syntax:
+    content: private static readonly Dictionary<string, string> MimeTypes
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,System.String}
+    content.vb: Private Shared ReadOnly MimeTypes As Dictionary(Of String, String)
+- uid: SpartanMetrics.LocalDocsServer.OpenDocumentation(System.String)
+  commentId: M:SpartanMetrics.LocalDocsServer.OpenDocumentation(System.String)
+  id: OpenDocumentation(System.String)
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: OpenDocumentation(string)
+  nameWithType: LocalDocsServer.OpenDocumentation(string)
+  fullName: SpartanMetrics.LocalDocsServer.OpenDocumentation(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: OpenDocumentation
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 73
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Starts the local DocFX web server if it is not already running and opens the requested
+
+    documentation page (defaulting to <code>index.html</code>) in the user's default web browser.
+  example: []
+  syntax:
+    content: public static bool OpenDocumentation(string relativePath = "index.html")
+    parameters:
+    - id: relativePath
+      type: System.String
+      description: The relative page path inside <code>_site</code> (for example, <code>"docs/training-load.html"</code>).
+    return:
+      type: System.Boolean
+      description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the local <code>_site</code> directory was found and opened; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+    content.vb: Public Shared Function OpenDocumentation(relativePath As String = "index.html") As Boolean
+  overload: SpartanMetrics.LocalDocsServer.OpenDocumentation*
+  nameWithType.vb: LocalDocsServer.OpenDocumentation(String)
+  fullName.vb: SpartanMetrics.LocalDocsServer.OpenDocumentation(String)
+  name.vb: OpenDocumentation(String)
+- uid: SpartanMetrics.LocalDocsServer.Stop
+  commentId: M:SpartanMetrics.LocalDocsServer.Stop
+  id: Stop
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: Stop()
+  nameWithType: LocalDocsServer.Stop()
+  fullName: SpartanMetrics.LocalDocsServer.Stop()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Stop
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 106
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Stops and closes the active loopback <xref href="System.Net.HttpListener" data-throw-if-not-resolved="false"></xref> so background sockets and handles
+
+    are released cleanly when the application exits.
+  example: []
+  syntax:
+    content: public static void Stop()
+    content.vb: Public Shared Sub [Stop]()
+  overload: SpartanMetrics.LocalDocsServer.Stop*
+- uid: SpartanMetrics.LocalDocsServer.FindSiteDirectory
+  commentId: M:SpartanMetrics.LocalDocsServer.FindSiteDirectory
+  id: FindSiteDirectory
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: FindSiteDirectory()
+  nameWithType: LocalDocsServer.FindSiteDirectory()
+  fullName: SpartanMetrics.LocalDocsServer.FindSiteDirectory()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FindSiteDirectory
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 133
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Locates the bundled <code>_site</code> directory either next to the compiled executable or in the
+
+    project source root during Visual Studio debugging.
+  example: []
+  syntax:
+    content: private static string? FindSiteDirectory()
+    return:
+      type: System.String
+      description: The full path to the directory containing <code>index.html</code>, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if not found.
+    content.vb: Private Shared Function FindSiteDirectory() As String
+  overload: SpartanMetrics.LocalDocsServer.FindSiteDirectory*
+- uid: SpartanMetrics.LocalDocsServer.GetFreeTcpPort
+  commentId: M:SpartanMetrics.LocalDocsServer.GetFreeTcpPort
+  id: GetFreeTcpPort
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: GetFreeTcpPort()
+  nameWithType: LocalDocsServer.GetFreeTcpPort()
+  fullName: SpartanMetrics.LocalDocsServer.GetFreeTcpPort()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetFreeTcpPort
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 156
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Binds a temporary <xref href="System.Net.Sockets.TcpListener" data-throw-if-not-resolved="false"></xref> to port <code>0</code> on <xref href="System.Net.IPAddress.Loopback" data-throw-if-not-resolved="false"></xref>
+
+    to obtain an available ephemeral TCP port from Windows.
+  example: []
+  syntax:
+    content: private static int GetFreeTcpPort()
+    return:
+      type: System.Int32
+      description: An available local TCP port number.
+    content.vb: Private Shared Function GetFreeTcpPort() As Integer
+  overload: SpartanMetrics.LocalDocsServer.GetFreeTcpPort*
+- uid: SpartanMetrics.LocalDocsServer.ServeLoopAsync(System.Net.HttpListener,System.String)
+  commentId: M:SpartanMetrics.LocalDocsServer.ServeLoopAsync(System.Net.HttpListener,System.String)
+  id: ServeLoopAsync(System.Net.HttpListener,System.String)
+  parent: SpartanMetrics.LocalDocsServer
+  langs:
+  - csharp
+  - vb
+  name: ServeLoopAsync(HttpListener, string)
+  nameWithType: LocalDocsServer.ServeLoopAsync(HttpListener, string)
+  fullName: SpartanMetrics.LocalDocsServer.ServeLoopAsync(System.Net.HttpListener, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ServeLoopAsync
+    path: SpartanMetrics/SpartanMetrics/LocalDocsServer.cs
+    startLine: 172
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Continuously accepts incoming loopback HTTP requests and streams static DocFX HTML, CSS,
+
+    JavaScript, JSON search index, and image assets from &lt;paramref name="siteRoot"/&gt;.
+  example: []
+  syntax:
+    content: private static Task ServeLoopAsync(HttpListener activeListener, string siteRoot)
+    parameters:
+    - id: activeListener
+      type: System.Net.HttpListener
+      description: The running <xref href="System.Net.HttpListener" data-throw-if-not-resolved="false"></xref> instance.
+    - id: siteRoot
+      type: System.String
+      description: The root directory of the generated DocFX website.
+    return:
+      type: System.Threading.Tasks.Task
+      description: A background <xref href="System.Threading.Tasks.Task" data-throw-if-not-resolved="false"></xref> representing the request-handling loop.
+    content.vb: Private Shared Function ServeLoopAsync(activeListener As HttpListener, siteRoot As String) As Task
+  overload: SpartanMetrics.LocalDocsServer.ServeLoopAsync*
+  nameWithType.vb: LocalDocsServer.ServeLoopAsync(HttpListener, String)
+  fullName.vb: SpartanMetrics.LocalDocsServer.ServeLoopAsync(System.Net.HttpListener, String)
+  name.vb: ServeLoopAsync(HttpListener, String)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.LocalDocsServer.activeSiteRoot
+  commentId: F:SpartanMetrics.LocalDocsServer.activeSiteRoot
+  href: SpartanMetrics.LocalDocsServer.html#SpartanMetrics_LocalDocsServer_activeSiteRoot
+  name: activeSiteRoot
+  nameWithType: LocalDocsServer.activeSiteRoot
+  fullName: SpartanMetrics.LocalDocsServer.activeSiteRoot
+- uid: System.Net.HttpListener
+  commentId: T:System.Net.HttpListener
+  parent: System.Net
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.httplistener
+  name: HttpListener
+  nameWithType: HttpListener
+  fullName: System.Net.HttpListener
+- uid: System.Net
+  commentId: N:System.Net
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Net
+  nameWithType: System.Net
+  fullName: System.Net
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.Dictionary{System.String,System.String}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, string>
+  nameWithType: Dictionary<string, string>
+  fullName: System.Collections.Generic.Dictionary<string, string>
+  nameWithType.vb: Dictionary(Of String, String)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, String)
+  name.vb: Dictionary(Of String, String)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.LocalDocsServer.OpenDocumentation*
+  commentId: Overload:SpartanMetrics.LocalDocsServer.OpenDocumentation
+  href: SpartanMetrics.LocalDocsServer.html#SpartanMetrics_LocalDocsServer_OpenDocumentation_System_String_
+  name: OpenDocumentation
+  nameWithType: LocalDocsServer.OpenDocumentation
+  fullName: SpartanMetrics.LocalDocsServer.OpenDocumentation
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: SpartanMetrics.LocalDocsServer.Stop*
+  commentId: Overload:SpartanMetrics.LocalDocsServer.Stop
+  href: SpartanMetrics.LocalDocsServer.html#SpartanMetrics_LocalDocsServer_Stop
+  name: Stop
+  nameWithType: LocalDocsServer.Stop
+  fullName: SpartanMetrics.LocalDocsServer.Stop
+- uid: SpartanMetrics.LocalDocsServer.FindSiteDirectory*
+  commentId: Overload:SpartanMetrics.LocalDocsServer.FindSiteDirectory
+  href: SpartanMetrics.LocalDocsServer.html#SpartanMetrics_LocalDocsServer_FindSiteDirectory
+  name: FindSiteDirectory
+  nameWithType: LocalDocsServer.FindSiteDirectory
+  fullName: SpartanMetrics.LocalDocsServer.FindSiteDirectory
+- uid: System.Net.Sockets.TcpListener
+  commentId: T:System.Net.Sockets.TcpListener
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.sockets.tcplistener
+  name: TcpListener
+  nameWithType: TcpListener
+  fullName: System.Net.Sockets.TcpListener
+- uid: System.Net.IPAddress.Loopback
+  commentId: F:System.Net.IPAddress.Loopback
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.ipaddress.loopback
+  name: Loopback
+  nameWithType: IPAddress.Loopback
+  fullName: System.Net.IPAddress.Loopback
+- uid: SpartanMetrics.LocalDocsServer.GetFreeTcpPort*
+  commentId: Overload:SpartanMetrics.LocalDocsServer.GetFreeTcpPort
+  href: SpartanMetrics.LocalDocsServer.html#SpartanMetrics_LocalDocsServer_GetFreeTcpPort
+  name: GetFreeTcpPort
+  nameWithType: LocalDocsServer.GetFreeTcpPort
+  fullName: SpartanMetrics.LocalDocsServer.GetFreeTcpPort
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: SpartanMetrics.LocalDocsServer.ServeLoopAsync*
+  commentId: Overload:SpartanMetrics.LocalDocsServer.ServeLoopAsync
+  href: SpartanMetrics.LocalDocsServer.html#SpartanMetrics_LocalDocsServer_ServeLoopAsync_System_Net_HttpListener_System_String_
+  name: ServeLoopAsync
+  nameWithType: LocalDocsServer.ServeLoopAsync
+  fullName: SpartanMetrics.LocalDocsServer.ServeLoopAsync
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks

@@ -1,0 +1,478 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.DashboardKpiMetrics
+  commentId: T:SpartanMetrics.DashboardKpiMetrics
+  id: DashboardKpiMetrics
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.DashboardKpiMetrics.AverageHeartRate
+  - SpartanMetrics.DashboardKpiMetrics.TotalAscentFeet
+  - SpartanMetrics.DashboardKpiMetrics.TotalMiles
+  - SpartanMetrics.DashboardKpiMetrics.TotalMovingTime
+  - SpartanMetrics.DashboardKpiMetrics.WorkoutCount
+  langs:
+  - csharp
+  - vb
+  name: DashboardKpiMetrics
+  nameWithType: DashboardKpiMetrics
+  fullName: SpartanMetrics.DashboardKpiMetrics
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DashboardKpiMetrics
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 26
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Holds aggregated KPI metrics displayed in the top dashboard summary cards.
+  example: []
+  syntax:
+    content: internal sealed class DashboardKpiMetrics
+    content.vb: Friend NotInheritable Class DashboardKpiMetrics
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.DashboardKpiMetrics.TotalMiles
+  commentId: P:SpartanMetrics.DashboardKpiMetrics.TotalMiles
+  id: TotalMiles
+  parent: SpartanMetrics.DashboardKpiMetrics
+  langs:
+  - csharp
+  - vb
+  name: TotalMiles
+  nameWithType: DashboardKpiMetrics.TotalMiles
+  fullName: SpartanMetrics.DashboardKpiMetrics.TotalMiles
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalMiles
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 31
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the cumulative workout distance in miles across all matched sessions.
+  example: []
+  syntax:
+    content: public double TotalMiles { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property TotalMiles As Double
+  overload: SpartanMetrics.DashboardKpiMetrics.TotalMiles*
+- uid: SpartanMetrics.DashboardKpiMetrics.WorkoutCount
+  commentId: P:SpartanMetrics.DashboardKpiMetrics.WorkoutCount
+  id: WorkoutCount
+  parent: SpartanMetrics.DashboardKpiMetrics
+  langs:
+  - csharp
+  - vb
+  name: WorkoutCount
+  nameWithType: DashboardKpiMetrics.WorkoutCount
+  fullName: SpartanMetrics.DashboardKpiMetrics.WorkoutCount
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WorkoutCount
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 38
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the total number of matched workout sessions.
+  example: []
+  syntax:
+    content: public int WorkoutCount { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property WorkoutCount As Integer
+  overload: SpartanMetrics.DashboardKpiMetrics.WorkoutCount*
+- uid: SpartanMetrics.DashboardKpiMetrics.TotalMovingTime
+  commentId: P:SpartanMetrics.DashboardKpiMetrics.TotalMovingTime
+  id: TotalMovingTime
+  parent: SpartanMetrics.DashboardKpiMetrics
+  langs:
+  - csharp
+  - vb
+  name: TotalMovingTime
+  nameWithType: DashboardKpiMetrics.TotalMovingTime
+  fullName: SpartanMetrics.DashboardKpiMetrics.TotalMovingTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalMovingTime
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 45
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the cumulative active moving duration across all matched sessions.
+  example: []
+  syntax:
+    content: public TimeSpan TotalMovingTime { get; init; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property TotalMovingTime As TimeSpan
+  overload: SpartanMetrics.DashboardKpiMetrics.TotalMovingTime*
+- uid: SpartanMetrics.DashboardKpiMetrics.TotalAscentFeet
+  commentId: P:SpartanMetrics.DashboardKpiMetrics.TotalAscentFeet
+  id: TotalAscentFeet
+  parent: SpartanMetrics.DashboardKpiMetrics
+  langs:
+  - csharp
+  - vb
+  name: TotalAscentFeet
+  nameWithType: DashboardKpiMetrics.TotalAscentFeet
+  fullName: SpartanMetrics.DashboardKpiMetrics.TotalAscentFeet
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalAscentFeet
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 52
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the cumulative elevation gain in feet across all matched sessions.
+  example: []
+  syntax:
+    content: public int TotalAscentFeet { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property TotalAscentFeet As Integer
+  overload: SpartanMetrics.DashboardKpiMetrics.TotalAscentFeet*
+- uid: SpartanMetrics.DashboardKpiMetrics.AverageHeartRate
+  commentId: P:SpartanMetrics.DashboardKpiMetrics.AverageHeartRate
+  id: AverageHeartRate
+  parent: SpartanMetrics.DashboardKpiMetrics
+  langs:
+  - csharp
+  - vb
+  name: AverageHeartRate
+  nameWithType: DashboardKpiMetrics.AverageHeartRate
+  fullName: SpartanMetrics.DashboardKpiMetrics.AverageHeartRate
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AverageHeartRate
+    path: SpartanMetrics/SpartanMetrics/DashboardLogic.cs
+    startLine: 59
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the mean heart rate in beats per minute across sessions with recorded heart-rate data.
+  example: []
+  syntax:
+    content: public double AverageHeartRate { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AverageHeartRate As Double
+  overload: SpartanMetrics.DashboardKpiMetrics.AverageHeartRate*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.DashboardKpiMetrics.TotalMiles*
+  commentId: Overload:SpartanMetrics.DashboardKpiMetrics.TotalMiles
+  href: SpartanMetrics.DashboardKpiMetrics.html#SpartanMetrics_DashboardKpiMetrics_TotalMiles
+  name: TotalMiles
+  nameWithType: DashboardKpiMetrics.TotalMiles
+  fullName: SpartanMetrics.DashboardKpiMetrics.TotalMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.DashboardKpiMetrics.WorkoutCount*
+  commentId: Overload:SpartanMetrics.DashboardKpiMetrics.WorkoutCount
+  href: SpartanMetrics.DashboardKpiMetrics.html#SpartanMetrics_DashboardKpiMetrics_WorkoutCount
+  name: WorkoutCount
+  nameWithType: DashboardKpiMetrics.WorkoutCount
+  fullName: SpartanMetrics.DashboardKpiMetrics.WorkoutCount
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.DashboardKpiMetrics.TotalMovingTime*
+  commentId: Overload:SpartanMetrics.DashboardKpiMetrics.TotalMovingTime
+  href: SpartanMetrics.DashboardKpiMetrics.html#SpartanMetrics_DashboardKpiMetrics_TotalMovingTime
+  name: TotalMovingTime
+  nameWithType: DashboardKpiMetrics.TotalMovingTime
+  fullName: SpartanMetrics.DashboardKpiMetrics.TotalMovingTime
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: SpartanMetrics.DashboardKpiMetrics.TotalAscentFeet*
+  commentId: Overload:SpartanMetrics.DashboardKpiMetrics.TotalAscentFeet
+  href: SpartanMetrics.DashboardKpiMetrics.html#SpartanMetrics_DashboardKpiMetrics_TotalAscentFeet
+  name: TotalAscentFeet
+  nameWithType: DashboardKpiMetrics.TotalAscentFeet
+  fullName: SpartanMetrics.DashboardKpiMetrics.TotalAscentFeet
+- uid: SpartanMetrics.DashboardKpiMetrics.AverageHeartRate*
+  commentId: Overload:SpartanMetrics.DashboardKpiMetrics.AverageHeartRate
+  href: SpartanMetrics.DashboardKpiMetrics.html#SpartanMetrics_DashboardKpiMetrics_AverageHeartRate
+  name: AverageHeartRate
+  nameWithType: DashboardKpiMetrics.AverageHeartRate
+  fullName: SpartanMetrics.DashboardKpiMetrics.AverageHeartRate

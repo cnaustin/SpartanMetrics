@@ -1,0 +1,676 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.GarminFitReader
+  commentId: T:SpartanMetrics.GarminFitReader
+  id: GarminFitReader
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.GarminFitReader.LoadFolder(System.String)
+  - SpartanMetrics.GarminFitReader.LoadWorkoutDetails(System.IO.Stream)
+  - SpartanMetrics.GarminFitReader.LoadWorkoutDetails(System.String)
+  - SpartanMetrics.GarminFitReader.NormalizeSportName(System.String,System.String)
+  - SpartanMetrics.GarminFitReader.ParseFitFile(System.String)
+  langs:
+  - csharp
+  - vb
+  name: GarminFitReader
+  nameWithType: GarminFitReader
+  fullName: SpartanMetrics.GarminFitReader
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GarminFitReader
+    path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+    startLine: 232
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Provides methods for reading and decoding Garmin FIT activity files from disk.
+  example: []
+  syntax:
+    content: public static class GarminFitReader
+    content.vb: Public Module GarminFitReader
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.GarminFitReader.LoadFolder(System.String)
+  commentId: M:SpartanMetrics.GarminFitReader.LoadFolder(System.String)
+  id: LoadFolder(System.String)
+  parent: SpartanMetrics.GarminFitReader
+  langs:
+  - csharp
+  - vb
+  name: LoadFolder(string)
+  nameWithType: GarminFitReader.LoadFolder(string)
+  fullName: SpartanMetrics.GarminFitReader.LoadFolder(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LoadFolder
+    path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+    startLine: 239
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Recursively scans a directory for valid Garmin FIT files and parses their session summaries.
+  example: []
+  syntax:
+    content: public static List<WorkoutSummary> LoadFolder(string folderPath)
+    parameters:
+    - id: folderPath
+      type: System.String
+      description: The root directory path containing Garmin FIT files.
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+      description: A List of WorkoutSummary of <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref> objects sorted newest first.
+    content.vb: Public Shared Function LoadFolder(folderPath As String) As List(Of WorkoutSummary)
+  overload: SpartanMetrics.GarminFitReader.LoadFolder*
+  nameWithType.vb: GarminFitReader.LoadFolder(String)
+  fullName.vb: SpartanMetrics.GarminFitReader.LoadFolder(String)
+  name.vb: LoadFolder(String)
+- uid: SpartanMetrics.GarminFitReader.LoadWorkoutDetails(System.String)
+  commentId: M:SpartanMetrics.GarminFitReader.LoadWorkoutDetails(System.String)
+  id: LoadWorkoutDetails(System.String)
+  parent: SpartanMetrics.GarminFitReader
+  langs:
+  - csharp
+  - vb
+  name: LoadWorkoutDetails(string)
+  nameWithType: GarminFitReader.LoadWorkoutDetails(string)
+  fullName: SpartanMetrics.GarminFitReader.LoadWorkoutDetails(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LoadWorkoutDetails
+    path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+    startLine: 263
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Decodes lap-by-lap split messages and GPS/altitude record messages for a specific FIT file on demand.
+  example: []
+  syntax:
+    content: public static GarminFitReader.WorkoutDetails LoadWorkoutDetails(string filePath)
+    parameters:
+    - id: filePath
+      type: System.String
+      description: The full path to the Garmin FIT activity file.
+    return:
+      type: SpartanMetrics.GarminFitReader.WorkoutDetails
+      description: A <xref href="SpartanMetrics.GarminFitReader.WorkoutDetails" data-throw-if-not-resolved="false"></xref> object containing all laps and GPS trackpoints.
+    content.vb: Public Shared Function LoadWorkoutDetails(filePath As String) As GarminFitReader.WorkoutDetails
+  overload: SpartanMetrics.GarminFitReader.LoadWorkoutDetails*
+  nameWithType.vb: GarminFitReader.LoadWorkoutDetails(String)
+  fullName.vb: SpartanMetrics.GarminFitReader.LoadWorkoutDetails(String)
+  name.vb: LoadWorkoutDetails(String)
+- uid: SpartanMetrics.GarminFitReader.LoadWorkoutDetails(System.IO.Stream)
+  commentId: M:SpartanMetrics.GarminFitReader.LoadWorkoutDetails(System.IO.Stream)
+  id: LoadWorkoutDetails(System.IO.Stream)
+  parent: SpartanMetrics.GarminFitReader
+  langs:
+  - csharp
+  - vb
+  name: LoadWorkoutDetails(Stream)
+  nameWithType: GarminFitReader.LoadWorkoutDetails(Stream)
+  fullName: SpartanMetrics.GarminFitReader.LoadWorkoutDetails(System.IO.Stream)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LoadWorkoutDetails
+    path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+    startLine: 276
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Decodes lap-by-lap split messages and GPS/altitude record messages directly from an open FIT stream in memory.
+  example: []
+  syntax:
+    content: public static GarminFitReader.WorkoutDetails LoadWorkoutDetails(Stream fitStream)
+    parameters:
+    - id: fitStream
+      type: System.IO.Stream
+      description: A readable stream positioned at the beginning of valid FIT data.
+    return:
+      type: SpartanMetrics.GarminFitReader.WorkoutDetails
+      description: A <xref href="SpartanMetrics.GarminFitReader.WorkoutDetails" data-throw-if-not-resolved="false"></xref> object containing all laps and GPS trackpoints.
+    content.vb: Public Shared Function LoadWorkoutDetails(fitStream As Stream) As GarminFitReader.WorkoutDetails
+  overload: SpartanMetrics.GarminFitReader.LoadWorkoutDetails*
+- uid: SpartanMetrics.GarminFitReader.ParseFitFile(System.String)
+  commentId: M:SpartanMetrics.GarminFitReader.ParseFitFile(System.String)
+  id: ParseFitFile(System.String)
+  parent: SpartanMetrics.GarminFitReader
+  langs:
+  - csharp
+  - vb
+  name: ParseFitFile(string)
+  nameWithType: GarminFitReader.ParseFitFile(string)
+  fullName: SpartanMetrics.GarminFitReader.ParseFitFile(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ParseFitFile
+    path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+    startLine: 340
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Decodes a single Garmin FIT file and extracts its primary session message metrics.
+  example: []
+  syntax:
+    content: private static WorkoutSummary? ParseFitFile(string filePath)
+    parameters:
+    - id: filePath
+      type: System.String
+      description: The full file path to the FIT file.
+    return:
+      type: SpartanMetrics.WorkoutSummary
+      description: A populated <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref>, or <code>null</code> if the file is invalid or contains no session.
+    content.vb: Private Shared Function ParseFitFile(filePath As String) As WorkoutSummary
+  overload: SpartanMetrics.GarminFitReader.ParseFitFile*
+  nameWithType.vb: GarminFitReader.ParseFitFile(String)
+  fullName.vb: SpartanMetrics.GarminFitReader.ParseFitFile(String)
+  name.vb: ParseFitFile(String)
+- uid: SpartanMetrics.GarminFitReader.NormalizeSportName(System.String,System.String)
+  commentId: M:SpartanMetrics.GarminFitReader.NormalizeSportName(System.String,System.String)
+  id: NormalizeSportName(System.String,System.String)
+  parent: SpartanMetrics.GarminFitReader
+  langs:
+  - csharp
+  - vb
+  name: NormalizeSportName(string, string)
+  nameWithType: GarminFitReader.NormalizeSportName(string, string)
+  fullName: SpartanMetrics.GarminFitReader.NormalizeSportName(string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NormalizeSportName
+    path: SpartanMetrics/SpartanMetrics/GarminReader.cs
+    startLine: 544
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Maps Garmin's raw sport and sub-sport enum strings into user-friendly display labels.
+  example: []
+  syntax:
+    content: private static string NormalizeSportName(string rawSport, string subSport)
+    parameters:
+    - id: rawSport
+      type: System.String
+      description: The primary sport name from the FIT session message.
+    - id: subSport
+      type: System.String
+      description: The secondary sub-sport name from the FIT session message.
+    return:
+      type: System.String
+      description: A readable sport display string.
+    content.vb: Private Shared Function NormalizeSportName(rawSport As String, subSport As String) As String
+  overload: SpartanMetrics.GarminFitReader.NormalizeSportName*
+  nameWithType.vb: GarminFitReader.NormalizeSportName(String, String)
+  fullName.vb: SpartanMetrics.GarminFitReader.NormalizeSportName(String, String)
+  name.vb: NormalizeSportName(String, String)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.WorkoutSummary
+  commentId: T:SpartanMetrics.WorkoutSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutSummary.html
+  name: WorkoutSummary
+  nameWithType: WorkoutSummary
+  fullName: SpartanMetrics.WorkoutSummary
+- uid: SpartanMetrics.GarminFitReader.LoadFolder*
+  commentId: Overload:SpartanMetrics.GarminFitReader.LoadFolder
+  href: SpartanMetrics.GarminFitReader.html#SpartanMetrics_GarminFitReader_LoadFolder_System_String_
+  name: LoadFolder
+  nameWithType: GarminFitReader.LoadFolder
+  fullName: SpartanMetrics.GarminFitReader.LoadFolder
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<WorkoutSummary>
+  nameWithType: List<WorkoutSummary>
+  fullName: System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: List(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary)
+  name.vb: List(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.GarminFitReader.WorkoutDetails
+  commentId: T:SpartanMetrics.GarminFitReader.WorkoutDetails
+  parent: SpartanMetrics
+  href: SpartanMetrics.GarminFitReader.html
+  name: GarminFitReader.WorkoutDetails
+  nameWithType: GarminFitReader.WorkoutDetails
+  fullName: SpartanMetrics.GarminFitReader.WorkoutDetails
+  spec.csharp:
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    href: SpartanMetrics.GarminFitReader.html
+  - name: .
+  - uid: SpartanMetrics.GarminFitReader.WorkoutDetails
+    name: WorkoutDetails
+    href: SpartanMetrics.GarminFitReader.WorkoutDetails.html
+  spec.vb:
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    href: SpartanMetrics.GarminFitReader.html
+  - name: .
+  - uid: SpartanMetrics.GarminFitReader.WorkoutDetails
+    name: WorkoutDetails
+    href: SpartanMetrics.GarminFitReader.WorkoutDetails.html
+- uid: SpartanMetrics.GarminFitReader.LoadWorkoutDetails*
+  commentId: Overload:SpartanMetrics.GarminFitReader.LoadWorkoutDetails
+  href: SpartanMetrics.GarminFitReader.html#SpartanMetrics_GarminFitReader_LoadWorkoutDetails_System_String_
+  name: LoadWorkoutDetails
+  nameWithType: GarminFitReader.LoadWorkoutDetails
+  fullName: SpartanMetrics.GarminFitReader.LoadWorkoutDetails
+- uid: System.IO.Stream
+  commentId: T:System.IO.Stream
+  parent: System.IO
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.io.stream
+  name: Stream
+  nameWithType: Stream
+  fullName: System.IO.Stream
+- uid: System.IO
+  commentId: N:System.IO
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.IO
+  nameWithType: System.IO
+  fullName: System.IO
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.IO
+    name: IO
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.io
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.IO
+    name: IO
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.io
+- uid: SpartanMetrics.GarminFitReader.ParseFitFile*
+  commentId: Overload:SpartanMetrics.GarminFitReader.ParseFitFile
+  href: SpartanMetrics.GarminFitReader.html#SpartanMetrics_GarminFitReader_ParseFitFile_System_String_
+  name: ParseFitFile
+  nameWithType: GarminFitReader.ParseFitFile
+  fullName: SpartanMetrics.GarminFitReader.ParseFitFile
+- uid: SpartanMetrics.GarminFitReader.NormalizeSportName*
+  commentId: Overload:SpartanMetrics.GarminFitReader.NormalizeSportName
+  href: SpartanMetrics.GarminFitReader.html#SpartanMetrics_GarminFitReader_NormalizeSportName_System_String_System_String_
+  name: NormalizeSportName
+  nameWithType: GarminFitReader.NormalizeSportName
+  fullName: SpartanMetrics.GarminFitReader.NormalizeSportName

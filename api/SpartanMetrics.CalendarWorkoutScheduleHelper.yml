@@ -1,0 +1,881 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper
+  commentId: T:SpartanMetrics.CalendarWorkoutScheduleHelper
+  id: CalendarWorkoutScheduleHelper
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText(SpartanMetrics.PlannedWorkoutEntry,System.Boolean)
+  - SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance(System.String,System.Double,System.Boolean,System.Int32)
+  - SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText(SpartanMetrics.PlannedWorkoutEntry,System.Boolean)
+  - SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(System.DateTime,System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  - SpartanMetrics.CalendarWorkoutScheduleHelper.LoadPlannedWorkouts
+  - SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory(System.String)
+  - SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout(SpartanMetrics.PlannedWorkoutEntry,System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  langs:
+  - csharp
+  - vb
+  name: CalendarWorkoutScheduleHelper
+  nameWithType: CalendarWorkoutScheduleHelper
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalendarWorkoutScheduleHelper
+    path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Filters and formats saved <xref href="SpartanMetrics.PlannedWorkoutEntry" data-throw-if-not-resolved="false"></xref> items and
+
+    sport-specific workout distances for <xref href="SpartanMetrics.CalendarForm" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: internal static class CalendarWorkoutScheduleHelper
+    content.vb: Friend Module CalendarWorkoutScheduleHelper
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.LoadPlannedWorkouts
+  commentId: M:SpartanMetrics.CalendarWorkoutScheduleHelper.LoadPlannedWorkouts
+  id: LoadPlannedWorkouts
+  parent: SpartanMetrics.CalendarWorkoutScheduleHelper
+  langs:
+  - csharp
+  - vb
+  name: LoadPlannedWorkouts()
+  nameWithType: CalendarWorkoutScheduleHelper.LoadPlannedWorkouts()
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.LoadPlannedWorkouts()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LoadPlannedWorkouts
+    path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+    startLine: 23
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Loads all saved <xref href="SpartanMetrics.PlannedWorkoutEntry" data-throw-if-not-resolved="false"></xref> records safely.
+  example: []
+  syntax:
+    content: public static List<PlannedWorkoutEntry> LoadPlannedWorkouts()
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+      description: A list of saved <xref href="SpartanMetrics.PlannedWorkoutEntry" data-throw-if-not-resolved="false"></xref> items.
+    content.vb: Public Shared Function LoadPlannedWorkouts() As List(Of PlannedWorkoutEntry)
+  overload: SpartanMetrics.CalendarWorkoutScheduleHelper.LoadPlannedWorkouts*
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(System.DateTime,System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  commentId: M:SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(System.DateTime,System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  id: GetVisiblePlannedWorkoutsForDate(System.DateTime,System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  parent: SpartanMetrics.CalendarWorkoutScheduleHelper
+  langs:
+  - csharp
+  - vb
+  name: GetVisiblePlannedWorkoutsForDate(DateTime, IEnumerable<PlannedWorkoutEntry>?, IEnumerable<WorkoutSummary>?)
+  nameWithType: CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(DateTime, IEnumerable<PlannedWorkoutEntry>?, IEnumerable<WorkoutSummary>?)
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(System.DateTime, System.Collections.Generic.IEnumerable<SpartanMetrics.PlannedWorkoutEntry>?, System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetVisiblePlannedWorkoutsForDate
+    path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+    startLine: 40
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Returns planned workouts on <code class="paramref">date</code> that are today or in
+
+    the future and have not already been completed.
+  example: []
+  syntax:
+    content: public static IEnumerable<PlannedWorkoutEntry> GetVisiblePlannedWorkoutsForDate(DateTime date, IEnumerable<PlannedWorkoutEntry>? plannedEntries, IEnumerable<WorkoutSummary>? completedWorkouts)
+    parameters:
+    - id: date
+      type: System.DateTime
+      description: The calendar date being rendered.
+    - id: plannedEntries
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry}
+      description: The full list of saved planned workouts.
+    - id: completedWorkouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: The collection of logged completed workouts.
+    return:
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry}
+      description: Visible upcoming <xref href="SpartanMetrics.PlannedWorkoutEntry" data-throw-if-not-resolved="false"></xref> items.
+    content.vb: Public Shared Function GetVisiblePlannedWorkoutsForDate([date] As Date, plannedEntries As IEnumerable(Of PlannedWorkoutEntry), completedWorkouts As IEnumerable(Of WorkoutSummary)) As IEnumerable(Of PlannedWorkoutEntry)
+  overload: SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate*
+  nameWithType.vb: CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(Date, IEnumerable(Of PlannedWorkoutEntry), IEnumerable(Of WorkoutSummary))
+  fullName.vb: SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate(Date, System.Collections.Generic.IEnumerable(Of SpartanMetrics.PlannedWorkoutEntry), System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary))
+  name.vb: GetVisiblePlannedWorkoutsForDate(Date, IEnumerable(Of PlannedWorkoutEntry), IEnumerable(Of WorkoutSummary))
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout(SpartanMetrics.PlannedWorkoutEntry,System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  commentId: M:SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout(SpartanMetrics.PlannedWorkoutEntry,System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  id: ShouldDisplayPlannedWorkout(SpartanMetrics.PlannedWorkoutEntry,System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary})
+  parent: SpartanMetrics.CalendarWorkoutScheduleHelper
+  langs:
+  - csharp
+  - vb
+  name: ShouldDisplayPlannedWorkout(PlannedWorkoutEntry, IEnumerable<WorkoutSummary>?)
+  nameWithType: CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout(PlannedWorkoutEntry, IEnumerable<WorkoutSummary>?)
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout(SpartanMetrics.PlannedWorkoutEntry, System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ShouldDisplayPlannedWorkout
+    path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+    startLine: 62
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Checks whether <code class="paramref">plan</code> should still appear on the calendar.
+  example: []
+  syntax:
+    content: public static bool ShouldDisplayPlannedWorkout(PlannedWorkoutEntry plan, IEnumerable<WorkoutSummary>? dayCompletedWorkouts)
+    parameters:
+    - id: plan
+      type: SpartanMetrics.PlannedWorkoutEntry
+      description: The planned workout entry to evaluate.
+    - id: dayCompletedWorkouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: Completed workouts logged on the same date.
+    return:
+      type: System.Boolean
+      description: <code>true</code> if upcoming and uncompleted; otherwise, <code>false</code>.
+    content.vb: Public Shared Function ShouldDisplayPlannedWorkout(plan As PlannedWorkoutEntry, dayCompletedWorkouts As IEnumerable(Of WorkoutSummary)) As Boolean
+  overload: SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout*
+  nameWithType.vb: CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout(PlannedWorkoutEntry, IEnumerable(Of WorkoutSummary))
+  fullName.vb: SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout(SpartanMetrics.PlannedWorkoutEntry, System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary))
+  name.vb: ShouldDisplayPlannedWorkout(PlannedWorkoutEntry, IEnumerable(Of WorkoutSummary))
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance(System.String,System.Double,System.Boolean,System.Int32)
+  commentId: M:SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance(System.String,System.Double,System.Boolean,System.Int32)
+  id: FormatDistance(System.String,System.Double,System.Boolean,System.Int32)
+  parent: SpartanMetrics.CalendarWorkoutScheduleHelper
+  langs:
+  - csharp
+  - vb
+  name: FormatDistance(string?, double, bool, int)
+  nameWithType: CalendarWorkoutScheduleHelper.FormatDistance(string?, double, bool, int)
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance(string?, double, bool, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormatDistance
+    path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+    startLine: 97
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Formats a distance value using yards or meters for Swim and miles or kilometers for land sports.
+  example: []
+  syntax:
+    content: public static string FormatDistance(string? sport, double distanceMiles, bool isMetric, int decimals = 1)
+    parameters:
+    - id: sport
+      type: System.String
+      description: The sport name.
+    - id: distanceMiles
+      type: System.Double
+      description: The canonical distance in miles.
+    - id: isMetric
+      type: System.Boolean
+      description: True to use meters/kilometers; false to use yards/miles.
+    - id: decimals
+      type: System.Int32
+      description: Number of decimal places for non-swim distances.
+    return:
+      type: System.String
+      description: A formatted distance string with unit, or empty string when zero.
+    content.vb: Public Shared Function FormatDistance(sport As String, distanceMiles As Double, isMetric As Boolean, decimals As Integer = 1) As String
+  overload: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance*
+  nameWithType.vb: CalendarWorkoutScheduleHelper.FormatDistance(String, Double, Boolean, Integer)
+  fullName.vb: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance(String, Double, Boolean, Integer)
+  name.vb: FormatDistance(String, Double, Boolean, Integer)
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText(SpartanMetrics.PlannedWorkoutEntry,System.Boolean)
+  commentId: M:SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText(SpartanMetrics.PlannedWorkoutEntry,System.Boolean)
+  id: FormatGridPillText(SpartanMetrics.PlannedWorkoutEntry,System.Boolean)
+  parent: SpartanMetrics.CalendarWorkoutScheduleHelper
+  langs:
+  - csharp
+  - vb
+  name: FormatGridPillText(PlannedWorkoutEntry, bool)
+  nameWithType: CalendarWorkoutScheduleHelper.FormatGridPillText(PlannedWorkoutEntry, bool)
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText(SpartanMetrics.PlannedWorkoutEntry, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormatGridPillText
+    path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+    startLine: 116
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Formats a monthly grid pill label for a planned workout with distance and workout focus.
+  example: []
+  syntax:
+    content: public static string FormatGridPillText(PlannedWorkoutEntry plan, bool isMetric)
+    parameters:
+    - id: plan
+      type: SpartanMetrics.PlannedWorkoutEntry
+      description: The planned workout entry.
+    - id: isMetric
+      type: System.Boolean
+      description: True for metric units; false for imperial units.
+    return:
+      type: System.String
+      description: A formatted badge string.
+    content.vb: Public Shared Function FormatGridPillText(plan As PlannedWorkoutEntry, isMetric As Boolean) As String
+  overload: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText*
+  nameWithType.vb: CalendarWorkoutScheduleHelper.FormatGridPillText(PlannedWorkoutEntry, Boolean)
+  fullName.vb: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText(SpartanMetrics.PlannedWorkoutEntry, Boolean)
+  name.vb: FormatGridPillText(PlannedWorkoutEntry, Boolean)
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText(SpartanMetrics.PlannedWorkoutEntry,System.Boolean)
+  commentId: M:SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText(SpartanMetrics.PlannedWorkoutEntry,System.Boolean)
+  id: FormatAgendaText(SpartanMetrics.PlannedWorkoutEntry,System.Boolean)
+  parent: SpartanMetrics.CalendarWorkoutScheduleHelper
+  langs:
+  - csharp
+  - vb
+  name: FormatAgendaText(PlannedWorkoutEntry, bool)
+  nameWithType: CalendarWorkoutScheduleHelper.FormatAgendaText(PlannedWorkoutEntry, bool)
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText(SpartanMetrics.PlannedWorkoutEntry, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormatAgendaText
+    path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+    startLine: 137
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Formats a detailed daily agenda summary line for a planned workout.
+  example: []
+  syntax:
+    content: public static string FormatAgendaText(PlannedWorkoutEntry plan, bool isMetric)
+    parameters:
+    - id: plan
+      type: SpartanMetrics.PlannedWorkoutEntry
+      description: The planned workout entry.
+    - id: isMetric
+      type: System.Boolean
+      description: True for metric units; false for imperial units.
+    return:
+      type: System.String
+      description: A formatted agenda summary string.
+    content.vb: Public Shared Function FormatAgendaText(plan As PlannedWorkoutEntry, isMetric As Boolean) As String
+  overload: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText*
+  nameWithType.vb: CalendarWorkoutScheduleHelper.FormatAgendaText(PlannedWorkoutEntry, Boolean)
+  fullName.vb: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText(SpartanMetrics.PlannedWorkoutEntry, Boolean)
+  name.vb: FormatAgendaText(PlannedWorkoutEntry, Boolean)
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory(System.String)
+  commentId: M:SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory(System.String)
+  id: NormalizeCategory(System.String)
+  parent: SpartanMetrics.CalendarWorkoutScheduleHelper
+  langs:
+  - csharp
+  - vb
+  name: NormalizeCategory(string?)
+  nameWithType: CalendarWorkoutScheduleHelper.NormalizeCategory(string?)
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory(string?)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NormalizeCategory
+    path: SpartanMetrics/SpartanMetrics/CalendarWorkoutScheduleHelper.cs
+    startLine: 160
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Normalizes verbose sport names into Swim, Bike, Run, Walk, Hike, or Strength.
+  example: []
+  syntax:
+    content: public static string NormalizeCategory(string? sport)
+    parameters:
+    - id: sport
+      type: System.String
+      description: The raw sport label.
+    return:
+      type: System.String
+      description: A canonical short sport label.
+    content.vb: Public Shared Function NormalizeCategory(sport As String) As String
+  overload: SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory*
+  nameWithType.vb: CalendarWorkoutScheduleHelper.NormalizeCategory(String)
+  fullName.vb: SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory(String)
+  name.vb: NormalizeCategory(String)
+references:
+- uid: SpartanMetrics.PlannedWorkoutEntry
+  commentId: T:SpartanMetrics.PlannedWorkoutEntry
+  parent: SpartanMetrics
+  href: SpartanMetrics.PlannedWorkoutEntry.html
+  name: PlannedWorkoutEntry
+  nameWithType: PlannedWorkoutEntry
+  fullName: SpartanMetrics.PlannedWorkoutEntry
+- uid: SpartanMetrics.CalendarForm
+  commentId: T:SpartanMetrics.CalendarForm
+  href: SpartanMetrics.CalendarForm.html
+  name: CalendarForm
+  nameWithType: CalendarForm
+  fullName: SpartanMetrics.CalendarForm
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.LoadPlannedWorkouts*
+  commentId: Overload:SpartanMetrics.CalendarWorkoutScheduleHelper.LoadPlannedWorkouts
+  href: SpartanMetrics.CalendarWorkoutScheduleHelper.html#SpartanMetrics_CalendarWorkoutScheduleHelper_LoadPlannedWorkouts
+  name: LoadPlannedWorkouts
+  nameWithType: CalendarWorkoutScheduleHelper.LoadPlannedWorkouts
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.LoadPlannedWorkouts
+- uid: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<PlannedWorkoutEntry>
+  nameWithType: List<PlannedWorkoutEntry>
+  fullName: System.Collections.Generic.List<SpartanMetrics.PlannedWorkoutEntry>
+  nameWithType.vb: List(Of PlannedWorkoutEntry)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.PlannedWorkoutEntry)
+  name.vb: List(Of PlannedWorkoutEntry)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    href: SpartanMetrics.PlannedWorkoutEntry.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    href: SpartanMetrics.PlannedWorkoutEntry.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate*
+  commentId: Overload:SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate
+  href: SpartanMetrics.CalendarWorkoutScheduleHelper.html#SpartanMetrics_CalendarWorkoutScheduleHelper_GetVisiblePlannedWorkoutsForDate_System_DateTime_System_Collections_Generic_IEnumerable_SpartanMetrics_PlannedWorkoutEntry__System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__
+  name: GetVisiblePlannedWorkoutsForDate
+  nameWithType: CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.GetVisiblePlannedWorkoutsForDate
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<PlannedWorkoutEntry>
+  nameWithType: IEnumerable<PlannedWorkoutEntry>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.PlannedWorkoutEntry>
+  nameWithType.vb: IEnumerable(Of PlannedWorkoutEntry)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.PlannedWorkoutEntry)
+  name.vb: IEnumerable(Of PlannedWorkoutEntry)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    href: SpartanMetrics.PlannedWorkoutEntry.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    href: SpartanMetrics.PlannedWorkoutEntry.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<WorkoutSummary>
+  nameWithType: IEnumerable<WorkoutSummary>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: IEnumerable(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary)
+  name.vb: IEnumerable(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout*
+  commentId: Overload:SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout
+  href: SpartanMetrics.CalendarWorkoutScheduleHelper.html#SpartanMetrics_CalendarWorkoutScheduleHelper_ShouldDisplayPlannedWorkout_SpartanMetrics_PlannedWorkoutEntry_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__
+  name: ShouldDisplayPlannedWorkout
+  nameWithType: CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.ShouldDisplayPlannedWorkout
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance*
+  commentId: Overload:SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance
+  href: SpartanMetrics.CalendarWorkoutScheduleHelper.html#SpartanMetrics_CalendarWorkoutScheduleHelper_FormatDistance_System_String_System_Double_System_Boolean_System_Int32_
+  name: FormatDistance
+  nameWithType: CalendarWorkoutScheduleHelper.FormatDistance
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatDistance
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText*
+  commentId: Overload:SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText
+  href: SpartanMetrics.CalendarWorkoutScheduleHelper.html#SpartanMetrics_CalendarWorkoutScheduleHelper_FormatGridPillText_SpartanMetrics_PlannedWorkoutEntry_System_Boolean_
+  name: FormatGridPillText
+  nameWithType: CalendarWorkoutScheduleHelper.FormatGridPillText
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatGridPillText
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText*
+  commentId: Overload:SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText
+  href: SpartanMetrics.CalendarWorkoutScheduleHelper.html#SpartanMetrics_CalendarWorkoutScheduleHelper_FormatAgendaText_SpartanMetrics_PlannedWorkoutEntry_System_Boolean_
+  name: FormatAgendaText
+  nameWithType: CalendarWorkoutScheduleHelper.FormatAgendaText
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.FormatAgendaText
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory*
+  commentId: Overload:SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory
+  href: SpartanMetrics.CalendarWorkoutScheduleHelper.html#SpartanMetrics_CalendarWorkoutScheduleHelper_NormalizeCategory_System_String_
+  name: NormalizeCategory
+  nameWithType: CalendarWorkoutScheduleHelper.NormalizeCategory
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper.NormalizeCategory

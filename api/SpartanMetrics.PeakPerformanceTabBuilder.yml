@@ -1,0 +1,1180 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.PeakPerformanceTabBuilder
+  commentId: T:SpartanMetrics.PeakPerformanceTabBuilder
+  id: PeakPerformanceTabBuilder
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.PeakPerformanceTabBuilder.#ctor(System.Windows.Forms.TabControl,System.Action{System.String})
+  - SpartanMetrics.PeakPerformanceTabBuilder.ApplyFilters
+  - SpartanMetrics.PeakPerformanceTabBuilder.ApplyTheme(System.Drawing.Color,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color)
+  - SpartanMetrics.PeakPerformanceTabBuilder.BuildTab(System.Windows.Forms.TabControl)
+  - SpartanMetrics.PeakPerformanceTabBuilder.cachedRecords
+  - SpartanMetrics.PeakPerformanceTabBuilder.cmbSportFilter
+  - SpartanMetrics.PeakPerformanceTabBuilder.cmbWindowFilter
+  - SpartanMetrics.PeakPerformanceTabBuilder.dgvMedals
+  - SpartanMetrics.PeakPerformanceTabBuilder.IgnoredFile
+  - SpartanMetrics.PeakPerformanceTabBuilder.lastIsMetric
+  - SpartanMetrics.PeakPerformanceTabBuilder.lastWorkouts
+  - SpartanMetrics.PeakPerformanceTabBuilder.LoadIgnoredIds
+  - SpartanMetrics.PeakPerformanceTabBuilder.onWorkoutSelected
+  - SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Boolean)
+  - SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds(System.Collections.Generic.HashSet{System.String})
+  langs:
+  - csharp
+  - vb
+  name: PeakPerformanceTabBuilder
+  nameWithType: PeakPerformanceTabBuilder
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PeakPerformanceTabBuilder
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 12
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Creates and manages the Peak Performance and PR Medals tab.
+  example: []
+  syntax:
+    content: public sealed class PeakPerformanceTabBuilder
+    content.vb: Public NotInheritable Class PeakPerformanceTabBuilder
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.IgnoredFile
+  commentId: F:SpartanMetrics.PeakPerformanceTabBuilder.IgnoredFile
+  id: IgnoredFile
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: IgnoredFile
+  nameWithType: PeakPerformanceTabBuilder.IgnoredFile
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.IgnoredFile
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: IgnoredFile
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string IgnoredFile
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly IgnoredFile As String
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.dgvMedals
+  commentId: F:SpartanMetrics.PeakPerformanceTabBuilder.dgvMedals
+  id: dgvMedals
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: dgvMedals
+  nameWithType: PeakPerformanceTabBuilder.dgvMedals
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.dgvMedals
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: dgvMedals
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 14
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private readonly DataGridView dgvMedals
+    return:
+      type: System.Windows.Forms.DataGridView
+    content.vb: Private ReadOnly dgvMedals As DataGridView
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.cmbWindowFilter
+  commentId: F:SpartanMetrics.PeakPerformanceTabBuilder.cmbWindowFilter
+  id: cmbWindowFilter
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: cmbWindowFilter
+  nameWithType: PeakPerformanceTabBuilder.cmbWindowFilter
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.cmbWindowFilter
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: cmbWindowFilter
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private readonly ComboBox cmbWindowFilter
+    return:
+      type: System.Windows.Forms.ComboBox
+    content.vb: Private ReadOnly cmbWindowFilter As ComboBox
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.cmbSportFilter
+  commentId: F:SpartanMetrics.PeakPerformanceTabBuilder.cmbSportFilter
+  id: cmbSportFilter
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: cmbSportFilter
+  nameWithType: PeakPerformanceTabBuilder.cmbSportFilter
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.cmbSportFilter
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: cmbSportFilter
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 16
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private readonly ComboBox cmbSportFilter
+    return:
+      type: System.Windows.Forms.ComboBox
+    content.vb: Private ReadOnly cmbSportFilter As ComboBox
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.cachedRecords
+  commentId: F:SpartanMetrics.PeakPerformanceTabBuilder.cachedRecords
+  id: cachedRecords
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: cachedRecords
+  nameWithType: PeakPerformanceTabBuilder.cachedRecords
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.cachedRecords
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: cachedRecords
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private List<PeakPerformanceRecord> cachedRecords
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.PeakPerformanceRecord}
+    content.vb: Private cachedRecords As List(Of PeakPerformanceRecord)
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.lastWorkouts
+  commentId: F:SpartanMetrics.PeakPerformanceTabBuilder.lastWorkouts
+  id: lastWorkouts
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: lastWorkouts
+  nameWithType: PeakPerformanceTabBuilder.lastWorkouts
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.lastWorkouts
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: lastWorkouts
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private IEnumerable<WorkoutSummary> lastWorkouts
+    return:
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+    content.vb: Private lastWorkouts As IEnumerable(Of WorkoutSummary)
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.lastIsMetric
+  commentId: F:SpartanMetrics.PeakPerformanceTabBuilder.lastIsMetric
+  id: lastIsMetric
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: lastIsMetric
+  nameWithType: PeakPerformanceTabBuilder.lastIsMetric
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.lastIsMetric
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: lastIsMetric
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private bool lastIsMetric
+    return:
+      type: System.Boolean
+    content.vb: Private lastIsMetric As Boolean
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.onWorkoutSelected
+  commentId: F:SpartanMetrics.PeakPerformanceTabBuilder.onWorkoutSelected
+  id: onWorkoutSelected
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: onWorkoutSelected
+  nameWithType: PeakPerformanceTabBuilder.onWorkoutSelected
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.onWorkoutSelected
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: onWorkoutSelected
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 20
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private readonly Action<string>? onWorkoutSelected
+    return:
+      type: System.Action{System.String}
+    content.vb: Private ReadOnly onWorkoutSelected As Action(Of String)
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.#ctor(System.Windows.Forms.TabControl,System.Action{System.String})
+  commentId: M:SpartanMetrics.PeakPerformanceTabBuilder.#ctor(System.Windows.Forms.TabControl,System.Action{System.String})
+  id: '#ctor(System.Windows.Forms.TabControl,System.Action{System.String})'
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: PeakPerformanceTabBuilder(TabControl, Action<string>?)
+  nameWithType: PeakPerformanceTabBuilder.PeakPerformanceTabBuilder(TabControl, Action<string>?)
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.PeakPerformanceTabBuilder(System.Windows.Forms.TabControl, System.Action<string>?)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 27
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Initializes the PR Medals tab inside the target tab control.
+  example: []
+  syntax:
+    content: public PeakPerformanceTabBuilder(TabControl targetTabControl, Action<string>? workoutSelectedCallback = null)
+    parameters:
+    - id: targetTabControl
+      type: System.Windows.Forms.TabControl
+      description: The parent tab control hosting the PR Medals tab.
+    - id: workoutSelectedCallback
+      type: System.Action{System.String}
+      description: Optional callback invoked when a PR row is double-clicked.
+    content.vb: Public Sub New(targetTabControl As TabControl, workoutSelectedCallback As Action(Of String) = Nothing)
+  overload: SpartanMetrics.PeakPerformanceTabBuilder.#ctor*
+  nameWithType.vb: PeakPerformanceTabBuilder.New(TabControl, Action(Of String))
+  fullName.vb: SpartanMetrics.PeakPerformanceTabBuilder.New(System.Windows.Forms.TabControl, System.Action(Of String))
+  name.vb: New(TabControl, Action(Of String))
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.ApplyTheme(System.Drawing.Color,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color)
+  commentId: M:SpartanMetrics.PeakPerformanceTabBuilder.ApplyTheme(System.Drawing.Color,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color)
+  id: ApplyTheme(System.Drawing.Color,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color)
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: ApplyTheme(Color, Color, Color, Color, Color)
+  nameWithType: PeakPerformanceTabBuilder.ApplyTheme(Color, Color, Color, Color, Color)
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.ApplyTheme(System.Drawing.Color, System.Drawing.Color, System.Drawing.Color, System.Drawing.Color, System.Drawing.Color)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ApplyTheme
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 40
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Applies the active light or dark theme colors to the PR Medals tab and controls.
+  example: []
+  syntax:
+    content: public void ApplyTheme(Color panelBg, Color gridBg, Color textFg, Color headerBg, Color headerFg)
+    parameters:
+    - id: panelBg
+      type: System.Drawing.Color
+      description: Panel background color.
+    - id: gridBg
+      type: System.Drawing.Color
+      description: Grid background color.
+    - id: textFg
+      type: System.Drawing.Color
+      description: Foreground text color.
+    - id: headerBg
+      type: System.Drawing.Color
+      description: Header background color.
+    - id: headerFg
+      type: System.Drawing.Color
+      description: Header text color.
+    content.vb: Public Sub ApplyTheme(panelBg As Color, gridBg As Color, textFg As Color, headerBg As Color, headerFg As Color)
+  overload: SpartanMetrics.PeakPerformanceTabBuilder.ApplyTheme*
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Boolean)
+  commentId: M:SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Boolean)
+  id: RefreshMedals(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.Boolean)
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: RefreshMedals(IEnumerable<WorkoutSummary>, bool)
+  nameWithType: PeakPerformanceTabBuilder.RefreshMedals(IEnumerable<WorkoutSummary>, bool)
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals(System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RefreshMedals
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 79
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Recomputes and refreshes the displayed personal record medals for the given workouts.
+  example: []
+  syntax:
+    content: public void RefreshMedals(IEnumerable<WorkoutSummary> workouts, bool isMetricUnits = false)
+    parameters:
+    - id: workouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: The filtered workout collection.
+    - id: isMetricUnits
+      type: System.Boolean
+      description: True for metric units; false for imperial.
+    content.vb: Public Sub RefreshMedals(workouts As IEnumerable(Of WorkoutSummary), isMetricUnits As Boolean = False)
+  overload: SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals*
+  nameWithType.vb: PeakPerformanceTabBuilder.RefreshMedals(IEnumerable(Of WorkoutSummary), Boolean)
+  fullName.vb: SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals(System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary), Boolean)
+  name.vb: RefreshMedals(IEnumerable(Of WorkoutSummary), Boolean)
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.LoadIgnoredIds
+  commentId: M:SpartanMetrics.PeakPerformanceTabBuilder.LoadIgnoredIds
+  id: LoadIgnoredIds
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: LoadIgnoredIds()
+  nameWithType: PeakPerformanceTabBuilder.LoadIgnoredIds()
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.LoadIgnoredIds()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LoadIgnoredIds
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 90
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>LoadIgnoredIds</code>.
+  example: []
+  syntax:
+    content: private static HashSet<string> LoadIgnoredIds()
+    return:
+      type: System.Collections.Generic.HashSet{System.String}
+    content.vb: Private Shared Function LoadIgnoredIds() As HashSet(Of String)
+  overload: SpartanMetrics.PeakPerformanceTabBuilder.LoadIgnoredIds*
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds(System.Collections.Generic.HashSet{System.String})
+  commentId: M:SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds(System.Collections.Generic.HashSet{System.String})
+  id: SaveIgnoredIds(System.Collections.Generic.HashSet{System.String})
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: SaveIgnoredIds(HashSet<string>)
+  nameWithType: PeakPerformanceTabBuilder.SaveIgnoredIds(HashSet<string>)
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds(System.Collections.Generic.HashSet<string>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SaveIgnoredIds
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 95
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>SaveIgnoredIds</code>.
+  example: []
+  syntax:
+    content: private static void SaveIgnoredIds(HashSet<string> ids)
+    parameters:
+    - id: ids
+      type: System.Collections.Generic.HashSet{System.String}
+    content.vb: Private Shared Sub SaveIgnoredIds(ids As HashSet(Of String))
+  overload: SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds*
+  nameWithType.vb: PeakPerformanceTabBuilder.SaveIgnoredIds(HashSet(Of String))
+  fullName.vb: SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds(System.Collections.Generic.HashSet(Of String))
+  name.vb: SaveIgnoredIds(HashSet(Of String))
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.BuildTab(System.Windows.Forms.TabControl)
+  commentId: M:SpartanMetrics.PeakPerformanceTabBuilder.BuildTab(System.Windows.Forms.TabControl)
+  id: BuildTab(System.Windows.Forms.TabControl)
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: BuildTab(TabControl)
+  nameWithType: PeakPerformanceTabBuilder.BuildTab(TabControl)
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.BuildTab(System.Windows.Forms.TabControl)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BuildTab
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 107
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>BuildTab</code>.
+  example: []
+  syntax:
+    content: private void BuildTab(TabControl targetTabControl)
+    parameters:
+    - id: targetTabControl
+      type: System.Windows.Forms.TabControl
+    content.vb: Private Sub BuildTab(targetTabControl As TabControl)
+  overload: SpartanMetrics.PeakPerformanceTabBuilder.BuildTab*
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.ApplyFilters
+  commentId: M:SpartanMetrics.PeakPerformanceTabBuilder.ApplyFilters
+  id: ApplyFilters
+  parent: SpartanMetrics.PeakPerformanceTabBuilder
+  langs:
+  - csharp
+  - vb
+  name: ApplyFilters()
+  nameWithType: PeakPerformanceTabBuilder.ApplyFilters()
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.ApplyFilters()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ApplyFilters
+    path: SpartanMetrics/SpartanMetrics/PeakPerformanceTabBuilder.cs
+    startLine: 139
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>ApplyFilters</code>.
+  example: []
+  syntax:
+    content: private void ApplyFilters()
+    content.vb: Private Sub ApplyFilters()
+  overload: SpartanMetrics.PeakPerformanceTabBuilder.ApplyFilters*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Windows.Forms.DataGridView
+  commentId: T:System.Windows.Forms.DataGridView
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridview
+  name: DataGridView
+  nameWithType: DataGridView
+  fullName: System.Windows.Forms.DataGridView
+- uid: System.Windows.Forms
+  commentId: N:System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Windows.Forms
+  nameWithType: System.Windows.Forms
+  fullName: System.Windows.Forms
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+- uid: System.Windows.Forms.ComboBox
+  commentId: T:System.Windows.Forms.ComboBox
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.combobox
+  name: ComboBox
+  nameWithType: ComboBox
+  fullName: System.Windows.Forms.ComboBox
+- uid: System.Collections.Generic.List{SpartanMetrics.PeakPerformanceRecord}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.PeakPerformanceRecord}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<PeakPerformanceRecord>
+  nameWithType: List<PeakPerformanceRecord>
+  fullName: System.Collections.Generic.List<SpartanMetrics.PeakPerformanceRecord>
+  nameWithType.vb: List(Of PeakPerformanceRecord)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.PeakPerformanceRecord)
+  name.vb: List(Of PeakPerformanceRecord)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.PeakPerformanceRecord
+    name: PeakPerformanceRecord
+    href: SpartanMetrics.PeakPerformanceRecord.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.PeakPerformanceRecord
+    name: PeakPerformanceRecord
+    href: SpartanMetrics.PeakPerformanceRecord.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<WorkoutSummary>
+  nameWithType: IEnumerable<WorkoutSummary>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: IEnumerable(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary)
+  name.vb: IEnumerable(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Action{System.String}
+  commentId: T:System.Action{System.String}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<string>
+  nameWithType: Action<string>
+  fullName: System.Action<string>
+  nameWithType.vb: Action(Of String)
+  fullName.vb: System.Action(Of String)
+  name.vb: Action(Of String)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.#ctor*
+  commentId: Overload:SpartanMetrics.PeakPerformanceTabBuilder.#ctor
+  href: SpartanMetrics.PeakPerformanceTabBuilder.html#SpartanMetrics_PeakPerformanceTabBuilder__ctor_System_Windows_Forms_TabControl_System_Action_System_String__
+  name: PeakPerformanceTabBuilder
+  nameWithType: PeakPerformanceTabBuilder.PeakPerformanceTabBuilder
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.PeakPerformanceTabBuilder
+  nameWithType.vb: PeakPerformanceTabBuilder.New
+  fullName.vb: SpartanMetrics.PeakPerformanceTabBuilder.New
+  name.vb: New
+- uid: System.Windows.Forms.TabControl
+  commentId: T:System.Windows.Forms.TabControl
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.tabcontrol
+  name: TabControl
+  nameWithType: TabControl
+  fullName: System.Windows.Forms.TabControl
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.ApplyTheme*
+  commentId: Overload:SpartanMetrics.PeakPerformanceTabBuilder.ApplyTheme
+  href: SpartanMetrics.PeakPerformanceTabBuilder.html#SpartanMetrics_PeakPerformanceTabBuilder_ApplyTheme_System_Drawing_Color_System_Drawing_Color_System_Drawing_Color_System_Drawing_Color_System_Drawing_Color_
+  name: ApplyTheme
+  nameWithType: PeakPerformanceTabBuilder.ApplyTheme
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.ApplyTheme
+- uid: System.Drawing.Color
+  commentId: T:System.Drawing.Color
+  parent: System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.drawing.color
+  name: Color
+  nameWithType: Color
+  fullName: System.Drawing.Color
+- uid: System.Drawing
+  commentId: N:System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Drawing
+  nameWithType: System.Drawing
+  fullName: System.Drawing
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals*
+  commentId: Overload:SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals
+  href: SpartanMetrics.PeakPerformanceTabBuilder.html#SpartanMetrics_PeakPerformanceTabBuilder_RefreshMedals_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__System_Boolean_
+  name: RefreshMedals
+  nameWithType: PeakPerformanceTabBuilder.RefreshMedals
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.RefreshMedals
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.LoadIgnoredIds*
+  commentId: Overload:SpartanMetrics.PeakPerformanceTabBuilder.LoadIgnoredIds
+  href: SpartanMetrics.PeakPerformanceTabBuilder.html#SpartanMetrics_PeakPerformanceTabBuilder_LoadIgnoredIds
+  name: LoadIgnoredIds
+  nameWithType: PeakPerformanceTabBuilder.LoadIgnoredIds
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.LoadIgnoredIds
+- uid: System.Collections.Generic.HashSet{System.String}
+  commentId: T:System.Collections.Generic.HashSet{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.HashSet`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1
+  name: HashSet<string>
+  nameWithType: HashSet<string>
+  fullName: System.Collections.Generic.HashSet<string>
+  nameWithType.vb: HashSet(Of String)
+  fullName.vb: System.Collections.Generic.HashSet(Of String)
+  name.vb: HashSet(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.HashSet`1
+    name: HashSet
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.HashSet`1
+    name: HashSet
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.HashSet`1
+  commentId: T:System.Collections.Generic.HashSet`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1
+  name: HashSet<T>
+  nameWithType: HashSet<T>
+  fullName: System.Collections.Generic.HashSet<T>
+  nameWithType.vb: HashSet(Of T)
+  fullName.vb: System.Collections.Generic.HashSet(Of T)
+  name.vb: HashSet(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.HashSet`1
+    name: HashSet
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.HashSet`1
+    name: HashSet
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds*
+  commentId: Overload:SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds
+  href: SpartanMetrics.PeakPerformanceTabBuilder.html#SpartanMetrics_PeakPerformanceTabBuilder_SaveIgnoredIds_System_Collections_Generic_HashSet_System_String__
+  name: SaveIgnoredIds
+  nameWithType: PeakPerformanceTabBuilder.SaveIgnoredIds
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.SaveIgnoredIds
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.BuildTab*
+  commentId: Overload:SpartanMetrics.PeakPerformanceTabBuilder.BuildTab
+  href: SpartanMetrics.PeakPerformanceTabBuilder.html#SpartanMetrics_PeakPerformanceTabBuilder_BuildTab_System_Windows_Forms_TabControl_
+  name: BuildTab
+  nameWithType: PeakPerformanceTabBuilder.BuildTab
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.BuildTab
+- uid: SpartanMetrics.PeakPerformanceTabBuilder.ApplyFilters*
+  commentId: Overload:SpartanMetrics.PeakPerformanceTabBuilder.ApplyFilters
+  href: SpartanMetrics.PeakPerformanceTabBuilder.html#SpartanMetrics_PeakPerformanceTabBuilder_ApplyFilters
+  name: ApplyFilters
+  nameWithType: PeakPerformanceTabBuilder.ApplyFilters
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder.ApplyFilters

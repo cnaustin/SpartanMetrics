@@ -1,0 +1,1322 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  id: SpartanMetrics
+  children:
+  - SpartanMetrics.AboutForm
+  - SpartanMetrics.AddRaceForm
+  - SpartanMetrics.AddRaceTopPanelBuilder
+  - SpartanMetrics.ApplicationConfiguration
+  - SpartanMetrics.AppTheme
+  - SpartanMetrics.BiometricImporterMapper
+  - SpartanMetrics.BrickAndStageSummaryForm
+  - SpartanMetrics.CalendarForm
+  - SpartanMetrics.CalendarItemEntry
+  - SpartanMetrics.CalendarWorkoutScheduleHelper
+  - SpartanMetrics.CourseCheckpoint
+  - SpartanMetrics.CourseCheckpointCategory
+  - SpartanMetrics.CourseGeoMath
+  - SpartanMetrics.CourseLegIntegrator
+  - SpartanMetrics.CourseLegSimulationResult
+  - SpartanMetrics.CoursePhysicsAndFuelingSolver
+  - SpartanMetrics.CourseSegmentPhysics
+  - SpartanMetrics.CourseSimulationExporter
+  - SpartanMetrics.CourseSimulationForm
+  - SpartanMetrics.CourseSimulationParameters
+  - SpartanMetrics.CourseSimulationReport
+  - SpartanMetrics.CourseSolverPrefs
+  - SpartanMetrics.CourseSportMode
+  - SpartanMetrics.CourseTrackPoint
+  - SpartanMetrics.CustomThemeDialog
+  - SpartanMetrics.CustomThemeManager
+  - SpartanMetrics.CustomThemeManager.CustomThemeConfig
+  - SpartanMetrics.DailyBiometricRecord
+  - SpartanMetrics.DashboardKpiMetrics
+  - SpartanMetrics.DashboardLogic
+  - SpartanMetrics.DateFormatManager
+  - SpartanMetrics.DateFormatManager.DateFormatOption
+  - SpartanMetrics.DemElevationEnricher
+  - SpartanMetrics.DeviceLocalImportForm
+  - SpartanMetrics.DeviceWebSyncForm
+  - SpartanMetrics.DocsPdfGenerator
+  - SpartanMetrics.DurationCurveEngine
+  - SpartanMetrics.DurationCurveEngine.CurveResult
+  - SpartanMetrics.DurationCurveEngine.CurveSport
+  - SpartanMetrics.DurationCurveForm
+  - SpartanMetrics.ExcelReport
+  - SpartanMetrics.FormHelpDialog
+  - SpartanMetrics.GarminApiClient
+  - SpartanMetrics.GarminFitReader
+  - SpartanMetrics.GarminFitReader.GpsPoint
+  - SpartanMetrics.GarminFitReader.WorkoutDetails
+  - SpartanMetrics.GarminFitReader.WorkoutLap
+  - SpartanMetrics.GarminSyncDialogForm
+  - SpartanMetrics.GearItem
+  - SpartanMetrics.GearTrackerForm
+  - SpartanMetrics.GoalCardPanel
+  - SpartanMetrics.GoalsForm
+  - SpartanMetrics.GpxCourseParser
+  - SpartanMetrics.GpxWaypointExtractor
+  - SpartanMetrics.GroupedWorkoutEvent
+  - SpartanMetrics.ImportOuraJsonForm
+  - SpartanMetrics.InfoDialogForm
+  - SpartanMetrics.InteractiveMapControl
+  - SpartanMetrics.KpiCardRenderer
+  - SpartanMetrics.LoadGarminFitFolderForm
+  - SpartanMetrics.LocalDocsServer
+  - SpartanMetrics.MainForm
+  - SpartanMetrics.MapTerrainLayer
+  - SpartanMetrics.MapTileRenderer
+  - SpartanMetrics.MileageGoalProgress
+  - SpartanMetrics.ModernUiStyler
+  - SpartanMetrics.MonthlyTrainingPlanForm
+  - SpartanMetrics.MultiSourceDeduplicator
+  - SpartanMetrics.MultiSourceImporter
+  - SpartanMetrics.MultiSourceStorageHelper
+  - SpartanMetrics.OsThemes
+  - SpartanMetrics.OuraSyncDialogForm
+  - SpartanMetrics.PainBodyMapControl
+  - SpartanMetrics.PainInjuryDialogForm
+  - SpartanMetrics.PainLogEntry
+  - SpartanMetrics.ParsedGpxCourse
+  - SpartanMetrics.PeakPerformanceRecord
+  - SpartanMetrics.PeakPerformanceTabBuilder
+  - SpartanMetrics.PerformanceAnalyticsEngine
+  - SpartanMetrics.PlannedSessionItem
+  - SpartanMetrics.PlannedWorkoutEntry
+  - SpartanMetrics.PlanTemplatesDialogForm
+  - SpartanMetrics.PmcChartEnhancer
+  - SpartanMetrics.PolarizedAndDecouplingEngine
+  - SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  - SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+  - SpartanMetrics.PolarizedAndDecouplingForm
+  - SpartanMetrics.Program
+  - SpartanMetrics.RaceFuelingAndEnvironmentEngine
+  - SpartanMetrics.RaceFuelingDialogForm
+  - SpartanMetrics.RaceGoalsForm
+  - SpartanMetrics.RacePaceCalculatorForm
+  - SpartanMetrics.RacePlanSummary
+  - SpartanMetrics.RaceRegistrationHelper
+  - SpartanMetrics.ReadinessHelpDialog
+  - SpartanMetrics.ReadinessSummary
+  - SpartanMetrics.ReportCategory
+  - SpartanMetrics.ReportsForm
+  - SpartanMetrics.RunningPaceMatrixForm
+  - SpartanMetrics.SampleMultiSourceFixtureGenerator
+  - SpartanMetrics.SourceThemes
+  - SpartanMetrics.SouthFloridaTeamThemes
+  - SpartanMetrics.SpartanLogoRenderer
+  - SpartanMetrics.SportProgressBar
+  - SpartanMetrics.StateAndCountryThemes
+  - SpartanMetrics.StateAndCountryThemes.GeoDef
+  - SpartanMetrics.StravaApiClient
+  - SpartanMetrics.StravaApiClient.SavedCookie
+  - SpartanMetrics.StravaArchiveImporter
+  - SpartanMetrics.StravaConfig
+  - SpartanMetrics.StravaService
+  - SpartanMetrics.StravaSyncDialogForm
+  - SpartanMetrics.StructuredWorkoutBuilderForm
+  - SpartanMetrics.StructuredWorkoutEngine
+  - SpartanMetrics.StructuredWorkoutEngine.StepKind
+  - SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  - SpartanMetrics.TaperAndAcwrEngine
+  - SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  - SpartanMetrics.TaperAndAcwrForm
+  - SpartanMetrics.TargetRaceEntry
+  - SpartanMetrics.TelemetryCacheHelper
+  - SpartanMetrics.ThemedMenuColorTable
+  - SpartanMetrics.ThemedToolStripRenderer
+  - SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable
+  - SpartanMetrics.ThemePalette
+  - SpartanMetrics.TrainingDigestDialogForm
+  - SpartanMetrics.TrainingDigestGenerator
+  - SpartanMetrics.TrainingLoadPoint
+  - SpartanMetrics.TrainingPlanTemplateEngine
+  - SpartanMetrics.UltraSignupCacheStore
+  - SpartanMetrics.UltraSignupClient
+  - SpartanMetrics.UltraSignupPrForm
+  - SpartanMetrics.UltraSignupPrRecord
+  - SpartanMetrics.UltraSignupRaceResult
+  - SpartanMetrics.UltraSignupWebViewDialogForm
+  - SpartanMetrics.WeeklyPlanManager
+  - SpartanMetrics.WeeklyTrainingPlanForm
+  - SpartanMetrics.WorkoutDataStore
+  - SpartanMetrics.WorkoutHelper
+  - SpartanMetrics.WorkoutNoteEditorForm
+  - SpartanMetrics.WorkoutNoteEntry
+  - SpartanMetrics.WorkoutSummary
+  - SpartanMetrics.WorldFlagRenderer
+  langs:
+  - csharp
+  - vb
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+  type: Namespace
+  assemblies:
+  - SpartanMetrics
+references:
+- uid: SpartanMetrics.AddRaceForm
+  commentId: T:SpartanMetrics.AddRaceForm
+  href: SpartanMetrics.AddRaceForm.html
+  name: AddRaceForm
+  nameWithType: AddRaceForm
+  fullName: SpartanMetrics.AddRaceForm
+- uid: SpartanMetrics.AddRaceTopPanelBuilder
+  commentId: T:SpartanMetrics.AddRaceTopPanelBuilder
+  href: SpartanMetrics.AddRaceTopPanelBuilder.html
+  name: AddRaceTopPanelBuilder
+  nameWithType: AddRaceTopPanelBuilder
+  fullName: SpartanMetrics.AddRaceTopPanelBuilder
+- uid: SpartanMetrics.BiometricImporterMapper
+  commentId: T:SpartanMetrics.BiometricImporterMapper
+  href: SpartanMetrics.BiometricImporterMapper.html
+  name: BiometricImporterMapper
+  nameWithType: BiometricImporterMapper
+  fullName: SpartanMetrics.BiometricImporterMapper
+- uid: SpartanMetrics.CalendarForm
+  commentId: T:SpartanMetrics.CalendarForm
+  href: SpartanMetrics.CalendarForm.html
+  name: CalendarForm
+  nameWithType: CalendarForm
+  fullName: SpartanMetrics.CalendarForm
+- uid: SpartanMetrics.CalendarWorkoutScheduleHelper
+  commentId: T:SpartanMetrics.CalendarWorkoutScheduleHelper
+  href: SpartanMetrics.CalendarWorkoutScheduleHelper.html
+  name: CalendarWorkoutScheduleHelper
+  nameWithType: CalendarWorkoutScheduleHelper
+  fullName: SpartanMetrics.CalendarWorkoutScheduleHelper
+- uid: SpartanMetrics.CourseGeoMath
+  commentId: T:SpartanMetrics.CourseGeoMath
+  href: SpartanMetrics.CourseGeoMath.html
+  name: CourseGeoMath
+  nameWithType: CourseGeoMath
+  fullName: SpartanMetrics.CourseGeoMath
+- uid: SpartanMetrics.CourseLegIntegrator
+  commentId: T:SpartanMetrics.CourseLegIntegrator
+  href: SpartanMetrics.CourseLegIntegrator.html
+  name: CourseLegIntegrator
+  nameWithType: CourseLegIntegrator
+  fullName: SpartanMetrics.CourseLegIntegrator
+- uid: SpartanMetrics.CoursePhysicsAndFuelingSolver
+  commentId: T:SpartanMetrics.CoursePhysicsAndFuelingSolver
+  href: SpartanMetrics.CoursePhysicsAndFuelingSolver.html
+  name: CoursePhysicsAndFuelingSolver
+  nameWithType: CoursePhysicsAndFuelingSolver
+  fullName: SpartanMetrics.CoursePhysicsAndFuelingSolver
+- uid: SpartanMetrics.CourseSegmentPhysics
+  commentId: T:SpartanMetrics.CourseSegmentPhysics
+  href: SpartanMetrics.CourseSegmentPhysics.html
+  name: CourseSegmentPhysics
+  nameWithType: CourseSegmentPhysics
+  fullName: SpartanMetrics.CourseSegmentPhysics
+- uid: SpartanMetrics.CourseSportMode
+  commentId: T:SpartanMetrics.CourseSportMode
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSportMode.html
+  name: CourseSportMode
+  nameWithType: CourseSportMode
+  fullName: SpartanMetrics.CourseSportMode
+- uid: SpartanMetrics.CourseCheckpointCategory
+  commentId: T:SpartanMetrics.CourseCheckpointCategory
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseCheckpointCategory.html
+  name: CourseCheckpointCategory
+  nameWithType: CourseCheckpointCategory
+  fullName: SpartanMetrics.CourseCheckpointCategory
+- uid: SpartanMetrics.CourseSimulationExporter
+  commentId: T:SpartanMetrics.CourseSimulationExporter
+  href: SpartanMetrics.CourseSimulationExporter.html
+  name: CourseSimulationExporter
+  nameWithType: CourseSimulationExporter
+  fullName: SpartanMetrics.CourseSimulationExporter
+- uid: SpartanMetrics.CourseSimulationForm
+  commentId: T:SpartanMetrics.CourseSimulationForm
+  href: SpartanMetrics.CourseSimulationForm.html
+  name: CourseSimulationForm
+  nameWithType: CourseSimulationForm
+  fullName: SpartanMetrics.CourseSimulationForm
+- uid: SpartanMetrics.CourseSimulationParameters
+  commentId: T:SpartanMetrics.CourseSimulationParameters
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSimulationParameters.html
+  name: CourseSimulationParameters
+  nameWithType: CourseSimulationParameters
+  fullName: SpartanMetrics.CourseSimulationParameters
+- uid: SpartanMetrics.CourseLegSimulationResult
+  commentId: T:SpartanMetrics.CourseLegSimulationResult
+  href: SpartanMetrics.CourseLegSimulationResult.html
+  name: CourseLegSimulationResult
+  nameWithType: CourseLegSimulationResult
+  fullName: SpartanMetrics.CourseLegSimulationResult
+- uid: SpartanMetrics.CourseSimulationReport
+  commentId: T:SpartanMetrics.CourseSimulationReport
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSimulationReport.html
+  name: CourseSimulationReport
+  nameWithType: CourseSimulationReport
+  fullName: SpartanMetrics.CourseSimulationReport
+- uid: SpartanMetrics.CourseSolverPrefs
+  commentId: T:SpartanMetrics.CourseSolverPrefs
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSolverPrefs.html
+  name: CourseSolverPrefs
+  nameWithType: CourseSolverPrefs
+  fullName: SpartanMetrics.CourseSolverPrefs
+- uid: SpartanMetrics.CourseTrackPoint
+  commentId: T:SpartanMetrics.CourseTrackPoint
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseTrackPoint.html
+  name: CourseTrackPoint
+  nameWithType: CourseTrackPoint
+  fullName: SpartanMetrics.CourseTrackPoint
+- uid: SpartanMetrics.CourseCheckpoint
+  commentId: T:SpartanMetrics.CourseCheckpoint
+  href: SpartanMetrics.CourseCheckpoint.html
+  name: CourseCheckpoint
+  nameWithType: CourseCheckpoint
+  fullName: SpartanMetrics.CourseCheckpoint
+- uid: SpartanMetrics.ParsedGpxCourse
+  commentId: T:SpartanMetrics.ParsedGpxCourse
+  parent: SpartanMetrics
+  href: SpartanMetrics.ParsedGpxCourse.html
+  name: ParsedGpxCourse
+  nameWithType: ParsedGpxCourse
+  fullName: SpartanMetrics.ParsedGpxCourse
+- uid: SpartanMetrics.CustomThemeDialog
+  commentId: T:SpartanMetrics.CustomThemeDialog
+  href: SpartanMetrics.CustomThemeDialog.html
+  name: CustomThemeDialog
+  nameWithType: CustomThemeDialog
+  fullName: SpartanMetrics.CustomThemeDialog
+- uid: SpartanMetrics.CustomThemeManager
+  commentId: T:SpartanMetrics.CustomThemeManager
+  href: SpartanMetrics.CustomThemeManager.html
+  name: CustomThemeManager
+  nameWithType: CustomThemeManager
+  fullName: SpartanMetrics.CustomThemeManager
+- uid: SpartanMetrics.CustomThemeManager.CustomThemeConfig
+  commentId: T:SpartanMetrics.CustomThemeManager.CustomThemeConfig
+  parent: SpartanMetrics
+  href: SpartanMetrics.CustomThemeManager.html
+  name: CustomThemeManager.CustomThemeConfig
+  nameWithType: CustomThemeManager.CustomThemeConfig
+  fullName: SpartanMetrics.CustomThemeManager.CustomThemeConfig
+  spec.csharp:
+  - uid: SpartanMetrics.CustomThemeManager
+    name: CustomThemeManager
+    href: SpartanMetrics.CustomThemeManager.html
+  - name: .
+  - uid: SpartanMetrics.CustomThemeManager.CustomThemeConfig
+    name: CustomThemeConfig
+    href: SpartanMetrics.CustomThemeManager.CustomThemeConfig.html
+  spec.vb:
+  - uid: SpartanMetrics.CustomThemeManager
+    name: CustomThemeManager
+    href: SpartanMetrics.CustomThemeManager.html
+  - name: .
+  - uid: SpartanMetrics.CustomThemeManager.CustomThemeConfig
+    name: CustomThemeConfig
+    href: SpartanMetrics.CustomThemeManager.CustomThemeConfig.html
+- uid: SpartanMetrics.DashboardKpiMetrics
+  commentId: T:SpartanMetrics.DashboardKpiMetrics
+  parent: SpartanMetrics
+  href: SpartanMetrics.DashboardKpiMetrics.html
+  name: DashboardKpiMetrics
+  nameWithType: DashboardKpiMetrics
+  fullName: SpartanMetrics.DashboardKpiMetrics
+- uid: SpartanMetrics.TrainingLoadPoint
+  commentId: T:SpartanMetrics.TrainingLoadPoint
+  href: SpartanMetrics.TrainingLoadPoint.html
+  name: TrainingLoadPoint
+  nameWithType: TrainingLoadPoint
+  fullName: SpartanMetrics.TrainingLoadPoint
+- uid: SpartanMetrics.RacePlanSummary
+  commentId: T:SpartanMetrics.RacePlanSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.RacePlanSummary.html
+  name: RacePlanSummary
+  nameWithType: RacePlanSummary
+  fullName: SpartanMetrics.RacePlanSummary
+- uid: SpartanMetrics.MileageGoalProgress
+  commentId: T:SpartanMetrics.MileageGoalProgress
+  parent: SpartanMetrics
+  href: SpartanMetrics.MileageGoalProgress.html
+  name: MileageGoalProgress
+  nameWithType: MileageGoalProgress
+  fullName: SpartanMetrics.MileageGoalProgress
+- uid: SpartanMetrics.DashboardLogic
+  commentId: T:SpartanMetrics.DashboardLogic
+  href: SpartanMetrics.DashboardLogic.html
+  name: DashboardLogic
+  nameWithType: DashboardLogic
+  fullName: SpartanMetrics.DashboardLogic
+- uid: SpartanMetrics.DateFormatManager
+  commentId: T:SpartanMetrics.DateFormatManager
+  href: SpartanMetrics.DateFormatManager.html
+  name: DateFormatManager
+  nameWithType: DateFormatManager
+  fullName: SpartanMetrics.DateFormatManager
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption
+  commentId: T:SpartanMetrics.DateFormatManager.DateFormatOption
+  href: SpartanMetrics.DateFormatManager.html
+  name: DateFormatManager.DateFormatOption
+  nameWithType: DateFormatManager.DateFormatOption
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption
+  spec.csharp:
+  - uid: SpartanMetrics.DateFormatManager
+    name: DateFormatManager
+    href: SpartanMetrics.DateFormatManager.html
+  - name: .
+  - uid: SpartanMetrics.DateFormatManager.DateFormatOption
+    name: DateFormatOption
+    href: SpartanMetrics.DateFormatManager.DateFormatOption.html
+  spec.vb:
+  - uid: SpartanMetrics.DateFormatManager
+    name: DateFormatManager
+    href: SpartanMetrics.DateFormatManager.html
+  - name: .
+  - uid: SpartanMetrics.DateFormatManager.DateFormatOption
+    name: DateFormatOption
+    href: SpartanMetrics.DateFormatManager.DateFormatOption.html
+- uid: SpartanMetrics.DemElevationEnricher
+  commentId: T:SpartanMetrics.DemElevationEnricher
+  href: SpartanMetrics.DemElevationEnricher.html
+  name: DemElevationEnricher
+  nameWithType: DemElevationEnricher
+  fullName: SpartanMetrics.DemElevationEnricher
+- uid: SpartanMetrics.DeviceWebSyncForm
+  commentId: T:SpartanMetrics.DeviceWebSyncForm
+  href: SpartanMetrics.DeviceWebSyncForm.html
+  name: DeviceWebSyncForm
+  nameWithType: DeviceWebSyncForm
+  fullName: SpartanMetrics.DeviceWebSyncForm
+- uid: SpartanMetrics.DeviceLocalImportForm
+  commentId: T:SpartanMetrics.DeviceLocalImportForm
+  href: SpartanMetrics.DeviceLocalImportForm.html
+  name: DeviceLocalImportForm
+  nameWithType: DeviceLocalImportForm
+  fullName: SpartanMetrics.DeviceLocalImportForm
+- uid: SpartanMetrics.DocsPdfGenerator
+  commentId: T:SpartanMetrics.DocsPdfGenerator
+  href: SpartanMetrics.DocsPdfGenerator.html
+  name: DocsPdfGenerator
+  nameWithType: DocsPdfGenerator
+  fullName: SpartanMetrics.DocsPdfGenerator
+- uid: SpartanMetrics.DurationCurveEngine
+  commentId: T:SpartanMetrics.DurationCurveEngine
+  href: SpartanMetrics.DurationCurveEngine.html
+  name: DurationCurveEngine
+  nameWithType: DurationCurveEngine
+  fullName: SpartanMetrics.DurationCurveEngine
+- uid: SpartanMetrics.DurationCurveEngine.CurveSport
+  commentId: T:SpartanMetrics.DurationCurveEngine.CurveSport
+  parent: SpartanMetrics
+  href: SpartanMetrics.DurationCurveEngine.html
+  name: DurationCurveEngine.CurveSport
+  nameWithType: DurationCurveEngine.CurveSport
+  fullName: SpartanMetrics.DurationCurveEngine.CurveSport
+  spec.csharp:
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveSport
+    name: CurveSport
+    href: SpartanMetrics.DurationCurveEngine.CurveSport.html
+  spec.vb:
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveSport
+    name: CurveSport
+    href: SpartanMetrics.DurationCurveEngine.CurveSport.html
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult
+  commentId: T:SpartanMetrics.DurationCurveEngine.CurveResult
+  parent: SpartanMetrics
+  href: SpartanMetrics.DurationCurveEngine.html
+  name: DurationCurveEngine.CurveResult
+  nameWithType: DurationCurveEngine.CurveResult
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult
+  spec.csharp:
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveResult
+    name: CurveResult
+    href: SpartanMetrics.DurationCurveEngine.CurveResult.html
+  spec.vb:
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveResult
+    name: CurveResult
+    href: SpartanMetrics.DurationCurveEngine.CurveResult.html
+- uid: SpartanMetrics.DurationCurveForm
+  commentId: T:SpartanMetrics.DurationCurveForm
+  href: SpartanMetrics.DurationCurveForm.html
+  name: DurationCurveForm
+  nameWithType: DurationCurveForm
+  fullName: SpartanMetrics.DurationCurveForm
+- uid: SpartanMetrics.ExcelReport
+  commentId: T:SpartanMetrics.ExcelReport
+  href: SpartanMetrics.ExcelReport.html
+  name: ExcelReport
+  nameWithType: ExcelReport
+  fullName: SpartanMetrics.ExcelReport
+- uid: SpartanMetrics.FormHelpDialog
+  commentId: T:SpartanMetrics.FormHelpDialog
+  href: SpartanMetrics.FormHelpDialog.html
+  name: FormHelpDialog
+  nameWithType: FormHelpDialog
+  fullName: SpartanMetrics.FormHelpDialog
+- uid: SpartanMetrics.GarminApiClient
+  commentId: T:SpartanMetrics.GarminApiClient
+  href: SpartanMetrics.GarminApiClient.html
+  name: GarminApiClient
+  nameWithType: GarminApiClient
+  fullName: SpartanMetrics.GarminApiClient
+- uid: SpartanMetrics.GarminSyncDialogForm
+  commentId: T:SpartanMetrics.GarminSyncDialogForm
+  href: SpartanMetrics.GarminSyncDialogForm.html
+  name: GarminSyncDialogForm
+  nameWithType: GarminSyncDialogForm
+  fullName: SpartanMetrics.GarminSyncDialogForm
+- uid: SpartanMetrics.WorkoutSummary
+  commentId: T:SpartanMetrics.WorkoutSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutSummary.html
+  name: WorkoutSummary
+  nameWithType: WorkoutSummary
+  fullName: SpartanMetrics.WorkoutSummary
+- uid: SpartanMetrics.GarminFitReader
+  commentId: T:SpartanMetrics.GarminFitReader
+  href: SpartanMetrics.GarminFitReader.html
+  name: GarminFitReader
+  nameWithType: GarminFitReader
+  fullName: SpartanMetrics.GarminFitReader
+- uid: SpartanMetrics.GarminFitReader.WorkoutLap
+  commentId: T:SpartanMetrics.GarminFitReader.WorkoutLap
+  href: SpartanMetrics.GarminFitReader.html
+  name: GarminFitReader.WorkoutLap
+  nameWithType: GarminFitReader.WorkoutLap
+  fullName: SpartanMetrics.GarminFitReader.WorkoutLap
+  spec.csharp:
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    href: SpartanMetrics.GarminFitReader.html
+  - name: .
+  - uid: SpartanMetrics.GarminFitReader.WorkoutLap
+    name: WorkoutLap
+    href: SpartanMetrics.GarminFitReader.WorkoutLap.html
+  spec.vb:
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    href: SpartanMetrics.GarminFitReader.html
+  - name: .
+  - uid: SpartanMetrics.GarminFitReader.WorkoutLap
+    name: WorkoutLap
+    href: SpartanMetrics.GarminFitReader.WorkoutLap.html
+- uid: SpartanMetrics.GarminFitReader.GpsPoint
+  commentId: T:SpartanMetrics.GarminFitReader.GpsPoint
+  href: SpartanMetrics.GarminFitReader.html
+  name: GarminFitReader.GpsPoint
+  nameWithType: GarminFitReader.GpsPoint
+  fullName: SpartanMetrics.GarminFitReader.GpsPoint
+  spec.csharp:
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    href: SpartanMetrics.GarminFitReader.html
+  - name: .
+  - uid: SpartanMetrics.GarminFitReader.GpsPoint
+    name: GpsPoint
+    href: SpartanMetrics.GarminFitReader.GpsPoint.html
+  spec.vb:
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    href: SpartanMetrics.GarminFitReader.html
+  - name: .
+  - uid: SpartanMetrics.GarminFitReader.GpsPoint
+    name: GpsPoint
+    href: SpartanMetrics.GarminFitReader.GpsPoint.html
+- uid: SpartanMetrics.GarminFitReader.WorkoutDetails
+  commentId: T:SpartanMetrics.GarminFitReader.WorkoutDetails
+  parent: SpartanMetrics
+  href: SpartanMetrics.GarminFitReader.html
+  name: GarminFitReader.WorkoutDetails
+  nameWithType: GarminFitReader.WorkoutDetails
+  fullName: SpartanMetrics.GarminFitReader.WorkoutDetails
+  spec.csharp:
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    href: SpartanMetrics.GarminFitReader.html
+  - name: .
+  - uid: SpartanMetrics.GarminFitReader.WorkoutDetails
+    name: WorkoutDetails
+    href: SpartanMetrics.GarminFitReader.WorkoutDetails.html
+  spec.vb:
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    href: SpartanMetrics.GarminFitReader.html
+  - name: .
+  - uid: SpartanMetrics.GarminFitReader.WorkoutDetails
+    name: WorkoutDetails
+    href: SpartanMetrics.GarminFitReader.WorkoutDetails.html
+- uid: SpartanMetrics.GoalCardPanel
+  commentId: T:SpartanMetrics.GoalCardPanel
+  parent: SpartanMetrics
+  href: SpartanMetrics.GoalCardPanel.html
+  name: GoalCardPanel
+  nameWithType: GoalCardPanel
+  fullName: SpartanMetrics.GoalCardPanel
+- uid: SpartanMetrics.GoalsForm
+  commentId: T:SpartanMetrics.GoalsForm
+  href: SpartanMetrics.GoalsForm.html
+  name: GoalsForm
+  nameWithType: GoalsForm
+  fullName: SpartanMetrics.GoalsForm
+- uid: SpartanMetrics.GpxCourseParser
+  commentId: T:SpartanMetrics.GpxCourseParser
+  href: SpartanMetrics.GpxCourseParser.html
+  name: GpxCourseParser
+  nameWithType: GpxCourseParser
+  fullName: SpartanMetrics.GpxCourseParser
+- uid: SpartanMetrics.GpxWaypointExtractor
+  commentId: T:SpartanMetrics.GpxWaypointExtractor
+  href: SpartanMetrics.GpxWaypointExtractor.html
+  name: GpxWaypointExtractor
+  nameWithType: GpxWaypointExtractor
+  fullName: SpartanMetrics.GpxWaypointExtractor
+- uid: SpartanMetrics.InteractiveMapControl
+  commentId: T:SpartanMetrics.InteractiveMapControl
+  href: SpartanMetrics.InteractiveMapControl.html
+  name: InteractiveMapControl
+  nameWithType: InteractiveMapControl
+  fullName: SpartanMetrics.InteractiveMapControl
+- uid: SpartanMetrics.KpiCardRenderer
+  commentId: T:SpartanMetrics.KpiCardRenderer
+  href: SpartanMetrics.KpiCardRenderer.html
+  name: KpiCardRenderer
+  nameWithType: KpiCardRenderer
+  fullName: SpartanMetrics.KpiCardRenderer
+- uid: SpartanMetrics.LoadGarminFitFolderForm
+  commentId: T:SpartanMetrics.LoadGarminFitFolderForm
+  href: SpartanMetrics.LoadGarminFitFolderForm.html
+  name: LoadGarminFitFolderForm
+  nameWithType: LoadGarminFitFolderForm
+  fullName: SpartanMetrics.LoadGarminFitFolderForm
+- uid: SpartanMetrics.LocalDocsServer
+  commentId: T:SpartanMetrics.LocalDocsServer
+  href: SpartanMetrics.LocalDocsServer.html
+  name: LocalDocsServer
+  nameWithType: LocalDocsServer
+  fullName: SpartanMetrics.LocalDocsServer
+- uid: SpartanMetrics.MainForm
+  commentId: T:SpartanMetrics.MainForm
+  href: SpartanMetrics.MainForm.html
+  name: MainForm
+  nameWithType: MainForm
+  fullName: SpartanMetrics.MainForm
+- uid: SpartanMetrics.AboutForm
+  commentId: T:SpartanMetrics.AboutForm
+  href: SpartanMetrics.AboutForm.html
+  name: AboutForm
+  nameWithType: AboutForm
+  fullName: SpartanMetrics.AboutForm
+- uid: SpartanMetrics.InfoDialogForm
+  commentId: T:SpartanMetrics.InfoDialogForm
+  href: SpartanMetrics.InfoDialogForm.html
+  name: InfoDialogForm
+  nameWithType: InfoDialogForm
+  fullName: SpartanMetrics.InfoDialogForm
+- uid: SpartanMetrics.ThemedMenuColorTable
+  commentId: T:SpartanMetrics.ThemedMenuColorTable
+  href: SpartanMetrics.ThemedMenuColorTable.html
+  name: ThemedMenuColorTable
+  nameWithType: ThemedMenuColorTable
+  fullName: SpartanMetrics.ThemedMenuColorTable
+- uid: SpartanMetrics.MapTerrainLayer
+  commentId: T:SpartanMetrics.MapTerrainLayer
+  parent: SpartanMetrics
+  href: SpartanMetrics.MapTerrainLayer.html
+  name: MapTerrainLayer
+  nameWithType: MapTerrainLayer
+  fullName: SpartanMetrics.MapTerrainLayer
+- uid: SpartanMetrics.MapTileRenderer
+  commentId: T:SpartanMetrics.MapTileRenderer
+  href: SpartanMetrics.MapTileRenderer.html
+  name: MapTileRenderer
+  nameWithType: MapTileRenderer
+  fullName: SpartanMetrics.MapTileRenderer
+- uid: SpartanMetrics.ModernUiStyler
+  commentId: T:SpartanMetrics.ModernUiStyler
+  href: SpartanMetrics.ModernUiStyler.html
+  name: ModernUiStyler
+  nameWithType: ModernUiStyler
+  fullName: SpartanMetrics.ModernUiStyler
+- uid: SpartanMetrics.MonthlyTrainingPlanForm
+  commentId: T:SpartanMetrics.MonthlyTrainingPlanForm
+  href: SpartanMetrics.MonthlyTrainingPlanForm.html
+  name: MonthlyTrainingPlanForm
+  nameWithType: MonthlyTrainingPlanForm
+  fullName: SpartanMetrics.MonthlyTrainingPlanForm
+- uid: SpartanMetrics.MultiSourceDeduplicator
+  commentId: T:SpartanMetrics.MultiSourceDeduplicator
+  href: SpartanMetrics.MultiSourceDeduplicator.html
+  name: MultiSourceDeduplicator
+  nameWithType: MultiSourceDeduplicator
+  fullName: SpartanMetrics.MultiSourceDeduplicator
+- uid: SpartanMetrics.MultiSourceImporter
+  commentId: T:SpartanMetrics.MultiSourceImporter
+  href: SpartanMetrics.MultiSourceImporter.html
+  name: MultiSourceImporter
+  nameWithType: MultiSourceImporter
+  fullName: SpartanMetrics.MultiSourceImporter
+- uid: SpartanMetrics.MultiSourceStorageHelper
+  commentId: T:SpartanMetrics.MultiSourceStorageHelper
+  href: SpartanMetrics.MultiSourceStorageHelper.html
+  name: MultiSourceStorageHelper
+  nameWithType: MultiSourceStorageHelper
+  fullName: SpartanMetrics.MultiSourceStorageHelper
+- uid: SpartanMetrics.OsThemes
+  commentId: T:SpartanMetrics.OsThemes
+  href: SpartanMetrics.OsThemes.html
+  name: OsThemes
+  nameWithType: OsThemes
+  fullName: SpartanMetrics.OsThemes
+- uid: SpartanMetrics.OuraSyncDialogForm
+  commentId: T:SpartanMetrics.OuraSyncDialogForm
+  href: SpartanMetrics.OuraSyncDialogForm.html
+  name: OuraSyncDialogForm
+  nameWithType: OuraSyncDialogForm
+  fullName: SpartanMetrics.OuraSyncDialogForm
+- uid: SpartanMetrics.ImportOuraJsonForm
+  commentId: T:SpartanMetrics.ImportOuraJsonForm
+  href: SpartanMetrics.ImportOuraJsonForm.html
+  name: ImportOuraJsonForm
+  nameWithType: ImportOuraJsonForm
+  fullName: SpartanMetrics.ImportOuraJsonForm
+- uid: SpartanMetrics.PainBodyMapControl
+  commentId: T:SpartanMetrics.PainBodyMapControl
+  parent: SpartanMetrics
+  href: SpartanMetrics.PainBodyMapControl.html
+  name: PainBodyMapControl
+  nameWithType: PainBodyMapControl
+  fullName: SpartanMetrics.PainBodyMapControl
+- uid: SpartanMetrics.PainInjuryDialogForm
+  commentId: T:SpartanMetrics.PainInjuryDialogForm
+  href: SpartanMetrics.PainInjuryDialogForm.html
+  name: PainInjuryDialogForm
+  nameWithType: PainInjuryDialogForm
+  fullName: SpartanMetrics.PainInjuryDialogForm
+- uid: SpartanMetrics.PeakPerformanceTabBuilder
+  commentId: T:SpartanMetrics.PeakPerformanceTabBuilder
+  parent: SpartanMetrics
+  href: SpartanMetrics.PeakPerformanceTabBuilder.html
+  name: PeakPerformanceTabBuilder
+  nameWithType: PeakPerformanceTabBuilder
+  fullName: SpartanMetrics.PeakPerformanceTabBuilder
+- uid: SpartanMetrics.PerformanceAnalyticsEngine
+  commentId: T:SpartanMetrics.PerformanceAnalyticsEngine
+  href: SpartanMetrics.PerformanceAnalyticsEngine.html
+  name: PerformanceAnalyticsEngine
+  nameWithType: PerformanceAnalyticsEngine
+  fullName: SpartanMetrics.PerformanceAnalyticsEngine
+- uid: SpartanMetrics.DailyBiometricRecord
+  commentId: T:SpartanMetrics.DailyBiometricRecord
+  parent: SpartanMetrics
+  href: SpartanMetrics.DailyBiometricRecord.html
+  name: DailyBiometricRecord
+  nameWithType: DailyBiometricRecord
+  fullName: SpartanMetrics.DailyBiometricRecord
+- uid: SpartanMetrics.ReadinessSummary
+  commentId: T:SpartanMetrics.ReadinessSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.ReadinessSummary.html
+  name: ReadinessSummary
+  nameWithType: ReadinessSummary
+  fullName: SpartanMetrics.ReadinessSummary
+- uid: SpartanMetrics.PeakPerformanceRecord
+  commentId: T:SpartanMetrics.PeakPerformanceRecord
+  href: SpartanMetrics.PeakPerformanceRecord.html
+  name: PeakPerformanceRecord
+  nameWithType: PeakPerformanceRecord
+  fullName: SpartanMetrics.PeakPerformanceRecord
+- uid: SpartanMetrics.PainLogEntry
+  commentId: T:SpartanMetrics.PainLogEntry
+  href: SpartanMetrics.PainLogEntry.html
+  name: PainLogEntry
+  nameWithType: PainLogEntry
+  fullName: SpartanMetrics.PainLogEntry
+- uid: SpartanMetrics.PlanTemplatesDialogForm
+  commentId: T:SpartanMetrics.PlanTemplatesDialogForm
+  href: SpartanMetrics.PlanTemplatesDialogForm.html
+  name: PlanTemplatesDialogForm
+  nameWithType: PlanTemplatesDialogForm
+  fullName: SpartanMetrics.PlanTemplatesDialogForm
+- uid: SpartanMetrics.PmcChartEnhancer
+  commentId: T:SpartanMetrics.PmcChartEnhancer
+  href: SpartanMetrics.PmcChartEnhancer.html
+  name: PmcChartEnhancer
+  nameWithType: PmcChartEnhancer
+  fullName: SpartanMetrics.PmcChartEnhancer
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine
+  commentId: T:SpartanMetrics.PolarizedAndDecouplingEngine
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  name: PolarizedAndDecouplingEngine
+  nameWithType: PolarizedAndDecouplingEngine
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+  commentId: T:SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  name: PolarizedAndDecouplingEngine.DecouplingSession
+  nameWithType: PolarizedAndDecouplingEngine.DecouplingSession
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+  spec.csharp:
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  - name: .
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+    name: DecouplingSession
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession.html
+  spec.vb:
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  - name: .
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+    name: DecouplingSession
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession.html
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  commentId: T:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  parent: SpartanMetrics
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  name: PolarizedAndDecouplingEngine.AuditResult
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  spec.csharp:
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  - name: .
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+    name: AuditResult
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html
+  spec.vb:
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  - name: .
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+    name: AuditResult
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html
+- uid: SpartanMetrics.PolarizedAndDecouplingForm
+  commentId: T:SpartanMetrics.PolarizedAndDecouplingForm
+  href: SpartanMetrics.PolarizedAndDecouplingForm.html
+  name: PolarizedAndDecouplingForm
+  nameWithType: PolarizedAndDecouplingForm
+  fullName: SpartanMetrics.PolarizedAndDecouplingForm
+- uid: SpartanMetrics.Program
+  commentId: T:SpartanMetrics.Program
+  href: SpartanMetrics.Program.html
+  name: Program
+  nameWithType: Program
+  fullName: SpartanMetrics.Program
+- uid: SpartanMetrics.RaceFuelingAndEnvironmentEngine
+  commentId: T:SpartanMetrics.RaceFuelingAndEnvironmentEngine
+  href: SpartanMetrics.RaceFuelingAndEnvironmentEngine.html
+  name: RaceFuelingAndEnvironmentEngine
+  nameWithType: RaceFuelingAndEnvironmentEngine
+  fullName: SpartanMetrics.RaceFuelingAndEnvironmentEngine
+- uid: SpartanMetrics.RaceFuelingDialogForm
+  commentId: T:SpartanMetrics.RaceFuelingDialogForm
+  href: SpartanMetrics.RaceFuelingDialogForm.html
+  name: RaceFuelingDialogForm
+  nameWithType: RaceFuelingDialogForm
+  fullName: SpartanMetrics.RaceFuelingDialogForm
+- uid: SpartanMetrics.RaceGoalsForm
+  commentId: T:SpartanMetrics.RaceGoalsForm
+  href: SpartanMetrics.RaceGoalsForm.html
+  name: RaceGoalsForm
+  nameWithType: RaceGoalsForm
+  fullName: SpartanMetrics.RaceGoalsForm
+- uid: SpartanMetrics.RacePaceCalculatorForm
+  commentId: T:SpartanMetrics.RacePaceCalculatorForm
+  href: SpartanMetrics.RacePaceCalculatorForm.html
+  name: RacePaceCalculatorForm
+  nameWithType: RacePaceCalculatorForm
+  fullName: SpartanMetrics.RacePaceCalculatorForm
+- uid: SpartanMetrics.RaceRegistrationHelper
+  commentId: T:SpartanMetrics.RaceRegistrationHelper
+  href: SpartanMetrics.RaceRegistrationHelper.html
+  name: RaceRegistrationHelper
+  nameWithType: RaceRegistrationHelper
+  fullName: SpartanMetrics.RaceRegistrationHelper
+- uid: SpartanMetrics.ReadinessHelpDialog
+  commentId: T:SpartanMetrics.ReadinessHelpDialog
+  href: SpartanMetrics.ReadinessHelpDialog.html
+  name: ReadinessHelpDialog
+  nameWithType: ReadinessHelpDialog
+  fullName: SpartanMetrics.ReadinessHelpDialog
+- uid: SpartanMetrics.ReportsForm
+  commentId: T:SpartanMetrics.ReportsForm
+  href: SpartanMetrics.ReportsForm.html
+  name: ReportsForm
+  nameWithType: ReportsForm
+  fullName: SpartanMetrics.ReportsForm
+- uid: SpartanMetrics.ReportCategory
+  commentId: T:SpartanMetrics.ReportCategory
+  parent: SpartanMetrics
+  href: SpartanMetrics.ReportCategory.html
+  name: ReportCategory
+  nameWithType: ReportCategory
+  fullName: SpartanMetrics.ReportCategory
+- uid: SpartanMetrics.RunningPaceMatrixForm
+  commentId: T:SpartanMetrics.RunningPaceMatrixForm
+  href: SpartanMetrics.RunningPaceMatrixForm.html
+  name: RunningPaceMatrixForm
+  nameWithType: RunningPaceMatrixForm
+  fullName: SpartanMetrics.RunningPaceMatrixForm
+- uid: SpartanMetrics.SampleMultiSourceFixtureGenerator
+  commentId: T:SpartanMetrics.SampleMultiSourceFixtureGenerator
+  href: SpartanMetrics.SampleMultiSourceFixtureGenerator.html
+  name: SampleMultiSourceFixtureGenerator
+  nameWithType: SampleMultiSourceFixtureGenerator
+  fullName: SpartanMetrics.SampleMultiSourceFixtureGenerator
+- uid: SpartanMetrics.SourceThemes
+  commentId: T:SpartanMetrics.SourceThemes
+  href: SpartanMetrics.SourceThemes.html
+  name: SourceThemes
+  nameWithType: SourceThemes
+  fullName: SpartanMetrics.SourceThemes
+- uid: SpartanMetrics.SouthFloridaTeamThemes
+  commentId: T:SpartanMetrics.SouthFloridaTeamThemes
+  href: SpartanMetrics.SouthFloridaTeamThemes.html
+  name: SouthFloridaTeamThemes
+  nameWithType: SouthFloridaTeamThemes
+  fullName: SpartanMetrics.SouthFloridaTeamThemes
+- uid: SpartanMetrics.SpartanLogoRenderer
+  commentId: T:SpartanMetrics.SpartanLogoRenderer
+  href: SpartanMetrics.SpartanLogoRenderer.html
+  name: SpartanLogoRenderer
+  nameWithType: SpartanLogoRenderer
+  fullName: SpartanMetrics.SpartanLogoRenderer
+- uid: SpartanMetrics.SportProgressBar
+  commentId: T:SpartanMetrics.SportProgressBar
+  href: SpartanMetrics.SportProgressBar.html
+  name: SportProgressBar
+  nameWithType: SportProgressBar
+  fullName: SpartanMetrics.SportProgressBar
+- uid: SpartanMetrics.StateAndCountryThemes
+  commentId: T:SpartanMetrics.StateAndCountryThemes
+  href: SpartanMetrics.StateAndCountryThemes.html
+  name: StateAndCountryThemes
+  nameWithType: StateAndCountryThemes
+  fullName: SpartanMetrics.StateAndCountryThemes
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+  commentId: T:SpartanMetrics.StateAndCountryThemes.GeoDef
+  href: SpartanMetrics.StateAndCountryThemes.html
+  name: StateAndCountryThemes.GeoDef
+  nameWithType: StateAndCountryThemes.GeoDef
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef
+  spec.csharp:
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  spec.vb:
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+- uid: SpartanMetrics.StravaApiClient
+  commentId: T:SpartanMetrics.StravaApiClient
+  href: SpartanMetrics.StravaApiClient.html
+  name: StravaApiClient
+  nameWithType: StravaApiClient
+  fullName: SpartanMetrics.StravaApiClient
+- uid: SpartanMetrics.StravaApiClient.SavedCookie
+  commentId: T:SpartanMetrics.StravaApiClient.SavedCookie
+  href: SpartanMetrics.StravaApiClient.html
+  name: StravaApiClient.SavedCookie
+  nameWithType: StravaApiClient.SavedCookie
+  fullName: SpartanMetrics.StravaApiClient.SavedCookie
+  spec.csharp:
+  - uid: SpartanMetrics.StravaApiClient
+    name: StravaApiClient
+    href: SpartanMetrics.StravaApiClient.html
+  - name: .
+  - uid: SpartanMetrics.StravaApiClient.SavedCookie
+    name: SavedCookie
+    href: SpartanMetrics.StravaApiClient.SavedCookie.html
+  spec.vb:
+  - uid: SpartanMetrics.StravaApiClient
+    name: StravaApiClient
+    href: SpartanMetrics.StravaApiClient.html
+  - name: .
+  - uid: SpartanMetrics.StravaApiClient.SavedCookie
+    name: SavedCookie
+    href: SpartanMetrics.StravaApiClient.SavedCookie.html
+- uid: SpartanMetrics.StravaSyncDialogForm
+  commentId: T:SpartanMetrics.StravaSyncDialogForm
+  href: SpartanMetrics.StravaSyncDialogForm.html
+  name: StravaSyncDialogForm
+  nameWithType: StravaSyncDialogForm
+  fullName: SpartanMetrics.StravaSyncDialogForm
+- uid: SpartanMetrics.StravaArchiveImporter
+  commentId: T:SpartanMetrics.StravaArchiveImporter
+  href: SpartanMetrics.StravaArchiveImporter.html
+  name: StravaArchiveImporter
+  nameWithType: StravaArchiveImporter
+  fullName: SpartanMetrics.StravaArchiveImporter
+- uid: SpartanMetrics.StravaConfig
+  commentId: T:SpartanMetrics.StravaConfig
+  parent: SpartanMetrics
+  href: SpartanMetrics.StravaConfig.html
+  name: StravaConfig
+  nameWithType: StravaConfig
+  fullName: SpartanMetrics.StravaConfig
+- uid: SpartanMetrics.StravaService
+  commentId: T:SpartanMetrics.StravaService
+  href: SpartanMetrics.StravaService.html
+  name: StravaService
+  nameWithType: StravaService
+  fullName: SpartanMetrics.StravaService
+- uid: SpartanMetrics.StructuredWorkoutBuilderForm
+  commentId: T:SpartanMetrics.StructuredWorkoutBuilderForm
+  href: SpartanMetrics.StructuredWorkoutBuilderForm.html
+  name: StructuredWorkoutBuilderForm
+  nameWithType: StructuredWorkoutBuilderForm
+  fullName: SpartanMetrics.StructuredWorkoutBuilderForm
+- uid: SpartanMetrics.StructuredWorkoutEngine
+  commentId: T:SpartanMetrics.StructuredWorkoutEngine
+  href: SpartanMetrics.StructuredWorkoutEngine.html
+  name: StructuredWorkoutEngine
+  nameWithType: StructuredWorkoutEngine
+  fullName: SpartanMetrics.StructuredWorkoutEngine
+- uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  commentId: T:SpartanMetrics.StructuredWorkoutEngine.StepKind
+  parent: SpartanMetrics
+  href: SpartanMetrics.StructuredWorkoutEngine.html
+  name: StructuredWorkoutEngine.StepKind
+  nameWithType: StructuredWorkoutEngine.StepKind
+  fullName: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  spec.csharp:
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+    name: StepKind
+    href: SpartanMetrics.StructuredWorkoutEngine.StepKind.html
+  spec.vb:
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+    name: StepKind
+    href: SpartanMetrics.StructuredWorkoutEngine.StepKind.html
+- uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  commentId: T:SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  href: SpartanMetrics.StructuredWorkoutEngine.html
+  name: StructuredWorkoutEngine.WorkoutStep
+  nameWithType: StructuredWorkoutEngine.WorkoutStep
+  fullName: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+  spec.csharp:
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+    name: WorkoutStep
+    href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html
+  spec.vb:
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+    name: WorkoutStep
+    href: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep.html
+- uid: SpartanMetrics.TaperAndAcwrEngine
+  commentId: T:SpartanMetrics.TaperAndAcwrEngine
+  href: SpartanMetrics.TaperAndAcwrEngine.html
+  name: TaperAndAcwrEngine
+  nameWithType: TaperAndAcwrEngine
+  fullName: SpartanMetrics.TaperAndAcwrEngine
+- uid: SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+  commentId: T:SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+  href: SpartanMetrics.TaperAndAcwrEngine.html
+  name: TaperAndAcwrEngine.PmcPoint
+  nameWithType: TaperAndAcwrEngine.PmcPoint
+  fullName: SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+  spec.csharp:
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+    name: PmcPoint
+    href: SpartanMetrics.TaperAndAcwrEngine.PmcPoint.html
+  spec.vb:
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+    name: PmcPoint
+    href: SpartanMetrics.TaperAndAcwrEngine.PmcPoint.html
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  commentId: T:SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  parent: SpartanMetrics
+  href: SpartanMetrics.TaperAndAcwrEngine.html
+  name: TaperAndAcwrEngine.TaperProjection
+  nameWithType: TaperAndAcwrEngine.TaperProjection
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  spec.csharp:
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+    name: TaperProjection
+    href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html
+  spec.vb:
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+    name: TaperProjection
+    href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html
+- uid: SpartanMetrics.TaperAndAcwrForm
+  commentId: T:SpartanMetrics.TaperAndAcwrForm
+  href: SpartanMetrics.TaperAndAcwrForm.html
+  name: TaperAndAcwrForm
+  nameWithType: TaperAndAcwrForm
+  fullName: SpartanMetrics.TaperAndAcwrForm
+- uid: SpartanMetrics.TelemetryCacheHelper
+  commentId: T:SpartanMetrics.TelemetryCacheHelper
+  href: SpartanMetrics.TelemetryCacheHelper.html
+  name: TelemetryCacheHelper
+  nameWithType: TelemetryCacheHelper
+  fullName: SpartanMetrics.TelemetryCacheHelper
+- uid: SpartanMetrics.ThemedToolStripRenderer
+  commentId: T:SpartanMetrics.ThemedToolStripRenderer
+  href: SpartanMetrics.ThemedToolStripRenderer.html
+  name: ThemedToolStripRenderer
+  nameWithType: ThemedToolStripRenderer
+  fullName: SpartanMetrics.ThemedToolStripRenderer
+- uid: SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable
+  commentId: T:SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable
+  href: SpartanMetrics.ThemedToolStripRenderer.html
+  name: ThemedToolStripRenderer.ThemedColorTable
+  nameWithType: ThemedToolStripRenderer.ThemedColorTable
+  fullName: SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable
+  spec.csharp:
+  - uid: SpartanMetrics.ThemedToolStripRenderer
+    name: ThemedToolStripRenderer
+    href: SpartanMetrics.ThemedToolStripRenderer.html
+  - name: .
+  - uid: SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable
+    name: ThemedColorTable
+    href: SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable.html
+  spec.vb:
+  - uid: SpartanMetrics.ThemedToolStripRenderer
+    name: ThemedToolStripRenderer
+    href: SpartanMetrics.ThemedToolStripRenderer.html
+  - name: .
+  - uid: SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable
+    name: ThemedColorTable
+    href: SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable.html
+- uid: SpartanMetrics.AppTheme
+  commentId: T:SpartanMetrics.AppTheme
+  parent: SpartanMetrics
+  href: SpartanMetrics.AppTheme.html
+  name: AppTheme
+  nameWithType: AppTheme
+  fullName: SpartanMetrics.AppTheme
+- uid: SpartanMetrics.ThemePalette
+  commentId: T:SpartanMetrics.ThemePalette
+  parent: SpartanMetrics
+  href: SpartanMetrics.ThemePalette.html
+  name: ThemePalette
+  nameWithType: ThemePalette
+  fullName: SpartanMetrics.ThemePalette
+- uid: SpartanMetrics.TrainingDigestDialogForm
+  commentId: T:SpartanMetrics.TrainingDigestDialogForm
+  href: SpartanMetrics.TrainingDigestDialogForm.html
+  name: TrainingDigestDialogForm
+  nameWithType: TrainingDigestDialogForm
+  fullName: SpartanMetrics.TrainingDigestDialogForm
+- uid: SpartanMetrics.TrainingDigestGenerator
+  commentId: T:SpartanMetrics.TrainingDigestGenerator
+  href: SpartanMetrics.TrainingDigestGenerator.html
+  name: TrainingDigestGenerator
+  nameWithType: TrainingDigestGenerator
+  fullName: SpartanMetrics.TrainingDigestGenerator
+- uid: SpartanMetrics.PlannedSessionItem
+  commentId: T:SpartanMetrics.PlannedSessionItem
+  parent: SpartanMetrics
+  href: SpartanMetrics.PlannedSessionItem.html
+  name: PlannedSessionItem
+  nameWithType: PlannedSessionItem
+  fullName: SpartanMetrics.PlannedSessionItem
+- uid: SpartanMetrics.TrainingPlanTemplateEngine
+  commentId: T:SpartanMetrics.TrainingPlanTemplateEngine
+  href: SpartanMetrics.TrainingPlanTemplateEngine.html
+  name: TrainingPlanTemplateEngine
+  nameWithType: TrainingPlanTemplateEngine
+  fullName: SpartanMetrics.TrainingPlanTemplateEngine
+- uid: SpartanMetrics.UltraSignupRaceResult
+  commentId: T:SpartanMetrics.UltraSignupRaceResult
+  parent: SpartanMetrics
+  href: SpartanMetrics.UltraSignupRaceResult.html
+  name: UltraSignupRaceResult
+  nameWithType: UltraSignupRaceResult
+  fullName: SpartanMetrics.UltraSignupRaceResult
+- uid: SpartanMetrics.UltraSignupCacheStore
+  commentId: T:SpartanMetrics.UltraSignupCacheStore
+  parent: SpartanMetrics
+  href: SpartanMetrics.UltraSignupCacheStore.html
+  name: UltraSignupCacheStore
+  nameWithType: UltraSignupCacheStore
+  fullName: SpartanMetrics.UltraSignupCacheStore
+- uid: SpartanMetrics.UltraSignupPrRecord
+  commentId: T:SpartanMetrics.UltraSignupPrRecord
+  href: SpartanMetrics.UltraSignupPrRecord.html
+  name: UltraSignupPrRecord
+  nameWithType: UltraSignupPrRecord
+  fullName: SpartanMetrics.UltraSignupPrRecord
+- uid: SpartanMetrics.UltraSignupClient
+  commentId: T:SpartanMetrics.UltraSignupClient
+  href: SpartanMetrics.UltraSignupClient.html
+  name: UltraSignupClient
+  nameWithType: UltraSignupClient
+  fullName: SpartanMetrics.UltraSignupClient
+- uid: SpartanMetrics.UltraSignupPrForm
+  commentId: T:SpartanMetrics.UltraSignupPrForm
+  href: SpartanMetrics.UltraSignupPrForm.html
+  name: UltraSignupPrForm
+  nameWithType: UltraSignupPrForm
+  fullName: SpartanMetrics.UltraSignupPrForm
+- uid: SpartanMetrics.UltraSignupWebViewDialogForm
+  commentId: T:SpartanMetrics.UltraSignupWebViewDialogForm
+  href: SpartanMetrics.UltraSignupWebViewDialogForm.html
+  name: UltraSignupWebViewDialogForm
+  nameWithType: UltraSignupWebViewDialogForm
+  fullName: SpartanMetrics.UltraSignupWebViewDialogForm
+- uid: SpartanMetrics.PlannedWorkoutEntry
+  commentId: T:SpartanMetrics.PlannedWorkoutEntry
+  parent: SpartanMetrics
+  href: SpartanMetrics.PlannedWorkoutEntry.html
+  name: PlannedWorkoutEntry
+  nameWithType: PlannedWorkoutEntry
+  fullName: SpartanMetrics.PlannedWorkoutEntry
+- uid: SpartanMetrics.WeeklyPlanManager
+  commentId: T:SpartanMetrics.WeeklyPlanManager
+  href: SpartanMetrics.WeeklyPlanManager.html
+  name: WeeklyPlanManager
+  nameWithType: WeeklyPlanManager
+  fullName: SpartanMetrics.WeeklyPlanManager
+- uid: SpartanMetrics.WeeklyTrainingPlanForm
+  commentId: T:SpartanMetrics.WeeklyTrainingPlanForm
+  href: SpartanMetrics.WeeklyTrainingPlanForm.html
+  name: WeeklyTrainingPlanForm
+  nameWithType: WeeklyTrainingPlanForm
+  fullName: SpartanMetrics.WeeklyTrainingPlanForm
+- uid: SpartanMetrics.WorkoutNoteEntry
+  commentId: T:SpartanMetrics.WorkoutNoteEntry
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutNoteEntry.html
+  name: WorkoutNoteEntry
+  nameWithType: WorkoutNoteEntry
+  fullName: SpartanMetrics.WorkoutNoteEntry
+- uid: SpartanMetrics.GearItem
+  commentId: T:SpartanMetrics.GearItem
+  parent: SpartanMetrics
+  href: SpartanMetrics.GearItem.html
+  name: GearItem
+  nameWithType: GearItem
+  fullName: SpartanMetrics.GearItem
+- uid: SpartanMetrics.WorkoutDataStore
+  commentId: T:SpartanMetrics.WorkoutDataStore
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutDataStore.html
+  name: WorkoutDataStore
+  nameWithType: WorkoutDataStore
+  fullName: SpartanMetrics.WorkoutDataStore
+- uid: SpartanMetrics.GroupedWorkoutEvent
+  commentId: T:SpartanMetrics.GroupedWorkoutEvent
+  href: SpartanMetrics.GroupedWorkoutEvent.html
+  name: GroupedWorkoutEvent
+  nameWithType: GroupedWorkoutEvent
+  fullName: SpartanMetrics.GroupedWorkoutEvent
+- uid: SpartanMetrics.TargetRaceEntry
+  commentId: T:SpartanMetrics.TargetRaceEntry
+  parent: SpartanMetrics
+  href: SpartanMetrics.TargetRaceEntry.html
+  name: TargetRaceEntry
+  nameWithType: TargetRaceEntry
+  fullName: SpartanMetrics.TargetRaceEntry
+- uid: SpartanMetrics.WorkoutHelper
+  commentId: T:SpartanMetrics.WorkoutHelper
+  href: SpartanMetrics.WorkoutHelper.html
+  name: WorkoutHelper
+  nameWithType: WorkoutHelper
+  fullName: SpartanMetrics.WorkoutHelper
+- uid: SpartanMetrics.WorkoutNoteEditorForm
+  commentId: T:SpartanMetrics.WorkoutNoteEditorForm
+  href: SpartanMetrics.WorkoutNoteEditorForm.html
+  name: WorkoutNoteEditorForm
+  nameWithType: WorkoutNoteEditorForm
+  fullName: SpartanMetrics.WorkoutNoteEditorForm
+- uid: SpartanMetrics.GearTrackerForm
+  commentId: T:SpartanMetrics.GearTrackerForm
+  href: SpartanMetrics.GearTrackerForm.html
+  name: GearTrackerForm
+  nameWithType: GearTrackerForm
+  fullName: SpartanMetrics.GearTrackerForm
+- uid: SpartanMetrics.BrickAndStageSummaryForm
+  commentId: T:SpartanMetrics.BrickAndStageSummaryForm
+  href: SpartanMetrics.BrickAndStageSummaryForm.html
+  name: BrickAndStageSummaryForm
+  nameWithType: BrickAndStageSummaryForm
+  fullName: SpartanMetrics.BrickAndStageSummaryForm
+- uid: SpartanMetrics.CalendarItemEntry
+  commentId: T:SpartanMetrics.CalendarItemEntry
+  parent: SpartanMetrics
+  href: SpartanMetrics.CalendarItemEntry.html
+  name: CalendarItemEntry
+  nameWithType: CalendarItemEntry
+  fullName: SpartanMetrics.CalendarItemEntry
+- uid: SpartanMetrics.WorldFlagRenderer
+  commentId: T:SpartanMetrics.WorldFlagRenderer
+  href: SpartanMetrics.WorldFlagRenderer.html
+  name: WorldFlagRenderer
+  nameWithType: WorldFlagRenderer
+  fullName: SpartanMetrics.WorldFlagRenderer
+- uid: SpartanMetrics.ApplicationConfiguration
+  commentId: T:SpartanMetrics.ApplicationConfiguration
+  href: SpartanMetrics.ApplicationConfiguration.html
+  name: ApplicationConfiguration
+  nameWithType: ApplicationConfiguration
+  fullName: SpartanMetrics.ApplicationConfiguration
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics

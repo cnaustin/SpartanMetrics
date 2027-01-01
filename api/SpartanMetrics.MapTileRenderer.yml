@@ -1,0 +1,1073 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.MapTileRenderer
+  commentId: T:SpartanMetrics.MapTileRenderer
+  id: MapTileRenderer
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync(ScottPlot.Plot,SpartanMetrics.MapTerrainLayer,System.Double,System.Double,System.Double,System.Double,System.Threading.CancellationToken,System.Int32)
+  - SpartanMetrics.MapTileRenderer.AttachFloatingZoomPill(ScottPlot.WinForms.FormsPlot,SpartanMetrics.ThemePalette,System.Action,System.Action,System.Action)
+  - SpartanMetrics.MapTileRenderer.CacheRoot
+  - SpartanMetrics.MapTileRenderer.CreateClient
+  - SpartanMetrics.MapTileRenderer.FetchTileBytesAsync(SpartanMetrics.MapTerrainLayer,System.Int32,System.Int32,System.Int32,System.Threading.CancellationToken)
+  - SpartanMetrics.MapTileRenderer.GetTileUrl(SpartanMetrics.MapTerrainLayer,System.Int32,System.Int32,System.Int32)
+  - SpartanMetrics.MapTileRenderer.Http
+  - SpartanMetrics.MapTileRenderer.LonLatToMercator(System.Double,System.Double)
+  - SpartanMetrics.MapTileRenderer.OriginShift
+  langs:
+  - csharp
+  - vb
+  name: MapTileRenderer
+  nameWithType: MapTileRenderer
+  fullName: SpartanMetrics.MapTileRenderer
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MapTileRenderer
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 37
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Downloads, caches, and stitches crisp Web Mercator map tiles for <xref href="ScottPlot.WinForms.FormsPlot" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: internal static class MapTileRenderer
+    content.vb: Friend Module MapTileRenderer
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.MapTileRenderer.OriginShift
+  commentId: F:SpartanMetrics.MapTileRenderer.OriginShift
+  id: OriginShift
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: OriginShift
+  nameWithType: MapTileRenderer.OriginShift
+  fullName: SpartanMetrics.MapTileRenderer.OriginShift
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: OriginShift
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 38
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private const double OriginShift = 20037508.342789244
+    return:
+      type: System.Double
+    content.vb: Private Const OriginShift As Double = 20037508.342789244
+- uid: SpartanMetrics.MapTileRenderer.Http
+  commentId: F:SpartanMetrics.MapTileRenderer.Http
+  id: Http
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: Http
+  nameWithType: MapTileRenderer.Http
+  fullName: SpartanMetrics.MapTileRenderer.Http
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Http
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 39
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly HttpClient Http
+    return:
+      type: System.Net.Http.HttpClient
+    content.vb: Private Shared ReadOnly Http As HttpClient
+- uid: SpartanMetrics.MapTileRenderer.CacheRoot
+  commentId: F:SpartanMetrics.MapTileRenderer.CacheRoot
+  id: CacheRoot
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: CacheRoot
+  nameWithType: MapTileRenderer.CacheRoot
+  fullName: SpartanMetrics.MapTileRenderer.CacheRoot
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CacheRoot
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 40
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string CacheRoot
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly CacheRoot As String
+- uid: SpartanMetrics.MapTileRenderer.CreateClient
+  commentId: M:SpartanMetrics.MapTileRenderer.CreateClient
+  id: CreateClient
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: CreateClient()
+  nameWithType: MapTileRenderer.CreateClient()
+  fullName: SpartanMetrics.MapTileRenderer.CreateClient()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateClient
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 49
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Creates a shared <xref href="System.Net.Http.HttpClient" data-throw-if-not-resolved="false"></xref> configured with a compliant User-Agent header.
+  example: []
+  syntax:
+    content: private static HttpClient CreateClient()
+    return:
+      type: System.Net.Http.HttpClient
+      description: A configured <xref href="System.Net.Http.HttpClient" data-throw-if-not-resolved="false"></xref> instance.
+    content.vb: Private Shared Function CreateClient() As HttpClient
+  overload: SpartanMetrics.MapTileRenderer.CreateClient*
+- uid: SpartanMetrics.MapTileRenderer.LonLatToMercator(System.Double,System.Double)
+  commentId: M:SpartanMetrics.MapTileRenderer.LonLatToMercator(System.Double,System.Double)
+  id: LonLatToMercator(System.Double,System.Double)
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: LonLatToMercator(double, double)
+  nameWithType: MapTileRenderer.LonLatToMercator(double, double)
+  fullName: SpartanMetrics.MapTileRenderer.LonLatToMercator(double, double)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LonLatToMercator
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 61
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Projects WGS84 longitude and latitude degrees to Web Mercator (EPSG:3857) meters.
+  example: []
+  syntax:
+    content: public static (double X, double Y) LonLatToMercator(double lon, double lat)
+    parameters:
+    - id: lon
+      type: System.Double
+      description: Longitude in decimal degrees.
+    - id: lat
+      type: System.Double
+      description: Latitude in decimal degrees.
+    return:
+      type: System.ValueTuple{System.Double,System.Double}
+      description: A tuple containing Web Mercator <code>X</code> and <code>Y</code> coordinates in meters.
+    content.vb: Public Shared Function LonLatToMercator(lon As Double, lat As Double) As (X As Double, Y As Double)
+  overload: SpartanMetrics.MapTileRenderer.LonLatToMercator*
+  nameWithType.vb: MapTileRenderer.LonLatToMercator(Double, Double)
+  fullName.vb: SpartanMetrics.MapTileRenderer.LonLatToMercator(Double, Double)
+  name.vb: LonLatToMercator(Double, Double)
+- uid: SpartanMetrics.MapTileRenderer.GetTileUrl(SpartanMetrics.MapTerrainLayer,System.Int32,System.Int32,System.Int32)
+  commentId: M:SpartanMetrics.MapTileRenderer.GetTileUrl(SpartanMetrics.MapTerrainLayer,System.Int32,System.Int32,System.Int32)
+  id: GetTileUrl(SpartanMetrics.MapTerrainLayer,System.Int32,System.Int32,System.Int32)
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: GetTileUrl(MapTerrainLayer, int, int, int)
+  nameWithType: MapTileRenderer.GetTileUrl(MapTerrainLayer, int, int, int)
+  fullName: SpartanMetrics.MapTileRenderer.GetTileUrl(SpartanMetrics.MapTerrainLayer, int, int, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetTileUrl
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 76
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Builds the XYZ tile URL for the specified terrain layer and tile indices.
+  example: []
+  syntax:
+    content: private static string GetTileUrl(MapTerrainLayer layer, int z, int x, int y)
+    parameters:
+    - id: layer
+      type: SpartanMetrics.MapTerrainLayer
+      description: The selected <xref href="SpartanMetrics.MapTerrainLayer" data-throw-if-not-resolved="false"></xref>.
+    - id: z
+      type: System.Int32
+      description: Zoom level.
+    - id: x
+      type: System.Int32
+      description: Tile X index.
+    - id: y
+      type: System.Int32
+      description: Tile Y index.
+    return:
+      type: System.String
+      description: The tile download URI.
+    content.vb: Private Shared Function GetTileUrl(layer As MapTerrainLayer, z As Integer, x As Integer, y As Integer) As String
+  overload: SpartanMetrics.MapTileRenderer.GetTileUrl*
+  nameWithType.vb: MapTileRenderer.GetTileUrl(MapTerrainLayer, Integer, Integer, Integer)
+  fullName.vb: SpartanMetrics.MapTileRenderer.GetTileUrl(SpartanMetrics.MapTerrainLayer, Integer, Integer, Integer)
+  name.vb: GetTileUrl(MapTerrainLayer, Integer, Integer, Integer)
+- uid: SpartanMetrics.MapTileRenderer.FetchTileBytesAsync(SpartanMetrics.MapTerrainLayer,System.Int32,System.Int32,System.Int32,System.Threading.CancellationToken)
+  commentId: M:SpartanMetrics.MapTileRenderer.FetchTileBytesAsync(SpartanMetrics.MapTerrainLayer,System.Int32,System.Int32,System.Int32,System.Threading.CancellationToken)
+  id: FetchTileBytesAsync(SpartanMetrics.MapTerrainLayer,System.Int32,System.Int32,System.Int32,System.Threading.CancellationToken)
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: FetchTileBytesAsync(MapTerrainLayer, int, int, int, CancellationToken)
+  nameWithType: MapTileRenderer.FetchTileBytesAsync(MapTerrainLayer, int, int, int, CancellationToken)
+  fullName: SpartanMetrics.MapTileRenderer.FetchTileBytesAsync(SpartanMetrics.MapTerrainLayer, int, int, int, System.Threading.CancellationToken)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FetchTileBytesAsync
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 101
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Downloads or loads from local disk cache the raw image bytes for a single map tile.
+  example: []
+  syntax:
+    content: private static Task<byte[]?> FetchTileBytesAsync(MapTerrainLayer layer, int z, int x, int y, CancellationToken token)
+    parameters:
+    - id: layer
+      type: SpartanMetrics.MapTerrainLayer
+      description: The selected <xref href="SpartanMetrics.MapTerrainLayer" data-throw-if-not-resolved="false"></xref>.
+    - id: z
+      type: System.Int32
+      description: Zoom level.
+    - id: x
+      type: System.Int32
+      description: Tile X index.
+    - id: y
+      type: System.Int32
+      description: Tile Y index.
+    - id: token
+      type: System.Threading.CancellationToken
+      description: Cancellation token.
+    return:
+      type: System.Threading.Tasks.Task{System.Byte[]}
+      description: Raw image bytes, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if unavailable.
+    content.vb: Private Shared Function FetchTileBytesAsync(layer As MapTerrainLayer, z As Integer, x As Integer, y As Integer, token As CancellationToken) As Task(Of Byte())
+  overload: SpartanMetrics.MapTileRenderer.FetchTileBytesAsync*
+  nameWithType.vb: MapTileRenderer.FetchTileBytesAsync(MapTerrainLayer, Integer, Integer, Integer, CancellationToken)
+  fullName.vb: SpartanMetrics.MapTileRenderer.FetchTileBytesAsync(SpartanMetrics.MapTerrainLayer, Integer, Integer, Integer, System.Threading.CancellationToken)
+  name.vb: FetchTileBytesAsync(MapTerrainLayer, Integer, Integer, Integer, CancellationToken)
+- uid: SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync(ScottPlot.Plot,SpartanMetrics.MapTerrainLayer,System.Double,System.Double,System.Double,System.Double,System.Threading.CancellationToken,System.Int32)
+  commentId: M:SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync(ScottPlot.Plot,SpartanMetrics.MapTerrainLayer,System.Double,System.Double,System.Double,System.Double,System.Threading.CancellationToken,System.Int32)
+  id: ApplyTileBackgroundAsync(ScottPlot.Plot,SpartanMetrics.MapTerrainLayer,System.Double,System.Double,System.Double,System.Double,System.Threading.CancellationToken,System.Int32)
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: ApplyTileBackgroundAsync(Plot, MapTerrainLayer, double, double, double, double, CancellationToken, int)
+  nameWithType: MapTileRenderer.ApplyTileBackgroundAsync(Plot, MapTerrainLayer, double, double, double, double, CancellationToken, int)
+  fullName: SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync(ScottPlot.Plot, SpartanMetrics.MapTerrainLayer, double, double, double, double, System.Threading.CancellationToken, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ApplyTileBackgroundAsync
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 136
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Fetches in parallel and stitches high-DPI map tiles covering the given WGS84 bounds.
+  example: []
+  syntax:
+    content: public static Task<bool> ApplyTileBackgroundAsync(Plot plot, MapTerrainLayer layer, double minLon, double maxLon, double minLat, double maxLat, CancellationToken token, int zoomOffset = 0)
+    parameters:
+    - id: plot
+      type: ScottPlot.Plot
+      description: The target ScottPlot <xref href="ScottPlot.Plot" data-throw-if-not-resolved="false"></xref>.
+    - id: layer
+      type: SpartanMetrics.MapTerrainLayer
+      description: The selected <xref href="SpartanMetrics.MapTerrainLayer" data-throw-if-not-resolved="false"></xref>.
+    - id: minLon
+      type: System.Double
+      description: Minimum route longitude.
+    - id: maxLon
+      type: System.Double
+      description: Maximum route longitude.
+    - id: minLat
+      type: System.Double
+      description: Minimum route latitude.
+    - id: maxLat
+      type: System.Double
+      description: Maximum route latitude.
+    - id: token
+      type: System.Threading.CancellationToken
+      description: Cancellation token.
+    - id: zoomOffset
+      type: System.Int32
+      description: Optional zoom level delta relative to automatic route bounds.
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+      description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if map tiles were rendered; otherwise <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+    content.vb: Public Shared Function ApplyTileBackgroundAsync(plot As Plot, layer As MapTerrainLayer, minLon As Double, maxLon As Double, minLat As Double, maxLat As Double, token As CancellationToken, zoomOffset As Integer = 0) As Task(Of Boolean)
+  overload: SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync*
+  nameWithType.vb: MapTileRenderer.ApplyTileBackgroundAsync(Plot, MapTerrainLayer, Double, Double, Double, Double, CancellationToken, Integer)
+  fullName.vb: SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync(ScottPlot.Plot, SpartanMetrics.MapTerrainLayer, Double, Double, Double, Double, System.Threading.CancellationToken, Integer)
+  name.vb: ApplyTileBackgroundAsync(Plot, MapTerrainLayer, Double, Double, Double, Double, CancellationToken, Integer)
+- uid: SpartanMetrics.MapTileRenderer.AttachFloatingZoomPill(ScottPlot.WinForms.FormsPlot,SpartanMetrics.ThemePalette,System.Action,System.Action,System.Action)
+  commentId: M:SpartanMetrics.MapTileRenderer.AttachFloatingZoomPill(ScottPlot.WinForms.FormsPlot,SpartanMetrics.ThemePalette,System.Action,System.Action,System.Action)
+  id: AttachFloatingZoomPill(ScottPlot.WinForms.FormsPlot,SpartanMetrics.ThemePalette,System.Action,System.Action,System.Action)
+  parent: SpartanMetrics.MapTileRenderer
+  langs:
+  - csharp
+  - vb
+  name: AttachFloatingZoomPill(FormsPlot, ThemePalette, Action, Action, Action)
+  nameWithType: MapTileRenderer.AttachFloatingZoomPill(FormsPlot, ThemePalette, Action, Action, Action)
+  fullName: SpartanMetrics.MapTileRenderer.AttachFloatingZoomPill(ScottPlot.WinForms.FormsPlot, SpartanMetrics.ThemePalette, System.Action, System.Action, System.Action)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AttachFloatingZoomPill
+    path: SpartanMetrics/SpartanMetrics/MapTileRenderer.cs
+    startLine: 226
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Creates a modern floating vertical zoom pill (+ / - / Reset) overlaid in the bottom-right corner of a map plot.
+  example: []
+  syntax:
+    content: public static void AttachFloatingZoomPill(FormsPlot host, ThemePalette palette, Action onZoomIn, Action onZoomOut, Action onReset)
+    parameters:
+    - id: host
+      type: ScottPlot.WinForms.FormsPlot
+      description: The <xref href="ScottPlot.WinForms.FormsPlot" data-throw-if-not-resolved="false"></xref> container.
+    - id: palette
+      type: SpartanMetrics.ThemePalette
+      description: The active <xref href="SpartanMetrics.ThemePalette" data-throw-if-not-resolved="false"></xref>.
+    - id: onZoomIn
+      type: System.Action
+      description: Callback invoked when + is clicked.
+    - id: onZoomOut
+      type: System.Action
+      description: Callback invoked when - is clicked.
+    - id: onReset
+      type: System.Action
+      description: Callback invoked when Reset is clicked.
+    content.vb: Public Shared Sub AttachFloatingZoomPill(host As FormsPlot, palette As ThemePalette, onZoomIn As Action, onZoomOut As Action, onReset As Action)
+  overload: SpartanMetrics.MapTileRenderer.AttachFloatingZoomPill*
+references:
+- uid: ScottPlot.WinForms.FormsPlot
+  commentId: T:ScottPlot.WinForms.FormsPlot
+  parent: ScottPlot.WinForms
+  isExternal: true
+  name: FormsPlot
+  nameWithType: FormsPlot
+  fullName: ScottPlot.WinForms.FormsPlot
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: ScottPlot.WinForms
+  commentId: N:ScottPlot.WinForms
+  isExternal: true
+  name: ScottPlot.WinForms
+  nameWithType: ScottPlot.WinForms
+  fullName: ScottPlot.WinForms
+  spec.csharp:
+  - uid: ScottPlot
+    name: ScottPlot
+    isExternal: true
+  - name: .
+  - uid: ScottPlot.WinForms
+    name: WinForms
+    isExternal: true
+  spec.vb:
+  - uid: ScottPlot
+    name: ScottPlot
+    isExternal: true
+  - name: .
+  - uid: ScottPlot.WinForms
+    name: WinForms
+    isExternal: true
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.Net.Http.HttpClient
+  commentId: T:System.Net.Http.HttpClient
+  parent: System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.httpclient
+  name: HttpClient
+  nameWithType: HttpClient
+  fullName: System.Net.Http.HttpClient
+- uid: System.Net.Http
+  commentId: N:System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Net.Http
+  nameWithType: System.Net.Http
+  fullName: System.Net.Http
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.MapTileRenderer.CreateClient*
+  commentId: Overload:SpartanMetrics.MapTileRenderer.CreateClient
+  href: SpartanMetrics.MapTileRenderer.html#SpartanMetrics_MapTileRenderer_CreateClient
+  name: CreateClient
+  nameWithType: MapTileRenderer.CreateClient
+  fullName: SpartanMetrics.MapTileRenderer.CreateClient
+- uid: SpartanMetrics.MapTileRenderer.LonLatToMercator*
+  commentId: Overload:SpartanMetrics.MapTileRenderer.LonLatToMercator
+  href: SpartanMetrics.MapTileRenderer.html#SpartanMetrics_MapTileRenderer_LonLatToMercator_System_Double_System_Double_
+  name: LonLatToMercator
+  nameWithType: MapTileRenderer.LonLatToMercator
+  fullName: SpartanMetrics.MapTileRenderer.LonLatToMercator
+- uid: System.ValueTuple{System.Double,System.Double}
+  commentId: T:System.ValueTuple{System.Double,System.Double}
+  parent: System
+  definition: System.ValueTuple`2
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: (double X, double Y)
+  nameWithType: (double X, double Y)
+  fullName: (double X, double Y)
+  nameWithType.vb: (X As Double, Y As Double)
+  fullName.vb: (X As Double, Y As Double)
+  name.vb: (X As Double, Y As Double)
+  spec.csharp:
+  - name: (
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: " "
+  - uid: System.ValueTuple{System.Double,System.Double}.X
+    name: X
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double-.x
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: " "
+  - uid: System.ValueTuple{System.Double,System.Double}.Y
+    name: Y
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double-.y
+  - name: )
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.Double,System.Double}.X
+    name: X
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double-.x
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Double,System.Double}.Y
+    name: Y
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double-.y
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: System.ValueTuple`2
+  commentId: T:System.ValueTuple`2
+  name: (T1, T2)
+  nameWithType: (T1, T2)
+  fullName: (T1, T2)
+  spec.csharp:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: )
+  spec.vb:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: )
+- uid: SpartanMetrics.MapTerrainLayer
+  commentId: T:SpartanMetrics.MapTerrainLayer
+  parent: SpartanMetrics
+  href: SpartanMetrics.MapTerrainLayer.html
+  name: MapTerrainLayer
+  nameWithType: MapTerrainLayer
+  fullName: SpartanMetrics.MapTerrainLayer
+- uid: SpartanMetrics.MapTileRenderer.GetTileUrl*
+  commentId: Overload:SpartanMetrics.MapTileRenderer.GetTileUrl
+  href: SpartanMetrics.MapTileRenderer.html#SpartanMetrics_MapTileRenderer_GetTileUrl_SpartanMetrics_MapTerrainLayer_System_Int32_System_Int32_System_Int32_
+  name: GetTileUrl
+  nameWithType: MapTileRenderer.GetTileUrl
+  fullName: SpartanMetrics.MapTileRenderer.GetTileUrl
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.MapTileRenderer.FetchTileBytesAsync*
+  commentId: Overload:SpartanMetrics.MapTileRenderer.FetchTileBytesAsync
+  href: SpartanMetrics.MapTileRenderer.html#SpartanMetrics_MapTileRenderer_FetchTileBytesAsync_SpartanMetrics_MapTerrainLayer_System_Int32_System_Int32_System_Int32_System_Threading_CancellationToken_
+  name: FetchTileBytesAsync
+  nameWithType: MapTileRenderer.FetchTileBytesAsync
+  fullName: SpartanMetrics.MapTileRenderer.FetchTileBytesAsync
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{System.Byte[]}
+  commentId: T:System.Threading.Tasks.Task{System.Byte[]}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<byte[]>
+  nameWithType: Task<byte[]>
+  fullName: System.Threading.Tasks.Task<byte[]>
+  nameWithType.vb: Task(Of Byte())
+  fullName.vb: System.Threading.Tasks.Task(Of Byte())
+  name.vb: Task(Of Byte())
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Byte
+    name: byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: '['
+  - name: ']'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Byte
+    name: Byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: (
+  - name: )
+  - name: )
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: ScottPlot.Plot
+  commentId: T:ScottPlot.Plot
+  parent: ScottPlot
+  isExternal: true
+  name: Plot
+  nameWithType: Plot
+  fullName: ScottPlot.Plot
+- uid: SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync*
+  commentId: Overload:SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync
+  href: SpartanMetrics.MapTileRenderer.html#SpartanMetrics_MapTileRenderer_ApplyTileBackgroundAsync_ScottPlot_Plot_SpartanMetrics_MapTerrainLayer_System_Double_System_Double_System_Double_System_Double_System_Threading_CancellationToken_System_Int32_
+  name: ApplyTileBackgroundAsync
+  nameWithType: MapTileRenderer.ApplyTileBackgroundAsync
+  fullName: SpartanMetrics.MapTileRenderer.ApplyTileBackgroundAsync
+- uid: System.Threading.Tasks.Task{System.Boolean}
+  commentId: T:System.Threading.Tasks.Task{System.Boolean}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<bool>
+  nameWithType: Task<bool>
+  fullName: System.Threading.Tasks.Task<bool>
+  nameWithType.vb: Task(Of Boolean)
+  fullName.vb: System.Threading.Tasks.Task(Of Boolean)
+  name.vb: Task(Of Boolean)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: ScottPlot
+  commentId: N:ScottPlot
+  isExternal: true
+  name: ScottPlot
+  nameWithType: ScottPlot
+  fullName: ScottPlot
+- uid: SpartanMetrics.ThemePalette
+  commentId: T:SpartanMetrics.ThemePalette
+  parent: SpartanMetrics
+  href: SpartanMetrics.ThemePalette.html
+  name: ThemePalette
+  nameWithType: ThemePalette
+  fullName: SpartanMetrics.ThemePalette
+- uid: SpartanMetrics.MapTileRenderer.AttachFloatingZoomPill*
+  commentId: Overload:SpartanMetrics.MapTileRenderer.AttachFloatingZoomPill
+  href: SpartanMetrics.MapTileRenderer.html#SpartanMetrics_MapTileRenderer_AttachFloatingZoomPill_ScottPlot_WinForms_FormsPlot_SpartanMetrics_ThemePalette_System_Action_System_Action_System_Action_
+  name: AttachFloatingZoomPill
+  nameWithType: MapTileRenderer.AttachFloatingZoomPill
+  fullName: SpartanMetrics.MapTileRenderer.AttachFloatingZoomPill
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action

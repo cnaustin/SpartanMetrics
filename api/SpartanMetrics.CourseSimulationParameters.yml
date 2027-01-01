@@ -1,0 +1,920 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CourseSimulationParameters
+  commentId: T:SpartanMetrics.CourseSimulationParameters
+  id: CourseSimulationParameters
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CourseSimulationParameters.AerodynamicCdA
+  - SpartanMetrics.CourseSimulationParameters.BaseFlatPaceMinPerKm
+  - SpartanMetrics.CourseSimulationParameters.BaseFluidPerHourMl
+  - SpartanMetrics.CourseSimulationParameters.BaseSodiumPerHourMg
+  - SpartanMetrics.CourseSimulationParameters.DaytimePeakTempC
+  - SpartanMetrics.CourseSimulationParameters.HumidityPercent
+  - SpartanMetrics.CourseSimulationParameters.LateRaceFatigueDriftPercent
+  - SpartanMetrics.CourseSimulationParameters.MajorAidStopMinutes
+  - SpartanMetrics.CourseSimulationParameters.NightLowTempC
+  - SpartanMetrics.CourseSimulationParameters.RaceStartDateTime
+  - SpartanMetrics.CourseSimulationParameters.RiderPlusBikeMassKg
+  - SpartanMetrics.CourseSimulationParameters.RollingResistanceCrr
+  - SpartanMetrics.CourseSimulationParameters.SportMode
+  - SpartanMetrics.CourseSimulationParameters.StandardAidStopMinutes
+  - SpartanMetrics.CourseSimulationParameters.TargetCarbsPerHourGrams
+  - SpartanMetrics.CourseSimulationParameters.TargetCyclingWatts
+  langs:
+  - csharp
+  - vb
+  name: CourseSimulationParameters
+  nameWithType: CourseSimulationParameters
+  fullName: SpartanMetrics.CourseSimulationParameters
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CourseSimulationParameters
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 13
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Configurable athlete and environmental parameters for simulation.
+  example: []
+  syntax:
+    content: public class CourseSimulationParameters
+    content.vb: Public Class CourseSimulationParameters
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.CourseSimulationParameters.SportMode
+  commentId: P:SpartanMetrics.CourseSimulationParameters.SportMode
+  id: SportMode
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: SportMode
+  nameWithType: CourseSimulationParameters.SportMode
+  fullName: SpartanMetrics.CourseSimulationParameters.SportMode
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SportMode
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets selected sport mode.
+  example: []
+  syntax:
+    content: public CourseSportMode SportMode { get; set; }
+    parameters: []
+    return:
+      type: SpartanMetrics.CourseSportMode
+    content.vb: Public Property SportMode As CourseSportMode
+  overload: SpartanMetrics.CourseSimulationParameters.SportMode*
+- uid: SpartanMetrics.CourseSimulationParameters.RaceStartDateTime
+  commentId: P:SpartanMetrics.CourseSimulationParameters.RaceStartDateTime
+  id: RaceStartDateTime
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: RaceStartDateTime
+  nameWithType: CourseSimulationParameters.RaceStartDateTime
+  fullName: SpartanMetrics.CourseSimulationParameters.RaceStartDateTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceStartDateTime
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets race start date and clock time.
+  example: []
+  syntax:
+    content: public DateTime RaceStartDateTime { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property RaceStartDateTime As Date
+  overload: SpartanMetrics.CourseSimulationParameters.RaceStartDateTime*
+- uid: SpartanMetrics.CourseSimulationParameters.BaseFlatPaceMinPerKm
+  commentId: P:SpartanMetrics.CourseSimulationParameters.BaseFlatPaceMinPerKm
+  id: BaseFlatPaceMinPerKm
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: BaseFlatPaceMinPerKm
+  nameWithType: CourseSimulationParameters.BaseFlatPaceMinPerKm
+  fullName: SpartanMetrics.CourseSimulationParameters.BaseFlatPaceMinPerKm
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BaseFlatPaceMinPerKm
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 27
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets target flat pace in minutes per kilometer.
+  example: []
+  syntax:
+    content: public double BaseFlatPaceMinPerKm { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property BaseFlatPaceMinPerKm As Double
+  overload: SpartanMetrics.CourseSimulationParameters.BaseFlatPaceMinPerKm*
+- uid: SpartanMetrics.CourseSimulationParameters.TargetCyclingWatts
+  commentId: P:SpartanMetrics.CourseSimulationParameters.TargetCyclingWatts
+  id: TargetCyclingWatts
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: TargetCyclingWatts
+  nameWithType: CourseSimulationParameters.TargetCyclingWatts
+  fullName: SpartanMetrics.CourseSimulationParameters.TargetCyclingWatts
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TargetCyclingWatts
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 32
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets target normalized cycling power in watts.
+  example: []
+  syntax:
+    content: public double TargetCyclingWatts { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property TargetCyclingWatts As Double
+  overload: SpartanMetrics.CourseSimulationParameters.TargetCyclingWatts*
+- uid: SpartanMetrics.CourseSimulationParameters.RiderPlusBikeMassKg
+  commentId: P:SpartanMetrics.CourseSimulationParameters.RiderPlusBikeMassKg
+  id: RiderPlusBikeMassKg
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: RiderPlusBikeMassKg
+  nameWithType: CourseSimulationParameters.RiderPlusBikeMassKg
+  fullName: SpartanMetrics.CourseSimulationParameters.RiderPlusBikeMassKg
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RiderPlusBikeMassKg
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 37
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets total rider and bike mass in kilograms.
+  example: []
+  syntax:
+    content: public double RiderPlusBikeMassKg { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RiderPlusBikeMassKg As Double
+  overload: SpartanMetrics.CourseSimulationParameters.RiderPlusBikeMassKg*
+- uid: SpartanMetrics.CourseSimulationParameters.AerodynamicCdA
+  commentId: P:SpartanMetrics.CourseSimulationParameters.AerodynamicCdA
+  id: AerodynamicCdA
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: AerodynamicCdA
+  nameWithType: CourseSimulationParameters.AerodynamicCdA
+  fullName: SpartanMetrics.CourseSimulationParameters.AerodynamicCdA
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AerodynamicCdA
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 42
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets aerodynamic drag area CdA in square meters.
+  example: []
+  syntax:
+    content: public double AerodynamicCdA { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AerodynamicCdA As Double
+  overload: SpartanMetrics.CourseSimulationParameters.AerodynamicCdA*
+- uid: SpartanMetrics.CourseSimulationParameters.RollingResistanceCrr
+  commentId: P:SpartanMetrics.CourseSimulationParameters.RollingResistanceCrr
+  id: RollingResistanceCrr
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: RollingResistanceCrr
+  nameWithType: CourseSimulationParameters.RollingResistanceCrr
+  fullName: SpartanMetrics.CourseSimulationParameters.RollingResistanceCrr
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RollingResistanceCrr
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 47
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets rolling resistance coefficient Crr.
+  example: []
+  syntax:
+    content: public double RollingResistanceCrr { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RollingResistanceCrr As Double
+  overload: SpartanMetrics.CourseSimulationParameters.RollingResistanceCrr*
+- uid: SpartanMetrics.CourseSimulationParameters.LateRaceFatigueDriftPercent
+  commentId: P:SpartanMetrics.CourseSimulationParameters.LateRaceFatigueDriftPercent
+  id: LateRaceFatigueDriftPercent
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: LateRaceFatigueDriftPercent
+  nameWithType: CourseSimulationParameters.LateRaceFatigueDriftPercent
+  fullName: SpartanMetrics.CourseSimulationParameters.LateRaceFatigueDriftPercent
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LateRaceFatigueDriftPercent
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 52
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets linear slowdown percentage from start to finish.
+  example: []
+  syntax:
+    content: public double LateRaceFatigueDriftPercent { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property LateRaceFatigueDriftPercent As Double
+  overload: SpartanMetrics.CourseSimulationParameters.LateRaceFatigueDriftPercent*
+- uid: SpartanMetrics.CourseSimulationParameters.StandardAidStopMinutes
+  commentId: P:SpartanMetrics.CourseSimulationParameters.StandardAidStopMinutes
+  id: StandardAidStopMinutes
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: StandardAidStopMinutes
+  nameWithType: CourseSimulationParameters.StandardAidStopMinutes
+  fullName: SpartanMetrics.CourseSimulationParameters.StandardAidStopMinutes
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StandardAidStopMinutes
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 57
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets stop duration in minutes at standard checkpoints.
+  example: []
+  syntax:
+    content: public double StandardAidStopMinutes { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property StandardAidStopMinutes As Double
+  overload: SpartanMetrics.CourseSimulationParameters.StandardAidStopMinutes*
+- uid: SpartanMetrics.CourseSimulationParameters.MajorAidStopMinutes
+  commentId: P:SpartanMetrics.CourseSimulationParameters.MajorAidStopMinutes
+  id: MajorAidStopMinutes
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: MajorAidStopMinutes
+  nameWithType: CourseSimulationParameters.MajorAidStopMinutes
+  fullName: SpartanMetrics.CourseSimulationParameters.MajorAidStopMinutes
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MajorAidStopMinutes
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 62
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets stop duration in minutes at major/crew checkpoints.
+  example: []
+  syntax:
+    content: public double MajorAidStopMinutes { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property MajorAidStopMinutes As Double
+  overload: SpartanMetrics.CourseSimulationParameters.MajorAidStopMinutes*
+- uid: SpartanMetrics.CourseSimulationParameters.DaytimePeakTempC
+  commentId: P:SpartanMetrics.CourseSimulationParameters.DaytimePeakTempC
+  id: DaytimePeakTempC
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: DaytimePeakTempC
+  nameWithType: CourseSimulationParameters.DaytimePeakTempC
+  fullName: SpartanMetrics.CourseSimulationParameters.DaytimePeakTempC
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DaytimePeakTempC
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 67
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets daytime peak ambient temperature in Celsius.
+  example: []
+  syntax:
+    content: public double DaytimePeakTempC { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property DaytimePeakTempC As Double
+  overload: SpartanMetrics.CourseSimulationParameters.DaytimePeakTempC*
+- uid: SpartanMetrics.CourseSimulationParameters.NightLowTempC
+  commentId: P:SpartanMetrics.CourseSimulationParameters.NightLowTempC
+  id: NightLowTempC
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: NightLowTempC
+  nameWithType: CourseSimulationParameters.NightLowTempC
+  fullName: SpartanMetrics.CourseSimulationParameters.NightLowTempC
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NightLowTempC
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 72
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets overnight low ambient temperature in Celsius.
+  example: []
+  syntax:
+    content: public double NightLowTempC { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property NightLowTempC As Double
+  overload: SpartanMetrics.CourseSimulationParameters.NightLowTempC*
+- uid: SpartanMetrics.CourseSimulationParameters.HumidityPercent
+  commentId: P:SpartanMetrics.CourseSimulationParameters.HumidityPercent
+  id: HumidityPercent
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: HumidityPercent
+  nameWithType: CourseSimulationParameters.HumidityPercent
+  fullName: SpartanMetrics.CourseSimulationParameters.HumidityPercent
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: HumidityPercent
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 77
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets relative humidity percentage.
+  example: []
+  syntax:
+    content: public double HumidityPercent { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property HumidityPercent As Double
+  overload: SpartanMetrics.CourseSimulationParameters.HumidityPercent*
+- uid: SpartanMetrics.CourseSimulationParameters.TargetCarbsPerHourGrams
+  commentId: P:SpartanMetrics.CourseSimulationParameters.TargetCarbsPerHourGrams
+  id: TargetCarbsPerHourGrams
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: TargetCarbsPerHourGrams
+  nameWithType: CourseSimulationParameters.TargetCarbsPerHourGrams
+  fullName: SpartanMetrics.CourseSimulationParameters.TargetCarbsPerHourGrams
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TargetCarbsPerHourGrams
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 82
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets target carbohydrate intake in grams per hour.
+  example: []
+  syntax:
+    content: public double TargetCarbsPerHourGrams { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property TargetCarbsPerHourGrams As Double
+  overload: SpartanMetrics.CourseSimulationParameters.TargetCarbsPerHourGrams*
+- uid: SpartanMetrics.CourseSimulationParameters.BaseFluidPerHourMl
+  commentId: P:SpartanMetrics.CourseSimulationParameters.BaseFluidPerHourMl
+  id: BaseFluidPerHourMl
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: BaseFluidPerHourMl
+  nameWithType: CourseSimulationParameters.BaseFluidPerHourMl
+  fullName: SpartanMetrics.CourseSimulationParameters.BaseFluidPerHourMl
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BaseFluidPerHourMl
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 87
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets base fluid intake in milliliters per hour.
+  example: []
+  syntax:
+    content: public double BaseFluidPerHourMl { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property BaseFluidPerHourMl As Double
+  overload: SpartanMetrics.CourseSimulationParameters.BaseFluidPerHourMl*
+- uid: SpartanMetrics.CourseSimulationParameters.BaseSodiumPerHourMg
+  commentId: P:SpartanMetrics.CourseSimulationParameters.BaseSodiumPerHourMg
+  id: BaseSodiumPerHourMg
+  parent: SpartanMetrics.CourseSimulationParameters
+  langs:
+  - csharp
+  - vb
+  name: BaseSodiumPerHourMg
+  nameWithType: CourseSimulationParameters.BaseSodiumPerHourMg
+  fullName: SpartanMetrics.CourseSimulationParameters.BaseSodiumPerHourMg
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BaseSodiumPerHourMg
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationParameters.cs
+    startLine: 92
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets base sodium intake in milligrams per hour.
+  example: []
+  syntax:
+    content: public double BaseSodiumPerHourMg { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property BaseSodiumPerHourMg As Double
+  overload: SpartanMetrics.CourseSimulationParameters.BaseSodiumPerHourMg*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.CourseSimulationParameters.SportMode*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.SportMode
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_SportMode
+  name: SportMode
+  nameWithType: CourseSimulationParameters.SportMode
+  fullName: SpartanMetrics.CourseSimulationParameters.SportMode
+- uid: SpartanMetrics.CourseSportMode
+  commentId: T:SpartanMetrics.CourseSportMode
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSportMode.html
+  name: CourseSportMode
+  nameWithType: CourseSportMode
+  fullName: SpartanMetrics.CourseSportMode
+- uid: SpartanMetrics.CourseSimulationParameters.RaceStartDateTime*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.RaceStartDateTime
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_RaceStartDateTime
+  name: RaceStartDateTime
+  nameWithType: CourseSimulationParameters.RaceStartDateTime
+  fullName: SpartanMetrics.CourseSimulationParameters.RaceStartDateTime
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.CourseSimulationParameters.BaseFlatPaceMinPerKm*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.BaseFlatPaceMinPerKm
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_BaseFlatPaceMinPerKm
+  name: BaseFlatPaceMinPerKm
+  nameWithType: CourseSimulationParameters.BaseFlatPaceMinPerKm
+  fullName: SpartanMetrics.CourseSimulationParameters.BaseFlatPaceMinPerKm
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.CourseSimulationParameters.TargetCyclingWatts*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.TargetCyclingWatts
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_TargetCyclingWatts
+  name: TargetCyclingWatts
+  nameWithType: CourseSimulationParameters.TargetCyclingWatts
+  fullName: SpartanMetrics.CourseSimulationParameters.TargetCyclingWatts
+- uid: SpartanMetrics.CourseSimulationParameters.RiderPlusBikeMassKg*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.RiderPlusBikeMassKg
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_RiderPlusBikeMassKg
+  name: RiderPlusBikeMassKg
+  nameWithType: CourseSimulationParameters.RiderPlusBikeMassKg
+  fullName: SpartanMetrics.CourseSimulationParameters.RiderPlusBikeMassKg
+- uid: SpartanMetrics.CourseSimulationParameters.AerodynamicCdA*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.AerodynamicCdA
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_AerodynamicCdA
+  name: AerodynamicCdA
+  nameWithType: CourseSimulationParameters.AerodynamicCdA
+  fullName: SpartanMetrics.CourseSimulationParameters.AerodynamicCdA
+- uid: SpartanMetrics.CourseSimulationParameters.RollingResistanceCrr*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.RollingResistanceCrr
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_RollingResistanceCrr
+  name: RollingResistanceCrr
+  nameWithType: CourseSimulationParameters.RollingResistanceCrr
+  fullName: SpartanMetrics.CourseSimulationParameters.RollingResistanceCrr
+- uid: SpartanMetrics.CourseSimulationParameters.LateRaceFatigueDriftPercent*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.LateRaceFatigueDriftPercent
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_LateRaceFatigueDriftPercent
+  name: LateRaceFatigueDriftPercent
+  nameWithType: CourseSimulationParameters.LateRaceFatigueDriftPercent
+  fullName: SpartanMetrics.CourseSimulationParameters.LateRaceFatigueDriftPercent
+- uid: SpartanMetrics.CourseSimulationParameters.StandardAidStopMinutes*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.StandardAidStopMinutes
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_StandardAidStopMinutes
+  name: StandardAidStopMinutes
+  nameWithType: CourseSimulationParameters.StandardAidStopMinutes
+  fullName: SpartanMetrics.CourseSimulationParameters.StandardAidStopMinutes
+- uid: SpartanMetrics.CourseSimulationParameters.MajorAidStopMinutes*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.MajorAidStopMinutes
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_MajorAidStopMinutes
+  name: MajorAidStopMinutes
+  nameWithType: CourseSimulationParameters.MajorAidStopMinutes
+  fullName: SpartanMetrics.CourseSimulationParameters.MajorAidStopMinutes
+- uid: SpartanMetrics.CourseSimulationParameters.DaytimePeakTempC*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.DaytimePeakTempC
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_DaytimePeakTempC
+  name: DaytimePeakTempC
+  nameWithType: CourseSimulationParameters.DaytimePeakTempC
+  fullName: SpartanMetrics.CourseSimulationParameters.DaytimePeakTempC
+- uid: SpartanMetrics.CourseSimulationParameters.NightLowTempC*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.NightLowTempC
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_NightLowTempC
+  name: NightLowTempC
+  nameWithType: CourseSimulationParameters.NightLowTempC
+  fullName: SpartanMetrics.CourseSimulationParameters.NightLowTempC
+- uid: SpartanMetrics.CourseSimulationParameters.HumidityPercent*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.HumidityPercent
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_HumidityPercent
+  name: HumidityPercent
+  nameWithType: CourseSimulationParameters.HumidityPercent
+  fullName: SpartanMetrics.CourseSimulationParameters.HumidityPercent
+- uid: SpartanMetrics.CourseSimulationParameters.TargetCarbsPerHourGrams*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.TargetCarbsPerHourGrams
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_TargetCarbsPerHourGrams
+  name: TargetCarbsPerHourGrams
+  nameWithType: CourseSimulationParameters.TargetCarbsPerHourGrams
+  fullName: SpartanMetrics.CourseSimulationParameters.TargetCarbsPerHourGrams
+- uid: SpartanMetrics.CourseSimulationParameters.BaseFluidPerHourMl*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.BaseFluidPerHourMl
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_BaseFluidPerHourMl
+  name: BaseFluidPerHourMl
+  nameWithType: CourseSimulationParameters.BaseFluidPerHourMl
+  fullName: SpartanMetrics.CourseSimulationParameters.BaseFluidPerHourMl
+- uid: SpartanMetrics.CourseSimulationParameters.BaseSodiumPerHourMg*
+  commentId: Overload:SpartanMetrics.CourseSimulationParameters.BaseSodiumPerHourMg
+  href: SpartanMetrics.CourseSimulationParameters.html#SpartanMetrics_CourseSimulationParameters_BaseSodiumPerHourMg
+  name: BaseSodiumPerHourMg
+  nameWithType: CourseSimulationParameters.BaseSodiumPerHourMg
+  fullName: SpartanMetrics.CourseSimulationParameters.BaseSodiumPerHourMg

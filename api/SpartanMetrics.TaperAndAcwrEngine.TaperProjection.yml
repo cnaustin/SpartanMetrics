@@ -1,0 +1,841 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  commentId: T:SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  id: TaperAndAcwrEngine.TaperProjection
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.#ctor(System.Double,System.Double,System.Double,System.Double,System.String,System.Double,System.Double,System.String,System.Collections.Generic.List{SpartanMetrics.TaperAndAcwrEngine.PmcPoint})
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Acwr
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.AcwrStatus
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentAtl
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentCtl
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentTsb
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Points
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayCtl
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayTsb
+  - SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceVerdict
+  langs:
+  - csharp
+  - vb
+  name: TaperAndAcwrEngine.TaperProjection
+  nameWithType: TaperAndAcwrEngine.TaperProjection
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TaperProjection
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Encapsulates current ACWR risk status, historical/projected points, and race-day readiness.
+  example: []
+  syntax:
+    content: 'public sealed record TaperAndAcwrEngine.TaperProjection : IEquatable<TaperAndAcwrEngine.TaperProjection>'
+    content.vb: Public NotInheritable Class TaperAndAcwrEngine.TaperProjection Implements IEquatable(Of TaperAndAcwrEngine.TaperProjection)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{SpartanMetrics.TaperAndAcwrEngine.TaperProjection}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.#ctor(System.Double,System.Double,System.Double,System.Double,System.String,System.Double,System.Double,System.String,System.Collections.Generic.List{SpartanMetrics.TaperAndAcwrEngine.PmcPoint})
+  commentId: M:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.#ctor(System.Double,System.Double,System.Double,System.Double,System.String,System.Double,System.Double,System.String,System.Collections.Generic.List{SpartanMetrics.TaperAndAcwrEngine.PmcPoint})
+  id: '#ctor(System.Double,System.Double,System.Double,System.Double,System.String,System.Double,System.Double,System.String,System.Collections.Generic.List{SpartanMetrics.TaperAndAcwrEngine.PmcPoint})'
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: TaperProjection(double, double, double, double, string, double, double, string, List<PmcPoint>)
+  nameWithType: TaperAndAcwrEngine.TaperProjection.TaperProjection(double, double, double, double, string, double, double, string, List<TaperAndAcwrEngine.PmcPoint>)
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.TaperProjection(double, double, double, double, string, double, double, string, System.Collections.Generic.List<SpartanMetrics.TaperAndAcwrEngine.PmcPoint>)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Encapsulates current ACWR risk status, historical/projected points, and race-day readiness.
+  example: []
+  syntax:
+    content: public TaperProjection(double CurrentCtl, double CurrentAtl, double CurrentTsb, double Acwr, string AcwrStatus, double RaceDayCtl, double RaceDayTsb, string RaceVerdict, List<TaperAndAcwrEngine.PmcPoint> Points)
+    parameters:
+    - id: CurrentCtl
+      type: System.Double
+    - id: CurrentAtl
+      type: System.Double
+    - id: CurrentTsb
+      type: System.Double
+    - id: Acwr
+      type: System.Double
+    - id: AcwrStatus
+      type: System.String
+    - id: RaceDayCtl
+      type: System.Double
+    - id: RaceDayTsb
+      type: System.Double
+    - id: RaceVerdict
+      type: System.String
+    - id: Points
+      type: System.Collections.Generic.List{SpartanMetrics.TaperAndAcwrEngine.PmcPoint}
+    content.vb: Public Sub New(CurrentCtl As Double, CurrentAtl As Double, CurrentTsb As Double, Acwr As Double, AcwrStatus As String, RaceDayCtl As Double, RaceDayTsb As Double, RaceVerdict As String, Points As List(Of TaperAndAcwrEngine.PmcPoint))
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.#ctor*
+  nameWithType.vb: TaperAndAcwrEngine.TaperProjection.New(Double, Double, Double, Double, String, Double, Double, String, List(Of TaperAndAcwrEngine.PmcPoint))
+  fullName.vb: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.New(Double, Double, Double, Double, String, Double, Double, String, System.Collections.Generic.List(Of SpartanMetrics.TaperAndAcwrEngine.PmcPoint))
+  name.vb: New(Double, Double, Double, Double, String, Double, Double, String, List(Of PmcPoint))
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentCtl
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentCtl
+  id: CurrentCtl
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: CurrentCtl
+  nameWithType: TaperAndAcwrEngine.TaperProjection.CurrentCtl
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentCtl
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CurrentCtl
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double CurrentCtl { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CurrentCtl As Double
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentCtl*
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentAtl
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentAtl
+  id: CurrentAtl
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: CurrentAtl
+  nameWithType: TaperAndAcwrEngine.TaperProjection.CurrentAtl
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentAtl
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CurrentAtl
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double CurrentAtl { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CurrentAtl As Double
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentAtl*
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentTsb
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentTsb
+  id: CurrentTsb
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: CurrentTsb
+  nameWithType: TaperAndAcwrEngine.TaperProjection.CurrentTsb
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentTsb
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CurrentTsb
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double CurrentTsb { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CurrentTsb As Double
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentTsb*
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Acwr
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Acwr
+  id: Acwr
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: Acwr
+  nameWithType: TaperAndAcwrEngine.TaperProjection.Acwr
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Acwr
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Acwr
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double Acwr { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Acwr As Double
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Acwr*
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.AcwrStatus
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.AcwrStatus
+  id: AcwrStatus
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: AcwrStatus
+  nameWithType: TaperAndAcwrEngine.TaperProjection.AcwrStatus
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.AcwrStatus
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AcwrStatus
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string AcwrStatus { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property AcwrStatus As String
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.AcwrStatus*
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayCtl
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayCtl
+  id: RaceDayCtl
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: RaceDayCtl
+  nameWithType: TaperAndAcwrEngine.TaperProjection.RaceDayCtl
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayCtl
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceDayCtl
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double RaceDayCtl { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RaceDayCtl As Double
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayCtl*
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayTsb
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayTsb
+  id: RaceDayTsb
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: RaceDayTsb
+  nameWithType: TaperAndAcwrEngine.TaperProjection.RaceDayTsb
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayTsb
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceDayTsb
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double RaceDayTsb { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property RaceDayTsb As Double
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayTsb*
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceVerdict
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceVerdict
+  id: RaceVerdict
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: RaceVerdict
+  nameWithType: TaperAndAcwrEngine.TaperProjection.RaceVerdict
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceVerdict
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceVerdict
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string RaceVerdict { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property RaceVerdict As String
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceVerdict*
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Points
+  commentId: P:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Points
+  id: Points
+  parent: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  langs:
+  - csharp
+  - vb
+  name: Points
+  nameWithType: TaperAndAcwrEngine.TaperProjection.Points
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Points
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Points
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 17
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public List<TaperAndAcwrEngine.PmcPoint> Points { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.TaperAndAcwrEngine.PmcPoint}
+    content.vb: Public Property Points As List(Of TaperAndAcwrEngine.PmcPoint)
+  overload: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Points*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{SpartanMetrics.TaperAndAcwrEngine.TaperProjection}
+  commentId: T:System.IEquatable{SpartanMetrics.TaperAndAcwrEngine.TaperProjection}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<TaperAndAcwrEngine.TaperProjection>
+  nameWithType: IEquatable<TaperAndAcwrEngine.TaperProjection>
+  fullName: System.IEquatable<SpartanMetrics.TaperAndAcwrEngine.TaperProjection>
+  nameWithType.vb: IEquatable(Of TaperAndAcwrEngine.TaperProjection)
+  fullName.vb: System.IEquatable(Of SpartanMetrics.TaperAndAcwrEngine.TaperProjection)
+  name.vb: IEquatable(Of TaperAndAcwrEngine.TaperProjection)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+    name: TaperProjection
+    href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+    name: TaperProjection
+    href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.#ctor*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.#ctor
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection__ctor_System_Double_System_Double_System_Double_System_Double_System_String_System_Double_System_Double_System_String_System_Collections_Generic_List_SpartanMetrics_TaperAndAcwrEngine_PmcPoint__
+  name: TaperProjection
+  nameWithType: TaperAndAcwrEngine.TaperProjection.TaperProjection
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.TaperProjection
+  nameWithType.vb: TaperAndAcwrEngine.TaperProjection.New
+  fullName.vb: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.New
+  name.vb: New
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.List{SpartanMetrics.TaperAndAcwrEngine.PmcPoint}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.TaperAndAcwrEngine.PmcPoint}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<TaperAndAcwrEngine.PmcPoint>
+  nameWithType: List<TaperAndAcwrEngine.PmcPoint>
+  fullName: System.Collections.Generic.List<SpartanMetrics.TaperAndAcwrEngine.PmcPoint>
+  nameWithType.vb: List(Of TaperAndAcwrEngine.PmcPoint)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.TaperAndAcwrEngine.PmcPoint)
+  name.vb: List(Of TaperAndAcwrEngine.PmcPoint)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+    name: PmcPoint
+    href: SpartanMetrics.TaperAndAcwrEngine.PmcPoint.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+    name: PmcPoint
+    href: SpartanMetrics.TaperAndAcwrEngine.PmcPoint.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentCtl*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentCtl
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_CurrentCtl
+  name: CurrentCtl
+  nameWithType: TaperAndAcwrEngine.TaperProjection.CurrentCtl
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentCtl
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentAtl*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentAtl
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_CurrentAtl
+  name: CurrentAtl
+  nameWithType: TaperAndAcwrEngine.TaperProjection.CurrentAtl
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentAtl
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentTsb*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentTsb
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_CurrentTsb
+  name: CurrentTsb
+  nameWithType: TaperAndAcwrEngine.TaperProjection.CurrentTsb
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.CurrentTsb
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Acwr*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Acwr
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_Acwr
+  name: Acwr
+  nameWithType: TaperAndAcwrEngine.TaperProjection.Acwr
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Acwr
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.AcwrStatus*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.AcwrStatus
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_AcwrStatus
+  name: AcwrStatus
+  nameWithType: TaperAndAcwrEngine.TaperProjection.AcwrStatus
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.AcwrStatus
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayCtl*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayCtl
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_RaceDayCtl
+  name: RaceDayCtl
+  nameWithType: TaperAndAcwrEngine.TaperProjection.RaceDayCtl
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayCtl
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayTsb*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayTsb
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_RaceDayTsb
+  name: RaceDayTsb
+  nameWithType: TaperAndAcwrEngine.TaperProjection.RaceDayTsb
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceDayTsb
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceVerdict*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceVerdict
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_RaceVerdict
+  name: RaceVerdict
+  nameWithType: TaperAndAcwrEngine.TaperProjection.RaceVerdict
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.RaceVerdict
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Points*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Points
+  href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html#SpartanMetrics_TaperAndAcwrEngine_TaperProjection_Points
+  name: Points
+  nameWithType: TaperAndAcwrEngine.TaperProjection.Points
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.Points

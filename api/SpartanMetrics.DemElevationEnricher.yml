@@ -1,0 +1,1095 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.DemElevationEnricher
+  commentId: T:SpartanMetrics.DemElevationEnricher
+  id: DemElevationEnricher
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.DemElevationEnricher.BuildSampleIndices(System.Int32,System.Int32)
+  - SpartanMetrics.DemElevationEnricher.CreateClient
+  - SpartanMetrics.DemElevationEnricher.EnrichElevationAsync(SpartanMetrics.ParsedGpxCourse,System.Threading.CancellationToken)
+  - SpartanMetrics.DemElevationEnricher.FetchBatchAsync(SpartanMetrics.ParsedGpxCourse,System.Collections.Generic.List{System.Int32},System.Threading.CancellationToken)
+  - SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations(SpartanMetrics.ParsedGpxCourse,System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Double})
+  - SpartanMetrics.DemElevationEnricher.LastErrorMessage
+  - SpartanMetrics.DemElevationEnricher.SanitizeFileName(System.String)
+  - SpartanMetrics.DemElevationEnricher.SharedHttpClient
+  - SpartanMetrics.DemElevationEnricher.SyncCheckpointElevations(SpartanMetrics.ParsedGpxCourse)
+  - SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync(SpartanMetrics.ParsedGpxCourse,System.String,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: DemElevationEnricher
+  nameWithType: DemElevationEnricher
+  fullName: SpartanMetrics.DemElevationEnricher
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DemElevationEnricher
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Fetches and caches Digital Elevation Model (DEM) altitudes for 2D GPX files.
+  example: []
+  syntax:
+    content: public static class DemElevationEnricher
+    content.vb: Public Module DemElevationEnricher
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.DemElevationEnricher.SharedHttpClient
+  commentId: F:SpartanMetrics.DemElevationEnricher.SharedHttpClient
+  id: SharedHttpClient
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: SharedHttpClient
+  nameWithType: DemElevationEnricher.SharedHttpClient
+  fullName: SpartanMetrics.DemElevationEnricher.SharedHttpClient
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SharedHttpClient
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 26
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Shared HTTP client configured for DEM elevation lookups.
+  example: []
+  syntax:
+    content: private static readonly HttpClient SharedHttpClient
+    return:
+      type: System.Net.Http.HttpClient
+    content.vb: Private Shared ReadOnly SharedHttpClient As HttpClient
+- uid: SpartanMetrics.DemElevationEnricher.LastErrorMessage
+  commentId: P:SpartanMetrics.DemElevationEnricher.LastErrorMessage
+  id: LastErrorMessage
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: LastErrorMessage
+  nameWithType: DemElevationEnricher.LastErrorMessage
+  fullName: SpartanMetrics.DemElevationEnricher.LastErrorMessage
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LastErrorMessage
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 31
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets the last error message if a DEM lookup fails.
+  example: []
+  syntax:
+    content: public static string LastErrorMessage { get; private set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Shared Property LastErrorMessage As String
+  overload: SpartanMetrics.DemElevationEnricher.LastErrorMessage*
+- uid: SpartanMetrics.DemElevationEnricher.CreateClient
+  commentId: M:SpartanMetrics.DemElevationEnricher.CreateClient
+  id: CreateClient
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: CreateClient()
+  nameWithType: DemElevationEnricher.CreateClient()
+  fullName: SpartanMetrics.DemElevationEnricher.CreateClient()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateClient
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 37
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Creates an HttpClient with a valid User-Agent header.
+  example: []
+  syntax:
+    content: private static HttpClient CreateClient()
+    return:
+      type: System.Net.Http.HttpClient
+      description: Configured <xref href="System.Net.Http.HttpClient" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Private Shared Function CreateClient() As HttpClient
+  overload: SpartanMetrics.DemElevationEnricher.CreateClient*
+- uid: SpartanMetrics.DemElevationEnricher.EnrichElevationAsync(SpartanMetrics.ParsedGpxCourse,System.Threading.CancellationToken)
+  commentId: M:SpartanMetrics.DemElevationEnricher.EnrichElevationAsync(SpartanMetrics.ParsedGpxCourse,System.Threading.CancellationToken)
+  id: EnrichElevationAsync(SpartanMetrics.ParsedGpxCourse,System.Threading.CancellationToken)
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: EnrichElevationAsync(ParsedGpxCourse, CancellationToken)
+  nameWithType: DemElevationEnricher.EnrichElevationAsync(ParsedGpxCourse, CancellationToken)
+  fullName: SpartanMetrics.DemElevationEnricher.EnrichElevationAsync(SpartanMetrics.ParsedGpxCourse, System.Threading.CancellationToken)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EnrichElevationAsync
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 49
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Populates elevation values on a parsed GPX course using cached or remote SRTM data.
+  example: []
+  syntax:
+    content: public static Task<bool> EnrichElevationAsync(ParsedGpxCourse course, CancellationToken cancellationToken = default)
+    parameters:
+    - id: course
+      type: SpartanMetrics.ParsedGpxCourse
+      description: The parsed GPX course to enrich.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Optional cancellation token.
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+      description: True if elevation data was successfully applied; otherwise false.
+    content.vb: Public Shared Function EnrichElevationAsync(course As ParsedGpxCourse, cancellationToken As CancellationToken = Nothing) As Task(Of Boolean)
+  overload: SpartanMetrics.DemElevationEnricher.EnrichElevationAsync*
+- uid: SpartanMetrics.DemElevationEnricher.FetchBatchAsync(SpartanMetrics.ParsedGpxCourse,System.Collections.Generic.List{System.Int32},System.Threading.CancellationToken)
+  commentId: M:SpartanMetrics.DemElevationEnricher.FetchBatchAsync(SpartanMetrics.ParsedGpxCourse,System.Collections.Generic.List{System.Int32},System.Threading.CancellationToken)
+  id: FetchBatchAsync(SpartanMetrics.ParsedGpxCourse,System.Collections.Generic.List{System.Int32},System.Threading.CancellationToken)
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: FetchBatchAsync(ParsedGpxCourse, List<int>, CancellationToken)
+  nameWithType: DemElevationEnricher.FetchBatchAsync(ParsedGpxCourse, List<int>, CancellationToken)
+  fullName: SpartanMetrics.DemElevationEnricher.FetchBatchAsync(SpartanMetrics.ParsedGpxCourse, System.Collections.Generic.List<int>, System.Threading.CancellationToken)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FetchBatchAsync
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 97
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Fetches a single batch of DEM altitudes from Open-Meteo.
+  example: []
+  syntax:
+    content: private static Task<double[]?> FetchBatchAsync(ParsedGpxCourse course, List<int> batch, CancellationToken token)
+    parameters:
+    - id: course
+      type: SpartanMetrics.ParsedGpxCourse
+    - id: batch
+      type: System.Collections.Generic.List{System.Int32}
+    - id: token
+      type: System.Threading.CancellationToken
+    return:
+      type: System.Threading.Tasks.Task{System.Double[]}
+    content.vb: Private Shared Function FetchBatchAsync(course As ParsedGpxCourse, batch As List(Of Integer), token As CancellationToken) As Task(Of Double())
+  overload: SpartanMetrics.DemElevationEnricher.FetchBatchAsync*
+  nameWithType.vb: DemElevationEnricher.FetchBatchAsync(ParsedGpxCourse, List(Of Integer), CancellationToken)
+  fullName.vb: SpartanMetrics.DemElevationEnricher.FetchBatchAsync(SpartanMetrics.ParsedGpxCourse, System.Collections.Generic.List(Of Integer), System.Threading.CancellationToken)
+  name.vb: FetchBatchAsync(ParsedGpxCourse, List(Of Integer), CancellationToken)
+- uid: SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync(SpartanMetrics.ParsedGpxCourse,System.String,System.Threading.CancellationToken)
+  commentId: M:SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync(SpartanMetrics.ParsedGpxCourse,System.String,System.Threading.CancellationToken)
+  id: TryLoadCachedElevationsAsync(SpartanMetrics.ParsedGpxCourse,System.String,System.Threading.CancellationToken)
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: TryLoadCachedElevationsAsync(ParsedGpxCourse, string, CancellationToken)
+  nameWithType: DemElevationEnricher.TryLoadCachedElevationsAsync(ParsedGpxCourse, string, CancellationToken)
+  fullName: SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync(SpartanMetrics.ParsedGpxCourse, string, System.Threading.CancellationToken)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TryLoadCachedElevationsAsync
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 119
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Attempts to load previously cached SRTM elevations from disk.
+  example: []
+  syntax:
+    content: private static Task<bool> TryLoadCachedElevationsAsync(ParsedGpxCourse course, string cachePath, CancellationToken token)
+    parameters:
+    - id: course
+      type: SpartanMetrics.ParsedGpxCourse
+      description: Target GPX course.
+    - id: cachePath
+      type: System.String
+      description: Local cache file path.
+    - id: token
+      type: System.Threading.CancellationToken
+      description: Cancellation token.
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+      description: True if valid cached elevations were loaded; otherwise false.
+    content.vb: Private Shared Function TryLoadCachedElevationsAsync(course As ParsedGpxCourse, cachePath As String, token As CancellationToken) As Task(Of Boolean)
+  overload: SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync*
+  nameWithType.vb: DemElevationEnricher.TryLoadCachedElevationsAsync(ParsedGpxCourse, String, CancellationToken)
+  fullName.vb: SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync(SpartanMetrics.ParsedGpxCourse, String, System.Threading.CancellationToken)
+  name.vb: TryLoadCachedElevationsAsync(ParsedGpxCourse, String, CancellationToken)
+- uid: SpartanMetrics.DemElevationEnricher.BuildSampleIndices(System.Int32,System.Int32)
+  commentId: M:SpartanMetrics.DemElevationEnricher.BuildSampleIndices(System.Int32,System.Int32)
+  id: BuildSampleIndices(System.Int32,System.Int32)
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: BuildSampleIndices(int, int)
+  nameWithType: DemElevationEnricher.BuildSampleIndices(int, int)
+  fullName: SpartanMetrics.DemElevationEnricher.BuildSampleIndices(int, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BuildSampleIndices
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 151
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Selects evenly spaced trackpoint indices for batch DEM elevation lookup.
+  example: []
+  syntax:
+    content: private static List<int> BuildSampleIndices(int totalPoints, int targetSamples)
+    parameters:
+    - id: totalPoints
+      type: System.Int32
+      description: Total trackpoint count.
+    - id: targetSamples
+      type: System.Int32
+      description: Maximum sample count to request.
+    return:
+      type: System.Collections.Generic.List{System.Int32}
+      description: Ordered list of trackpoint indices.
+    content.vb: Private Shared Function BuildSampleIndices(totalPoints As Integer, targetSamples As Integer) As List(Of Integer)
+  overload: SpartanMetrics.DemElevationEnricher.BuildSampleIndices*
+  nameWithType.vb: DemElevationEnricher.BuildSampleIndices(Integer, Integer)
+  fullName.vb: SpartanMetrics.DemElevationEnricher.BuildSampleIndices(Integer, Integer)
+  name.vb: BuildSampleIndices(Integer, Integer)
+- uid: SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations(SpartanMetrics.ParsedGpxCourse,System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Double})
+  commentId: M:SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations(SpartanMetrics.ParsedGpxCourse,System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Double})
+  id: InterpolateSampledElevations(SpartanMetrics.ParsedGpxCourse,System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Double})
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: InterpolateSampledElevations(ParsedGpxCourse, List<int>, List<double>)
+  nameWithType: DemElevationEnricher.InterpolateSampledElevations(ParsedGpxCourse, List<int>, List<double>)
+  fullName: SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations(SpartanMetrics.ParsedGpxCourse, System.Collections.Generic.List<int>, System.Collections.Generic.List<double>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: InterpolateSampledElevations
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 171
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Linearly interpolates sampled DEM altitudes across intermediate trackpoints.
+  example: []
+  syntax:
+    content: private static void InterpolateSampledElevations(ParsedGpxCourse course, List<int> sampleIndices, List<double> sampledElevations)
+    parameters:
+    - id: course
+      type: SpartanMetrics.ParsedGpxCourse
+      description: Target GPX course.
+    - id: sampleIndices
+      type: System.Collections.Generic.List{System.Int32}
+      description: Sampled trackpoint indices.
+    - id: sampledElevations
+      type: System.Collections.Generic.List{System.Double}
+      description: Retrieved altitudes in meters.
+    content.vb: Private Shared Sub InterpolateSampledElevations(course As ParsedGpxCourse, sampleIndices As List(Of Integer), sampledElevations As List(Of Double))
+  overload: SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations*
+  nameWithType.vb: DemElevationEnricher.InterpolateSampledElevations(ParsedGpxCourse, List(Of Integer), List(Of Double))
+  fullName.vb: SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations(SpartanMetrics.ParsedGpxCourse, System.Collections.Generic.List(Of Integer), System.Collections.Generic.List(Of Double))
+  name.vb: InterpolateSampledElevations(ParsedGpxCourse, List(Of Integer), List(Of Double))
+- uid: SpartanMetrics.DemElevationEnricher.SyncCheckpointElevations(SpartanMetrics.ParsedGpxCourse)
+  commentId: M:SpartanMetrics.DemElevationEnricher.SyncCheckpointElevations(SpartanMetrics.ParsedGpxCourse)
+  id: SyncCheckpointElevations(SpartanMetrics.ParsedGpxCourse)
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: SyncCheckpointElevations(ParsedGpxCourse)
+  nameWithType: DemElevationEnricher.SyncCheckpointElevations(ParsedGpxCourse)
+  fullName: SpartanMetrics.DemElevationEnricher.SyncCheckpointElevations(SpartanMetrics.ParsedGpxCourse)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SyncCheckpointElevations
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 191
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Updates checkpoint altitudes from enriched trackpoint elevations.
+  example: []
+  syntax:
+    content: private static void SyncCheckpointElevations(ParsedGpxCourse course)
+    parameters:
+    - id: course
+      type: SpartanMetrics.ParsedGpxCourse
+      description: Target GPX course.
+    content.vb: Private Shared Sub SyncCheckpointElevations(course As ParsedGpxCourse)
+  overload: SpartanMetrics.DemElevationEnricher.SyncCheckpointElevations*
+- uid: SpartanMetrics.DemElevationEnricher.SanitizeFileName(System.String)
+  commentId: M:SpartanMetrics.DemElevationEnricher.SanitizeFileName(System.String)
+  id: SanitizeFileName(System.String)
+  parent: SpartanMetrics.DemElevationEnricher
+  langs:
+  - csharp
+  - vb
+  name: SanitizeFileName(string)
+  nameWithType: DemElevationEnricher.SanitizeFileName(string)
+  fullName: SpartanMetrics.DemElevationEnricher.SanitizeFileName(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SanitizeFileName
+    path: SpartanMetrics/SpartanMetrics/DemElevationEnricher.cs
+    startLine: 203
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Replaces invalid file system characters in a cache file name.
+  example: []
+  syntax:
+    content: private static string SanitizeFileName(string name)
+    parameters:
+    - id: name
+      type: System.String
+      description: Raw file name.
+    return:
+      type: System.String
+      description: Sanitized file name safe for Windows paths.
+    content.vb: Private Shared Function SanitizeFileName(name As String) As String
+  overload: SpartanMetrics.DemElevationEnricher.SanitizeFileName*
+  nameWithType.vb: DemElevationEnricher.SanitizeFileName(String)
+  fullName.vb: SpartanMetrics.DemElevationEnricher.SanitizeFileName(String)
+  name.vb: SanitizeFileName(String)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Net.Http.HttpClient
+  commentId: T:System.Net.Http.HttpClient
+  parent: System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.httpclient
+  name: HttpClient
+  nameWithType: HttpClient
+  fullName: System.Net.Http.HttpClient
+- uid: System.Net.Http
+  commentId: N:System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Net.Http
+  nameWithType: System.Net.Http
+  fullName: System.Net.Http
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+- uid: SpartanMetrics.DemElevationEnricher.LastErrorMessage*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.LastErrorMessage
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_LastErrorMessage
+  name: LastErrorMessage
+  nameWithType: DemElevationEnricher.LastErrorMessage
+  fullName: SpartanMetrics.DemElevationEnricher.LastErrorMessage
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.DemElevationEnricher.CreateClient*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.CreateClient
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_CreateClient
+  name: CreateClient
+  nameWithType: DemElevationEnricher.CreateClient
+  fullName: SpartanMetrics.DemElevationEnricher.CreateClient
+- uid: SpartanMetrics.DemElevationEnricher.EnrichElevationAsync*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.EnrichElevationAsync
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_EnrichElevationAsync_SpartanMetrics_ParsedGpxCourse_System_Threading_CancellationToken_
+  name: EnrichElevationAsync
+  nameWithType: DemElevationEnricher.EnrichElevationAsync
+  fullName: SpartanMetrics.DemElevationEnricher.EnrichElevationAsync
+- uid: SpartanMetrics.ParsedGpxCourse
+  commentId: T:SpartanMetrics.ParsedGpxCourse
+  parent: SpartanMetrics
+  href: SpartanMetrics.ParsedGpxCourse.html
+  name: ParsedGpxCourse
+  nameWithType: ParsedGpxCourse
+  fullName: SpartanMetrics.ParsedGpxCourse
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{System.Boolean}
+  commentId: T:System.Threading.Tasks.Task{System.Boolean}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<bool>
+  nameWithType: Task<bool>
+  fullName: System.Threading.Tasks.Task<bool>
+  nameWithType.vb: Task(Of Boolean)
+  fullName.vb: System.Threading.Tasks.Task(Of Boolean)
+  name.vb: Task(Of Boolean)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: SpartanMetrics.DemElevationEnricher.FetchBatchAsync*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.FetchBatchAsync
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_FetchBatchAsync_SpartanMetrics_ParsedGpxCourse_System_Collections_Generic_List_System_Int32__System_Threading_CancellationToken_
+  name: FetchBatchAsync
+  nameWithType: DemElevationEnricher.FetchBatchAsync
+  fullName: SpartanMetrics.DemElevationEnricher.FetchBatchAsync
+- uid: System.Collections.Generic.List{System.Int32}
+  commentId: T:System.Collections.Generic.List{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<int>
+  nameWithType: List<int>
+  fullName: System.Collections.Generic.List<int>
+  nameWithType.vb: List(Of Integer)
+  fullName.vb: System.Collections.Generic.List(Of Integer)
+  name.vb: List(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Threading.Tasks.Task{System.Double[]}
+  commentId: T:System.Threading.Tasks.Task{System.Double[]}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<double[]>
+  nameWithType: Task<double[]>
+  fullName: System.Threading.Tasks.Task<double[]>
+  nameWithType.vb: Task(Of Double())
+  fullName.vb: System.Threading.Tasks.Task(Of Double())
+  name.vb: Task(Of Double())
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '['
+  - name: ']'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: (
+  - name: )
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_TryLoadCachedElevationsAsync_SpartanMetrics_ParsedGpxCourse_System_String_System_Threading_CancellationToken_
+  name: TryLoadCachedElevationsAsync
+  nameWithType: DemElevationEnricher.TryLoadCachedElevationsAsync
+  fullName: SpartanMetrics.DemElevationEnricher.TryLoadCachedElevationsAsync
+- uid: SpartanMetrics.DemElevationEnricher.BuildSampleIndices*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.BuildSampleIndices
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_BuildSampleIndices_System_Int32_System_Int32_
+  name: BuildSampleIndices
+  nameWithType: DemElevationEnricher.BuildSampleIndices
+  fullName: SpartanMetrics.DemElevationEnricher.BuildSampleIndices
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_InterpolateSampledElevations_SpartanMetrics_ParsedGpxCourse_System_Collections_Generic_List_System_Int32__System_Collections_Generic_List_System_Double__
+  name: InterpolateSampledElevations
+  nameWithType: DemElevationEnricher.InterpolateSampledElevations
+  fullName: SpartanMetrics.DemElevationEnricher.InterpolateSampledElevations
+- uid: System.Collections.Generic.List{System.Double}
+  commentId: T:System.Collections.Generic.List{System.Double}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<double>
+  nameWithType: List<double>
+  fullName: System.Collections.Generic.List<double>
+  nameWithType.vb: List(Of Double)
+  fullName.vb: System.Collections.Generic.List(Of Double)
+  name.vb: List(Of Double)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: SpartanMetrics.DemElevationEnricher.SyncCheckpointElevations*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.SyncCheckpointElevations
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_SyncCheckpointElevations_SpartanMetrics_ParsedGpxCourse_
+  name: SyncCheckpointElevations
+  nameWithType: DemElevationEnricher.SyncCheckpointElevations
+  fullName: SpartanMetrics.DemElevationEnricher.SyncCheckpointElevations
+- uid: SpartanMetrics.DemElevationEnricher.SanitizeFileName*
+  commentId: Overload:SpartanMetrics.DemElevationEnricher.SanitizeFileName
+  href: SpartanMetrics.DemElevationEnricher.html#SpartanMetrics_DemElevationEnricher_SanitizeFileName_System_String_
+  name: SanitizeFileName
+  nameWithType: DemElevationEnricher.SanitizeFileName
+  fullName: SpartanMetrics.DemElevationEnricher.SanitizeFileName

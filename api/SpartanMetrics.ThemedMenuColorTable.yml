@@ -1,0 +1,1545 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.ThemedMenuColorTable
+  commentId: T:SpartanMetrics.ThemedMenuColorTable
+  id: ThemedMenuColorTable
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.ThemedMenuColorTable.#ctor(SpartanMetrics.AppTheme,System.Boolean)
+  - SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon(System.Boolean)
+  - SpartanMetrics.ThemedMenuColorTable.CreateLifeCalendarIcon
+  - SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientBegin
+  - SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientEnd
+  - SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientMiddle
+  - SpartanMetrics.ThemedMenuColorTable.MenuBorder
+  - SpartanMetrics.ThemedMenuColorTable.MenuItemBorder
+  - SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientBegin
+  - SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientEnd
+  - SpartanMetrics.ThemedMenuColorTable.MenuItemSelected
+  - SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientBegin
+  - SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientEnd
+  - SpartanMetrics.ThemedMenuColorTable.MenuStripGradientBegin
+  - SpartanMetrics.ThemedMenuColorTable.MenuStripGradientEnd
+  - SpartanMetrics.ThemedMenuColorTable.palette
+  - SpartanMetrics.ThemedMenuColorTable.ToolStripDropDownBackground
+  langs:
+  - csharp
+  - vb
+  name: ThemedMenuColorTable
+  nameWithType: ThemedMenuColorTable
+  fullName: SpartanMetrics.ThemedMenuColorTable
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ThemedMenuColorTable
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1914
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Custom color table for  so hover highlights and dropdown borders match the active theme.
+  example: []
+  syntax:
+    content: 'internal sealed class ThemedMenuColorTable : ProfessionalColorTable'
+    content.vb: Friend NotInheritable Class ThemedMenuColorTable Inherits ProfessionalColorTable
+  inheritance:
+  - System.Object
+  - System.Windows.Forms.ProfessionalColorTable
+  inheritedMembers:
+  - System.Windows.Forms.ProfessionalColorTable.UseSystemColors
+  - System.Windows.Forms.ProfessionalColorTable.ButtonSelectedHighlight
+  - System.Windows.Forms.ProfessionalColorTable.ButtonSelectedHighlightBorder
+  - System.Windows.Forms.ProfessionalColorTable.ButtonPressedHighlight
+  - System.Windows.Forms.ProfessionalColorTable.ButtonPressedHighlightBorder
+  - System.Windows.Forms.ProfessionalColorTable.ButtonCheckedHighlight
+  - System.Windows.Forms.ProfessionalColorTable.ButtonCheckedHighlightBorder
+  - System.Windows.Forms.ProfessionalColorTable.ButtonPressedBorder
+  - System.Windows.Forms.ProfessionalColorTable.ButtonSelectedBorder
+  - System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientMiddle
+  - System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientMiddle
+  - System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientMiddle
+  - System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.CheckBackground
+  - System.Windows.Forms.ProfessionalColorTable.CheckSelectedBackground
+  - System.Windows.Forms.ProfessionalColorTable.CheckPressedBackground
+  - System.Windows.Forms.ProfessionalColorTable.GripDark
+  - System.Windows.Forms.ProfessionalColorTable.GripLight
+  - System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientMiddle
+  - System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientMiddle
+  - System.Windows.Forms.ProfessionalColorTable.RaftingContainerGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.RaftingContainerGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.SeparatorDark
+  - System.Windows.Forms.ProfessionalColorTable.SeparatorLight
+  - System.Windows.Forms.ProfessionalColorTable.StatusStripBorder
+  - System.Windows.Forms.ProfessionalColorTable.StatusStripGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.StatusStripGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.ToolStripBorder
+  - System.Windows.Forms.ProfessionalColorTable.ToolStripGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.ToolStripGradientMiddle
+  - System.Windows.Forms.ProfessionalColorTable.ToolStripGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.ToolStripContentPanelGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.ToolStripContentPanelGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.ToolStripPanelGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.ToolStripPanelGradientEnd
+  - System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientBegin
+  - System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientMiddle
+  - System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientEnd
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.ThemedMenuColorTable.palette
+  commentId: F:SpartanMetrics.ThemedMenuColorTable.palette
+  id: palette
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: palette
+  nameWithType: ThemedMenuColorTable.palette
+  fullName: SpartanMetrics.ThemedMenuColorTable.palette
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: palette
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1915
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private readonly ThemePalette palette
+    return:
+      type: SpartanMetrics.ThemePalette
+    content.vb: Private ReadOnly palette As ThemePalette
+- uid: SpartanMetrics.ThemedMenuColorTable.#ctor(SpartanMetrics.AppTheme,System.Boolean)
+  commentId: M:SpartanMetrics.ThemedMenuColorTable.#ctor(SpartanMetrics.AppTheme,System.Boolean)
+  id: '#ctor(SpartanMetrics.AppTheme,System.Boolean)'
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: ThemedMenuColorTable(AppTheme, bool)
+  nameWithType: ThemedMenuColorTable.ThemedMenuColorTable(AppTheme, bool)
+  fullName: SpartanMetrics.ThemedMenuColorTable.ThemedMenuColorTable(SpartanMetrics.AppTheme, bool)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1920
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Initializes a new instance of the  class.
+  example: []
+  syntax:
+    content: public ThemedMenuColorTable(AppTheme activeTheme, bool darkMode)
+    parameters:
+    - id: activeTheme
+      type: SpartanMetrics.AppTheme
+    - id: darkMode
+      type: System.Boolean
+    content.vb: Public Sub New(activeTheme As AppTheme, darkMode As Boolean)
+  overload: SpartanMetrics.ThemedMenuColorTable.#ctor*
+  nameWithType.vb: ThemedMenuColorTable.New(AppTheme, Boolean)
+  fullName.vb: SpartanMetrics.ThemedMenuColorTable.New(SpartanMetrics.AppTheme, Boolean)
+  name.vb: New(AppTheme, Boolean)
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientBegin
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuStripGradientBegin
+  id: MenuStripGradientBegin
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuStripGradientBegin
+  nameWithType: ThemedMenuColorTable.MenuStripGradientBegin
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientBegin
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuStripGradientBegin
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1925
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuStripGradientBegin</code>.
+  example: []
+  syntax:
+    content: public override Color MenuStripGradientBegin { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuStripGradientBegin As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuStripGradientBegin
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientBegin*
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientEnd
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuStripGradientEnd
+  id: MenuStripGradientEnd
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuStripGradientEnd
+  nameWithType: ThemedMenuColorTable.MenuStripGradientEnd
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientEnd
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuStripGradientEnd
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1930
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuStripGradientEnd</code>.
+  example: []
+  syntax:
+    content: public override Color MenuStripGradientEnd { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuStripGradientEnd As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuStripGradientEnd
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientEnd*
+- uid: SpartanMetrics.ThemedMenuColorTable.ToolStripDropDownBackground
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.ToolStripDropDownBackground
+  id: ToolStripDropDownBackground
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: ToolStripDropDownBackground
+  nameWithType: ThemedMenuColorTable.ToolStripDropDownBackground
+  fullName: SpartanMetrics.ThemedMenuColorTable.ToolStripDropDownBackground
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ToolStripDropDownBackground
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1935
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>ToolStripDropDownBackground</code>.
+  example: []
+  syntax:
+    content: public override Color ToolStripDropDownBackground { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property ToolStripDropDownBackground As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.ToolStripDropDownBackground
+  overload: SpartanMetrics.ThemedMenuColorTable.ToolStripDropDownBackground*
+- uid: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientBegin
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientBegin
+  id: ImageMarginGradientBegin
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: ImageMarginGradientBegin
+  nameWithType: ThemedMenuColorTable.ImageMarginGradientBegin
+  fullName: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientBegin
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ImageMarginGradientBegin
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1940
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>ImageMarginGradientBegin</code>.
+  example: []
+  syntax:
+    content: public override Color ImageMarginGradientBegin { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property ImageMarginGradientBegin As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientBegin
+  overload: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientBegin*
+- uid: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientMiddle
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientMiddle
+  id: ImageMarginGradientMiddle
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: ImageMarginGradientMiddle
+  nameWithType: ThemedMenuColorTable.ImageMarginGradientMiddle
+  fullName: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientMiddle
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ImageMarginGradientMiddle
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1945
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>ImageMarginGradientMiddle</code>.
+  example: []
+  syntax:
+    content: public override Color ImageMarginGradientMiddle { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property ImageMarginGradientMiddle As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientMiddle
+  overload: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientMiddle*
+- uid: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientEnd
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientEnd
+  id: ImageMarginGradientEnd
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: ImageMarginGradientEnd
+  nameWithType: ThemedMenuColorTable.ImageMarginGradientEnd
+  fullName: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientEnd
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ImageMarginGradientEnd
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1950
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>ImageMarginGradientEnd</code>.
+  example: []
+  syntax:
+    content: public override Color ImageMarginGradientEnd { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property ImageMarginGradientEnd As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientEnd
+  overload: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientEnd*
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuBorder
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuBorder
+  id: MenuBorder
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuBorder
+  nameWithType: ThemedMenuColorTable.MenuBorder
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuBorder
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuBorder
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1955
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuBorder</code>.
+  example: []
+  syntax:
+    content: public override Color MenuBorder { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuBorder As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuBorder
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuBorder*
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemBorder
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuItemBorder
+  id: MenuItemBorder
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuItemBorder
+  nameWithType: ThemedMenuColorTable.MenuItemBorder
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemBorder
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuItemBorder
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1960
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuItemBorder</code>.
+  example: []
+  syntax:
+    content: public override Color MenuItemBorder { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuItemBorder As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuItemBorder
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuItemBorder*
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemSelected
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuItemSelected
+  id: MenuItemSelected
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuItemSelected
+  nameWithType: ThemedMenuColorTable.MenuItemSelected
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemSelected
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuItemSelected
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1965
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuItemSelected</code>.
+  example: []
+  syntax:
+    content: public override Color MenuItemSelected { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuItemSelected As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuItemSelected
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuItemSelected*
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientBegin
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientBegin
+  id: MenuItemSelectedGradientBegin
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuItemSelectedGradientBegin
+  nameWithType: ThemedMenuColorTable.MenuItemSelectedGradientBegin
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientBegin
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuItemSelectedGradientBegin
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1970
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuItemSelectedGradientBegin</code>.
+  example: []
+  syntax:
+    content: public override Color MenuItemSelectedGradientBegin { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuItemSelectedGradientBegin As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuItemSelectedGradientBegin
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientBegin*
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientEnd
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientEnd
+  id: MenuItemSelectedGradientEnd
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuItemSelectedGradientEnd
+  nameWithType: ThemedMenuColorTable.MenuItemSelectedGradientEnd
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientEnd
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuItemSelectedGradientEnd
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1975
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuItemSelectedGradientEnd</code>.
+  example: []
+  syntax:
+    content: public override Color MenuItemSelectedGradientEnd { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuItemSelectedGradientEnd As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuItemSelectedGradientEnd
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientEnd*
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientBegin
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientBegin
+  id: MenuItemPressedGradientBegin
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuItemPressedGradientBegin
+  nameWithType: ThemedMenuColorTable.MenuItemPressedGradientBegin
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientBegin
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuItemPressedGradientBegin
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1980
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuItemPressedGradientBegin</code>.
+  example: []
+  syntax:
+    content: public override Color MenuItemPressedGradientBegin { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuItemPressedGradientBegin As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientBegin
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientBegin*
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientEnd
+  commentId: P:SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientEnd
+  id: MenuItemPressedGradientEnd
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: MenuItemPressedGradientEnd
+  nameWithType: ThemedMenuColorTable.MenuItemPressedGradientEnd
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientEnd
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MenuItemPressedGradientEnd
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1985
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>MenuItemPressedGradientEnd</code>.
+  example: []
+  syntax:
+    content: public override Color MenuItemPressedGradientEnd { get; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Overrides ReadOnly Property MenuItemPressedGradientEnd As Color
+  overridden: System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientEnd
+  overload: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientEnd*
+- uid: SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon(System.Boolean)
+  commentId: M:SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon(System.Boolean)
+  id: CreateCompactFlagIcon(System.Boolean)
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: CreateCompactFlagIcon(bool)
+  nameWithType: ThemedMenuColorTable.CreateCompactFlagIcon(bool)
+  fullName: SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon(bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateCompactFlagIcon
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 1995
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>CreateCompactFlagIcon</code>.
+  example: []
+  syntax:
+    content: private static Bitmap CreateCompactFlagIcon(bool usa)
+    parameters:
+    - id: usa
+      type: System.Boolean
+      description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> to draw the USA flag; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> for Greece.
+    return:
+      type: System.Drawing.Bitmap
+      description: A 28x28 <xref href="System.Drawing.Bitmap" data-throw-if-not-resolved="false"></xref> flag icon.
+    content.vb: Private Shared Function CreateCompactFlagIcon(usa As Boolean) As Bitmap
+  overload: SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon*
+  nameWithType.vb: ThemedMenuColorTable.CreateCompactFlagIcon(Boolean)
+  fullName.vb: SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon(Boolean)
+  name.vb: CreateCompactFlagIcon(Boolean)
+- uid: SpartanMetrics.ThemedMenuColorTable.CreateLifeCalendarIcon
+  commentId: M:SpartanMetrics.ThemedMenuColorTable.CreateLifeCalendarIcon
+  id: CreateLifeCalendarIcon
+  parent: SpartanMetrics.ThemedMenuColorTable
+  langs:
+  - csharp
+  - vb
+  name: CreateLifeCalendarIcon()
+  nameWithType: ThemedMenuColorTable.CreateLifeCalendarIcon()
+  fullName: SpartanMetrics.ThemedMenuColorTable.CreateLifeCalendarIcon()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateLifeCalendarIcon
+    path: SpartanMetrics/SpartanMetrics/MainForm.MenuAndImports.cs
+    startLine: 2031
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Renders a 28x28 crisp vector calendar icon for the top-level Life &amp; Training Calendar menu item.
+  example: []
+  syntax:
+    content: private static Bitmap CreateLifeCalendarIcon()
+    return:
+      type: System.Drawing.Bitmap
+      description: A 28x28 <xref href="System.Drawing.Bitmap" data-throw-if-not-resolved="false"></xref> calendar icon.
+    content.vb: Private Shared Function CreateLifeCalendarIcon() As Bitmap
+  overload: SpartanMetrics.ThemedMenuColorTable.CreateLifeCalendarIcon*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Windows.Forms.ProfessionalColorTable
+  commentId: T:System.Windows.Forms.ProfessionalColorTable
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable
+  name: ProfessionalColorTable
+  nameWithType: ProfessionalColorTable
+  fullName: System.Windows.Forms.ProfessionalColorTable
+- uid: System.Windows.Forms.ProfessionalColorTable.UseSystemColors
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.UseSystemColors
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.usesystemcolors
+  name: UseSystemColors
+  nameWithType: ProfessionalColorTable.UseSystemColors
+  fullName: System.Windows.Forms.ProfessionalColorTable.UseSystemColors
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedHighlight
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonSelectedHighlight
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonselectedhighlight
+  name: ButtonSelectedHighlight
+  nameWithType: ProfessionalColorTable.ButtonSelectedHighlight
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedHighlight
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedHighlightBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonSelectedHighlightBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonselectedhighlightborder
+  name: ButtonSelectedHighlightBorder
+  nameWithType: ProfessionalColorTable.ButtonSelectedHighlightBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedHighlightBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonPressedHighlight
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonPressedHighlight
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonpressedhighlight
+  name: ButtonPressedHighlight
+  nameWithType: ProfessionalColorTable.ButtonPressedHighlight
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonPressedHighlight
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonPressedHighlightBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonPressedHighlightBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonpressedhighlightborder
+  name: ButtonPressedHighlightBorder
+  nameWithType: ProfessionalColorTable.ButtonPressedHighlightBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonPressedHighlightBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedHighlight
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonCheckedHighlight
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttoncheckedhighlight
+  name: ButtonCheckedHighlight
+  nameWithType: ProfessionalColorTable.ButtonCheckedHighlight
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedHighlight
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedHighlightBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonCheckedHighlightBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttoncheckedhighlightborder
+  name: ButtonCheckedHighlightBorder
+  nameWithType: ProfessionalColorTable.ButtonCheckedHighlightBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedHighlightBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonPressedBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonPressedBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonpressedborder
+  name: ButtonPressedBorder
+  nameWithType: ProfessionalColorTable.ButtonPressedBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonPressedBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonSelectedBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonselectedborder
+  name: ButtonSelectedBorder
+  nameWithType: ProfessionalColorTable.ButtonSelectedBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttoncheckedgradientbegin
+  name: ButtonCheckedGradientBegin
+  nameWithType: ProfessionalColorTable.ButtonCheckedGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientMiddle
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientMiddle
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttoncheckedgradientmiddle
+  name: ButtonCheckedGradientMiddle
+  nameWithType: ProfessionalColorTable.ButtonCheckedGradientMiddle
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientMiddle
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttoncheckedgradientend
+  name: ButtonCheckedGradientEnd
+  nameWithType: ProfessionalColorTable.ButtonCheckedGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonCheckedGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonselectedgradientbegin
+  name: ButtonSelectedGradientBegin
+  nameWithType: ProfessionalColorTable.ButtonSelectedGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientMiddle
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientMiddle
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonselectedgradientmiddle
+  name: ButtonSelectedGradientMiddle
+  nameWithType: ProfessionalColorTable.ButtonSelectedGradientMiddle
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientMiddle
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonselectedgradientend
+  name: ButtonSelectedGradientEnd
+  nameWithType: ProfessionalColorTable.ButtonSelectedGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonSelectedGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonpressedgradientbegin
+  name: ButtonPressedGradientBegin
+  nameWithType: ProfessionalColorTable.ButtonPressedGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientMiddle
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientMiddle
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonpressedgradientmiddle
+  name: ButtonPressedGradientMiddle
+  nameWithType: ProfessionalColorTable.ButtonPressedGradientMiddle
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientMiddle
+- uid: System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.buttonpressedgradientend
+  name: ButtonPressedGradientEnd
+  nameWithType: ProfessionalColorTable.ButtonPressedGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.ButtonPressedGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.CheckBackground
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.CheckBackground
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.checkbackground
+  name: CheckBackground
+  nameWithType: ProfessionalColorTable.CheckBackground
+  fullName: System.Windows.Forms.ProfessionalColorTable.CheckBackground
+- uid: System.Windows.Forms.ProfessionalColorTable.CheckSelectedBackground
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.CheckSelectedBackground
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.checkselectedbackground
+  name: CheckSelectedBackground
+  nameWithType: ProfessionalColorTable.CheckSelectedBackground
+  fullName: System.Windows.Forms.ProfessionalColorTable.CheckSelectedBackground
+- uid: System.Windows.Forms.ProfessionalColorTable.CheckPressedBackground
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.CheckPressedBackground
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.checkpressedbackground
+  name: CheckPressedBackground
+  nameWithType: ProfessionalColorTable.CheckPressedBackground
+  fullName: System.Windows.Forms.ProfessionalColorTable.CheckPressedBackground
+- uid: System.Windows.Forms.ProfessionalColorTable.GripDark
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.GripDark
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.gripdark
+  name: GripDark
+  nameWithType: ProfessionalColorTable.GripDark
+  fullName: System.Windows.Forms.ProfessionalColorTable.GripDark
+- uid: System.Windows.Forms.ProfessionalColorTable.GripLight
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.GripLight
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.griplight
+  name: GripLight
+  nameWithType: ProfessionalColorTable.GripLight
+  fullName: System.Windows.Forms.ProfessionalColorTable.GripLight
+- uid: System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.imagemarginrevealedgradientbegin
+  name: ImageMarginRevealedGradientBegin
+  nameWithType: ProfessionalColorTable.ImageMarginRevealedGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientMiddle
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientMiddle
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.imagemarginrevealedgradientmiddle
+  name: ImageMarginRevealedGradientMiddle
+  nameWithType: ProfessionalColorTable.ImageMarginRevealedGradientMiddle
+  fullName: System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientMiddle
+- uid: System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.imagemarginrevealedgradientend
+  name: ImageMarginRevealedGradientEnd
+  nameWithType: ProfessionalColorTable.ImageMarginRevealedGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.ImageMarginRevealedGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientMiddle
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientMiddle
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menuitempressedgradientmiddle
+  name: MenuItemPressedGradientMiddle
+  nameWithType: ProfessionalColorTable.MenuItemPressedGradientMiddle
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientMiddle
+- uid: System.Windows.Forms.ProfessionalColorTable.RaftingContainerGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.RaftingContainerGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.raftingcontainergradientbegin
+  name: RaftingContainerGradientBegin
+  nameWithType: ProfessionalColorTable.RaftingContainerGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.RaftingContainerGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.RaftingContainerGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.RaftingContainerGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.raftingcontainergradientend
+  name: RaftingContainerGradientEnd
+  nameWithType: ProfessionalColorTable.RaftingContainerGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.RaftingContainerGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.SeparatorDark
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.SeparatorDark
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.separatordark
+  name: SeparatorDark
+  nameWithType: ProfessionalColorTable.SeparatorDark
+  fullName: System.Windows.Forms.ProfessionalColorTable.SeparatorDark
+- uid: System.Windows.Forms.ProfessionalColorTable.SeparatorLight
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.SeparatorLight
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.separatorlight
+  name: SeparatorLight
+  nameWithType: ProfessionalColorTable.SeparatorLight
+  fullName: System.Windows.Forms.ProfessionalColorTable.SeparatorLight
+- uid: System.Windows.Forms.ProfessionalColorTable.StatusStripBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.StatusStripBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.statusstripborder
+  name: StatusStripBorder
+  nameWithType: ProfessionalColorTable.StatusStripBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.StatusStripBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.StatusStripGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.StatusStripGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.statusstripgradientbegin
+  name: StatusStripGradientBegin
+  nameWithType: ProfessionalColorTable.StatusStripGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.StatusStripGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.StatusStripGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.StatusStripGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.statusstripgradientend
+  name: StatusStripGradientEnd
+  nameWithType: ProfessionalColorTable.StatusStripGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.StatusStripGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstripborder
+  name: ToolStripBorder
+  nameWithType: ProfessionalColorTable.ToolStripBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstripgradientbegin
+  name: ToolStripGradientBegin
+  nameWithType: ProfessionalColorTable.ToolStripGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripGradientMiddle
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripGradientMiddle
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstripgradientmiddle
+  name: ToolStripGradientMiddle
+  nameWithType: ProfessionalColorTable.ToolStripGradientMiddle
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripGradientMiddle
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstripgradientend
+  name: ToolStripGradientEnd
+  nameWithType: ProfessionalColorTable.ToolStripGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripContentPanelGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripContentPanelGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstripcontentpanelgradientbegin
+  name: ToolStripContentPanelGradientBegin
+  nameWithType: ProfessionalColorTable.ToolStripContentPanelGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripContentPanelGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripContentPanelGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripContentPanelGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstripcontentpanelgradientend
+  name: ToolStripContentPanelGradientEnd
+  nameWithType: ProfessionalColorTable.ToolStripContentPanelGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripContentPanelGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripPanelGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripPanelGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstrippanelgradientbegin
+  name: ToolStripPanelGradientBegin
+  nameWithType: ProfessionalColorTable.ToolStripPanelGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripPanelGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripPanelGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripPanelGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstrippanelgradientend
+  name: ToolStripPanelGradientEnd
+  nameWithType: ProfessionalColorTable.ToolStripPanelGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripPanelGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.overflowbuttongradientbegin
+  name: OverflowButtonGradientBegin
+  nameWithType: ProfessionalColorTable.OverflowButtonGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientMiddle
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientMiddle
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.overflowbuttongradientmiddle
+  name: OverflowButtonGradientMiddle
+  nameWithType: ProfessionalColorTable.OverflowButtonGradientMiddle
+  fullName: System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientMiddle
+- uid: System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.overflowbuttongradientend
+  name: OverflowButtonGradientEnd
+  nameWithType: ProfessionalColorTable.OverflowButtonGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.OverflowButtonGradientEnd
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Windows.Forms
+  commentId: N:System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Windows.Forms
+  nameWithType: System.Windows.Forms
+  fullName: System.Windows.Forms
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+- uid: SpartanMetrics.ThemePalette
+  commentId: T:SpartanMetrics.ThemePalette
+  parent: SpartanMetrics
+  href: SpartanMetrics.ThemePalette.html
+  name: ThemePalette
+  nameWithType: ThemePalette
+  fullName: SpartanMetrics.ThemePalette
+- uid: SpartanMetrics.ThemedMenuColorTable.#ctor*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.#ctor
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable__ctor_SpartanMetrics_AppTheme_System_Boolean_
+  name: ThemedMenuColorTable
+  nameWithType: ThemedMenuColorTable.ThemedMenuColorTable
+  fullName: SpartanMetrics.ThemedMenuColorTable.ThemedMenuColorTable
+  nameWithType.vb: ThemedMenuColorTable.New
+  fullName.vb: SpartanMetrics.ThemedMenuColorTable.New
+  name.vb: New
+- uid: SpartanMetrics.AppTheme
+  commentId: T:SpartanMetrics.AppTheme
+  parent: SpartanMetrics
+  href: SpartanMetrics.AppTheme.html
+  name: AppTheme
+  nameWithType: AppTheme
+  fullName: SpartanMetrics.AppTheme
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuStripGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuStripGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menustripgradientbegin
+  name: MenuStripGradientBegin
+  nameWithType: ProfessionalColorTable.MenuStripGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuStripGradientBegin
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientBegin*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuStripGradientBegin
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuStripGradientBegin
+  name: MenuStripGradientBegin
+  nameWithType: ThemedMenuColorTable.MenuStripGradientBegin
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientBegin
+- uid: System.Drawing.Color
+  commentId: T:System.Drawing.Color
+  parent: System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.drawing.color
+  name: Color
+  nameWithType: Color
+  fullName: System.Drawing.Color
+- uid: System.Drawing
+  commentId: N:System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Drawing
+  nameWithType: System.Drawing
+  fullName: System.Drawing
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuStripGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuStripGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menustripgradientend
+  name: MenuStripGradientEnd
+  nameWithType: ProfessionalColorTable.MenuStripGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuStripGradientEnd
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientEnd*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuStripGradientEnd
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuStripGradientEnd
+  name: MenuStripGradientEnd
+  nameWithType: ThemedMenuColorTable.MenuStripGradientEnd
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuStripGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.ToolStripDropDownBackground
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ToolStripDropDownBackground
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.toolstripdropdownbackground
+  name: ToolStripDropDownBackground
+  nameWithType: ProfessionalColorTable.ToolStripDropDownBackground
+  fullName: System.Windows.Forms.ProfessionalColorTable.ToolStripDropDownBackground
+- uid: SpartanMetrics.ThemedMenuColorTable.ToolStripDropDownBackground*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.ToolStripDropDownBackground
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_ToolStripDropDownBackground
+  name: ToolStripDropDownBackground
+  nameWithType: ThemedMenuColorTable.ToolStripDropDownBackground
+  fullName: SpartanMetrics.ThemedMenuColorTable.ToolStripDropDownBackground
+- uid: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.imagemargingradientbegin
+  name: ImageMarginGradientBegin
+  nameWithType: ProfessionalColorTable.ImageMarginGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientBegin
+- uid: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientBegin*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientBegin
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_ImageMarginGradientBegin
+  name: ImageMarginGradientBegin
+  nameWithType: ThemedMenuColorTable.ImageMarginGradientBegin
+  fullName: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientMiddle
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientMiddle
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.imagemargingradientmiddle
+  name: ImageMarginGradientMiddle
+  nameWithType: ProfessionalColorTable.ImageMarginGradientMiddle
+  fullName: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientMiddle
+- uid: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientMiddle*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientMiddle
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_ImageMarginGradientMiddle
+  name: ImageMarginGradientMiddle
+  nameWithType: ThemedMenuColorTable.ImageMarginGradientMiddle
+  fullName: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientMiddle
+- uid: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.imagemargingradientend
+  name: ImageMarginGradientEnd
+  nameWithType: ProfessionalColorTable.ImageMarginGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.ImageMarginGradientEnd
+- uid: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientEnd*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientEnd
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_ImageMarginGradientEnd
+  name: ImageMarginGradientEnd
+  nameWithType: ThemedMenuColorTable.ImageMarginGradientEnd
+  fullName: SpartanMetrics.ThemedMenuColorTable.ImageMarginGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menuborder
+  name: MenuBorder
+  nameWithType: ProfessionalColorTable.MenuBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuBorder
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuBorder*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuBorder
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuBorder
+  name: MenuBorder
+  nameWithType: ThemedMenuColorTable.MenuBorder
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuItemBorder
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuItemBorder
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menuitemborder
+  name: MenuItemBorder
+  nameWithType: ProfessionalColorTable.MenuItemBorder
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuItemBorder
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemBorder*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuItemBorder
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuItemBorder
+  name: MenuItemBorder
+  nameWithType: ThemedMenuColorTable.MenuItemBorder
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemBorder
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuItemSelected
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuItemSelected
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menuitemselected
+  name: MenuItemSelected
+  nameWithType: ProfessionalColorTable.MenuItemSelected
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuItemSelected
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemSelected*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuItemSelected
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuItemSelected
+  name: MenuItemSelected
+  nameWithType: ThemedMenuColorTable.MenuItemSelected
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemSelected
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuItemSelectedGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuItemSelectedGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menuitemselectedgradientbegin
+  name: MenuItemSelectedGradientBegin
+  nameWithType: ProfessionalColorTable.MenuItemSelectedGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuItemSelectedGradientBegin
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientBegin*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientBegin
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuItemSelectedGradientBegin
+  name: MenuItemSelectedGradientBegin
+  nameWithType: ThemedMenuColorTable.MenuItemSelectedGradientBegin
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuItemSelectedGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuItemSelectedGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menuitemselectedgradientend
+  name: MenuItemSelectedGradientEnd
+  nameWithType: ProfessionalColorTable.MenuItemSelectedGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuItemSelectedGradientEnd
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientEnd*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientEnd
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuItemSelectedGradientEnd
+  name: MenuItemSelectedGradientEnd
+  nameWithType: ThemedMenuColorTable.MenuItemSelectedGradientEnd
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemSelectedGradientEnd
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientBegin
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientBegin
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menuitempressedgradientbegin
+  name: MenuItemPressedGradientBegin
+  nameWithType: ProfessionalColorTable.MenuItemPressedGradientBegin
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientBegin
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientBegin*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientBegin
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuItemPressedGradientBegin
+  name: MenuItemPressedGradientBegin
+  nameWithType: ThemedMenuColorTable.MenuItemPressedGradientBegin
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientBegin
+- uid: System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientEnd
+  commentId: P:System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientEnd
+  parent: System.Windows.Forms.ProfessionalColorTable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.professionalcolortable.menuitempressedgradientend
+  name: MenuItemPressedGradientEnd
+  nameWithType: ProfessionalColorTable.MenuItemPressedGradientEnd
+  fullName: System.Windows.Forms.ProfessionalColorTable.MenuItemPressedGradientEnd
+- uid: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientEnd*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientEnd
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_MenuItemPressedGradientEnd
+  name: MenuItemPressedGradientEnd
+  nameWithType: ThemedMenuColorTable.MenuItemPressedGradientEnd
+  fullName: SpartanMetrics.ThemedMenuColorTable.MenuItemPressedGradientEnd
+- uid: System.Drawing.Bitmap
+  commentId: T:System.Drawing.Bitmap
+  parent: System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.drawing.bitmap
+  name: Bitmap
+  nameWithType: Bitmap
+  fullName: System.Drawing.Bitmap
+- uid: SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_CreateCompactFlagIcon_System_Boolean_
+  name: CreateCompactFlagIcon
+  nameWithType: ThemedMenuColorTable.CreateCompactFlagIcon
+  fullName: SpartanMetrics.ThemedMenuColorTable.CreateCompactFlagIcon
+- uid: SpartanMetrics.ThemedMenuColorTable.CreateLifeCalendarIcon*
+  commentId: Overload:SpartanMetrics.ThemedMenuColorTable.CreateLifeCalendarIcon
+  href: SpartanMetrics.ThemedMenuColorTable.html#SpartanMetrics_ThemedMenuColorTable_CreateLifeCalendarIcon
+  name: CreateLifeCalendarIcon
+  nameWithType: ThemedMenuColorTable.CreateLifeCalendarIcon
+  fullName: SpartanMetrics.ThemedMenuColorTable.CreateLifeCalendarIcon

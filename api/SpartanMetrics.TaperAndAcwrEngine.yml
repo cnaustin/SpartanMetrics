@@ -1,0 +1,538 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.TaperAndAcwrEngine
+  commentId: T:SpartanMetrics.TaperAndAcwrEngine
+  id: TaperAndAcwrEngine
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.TaperAndAcwrEngine.EstimateTss(SpartanMetrics.WorkoutSummary)
+  - SpartanMetrics.TaperAndAcwrEngine.Simulate(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.Int32,System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: TaperAndAcwrEngine
+  nameWithType: TaperAndAcwrEngine
+  fullName: SpartanMetrics.TaperAndAcwrEngine
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TaperAndAcwrEngine
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 8
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Computes current CTL/ATL/TSB/ACWR and projects future taper Performance Management Curves.
+  example: []
+  syntax:
+    content: internal static class TaperAndAcwrEngine
+    content.vb: Friend Module TaperAndAcwrEngine
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.TaperAndAcwrEngine.EstimateTss(SpartanMetrics.WorkoutSummary)
+  commentId: M:SpartanMetrics.TaperAndAcwrEngine.EstimateTss(SpartanMetrics.WorkoutSummary)
+  id: EstimateTss(SpartanMetrics.WorkoutSummary)
+  parent: SpartanMetrics.TaperAndAcwrEngine
+  langs:
+  - csharp
+  - vb
+  name: EstimateTss(WorkoutSummary)
+  nameWithType: TaperAndAcwrEngine.EstimateTss(WorkoutSummary)
+  fullName: SpartanMetrics.TaperAndAcwrEngine.EstimateTss(SpartanMetrics.WorkoutSummary)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EstimateTss
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 22
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>EstimateTss</code>.
+  example: []
+  syntax:
+    content: private static double EstimateTss(WorkoutSummary w)
+    parameters:
+    - id: w
+      type: SpartanMetrics.WorkoutSummary
+    return:
+      type: System.Double
+    content.vb: Private Shared Function EstimateTss(w As WorkoutSummary) As Double
+  overload: SpartanMetrics.TaperAndAcwrEngine.EstimateTss*
+- uid: SpartanMetrics.TaperAndAcwrEngine.Simulate(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.Int32,System.Int32)
+  commentId: M:SpartanMetrics.TaperAndAcwrEngine.Simulate(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.Int32,System.Int32)
+  id: Simulate(System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary},System.DateTime,System.Int32,System.Int32)
+  parent: SpartanMetrics.TaperAndAcwrEngine
+  langs:
+  - csharp
+  - vb
+  name: Simulate(IEnumerable<WorkoutSummary>, DateTime, int, int)
+  nameWithType: TaperAndAcwrEngine.Simulate(IEnumerable<WorkoutSummary>, DateTime, int, int)
+  fullName: SpartanMetrics.TaperAndAcwrEngine.Simulate(System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>, System.DateTime, int, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Simulate
+    path: SpartanMetrics/SpartanMetrics/TaperAndAcwrEngine.cs
+    startLine: 32
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Simulates CTL, ATL, TSB, and ACWR from historical workouts through a target race taper.
+  example: []
+  syntax:
+    content: public static TaperAndAcwrEngine.TaperProjection Simulate(IEnumerable<WorkoutSummary> workouts, DateTime raceDate, int taperDays, int taperVolumePct)
+    parameters:
+    - id: workouts
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+      description: Workout history.
+    - id: raceDate
+      type: System.DateTime
+      description: Target race date.
+    - id: taperDays
+      type: System.Int32
+      description: Length of taper in days.
+    - id: taperVolumePct
+      type: System.Int32
+      description: Percentage of normal daily TSS maintained during taper.
+    return:
+      type: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+      description: Complete taper projection.
+    content.vb: Public Shared Function Simulate(workouts As IEnumerable(Of WorkoutSummary), raceDate As Date, taperDays As Integer, taperVolumePct As Integer) As TaperAndAcwrEngine.TaperProjection
+  overload: SpartanMetrics.TaperAndAcwrEngine.Simulate*
+  nameWithType.vb: TaperAndAcwrEngine.Simulate(IEnumerable(Of WorkoutSummary), Date, Integer, Integer)
+  fullName.vb: SpartanMetrics.TaperAndAcwrEngine.Simulate(System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary), Date, Integer, Integer)
+  name.vb: Simulate(IEnumerable(Of WorkoutSummary), Date, Integer, Integer)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.TaperAndAcwrEngine.EstimateTss*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.EstimateTss
+  href: SpartanMetrics.TaperAndAcwrEngine.html#SpartanMetrics_TaperAndAcwrEngine_EstimateTss_SpartanMetrics_WorkoutSummary_
+  name: EstimateTss
+  nameWithType: TaperAndAcwrEngine.EstimateTss
+  fullName: SpartanMetrics.TaperAndAcwrEngine.EstimateTss
+- uid: SpartanMetrics.WorkoutSummary
+  commentId: T:SpartanMetrics.WorkoutSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutSummary.html
+  name: WorkoutSummary
+  nameWithType: WorkoutSummary
+  fullName: SpartanMetrics.WorkoutSummary
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.TaperAndAcwrEngine.Simulate*
+  commentId: Overload:SpartanMetrics.TaperAndAcwrEngine.Simulate
+  href: SpartanMetrics.TaperAndAcwrEngine.html#SpartanMetrics_TaperAndAcwrEngine_Simulate_System_Collections_Generic_IEnumerable_SpartanMetrics_WorkoutSummary__System_DateTime_System_Int32_System_Int32_
+  name: Simulate
+  nameWithType: TaperAndAcwrEngine.Simulate
+  fullName: SpartanMetrics.TaperAndAcwrEngine.Simulate
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<WorkoutSummary>
+  nameWithType: IEnumerable<WorkoutSummary>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: IEnumerable(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.WorkoutSummary)
+  name.vb: IEnumerable(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  commentId: T:SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  parent: SpartanMetrics
+  href: SpartanMetrics.TaperAndAcwrEngine.html
+  name: TaperAndAcwrEngine.TaperProjection
+  nameWithType: TaperAndAcwrEngine.TaperProjection
+  fullName: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+  spec.csharp:
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+    name: TaperProjection
+    href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html
+  spec.vb:
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    href: SpartanMetrics.TaperAndAcwrEngine.html
+  - name: .
+  - uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+    name: TaperProjection
+    href: SpartanMetrics.TaperAndAcwrEngine.TaperProjection.html
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

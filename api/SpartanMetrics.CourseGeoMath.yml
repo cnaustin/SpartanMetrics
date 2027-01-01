@@ -1,0 +1,661 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CourseGeoMath
+  commentId: T:SpartanMetrics.CourseGeoMath
+  id: CourseGeoMath
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint})
+  - SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint},System.Double,System.Double)
+  - SpartanMetrics.CourseGeoMath.HaversineKm(System.Double,System.Double,System.Double,System.Double)
+  - SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint},System.Double)
+  - SpartanMetrics.CourseGeoMath.ParseFlexibleDouble(System.String)
+  langs:
+  - csharp
+  - vb
+  name: CourseGeoMath
+  nameWithType: CourseGeoMath
+  fullName: SpartanMetrics.CourseGeoMath
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CourseGeoMath
+    path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+    startLine: 16
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Provides geospatial distance, smoothing, and interpolation helpers.
+  example: []
+  syntax:
+    content: public static class CourseGeoMath
+    content.vb: Public Module CourseGeoMath
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.CourseGeoMath.HaversineKm(System.Double,System.Double,System.Double,System.Double)
+  commentId: M:SpartanMetrics.CourseGeoMath.HaversineKm(System.Double,System.Double,System.Double,System.Double)
+  id: HaversineKm(System.Double,System.Double,System.Double,System.Double)
+  parent: SpartanMetrics.CourseGeoMath
+  langs:
+  - csharp
+  - vb
+  name: HaversineKm(double, double, double, double)
+  nameWithType: CourseGeoMath.HaversineKm(double, double, double, double)
+  fullName: SpartanMetrics.CourseGeoMath.HaversineKm(double, double, double, double)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: HaversineKm
+    path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+    startLine: 25
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Computes great-circle distance in kilometers between two coordinates.
+  example: []
+  syntax:
+    content: public static double HaversineKm(double lat1, double lon1, double lat2, double lon2)
+    parameters:
+    - id: lat1
+      type: System.Double
+      description: Origin latitude in degrees.
+    - id: lon1
+      type: System.Double
+      description: Origin longitude in degrees.
+    - id: lat2
+      type: System.Double
+      description: Destination latitude in degrees.
+    - id: lon2
+      type: System.Double
+      description: Destination longitude in degrees.
+    return:
+      type: System.Double
+      description: Distance in kilometers.
+    content.vb: Public Shared Function HaversineKm(lat1 As Double, lon1 As Double, lat2 As Double, lon2 As Double) As Double
+  overload: SpartanMetrics.CourseGeoMath.HaversineKm*
+  nameWithType.vb: CourseGeoMath.HaversineKm(Double, Double, Double, Double)
+  fullName.vb: SpartanMetrics.CourseGeoMath.HaversineKm(Double, Double, Double, Double)
+  name.vb: HaversineKm(Double, Double, Double, Double)
+- uid: SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint})
+  commentId: M:SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint})
+  id: ComputeCumulativeDistances(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint})
+  parent: SpartanMetrics.CourseGeoMath
+  langs:
+  - csharp
+  - vb
+  name: ComputeCumulativeDistances(List<CourseTrackPoint>)
+  nameWithType: CourseGeoMath.ComputeCumulativeDistances(List<CourseTrackPoint>)
+  fullName: SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances(System.Collections.Generic.List<SpartanMetrics.CourseTrackPoint>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ComputeCumulativeDistances
+    path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+    startLine: 39
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Populates cumulative distances across an ordered list of trackpoints.
+  example: []
+  syntax:
+    content: public static void ComputeCumulativeDistances(List<CourseTrackPoint> pts)
+    parameters:
+    - id: pts
+      type: System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint}
+      description: Ordered trackpoints.
+    content.vb: Public Shared Sub ComputeCumulativeDistances(pts As List(Of CourseTrackPoint))
+  overload: SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances*
+  nameWithType.vb: CourseGeoMath.ComputeCumulativeDistances(List(Of CourseTrackPoint))
+  fullName.vb: SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances(System.Collections.Generic.List(Of SpartanMetrics.CourseTrackPoint))
+  name.vb: ComputeCumulativeDistances(List(Of CourseTrackPoint))
+- uid: SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint},System.Double,System.Double)
+  commentId: M:SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint},System.Double,System.Double)
+  id: FindNearestTrackPointIndex(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint},System.Double,System.Double)
+  parent: SpartanMetrics.CourseGeoMath
+  langs:
+  - csharp
+  - vb
+  name: FindNearestTrackPointIndex(List<CourseTrackPoint>, double, double)
+  nameWithType: CourseGeoMath.FindNearestTrackPointIndex(List<CourseTrackPoint>, double, double)
+  fullName: SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex(System.Collections.Generic.List<SpartanMetrics.CourseTrackPoint>, double, double)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FindNearestTrackPointIndex
+    path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+    startLine: 54
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Finds the index of the trackpoint closest to a given coordinate.
+  example: []
+  syntax:
+    content: public static int FindNearestTrackPointIndex(List<CourseTrackPoint> pts, double lat, double lon)
+    parameters:
+    - id: pts
+      type: System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint}
+      description: Ordered trackpoints.
+    - id: lat
+      type: System.Double
+      description: Target latitude in degrees.
+    - id: lon
+      type: System.Double
+      description: Target longitude in degrees.
+    return:
+      type: System.Int32
+      description: Zero-based index of the nearest trackpoint.
+    content.vb: Public Shared Function FindNearestTrackPointIndex(pts As List(Of CourseTrackPoint), lat As Double, lon As Double) As Integer
+  overload: SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex*
+  nameWithType.vb: CourseGeoMath.FindNearestTrackPointIndex(List(Of CourseTrackPoint), Double, Double)
+  fullName.vb: SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex(System.Collections.Generic.List(Of SpartanMetrics.CourseTrackPoint), Double, Double)
+  name.vb: FindNearestTrackPointIndex(List(Of CourseTrackPoint), Double, Double)
+- uid: SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint},System.Double)
+  commentId: M:SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint},System.Double)
+  id: InterpolateTrackPointAtDistance(System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint},System.Double)
+  parent: SpartanMetrics.CourseGeoMath
+  langs:
+  - csharp
+  - vb
+  name: InterpolateTrackPointAtDistance(List<CourseTrackPoint>, double)
+  nameWithType: CourseGeoMath.InterpolateTrackPointAtDistance(List<CourseTrackPoint>, double)
+  fullName: SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance(System.Collections.Generic.List<SpartanMetrics.CourseTrackPoint>, double)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: InterpolateTrackPointAtDistance
+    path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+    startLine: 76
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Interpolates a trackpoint at an exact cumulative distance along the route.
+  example: []
+  syntax:
+    content: public static CourseTrackPoint InterpolateTrackPointAtDistance(List<CourseTrackPoint> pts, double targetKm)
+    parameters:
+    - id: pts
+      type: System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint}
+      description: Ordered trackpoints.
+    - id: targetKm
+      type: System.Double
+      description: Target cumulative distance in kilometers.
+    return:
+      type: SpartanMetrics.CourseTrackPoint
+      description: An interpolated <xref href="SpartanMetrics.CourseTrackPoint" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Public Shared Function InterpolateTrackPointAtDistance(pts As List(Of CourseTrackPoint), targetKm As Double) As CourseTrackPoint
+  overload: SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance*
+  nameWithType.vb: CourseGeoMath.InterpolateTrackPointAtDistance(List(Of CourseTrackPoint), Double)
+  fullName.vb: SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance(System.Collections.Generic.List(Of SpartanMetrics.CourseTrackPoint), Double)
+  name.vb: InterpolateTrackPointAtDistance(List(Of CourseTrackPoint), Double)
+- uid: SpartanMetrics.CourseGeoMath.ParseFlexibleDouble(System.String)
+  commentId: M:SpartanMetrics.CourseGeoMath.ParseFlexibleDouble(System.String)
+  id: ParseFlexibleDouble(System.String)
+  parent: SpartanMetrics.CourseGeoMath
+  langs:
+  - csharp
+  - vb
+  name: ParseFlexibleDouble(string)
+  nameWithType: CourseGeoMath.ParseFlexibleDouble(string)
+  fullName: SpartanMetrics.CourseGeoMath.ParseFlexibleDouble(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ParseFlexibleDouble
+    path: SpartanMetrics/SpartanMetrics/CourseGeoMath.cs
+    startLine: 106
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Parses a floating-point string accepting either period or comma decimal separators.
+  example: []
+  syntax:
+    content: public static double ParseFlexibleDouble(string raw)
+    parameters:
+    - id: raw
+      type: System.String
+      description: Raw numeric string.
+    return:
+      type: System.Double
+      description: Parsed double or 0.0 on failure.
+    content.vb: Public Shared Function ParseFlexibleDouble(raw As String) As Double
+  overload: SpartanMetrics.CourseGeoMath.ParseFlexibleDouble*
+  nameWithType.vb: CourseGeoMath.ParseFlexibleDouble(String)
+  fullName.vb: SpartanMetrics.CourseGeoMath.ParseFlexibleDouble(String)
+  name.vb: ParseFlexibleDouble(String)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.CourseGeoMath.HaversineKm*
+  commentId: Overload:SpartanMetrics.CourseGeoMath.HaversineKm
+  href: SpartanMetrics.CourseGeoMath.html#SpartanMetrics_CourseGeoMath_HaversineKm_System_Double_System_Double_System_Double_System_Double_
+  name: HaversineKm
+  nameWithType: CourseGeoMath.HaversineKm
+  fullName: SpartanMetrics.CourseGeoMath.HaversineKm
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances*
+  commentId: Overload:SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances
+  href: SpartanMetrics.CourseGeoMath.html#SpartanMetrics_CourseGeoMath_ComputeCumulativeDistances_System_Collections_Generic_List_SpartanMetrics_CourseTrackPoint__
+  name: ComputeCumulativeDistances
+  nameWithType: CourseGeoMath.ComputeCumulativeDistances
+  fullName: SpartanMetrics.CourseGeoMath.ComputeCumulativeDistances
+- uid: System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.CourseTrackPoint}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<CourseTrackPoint>
+  nameWithType: List<CourseTrackPoint>
+  fullName: System.Collections.Generic.List<SpartanMetrics.CourseTrackPoint>
+  nameWithType.vb: List(Of CourseTrackPoint)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.CourseTrackPoint)
+  name.vb: List(Of CourseTrackPoint)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.CourseTrackPoint
+    name: CourseTrackPoint
+    href: SpartanMetrics.CourseTrackPoint.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.CourseTrackPoint
+    name: CourseTrackPoint
+    href: SpartanMetrics.CourseTrackPoint.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex*
+  commentId: Overload:SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex
+  href: SpartanMetrics.CourseGeoMath.html#SpartanMetrics_CourseGeoMath_FindNearestTrackPointIndex_System_Collections_Generic_List_SpartanMetrics_CourseTrackPoint__System_Double_System_Double_
+  name: FindNearestTrackPointIndex
+  nameWithType: CourseGeoMath.FindNearestTrackPointIndex
+  fullName: SpartanMetrics.CourseGeoMath.FindNearestTrackPointIndex
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.CourseTrackPoint
+  commentId: T:SpartanMetrics.CourseTrackPoint
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseTrackPoint.html
+  name: CourseTrackPoint
+  nameWithType: CourseTrackPoint
+  fullName: SpartanMetrics.CourseTrackPoint
+- uid: SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance*
+  commentId: Overload:SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance
+  href: SpartanMetrics.CourseGeoMath.html#SpartanMetrics_CourseGeoMath_InterpolateTrackPointAtDistance_System_Collections_Generic_List_SpartanMetrics_CourseTrackPoint__System_Double_
+  name: InterpolateTrackPointAtDistance
+  nameWithType: CourseGeoMath.InterpolateTrackPointAtDistance
+  fullName: SpartanMetrics.CourseGeoMath.InterpolateTrackPointAtDistance
+- uid: SpartanMetrics.CourseGeoMath.ParseFlexibleDouble*
+  commentId: Overload:SpartanMetrics.CourseGeoMath.ParseFlexibleDouble
+  href: SpartanMetrics.CourseGeoMath.html#SpartanMetrics_CourseGeoMath_ParseFlexibleDouble_System_String_
+  name: ParseFlexibleDouble
+  nameWithType: CourseGeoMath.ParseFlexibleDouble
+  fullName: SpartanMetrics.CourseGeoMath.ParseFlexibleDouble
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

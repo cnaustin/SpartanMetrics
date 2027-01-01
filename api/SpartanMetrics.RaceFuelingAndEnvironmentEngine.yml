@@ -1,0 +1,639 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.RaceFuelingAndEnvironmentEngine
+  commentId: T:SpartanMetrics.RaceFuelingAndEnvironmentEngine
+  id: RaceFuelingAndEnvironmentEngine
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan(System.Double,System.Double,System.Double,System.Boolean)
+  - SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace(System.Double,System.Double,System.Double,System.Double)
+  langs:
+  - csharp
+  - vb
+  name: RaceFuelingAndEnvironmentEngine
+  nameWithType: RaceFuelingAndEnvironmentEngine
+  fullName: SpartanMetrics.RaceFuelingAndEnvironmentEngine
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/RaceFuelingAndEnvironmentEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: RaceFuelingAndEnvironmentEngine
+    path: SpartanMetrics/SpartanMetrics/RaceFuelingAndEnvironmentEngine.cs
+    startLine: 8
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Computes heat/elevation normalized pace and race-day carb, sodium, and hydration targets.
+  example: []
+  syntax:
+    content: public static class RaceFuelingAndEnvironmentEngine
+    content.vb: Public Module RaceFuelingAndEnvironmentEngine
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace(System.Double,System.Double,System.Double,System.Double)
+  commentId: M:SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace(System.Double,System.Double,System.Double,System.Double)
+  id: NormalizeEnvironmentPace(System.Double,System.Double,System.Double,System.Double)
+  parent: SpartanMetrics.RaceFuelingAndEnvironmentEngine
+  langs:
+  - csharp
+  - vb
+  name: NormalizeEnvironmentPace(double, double, double, double)
+  nameWithType: RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace(double, double, double, double)
+  fullName: SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace(double, double, double, double)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/RaceFuelingAndEnvironmentEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NormalizeEnvironmentPace
+    path: SpartanMetrics/SpartanMetrics/RaceFuelingAndEnvironmentEngine.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Normalizes a raw pace (min/mi) to sea-level, flat, cool-weather equivalent effort.
+  example: []
+  syntax:
+    content: public static (double NormalizedPaceMinPerMile, double HeatPenaltyPercent, string HeatRiskTier) NormalizeEnvironmentPace(double rawPaceMinPerMile, double gradePercent, double tempFahrenheit, double humidityPercent)
+    parameters:
+    - id: rawPaceMinPerMile
+      type: System.Double
+    - id: gradePercent
+      type: System.Double
+    - id: tempFahrenheit
+      type: System.Double
+    - id: humidityPercent
+      type: System.Double
+    return:
+      type: System.ValueTuple{System.Double,System.Double,System.String}
+    content.vb: Public Shared Function NormalizeEnvironmentPace(rawPaceMinPerMile As Double, gradePercent As Double, tempFahrenheit As Double, humidityPercent As Double) As (NormalizedPaceMinPerMile As Double, HeatPenaltyPercent As Double, HeatRiskTier As String)
+  overload: SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace*
+  nameWithType.vb: RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace(Double, Double, Double, Double)
+  fullName.vb: SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace(Double, Double, Double, Double)
+  name.vb: NormalizeEnvironmentPace(Double, Double, Double, Double)
+- uid: SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan(System.Double,System.Double,System.Double,System.Boolean)
+  commentId: M:SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan(System.Double,System.Double,System.Double,System.Boolean)
+  id: CalculateRaceFuelingPlan(System.Double,System.Double,System.Double,System.Boolean)
+  parent: SpartanMetrics.RaceFuelingAndEnvironmentEngine
+  langs:
+  - csharp
+  - vb
+  name: CalculateRaceFuelingPlan(double, double, double, bool)
+  nameWithType: RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan(double, double, double, bool)
+  fullName: SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan(double, double, double, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/RaceFuelingAndEnvironmentEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CalculateRaceFuelingPlan
+    path: SpartanMetrics/SpartanMetrics/RaceFuelingAndEnvironmentEngine.cs
+    startLine: 34
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Calculates hourly carbohydrate, fluid, and sodium targets for endurance races.
+  example: []
+  syntax:
+    content: public static (int CarbsGramsPerHour, int FluidOzPerHour, int SodiumMgPerHour, int TotalCarbsGrams) CalculateRaceFuelingPlan(double durationHours, double bodyWeightLbs, double tempFahrenheit, bool isHighIntensity)
+    parameters:
+    - id: durationHours
+      type: System.Double
+    - id: bodyWeightLbs
+      type: System.Double
+    - id: tempFahrenheit
+      type: System.Double
+    - id: isHighIntensity
+      type: System.Boolean
+    return:
+      type: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}
+    content.vb: Public Shared Function CalculateRaceFuelingPlan(durationHours As Double, bodyWeightLbs As Double, tempFahrenheit As Double, isHighIntensity As Boolean) As (CarbsGramsPerHour As Integer, FluidOzPerHour As Integer, SodiumMgPerHour As Integer, TotalCarbsGrams As Integer)
+  overload: SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan*
+  nameWithType.vb: RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan(Double, Double, Double, Boolean)
+  fullName.vb: SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan(Double, Double, Double, Boolean)
+  name.vb: CalculateRaceFuelingPlan(Double, Double, Double, Boolean)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace*
+  commentId: Overload:SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace
+  href: SpartanMetrics.RaceFuelingAndEnvironmentEngine.html#SpartanMetrics_RaceFuelingAndEnvironmentEngine_NormalizeEnvironmentPace_System_Double_System_Double_System_Double_System_Double_
+  name: NormalizeEnvironmentPace
+  nameWithType: RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace
+  fullName: SpartanMetrics.RaceFuelingAndEnvironmentEngine.NormalizeEnvironmentPace
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.ValueTuple{System.Double,System.Double,System.String}
+  commentId: T:System.ValueTuple{System.Double,System.Double,System.String}
+  parent: System
+  definition: System.ValueTuple`3
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: (double NormalizedPaceMinPerMile, double HeatPenaltyPercent, string HeatRiskTier)
+  nameWithType: (double NormalizedPaceMinPerMile, double HeatPenaltyPercent, string HeatRiskTier)
+  fullName: (double NormalizedPaceMinPerMile, double HeatPenaltyPercent, string HeatRiskTier)
+  nameWithType.vb: (NormalizedPaceMinPerMile As Double, HeatPenaltyPercent As Double, HeatRiskTier As String)
+  fullName.vb: (NormalizedPaceMinPerMile As Double, HeatPenaltyPercent As Double, HeatRiskTier As String)
+  name.vb: (NormalizedPaceMinPerMile As Double, HeatPenaltyPercent As Double, HeatRiskTier As String)
+  spec.csharp:
+  - name: (
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: " "
+  - uid: System.ValueTuple{System.Double,System.Double,System.String}.NormalizedPaceMinPerMile
+    name: NormalizedPaceMinPerMile
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double,system.string-.normalizedpaceminpermile
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: " "
+  - uid: System.ValueTuple{System.Double,System.Double,System.String}.HeatPenaltyPercent
+    name: HeatPenaltyPercent
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double,system.string-.heatpenaltypercent
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: " "
+  - uid: System.ValueTuple{System.Double,System.Double,System.String}.HeatRiskTier
+    name: HeatRiskTier
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double,system.string-.heatrisktier
+  - name: )
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.Double,System.Double,System.String}.NormalizedPaceMinPerMile
+    name: NormalizedPaceMinPerMile
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double,system.string-.normalizedpaceminpermile
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Double,System.Double,System.String}.HeatPenaltyPercent
+    name: HeatPenaltyPercent
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double,system.string-.heatpenaltypercent
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Double,System.Double,System.String}.HeatRiskTier
+    name: HeatRiskTier
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.double,system.double,system.string-.heatrisktier
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.ValueTuple`3
+  commentId: T:System.ValueTuple`3
+  name: (T1, T2, T3)
+  nameWithType: (T1, T2, T3)
+  fullName: (T1, T2, T3)
+  spec.csharp:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: ','
+  - name: " "
+  - name: T3
+  - name: )
+  spec.vb:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: ','
+  - name: " "
+  - name: T3
+  - name: )
+- uid: SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan*
+  commentId: Overload:SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan
+  href: SpartanMetrics.RaceFuelingAndEnvironmentEngine.html#SpartanMetrics_RaceFuelingAndEnvironmentEngine_CalculateRaceFuelingPlan_System_Double_System_Double_System_Double_System_Boolean_
+  name: CalculateRaceFuelingPlan
+  nameWithType: RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan
+  fullName: SpartanMetrics.RaceFuelingAndEnvironmentEngine.CalculateRaceFuelingPlan
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}
+  commentId: T:System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}
+  parent: System
+  definition: System.ValueTuple`4
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: (int CarbsGramsPerHour, int FluidOzPerHour, int SodiumMgPerHour, int TotalCarbsGrams)
+  nameWithType: (int CarbsGramsPerHour, int FluidOzPerHour, int SodiumMgPerHour, int TotalCarbsGrams)
+  fullName: (int CarbsGramsPerHour, int FluidOzPerHour, int SodiumMgPerHour, int TotalCarbsGrams)
+  nameWithType.vb: (CarbsGramsPerHour As Integer, FluidOzPerHour As Integer, SodiumMgPerHour As Integer, TotalCarbsGrams As Integer)
+  fullName.vb: (CarbsGramsPerHour As Integer, FluidOzPerHour As Integer, SodiumMgPerHour As Integer, TotalCarbsGrams As Integer)
+  name.vb: (CarbsGramsPerHour As Integer, FluidOzPerHour As Integer, SodiumMgPerHour As Integer, TotalCarbsGrams As Integer)
+  spec.csharp:
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: " "
+  - uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}.CarbsGramsPerHour
+    name: CarbsGramsPerHour
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.carbsgramsperhour
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: " "
+  - uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}.FluidOzPerHour
+    name: FluidOzPerHour
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.fluidozperhour
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: " "
+  - uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}.SodiumMgPerHour
+    name: SodiumMgPerHour
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.sodiummgperhour
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: " "
+  - uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}.TotalCarbsGrams
+    name: TotalCarbsGrams
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.totalcarbsgrams
+  - name: )
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}.CarbsGramsPerHour
+    name: CarbsGramsPerHour
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.carbsgramsperhour
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}.FluidOzPerHour
+    name: FluidOzPerHour
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.fluidozperhour
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}.SodiumMgPerHour
+    name: SodiumMgPerHour
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.sodiummgperhour
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Int32,System.Int32,System.Int32,System.Int32}.TotalCarbsGrams
+    name: TotalCarbsGrams
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.totalcarbsgrams
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.ValueTuple`4
+  commentId: T:System.ValueTuple`4
+  name: (T1, T2, T3, T4)
+  nameWithType: (T1, T2, T3, T4)
+  fullName: (T1, T2, T3, T4)
+  spec.csharp:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: ','
+  - name: " "
+  - name: T3
+  - name: ','
+  - name: " "
+  - name: T4
+  - name: )
+  spec.vb:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: ','
+  - name: " "
+  - name: T3
+  - name: ','
+  - name: " "
+  - name: T4
+  - name: )

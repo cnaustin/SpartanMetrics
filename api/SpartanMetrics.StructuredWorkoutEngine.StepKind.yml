@@ -1,0 +1,167 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  commentId: T:SpartanMetrics.StructuredWorkoutEngine.StepKind
+  id: StructuredWorkoutEngine.StepKind
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.StructuredWorkoutEngine.StepKind.Cooldown
+  - SpartanMetrics.StructuredWorkoutEngine.StepKind.Intervals
+  - SpartanMetrics.StructuredWorkoutEngine.StepKind.Steady
+  - SpartanMetrics.StructuredWorkoutEngine.StepKind.Warmup
+  langs:
+  - csharp
+  - vb
+  name: StructuredWorkoutEngine.StepKind
+  nameWithType: StructuredWorkoutEngine.StepKind
+  fullName: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  type: Enum
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StepKind
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 14
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Supported structural segments within a workout.
+  example: []
+  syntax:
+    content: public enum StructuredWorkoutEngine.StepKind
+    content.vb: Public Enum StructuredWorkoutEngine.StepKind
+- uid: SpartanMetrics.StructuredWorkoutEngine.StepKind.Warmup
+  commentId: F:SpartanMetrics.StructuredWorkoutEngine.StepKind.Warmup
+  id: Warmup
+  parent: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  langs:
+  - csharp
+  - vb
+  name: Warmup
+  nameWithType: StructuredWorkoutEngine.StepKind.Warmup
+  fullName: SpartanMetrics.StructuredWorkoutEngine.StepKind.Warmup
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Warmup
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Warmup = 0
+    return:
+      type: SpartanMetrics.StructuredWorkoutEngine.StepKind
+- uid: SpartanMetrics.StructuredWorkoutEngine.StepKind.Steady
+  commentId: F:SpartanMetrics.StructuredWorkoutEngine.StepKind.Steady
+  id: Steady
+  parent: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  langs:
+  - csharp
+  - vb
+  name: Steady
+  nameWithType: StructuredWorkoutEngine.StepKind.Steady
+  fullName: SpartanMetrics.StructuredWorkoutEngine.StepKind.Steady
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Steady
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Steady = 1
+    return:
+      type: SpartanMetrics.StructuredWorkoutEngine.StepKind
+- uid: SpartanMetrics.StructuredWorkoutEngine.StepKind.Intervals
+  commentId: F:SpartanMetrics.StructuredWorkoutEngine.StepKind.Intervals
+  id: Intervals
+  parent: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  langs:
+  - csharp
+  - vb
+  name: Intervals
+  nameWithType: StructuredWorkoutEngine.StepKind.Intervals
+  fullName: SpartanMetrics.StructuredWorkoutEngine.StepKind.Intervals
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Intervals
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Intervals = 2
+    return:
+      type: SpartanMetrics.StructuredWorkoutEngine.StepKind
+- uid: SpartanMetrics.StructuredWorkoutEngine.StepKind.Cooldown
+  commentId: F:SpartanMetrics.StructuredWorkoutEngine.StepKind.Cooldown
+  id: Cooldown
+  parent: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  langs:
+  - csharp
+  - vb
+  name: Cooldown
+  nameWithType: StructuredWorkoutEngine.StepKind.Cooldown
+  fullName: SpartanMetrics.StructuredWorkoutEngine.StepKind.Cooldown
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Cooldown
+    path: SpartanMetrics/SpartanMetrics/StructuredWorkoutEngine.cs
+    startLine: 15
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: Cooldown = 3
+    return:
+      type: SpartanMetrics.StructuredWorkoutEngine.StepKind
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  commentId: T:SpartanMetrics.StructuredWorkoutEngine.StepKind
+  parent: SpartanMetrics
+  href: SpartanMetrics.StructuredWorkoutEngine.html
+  name: StructuredWorkoutEngine.StepKind
+  nameWithType: StructuredWorkoutEngine.StepKind
+  fullName: SpartanMetrics.StructuredWorkoutEngine.StepKind
+  spec.csharp:
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+    name: StepKind
+    href: SpartanMetrics.StructuredWorkoutEngine.StepKind.html
+  spec.vb:
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    href: SpartanMetrics.StructuredWorkoutEngine.html
+  - name: .
+  - uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+    name: StepKind
+    href: SpartanMetrics.StructuredWorkoutEngine.StepKind.html

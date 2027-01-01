@@ -1,0 +1,741 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.DateFormatManager
+  commentId: T:SpartanMetrics.DateFormatManager
+  id: DateFormatManager
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.DateFormatManager.CreateMenuIcon(System.Int32)
+  - SpartanMetrics.DateFormatManager.CreateOptionIcon(System.String,System.Boolean,System.Int32)
+  - SpartanMetrics.DateFormatManager.CurrentPattern
+  - SpartanMetrics.DateFormatManager.Format(System.DateTime)
+  - SpartanMetrics.DateFormatManager.FormatWithTime(System.DateTime)
+  - SpartanMetrics.DateFormatManager.Load
+  - SpartanMetrics.DateFormatManager.Options
+  - SpartanMetrics.DateFormatManager.PrefPath
+  - SpartanMetrics.DateFormatManager.SetFormat(System.String)
+  langs:
+  - csharp
+  - vb
+  name: DateFormatManager
+  nameWithType: DateFormatManager
+  fullName: SpartanMetrics.DateFormatManager
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DateFormatManager
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 9
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Manages user-selectable date formats, persistence, and 28x28 menu icons.
+  example: []
+  syntax:
+    content: internal static class DateFormatManager
+    content.vb: Friend Module DateFormatManager
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.DateFormatManager.Options
+  commentId: F:SpartanMetrics.DateFormatManager.Options
+  id: Options
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: Options
+  nameWithType: DateFormatManager.Options
+  fullName: SpartanMetrics.DateFormatManager.Options
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Options
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 14
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public static readonly DateFormatManager.DateFormatOption[] Options
+    return:
+      type: SpartanMetrics.DateFormatManager.DateFormatOption[]
+    content.vb: Public Shared ReadOnly Options As DateFormatManager.DateFormatOption()
+- uid: SpartanMetrics.DateFormatManager.PrefPath
+  commentId: P:SpartanMetrics.DateFormatManager.PrefPath
+  id: PrefPath
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: PrefPath
+  nameWithType: DateFormatManager.PrefPath
+  fullName: SpartanMetrics.DateFormatManager.PrefPath
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PrefPath
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 19
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>PrefPath</code>.
+  example: []
+  syntax:
+    content: private static string PrefPath { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly Property PrefPath As String
+  overload: SpartanMetrics.DateFormatManager.PrefPath*
+- uid: SpartanMetrics.DateFormatManager.CurrentPattern
+  commentId: P:SpartanMetrics.DateFormatManager.CurrentPattern
+  id: CurrentPattern
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: CurrentPattern
+  nameWithType: DateFormatManager.CurrentPattern
+  fullName: SpartanMetrics.DateFormatManager.CurrentPattern
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CurrentPattern
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>CurrentPattern</code>.
+  example: []
+  syntax:
+    content: public static string CurrentPattern { get; private set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Shared Property CurrentPattern As String
+  overload: SpartanMetrics.DateFormatManager.CurrentPattern*
+- uid: SpartanMetrics.DateFormatManager.Load
+  commentId: M:SpartanMetrics.DateFormatManager.Load
+  id: Load
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: Load()
+  nameWithType: DateFormatManager.Load()
+  fullName: SpartanMetrics.DateFormatManager.Load()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Load
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 29
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>Load</code>.
+  example: []
+  syntax:
+    content: private static string Load()
+    return:
+      type: System.String
+    content.vb: Private Shared Function Load() As String
+  overload: SpartanMetrics.DateFormatManager.Load*
+- uid: SpartanMetrics.DateFormatManager.SetFormat(System.String)
+  commentId: M:SpartanMetrics.DateFormatManager.SetFormat(System.String)
+  id: SetFormat(System.String)
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: SetFormat(string)
+  nameWithType: DateFormatManager.SetFormat(string)
+  fullName: SpartanMetrics.DateFormatManager.SetFormat(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SetFormat
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 44
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>SetFormat</code>.
+  example: []
+  syntax:
+    content: public static void SetFormat(string pattern)
+    parameters:
+    - id: pattern
+      type: System.String
+    content.vb: Public Shared Sub SetFormat(pattern As String)
+  overload: SpartanMetrics.DateFormatManager.SetFormat*
+  nameWithType.vb: DateFormatManager.SetFormat(String)
+  fullName.vb: SpartanMetrics.DateFormatManager.SetFormat(String)
+  name.vb: SetFormat(String)
+- uid: SpartanMetrics.DateFormatManager.Format(System.DateTime)
+  commentId: M:SpartanMetrics.DateFormatManager.Format(System.DateTime)
+  id: Format(System.DateTime)
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: Format(DateTime)
+  nameWithType: DateFormatManager.Format(DateTime)
+  fullName: SpartanMetrics.DateFormatManager.Format(System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Format
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 56
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>Format</code>.
+  example: []
+  syntax:
+    content: public static string Format(DateTime dt)
+    parameters:
+    - id: dt
+      type: System.DateTime
+    return:
+      type: System.String
+    content.vb: Public Shared Function Format(dt As Date) As String
+  overload: SpartanMetrics.DateFormatManager.Format*
+  nameWithType.vb: DateFormatManager.Format(Date)
+  fullName.vb: SpartanMetrics.DateFormatManager.Format(Date)
+  name.vb: Format(Date)
+- uid: SpartanMetrics.DateFormatManager.FormatWithTime(System.DateTime)
+  commentId: M:SpartanMetrics.DateFormatManager.FormatWithTime(System.DateTime)
+  id: FormatWithTime(System.DateTime)
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: FormatWithTime(DateTime)
+  nameWithType: DateFormatManager.FormatWithTime(DateTime)
+  fullName: SpartanMetrics.DateFormatManager.FormatWithTime(System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormatWithTime
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 61
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the <code>FormatWithTime</code> operation.
+  example: []
+  syntax:
+    content: public static string FormatWithTime(DateTime dt)
+    parameters:
+    - id: dt
+      type: System.DateTime
+    return:
+      type: System.String
+    content.vb: Public Shared Function FormatWithTime(dt As Date) As String
+  overload: SpartanMetrics.DateFormatManager.FormatWithTime*
+  nameWithType.vb: DateFormatManager.FormatWithTime(Date)
+  fullName.vb: SpartanMetrics.DateFormatManager.FormatWithTime(Date)
+  name.vb: FormatWithTime(Date)
+- uid: SpartanMetrics.DateFormatManager.CreateMenuIcon(System.Int32)
+  commentId: M:SpartanMetrics.DateFormatManager.CreateMenuIcon(System.Int32)
+  id: CreateMenuIcon(System.Int32)
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: CreateMenuIcon(int)
+  nameWithType: DateFormatManager.CreateMenuIcon(int)
+  fullName: SpartanMetrics.DateFormatManager.CreateMenuIcon(int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateMenuIcon
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 66
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>CreateMenuIcon</code>.
+  example: []
+  syntax:
+    content: public static Bitmap CreateMenuIcon(int s = 28)
+    parameters:
+    - id: s
+      type: System.Int32
+    return:
+      type: System.Drawing.Bitmap
+    content.vb: Public Shared Function CreateMenuIcon(s As Integer = 28) As Bitmap
+  overload: SpartanMetrics.DateFormatManager.CreateMenuIcon*
+  nameWithType.vb: DateFormatManager.CreateMenuIcon(Integer)
+  fullName.vb: SpartanMetrics.DateFormatManager.CreateMenuIcon(Integer)
+  name.vb: CreateMenuIcon(Integer)
+- uid: SpartanMetrics.DateFormatManager.CreateOptionIcon(System.String,System.Boolean,System.Int32)
+  commentId: M:SpartanMetrics.DateFormatManager.CreateOptionIcon(System.String,System.Boolean,System.Int32)
+  id: CreateOptionIcon(System.String,System.Boolean,System.Int32)
+  parent: SpartanMetrics.DateFormatManager
+  langs:
+  - csharp
+  - vb
+  name: CreateOptionIcon(string, bool, int)
+  nameWithType: DateFormatManager.CreateOptionIcon(string, bool, int)
+  fullName: SpartanMetrics.DateFormatManager.CreateOptionIcon(string, bool, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateOptionIcon
+    path: SpartanMetrics/SpartanMetrics/DateFormatManager.cs
+    startLine: 87
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or executes <code>CreateOptionIcon</code>.
+  example: []
+  syntax:
+    content: public static Bitmap CreateOptionIcon(string badge, bool active, int s = 28)
+    parameters:
+    - id: badge
+      type: System.String
+    - id: active
+      type: System.Boolean
+    - id: s
+      type: System.Int32
+    return:
+      type: System.Drawing.Bitmap
+    content.vb: Public Shared Function CreateOptionIcon(badge As String, active As Boolean, s As Integer = 28) As Bitmap
+  overload: SpartanMetrics.DateFormatManager.CreateOptionIcon*
+  nameWithType.vb: DateFormatManager.CreateOptionIcon(String, Boolean, Integer)
+  fullName.vb: SpartanMetrics.DateFormatManager.CreateOptionIcon(String, Boolean, Integer)
+  name.vb: CreateOptionIcon(String, Boolean, Integer)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.DateFormatManager.DateFormatOption[]
+  isExternal: true
+  href: SpartanMetrics.DateFormatManager.DateFormatOption.html
+  name: DateFormatOption[]
+  nameWithType: DateFormatManager.DateFormatOption[]
+  fullName: SpartanMetrics.DateFormatManager.DateFormatOption[]
+  nameWithType.vb: DateFormatManager.DateFormatOption()
+  fullName.vb: SpartanMetrics.DateFormatManager.DateFormatOption()
+  name.vb: DateFormatOption()
+  spec.csharp:
+  - uid: SpartanMetrics.DateFormatManager.DateFormatOption
+    name: DateFormatOption
+    href: SpartanMetrics.DateFormatManager.DateFormatOption.html
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: SpartanMetrics.DateFormatManager.DateFormatOption
+    name: DateFormatOption
+    href: SpartanMetrics.DateFormatManager.DateFormatOption.html
+  - name: (
+  - name: )
+- uid: SpartanMetrics.DateFormatManager.PrefPath*
+  commentId: Overload:SpartanMetrics.DateFormatManager.PrefPath
+  href: SpartanMetrics.DateFormatManager.html#SpartanMetrics_DateFormatManager_PrefPath
+  name: PrefPath
+  nameWithType: DateFormatManager.PrefPath
+  fullName: SpartanMetrics.DateFormatManager.PrefPath
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.DateFormatManager.CurrentPattern*
+  commentId: Overload:SpartanMetrics.DateFormatManager.CurrentPattern
+  href: SpartanMetrics.DateFormatManager.html#SpartanMetrics_DateFormatManager_CurrentPattern
+  name: CurrentPattern
+  nameWithType: DateFormatManager.CurrentPattern
+  fullName: SpartanMetrics.DateFormatManager.CurrentPattern
+- uid: SpartanMetrics.DateFormatManager.Load*
+  commentId: Overload:SpartanMetrics.DateFormatManager.Load
+  href: SpartanMetrics.DateFormatManager.html#SpartanMetrics_DateFormatManager_Load
+  name: Load
+  nameWithType: DateFormatManager.Load
+  fullName: SpartanMetrics.DateFormatManager.Load
+- uid: SpartanMetrics.DateFormatManager.SetFormat*
+  commentId: Overload:SpartanMetrics.DateFormatManager.SetFormat
+  href: SpartanMetrics.DateFormatManager.html#SpartanMetrics_DateFormatManager_SetFormat_System_String_
+  name: SetFormat
+  nameWithType: DateFormatManager.SetFormat
+  fullName: SpartanMetrics.DateFormatManager.SetFormat
+- uid: SpartanMetrics.DateFormatManager.Format*
+  commentId: Overload:SpartanMetrics.DateFormatManager.Format
+  href: SpartanMetrics.DateFormatManager.html#SpartanMetrics_DateFormatManager_Format_System_DateTime_
+  name: Format
+  nameWithType: DateFormatManager.Format
+  fullName: SpartanMetrics.DateFormatManager.Format
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.DateFormatManager.FormatWithTime*
+  commentId: Overload:SpartanMetrics.DateFormatManager.FormatWithTime
+  href: SpartanMetrics.DateFormatManager.html#SpartanMetrics_DateFormatManager_FormatWithTime_System_DateTime_
+  name: FormatWithTime
+  nameWithType: DateFormatManager.FormatWithTime
+  fullName: SpartanMetrics.DateFormatManager.FormatWithTime
+- uid: SpartanMetrics.DateFormatManager.CreateMenuIcon*
+  commentId: Overload:SpartanMetrics.DateFormatManager.CreateMenuIcon
+  href: SpartanMetrics.DateFormatManager.html#SpartanMetrics_DateFormatManager_CreateMenuIcon_System_Int32_
+  name: CreateMenuIcon
+  nameWithType: DateFormatManager.CreateMenuIcon
+  fullName: SpartanMetrics.DateFormatManager.CreateMenuIcon
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Drawing.Bitmap
+  commentId: T:System.Drawing.Bitmap
+  parent: System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.drawing.bitmap
+  name: Bitmap
+  nameWithType: Bitmap
+  fullName: System.Drawing.Bitmap
+- uid: System.Drawing
+  commentId: N:System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Drawing
+  nameWithType: System.Drawing
+  fullName: System.Drawing
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+- uid: SpartanMetrics.DateFormatManager.CreateOptionIcon*
+  commentId: Overload:SpartanMetrics.DateFormatManager.CreateOptionIcon
+  href: SpartanMetrics.DateFormatManager.html#SpartanMetrics_DateFormatManager_CreateOptionIcon_System_String_System_Boolean_System_Int32_
+  name: CreateOptionIcon
+  nameWithType: DateFormatManager.CreateOptionIcon
+  fullName: SpartanMetrics.DateFormatManager.CreateOptionIcon
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

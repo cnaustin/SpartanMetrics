@@ -1,0 +1,881 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.CourseSimulationReport
+  commentId: T:SpartanMetrics.CourseSimulationReport
+  id: CourseSimulationReport
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.CourseSimulationReport.AverageMovingPaceMinPerKm
+  - SpartanMetrics.CourseSimulationReport.AverageMovingSpeedKmh
+  - SpartanMetrics.CourseSimulationReport.Course
+  - SpartanMetrics.CourseSimulationReport.EstimatedFinishTime
+  - SpartanMetrics.CourseSimulationReport.Legs
+  - SpartanMetrics.CourseSimulationReport.Parameters
+  - SpartanMetrics.CourseSimulationReport.TotalCarbsGrams
+  - SpartanMetrics.CourseSimulationReport.TotalElapsedTime
+  - SpartanMetrics.CourseSimulationReport.TotalFluidLiters
+  - SpartanMetrics.CourseSimulationReport.TotalMovingTime
+  - SpartanMetrics.CourseSimulationReport.TotalSodiumMg
+  - SpartanMetrics.CourseSimulationReport.TotalStopTime
+  langs:
+  - csharp
+  - vb
+  name: CourseSimulationReport
+  nameWithType: CourseSimulationReport
+  fullName: SpartanMetrics.CourseSimulationReport
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CourseSimulationReport
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 155
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Complete simulation summary across an entire GPX course.
+  example: []
+  syntax:
+    content: public class CourseSimulationReport
+    content.vb: Public Class CourseSimulationReport
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.CourseSimulationReport.Course
+  commentId: P:SpartanMetrics.CourseSimulationReport.Course
+  id: Course
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: Course
+  nameWithType: CourseSimulationReport.Course
+  fullName: SpartanMetrics.CourseSimulationReport.Course
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Course
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 159
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets parsed GPX course geometry.
+  example: []
+  syntax:
+    content: public ParsedGpxCourse Course { get; set; }
+    parameters: []
+    return:
+      type: SpartanMetrics.ParsedGpxCourse
+    content.vb: Public Property Course As ParsedGpxCourse
+  overload: SpartanMetrics.CourseSimulationReport.Course*
+- uid: SpartanMetrics.CourseSimulationReport.Parameters
+  commentId: P:SpartanMetrics.CourseSimulationReport.Parameters
+  id: Parameters
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: Parameters
+  nameWithType: CourseSimulationReport.Parameters
+  fullName: SpartanMetrics.CourseSimulationReport.Parameters
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Parameters
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 164
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets parameters used for this simulation.
+  example: []
+  syntax:
+    content: public CourseSimulationParameters Parameters { get; set; }
+    parameters: []
+    return:
+      type: SpartanMetrics.CourseSimulationParameters
+    content.vb: Public Property Parameters As CourseSimulationParameters
+  overload: SpartanMetrics.CourseSimulationReport.Parameters*
+- uid: SpartanMetrics.CourseSimulationReport.Legs
+  commentId: P:SpartanMetrics.CourseSimulationReport.Legs
+  id: Legs
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: Legs
+  nameWithType: CourseSimulationReport.Legs
+  fullName: SpartanMetrics.CourseSimulationReport.Legs
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Legs
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 169
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets ordered leg results.
+  example: []
+  syntax:
+    content: public List<CourseLegSimulationResult> Legs { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.CourseLegSimulationResult}
+    content.vb: Public Property Legs As List(Of CourseLegSimulationResult)
+  overload: SpartanMetrics.CourseSimulationReport.Legs*
+- uid: SpartanMetrics.CourseSimulationReport.TotalMovingTime
+  commentId: P:SpartanMetrics.CourseSimulationReport.TotalMovingTime
+  id: TotalMovingTime
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: TotalMovingTime
+  nameWithType: CourseSimulationReport.TotalMovingTime
+  fullName: SpartanMetrics.CourseSimulationReport.TotalMovingTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalMovingTime
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 174
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets total moving duration.
+  example: []
+  syntax:
+    content: public TimeSpan TotalMovingTime { get; set; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property TotalMovingTime As TimeSpan
+  overload: SpartanMetrics.CourseSimulationReport.TotalMovingTime*
+- uid: SpartanMetrics.CourseSimulationReport.TotalStopTime
+  commentId: P:SpartanMetrics.CourseSimulationReport.TotalStopTime
+  id: TotalStopTime
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: TotalStopTime
+  nameWithType: CourseSimulationReport.TotalStopTime
+  fullName: SpartanMetrics.CourseSimulationReport.TotalStopTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalStopTime
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 181
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets total stop duration.
+  example: []
+  syntax:
+    content: public TimeSpan TotalStopTime { get; set; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property TotalStopTime As TimeSpan
+  overload: SpartanMetrics.CourseSimulationReport.TotalStopTime*
+- uid: SpartanMetrics.CourseSimulationReport.TotalElapsedTime
+  commentId: P:SpartanMetrics.CourseSimulationReport.TotalElapsedTime
+  id: TotalElapsedTime
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: TotalElapsedTime
+  nameWithType: CourseSimulationReport.TotalElapsedTime
+  fullName: SpartanMetrics.CourseSimulationReport.TotalElapsedTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalElapsedTime
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 188
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets total elapsed duration.
+  example: []
+  syntax:
+    content: public TimeSpan TotalElapsedTime { get; set; }
+    parameters: []
+    return:
+      type: System.TimeSpan
+    content.vb: Public Property TotalElapsedTime As TimeSpan
+  overload: SpartanMetrics.CourseSimulationReport.TotalElapsedTime*
+- uid: SpartanMetrics.CourseSimulationReport.EstimatedFinishTime
+  commentId: P:SpartanMetrics.CourseSimulationReport.EstimatedFinishTime
+  id: EstimatedFinishTime
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: EstimatedFinishTime
+  nameWithType: CourseSimulationReport.EstimatedFinishTime
+  fullName: SpartanMetrics.CourseSimulationReport.EstimatedFinishTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EstimatedFinishTime
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 195
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets estimated local finish timestamp.
+  example: []
+  syntax:
+    content: public DateTime EstimatedFinishTime { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property EstimatedFinishTime As Date
+  overload: SpartanMetrics.CourseSimulationReport.EstimatedFinishTime*
+- uid: SpartanMetrics.CourseSimulationReport.AverageMovingPaceMinPerKm
+  commentId: P:SpartanMetrics.CourseSimulationReport.AverageMovingPaceMinPerKm
+  id: AverageMovingPaceMinPerKm
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: AverageMovingPaceMinPerKm
+  nameWithType: CourseSimulationReport.AverageMovingPaceMinPerKm
+  fullName: SpartanMetrics.CourseSimulationReport.AverageMovingPaceMinPerKm
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AverageMovingPaceMinPerKm
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 202
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets average moving pace in minutes per kilometer.
+  example: []
+  syntax:
+    content: public double AverageMovingPaceMinPerKm { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AverageMovingPaceMinPerKm As Double
+  overload: SpartanMetrics.CourseSimulationReport.AverageMovingPaceMinPerKm*
+- uid: SpartanMetrics.CourseSimulationReport.AverageMovingSpeedKmh
+  commentId: P:SpartanMetrics.CourseSimulationReport.AverageMovingSpeedKmh
+  id: AverageMovingSpeedKmh
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: AverageMovingSpeedKmh
+  nameWithType: CourseSimulationReport.AverageMovingSpeedKmh
+  fullName: SpartanMetrics.CourseSimulationReport.AverageMovingSpeedKmh
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AverageMovingSpeedKmh
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 209
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets average moving speed in kilometers per hour.
+  example: []
+  syntax:
+    content: public double AverageMovingSpeedKmh { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AverageMovingSpeedKmh As Double
+  overload: SpartanMetrics.CourseSimulationReport.AverageMovingSpeedKmh*
+- uid: SpartanMetrics.CourseSimulationReport.TotalCarbsGrams
+  commentId: P:SpartanMetrics.CourseSimulationReport.TotalCarbsGrams
+  id: TotalCarbsGrams
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: TotalCarbsGrams
+  nameWithType: CourseSimulationReport.TotalCarbsGrams
+  fullName: SpartanMetrics.CourseSimulationReport.TotalCarbsGrams
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalCarbsGrams
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 216
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets total carbs in grams.
+  example: []
+  syntax:
+    content: public double TotalCarbsGrams { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property TotalCarbsGrams As Double
+  overload: SpartanMetrics.CourseSimulationReport.TotalCarbsGrams*
+- uid: SpartanMetrics.CourseSimulationReport.TotalFluidLiters
+  commentId: P:SpartanMetrics.CourseSimulationReport.TotalFluidLiters
+  id: TotalFluidLiters
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: TotalFluidLiters
+  nameWithType: CourseSimulationReport.TotalFluidLiters
+  fullName: SpartanMetrics.CourseSimulationReport.TotalFluidLiters
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalFluidLiters
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 223
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets total fluid in liters.
+  example: []
+  syntax:
+    content: public double TotalFluidLiters { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property TotalFluidLiters As Double
+  overload: SpartanMetrics.CourseSimulationReport.TotalFluidLiters*
+- uid: SpartanMetrics.CourseSimulationReport.TotalSodiumMg
+  commentId: P:SpartanMetrics.CourseSimulationReport.TotalSodiumMg
+  id: TotalSodiumMg
+  parent: SpartanMetrics.CourseSimulationReport
+  langs:
+  - csharp
+  - vb
+  name: TotalSodiumMg
+  nameWithType: CourseSimulationReport.TotalSodiumMg
+  fullName: SpartanMetrics.CourseSimulationReport.TotalSodiumMg
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TotalSodiumMg
+    path: SpartanMetrics/SpartanMetrics/CourseSimulationReport.cs
+    startLine: 230
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Gets or sets total sodium in milligrams.
+  example: []
+  syntax:
+    content: public double TotalSodiumMg { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property TotalSodiumMg As Double
+  overload: SpartanMetrics.CourseSimulationReport.TotalSodiumMg*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.CourseSimulationReport.Course*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.Course
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_Course
+  name: Course
+  nameWithType: CourseSimulationReport.Course
+  fullName: SpartanMetrics.CourseSimulationReport.Course
+- uid: SpartanMetrics.ParsedGpxCourse
+  commentId: T:SpartanMetrics.ParsedGpxCourse
+  parent: SpartanMetrics
+  href: SpartanMetrics.ParsedGpxCourse.html
+  name: ParsedGpxCourse
+  nameWithType: ParsedGpxCourse
+  fullName: SpartanMetrics.ParsedGpxCourse
+- uid: SpartanMetrics.CourseSimulationReport.Parameters*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.Parameters
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_Parameters
+  name: Parameters
+  nameWithType: CourseSimulationReport.Parameters
+  fullName: SpartanMetrics.CourseSimulationReport.Parameters
+- uid: SpartanMetrics.CourseSimulationParameters
+  commentId: T:SpartanMetrics.CourseSimulationParameters
+  parent: SpartanMetrics
+  href: SpartanMetrics.CourseSimulationParameters.html
+  name: CourseSimulationParameters
+  nameWithType: CourseSimulationParameters
+  fullName: SpartanMetrics.CourseSimulationParameters
+- uid: SpartanMetrics.CourseSimulationReport.Legs*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.Legs
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_Legs
+  name: Legs
+  nameWithType: CourseSimulationReport.Legs
+  fullName: SpartanMetrics.CourseSimulationReport.Legs
+- uid: System.Collections.Generic.List{SpartanMetrics.CourseLegSimulationResult}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.CourseLegSimulationResult}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<CourseLegSimulationResult>
+  nameWithType: List<CourseLegSimulationResult>
+  fullName: System.Collections.Generic.List<SpartanMetrics.CourseLegSimulationResult>
+  nameWithType.vb: List(Of CourseLegSimulationResult)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.CourseLegSimulationResult)
+  name.vb: List(Of CourseLegSimulationResult)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.CourseLegSimulationResult
+    name: CourseLegSimulationResult
+    href: SpartanMetrics.CourseLegSimulationResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.CourseLegSimulationResult
+    name: CourseLegSimulationResult
+    href: SpartanMetrics.CourseLegSimulationResult.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.CourseSimulationReport.TotalMovingTime*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.TotalMovingTime
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_TotalMovingTime
+  name: TotalMovingTime
+  nameWithType: CourseSimulationReport.TotalMovingTime
+  fullName: SpartanMetrics.CourseSimulationReport.TotalMovingTime
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: SpartanMetrics.CourseSimulationReport.TotalStopTime*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.TotalStopTime
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_TotalStopTime
+  name: TotalStopTime
+  nameWithType: CourseSimulationReport.TotalStopTime
+  fullName: SpartanMetrics.CourseSimulationReport.TotalStopTime
+- uid: SpartanMetrics.CourseSimulationReport.TotalElapsedTime*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.TotalElapsedTime
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_TotalElapsedTime
+  name: TotalElapsedTime
+  nameWithType: CourseSimulationReport.TotalElapsedTime
+  fullName: SpartanMetrics.CourseSimulationReport.TotalElapsedTime
+- uid: SpartanMetrics.CourseSimulationReport.EstimatedFinishTime*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.EstimatedFinishTime
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_EstimatedFinishTime
+  name: EstimatedFinishTime
+  nameWithType: CourseSimulationReport.EstimatedFinishTime
+  fullName: SpartanMetrics.CourseSimulationReport.EstimatedFinishTime
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: SpartanMetrics.CourseSimulationReport.AverageMovingPaceMinPerKm*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.AverageMovingPaceMinPerKm
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_AverageMovingPaceMinPerKm
+  name: AverageMovingPaceMinPerKm
+  nameWithType: CourseSimulationReport.AverageMovingPaceMinPerKm
+  fullName: SpartanMetrics.CourseSimulationReport.AverageMovingPaceMinPerKm
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.CourseSimulationReport.AverageMovingSpeedKmh*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.AverageMovingSpeedKmh
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_AverageMovingSpeedKmh
+  name: AverageMovingSpeedKmh
+  nameWithType: CourseSimulationReport.AverageMovingSpeedKmh
+  fullName: SpartanMetrics.CourseSimulationReport.AverageMovingSpeedKmh
+- uid: SpartanMetrics.CourseSimulationReport.TotalCarbsGrams*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.TotalCarbsGrams
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_TotalCarbsGrams
+  name: TotalCarbsGrams
+  nameWithType: CourseSimulationReport.TotalCarbsGrams
+  fullName: SpartanMetrics.CourseSimulationReport.TotalCarbsGrams
+- uid: SpartanMetrics.CourseSimulationReport.TotalFluidLiters*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.TotalFluidLiters
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_TotalFluidLiters
+  name: TotalFluidLiters
+  nameWithType: CourseSimulationReport.TotalFluidLiters
+  fullName: SpartanMetrics.CourseSimulationReport.TotalFluidLiters
+- uid: SpartanMetrics.CourseSimulationReport.TotalSodiumMg*
+  commentId: Overload:SpartanMetrics.CourseSimulationReport.TotalSodiumMg
+  href: SpartanMetrics.CourseSimulationReport.html#SpartanMetrics_CourseSimulationReport_TotalSodiumMg
+  name: TotalSodiumMg
+  nameWithType: CourseSimulationReport.TotalSodiumMg
+  fullName: SpartanMetrics.CourseSimulationReport.TotalSodiumMg

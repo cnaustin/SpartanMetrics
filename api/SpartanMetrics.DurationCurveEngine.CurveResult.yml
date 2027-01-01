@@ -1,0 +1,705 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult
+  commentId: T:SpartanMetrics.DurationCurveEngine.CurveResult
+  id: DurationCurveEngine.CurveResult
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.DurationCurveEngine.CurveResult.#ctor(System.Double[],System.Double[],System.Double[],System.Double,System.Double,System.Int32,SpartanMetrics.DurationCurveEngine.CurveSport)
+  - SpartanMetrics.DurationCurveEngine.CurveResult.AllTime
+  - SpartanMetrics.DurationCurveEngine.CurveResult.CriticalSpeedMph
+  - SpartanMetrics.DurationCurveEngine.CurveResult.Days30
+  - SpartanMetrics.DurationCurveEngine.CurveResult.Days90
+  - SpartanMetrics.DurationCurveEngine.CurveResult.DPrimeMeters
+  - SpartanMetrics.DurationCurveEngine.CurveResult.EstFtpWatts
+  - SpartanMetrics.DurationCurveEngine.CurveResult.Sport
+  langs:
+  - csharp
+  - vb
+  name: DurationCurveEngine.CurveResult
+  nameWithType: DurationCurveEngine.CurveResult
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CurveResult
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Encapsulates 30-day, 90-day, and all-time duration curve values along with threshold metrics.
+  example: []
+  syntax:
+    content: 'public sealed record DurationCurveEngine.CurveResult : IEquatable<DurationCurveEngine.CurveResult>'
+    content.vb: Public NotInheritable Class DurationCurveEngine.CurveResult Implements IEquatable(Of DurationCurveEngine.CurveResult)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{SpartanMetrics.DurationCurveEngine.CurveResult}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.#ctor(System.Double[],System.Double[],System.Double[],System.Double,System.Double,System.Int32,SpartanMetrics.DurationCurveEngine.CurveSport)
+  commentId: M:SpartanMetrics.DurationCurveEngine.CurveResult.#ctor(System.Double[],System.Double[],System.Double[],System.Double,System.Double,System.Int32,SpartanMetrics.DurationCurveEngine.CurveSport)
+  id: '#ctor(System.Double[],System.Double[],System.Double[],System.Double,System.Double,System.Int32,SpartanMetrics.DurationCurveEngine.CurveSport)'
+  parent: SpartanMetrics.DurationCurveEngine.CurveResult
+  langs:
+  - csharp
+  - vb
+  name: CurveResult(double[], double[], double[], double, double, int, CurveSport)
+  nameWithType: DurationCurveEngine.CurveResult.CurveResult(double[], double[], double[], double, double, int, DurationCurveEngine.CurveSport)
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.CurveResult(double[], double[], double[], double, double, int, SpartanMetrics.DurationCurveEngine.CurveSport)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Encapsulates 30-day, 90-day, and all-time duration curve values along with threshold metrics.
+  example: []
+  syntax:
+    content: public CurveResult(double[] AllTime, double[] Days90, double[] Days30, double CriticalSpeedMph, double DPrimeMeters, int EstFtpWatts, DurationCurveEngine.CurveSport Sport)
+    parameters:
+    - id: AllTime
+      type: System.Double[]
+    - id: Days90
+      type: System.Double[]
+    - id: Days30
+      type: System.Double[]
+    - id: CriticalSpeedMph
+      type: System.Double
+    - id: DPrimeMeters
+      type: System.Double
+    - id: EstFtpWatts
+      type: System.Int32
+    - id: Sport
+      type: SpartanMetrics.DurationCurveEngine.CurveSport
+    content.vb: Public Sub New(AllTime As Double(), Days90 As Double(), Days30 As Double(), CriticalSpeedMph As Double, DPrimeMeters As Double, EstFtpWatts As Integer, Sport As DurationCurveEngine.CurveSport)
+  overload: SpartanMetrics.DurationCurveEngine.CurveResult.#ctor*
+  nameWithType.vb: DurationCurveEngine.CurveResult.New(Double(), Double(), Double(), Double, Double, Integer, DurationCurveEngine.CurveSport)
+  fullName.vb: SpartanMetrics.DurationCurveEngine.CurveResult.New(Double(), Double(), Double(), Double, Double, Integer, SpartanMetrics.DurationCurveEngine.CurveSport)
+  name.vb: New(Double(), Double(), Double(), Double, Double, Integer, CurveSport)
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.AllTime
+  commentId: P:SpartanMetrics.DurationCurveEngine.CurveResult.AllTime
+  id: AllTime
+  parent: SpartanMetrics.DurationCurveEngine.CurveResult
+  langs:
+  - csharp
+  - vb
+  name: AllTime
+  nameWithType: DurationCurveEngine.CurveResult.AllTime
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.AllTime
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AllTime
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double[] AllTime { get; init; }
+    parameters: []
+    return:
+      type: System.Double[]
+    content.vb: Public Property AllTime As Double()
+  overload: SpartanMetrics.DurationCurveEngine.CurveResult.AllTime*
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.Days90
+  commentId: P:SpartanMetrics.DurationCurveEngine.CurveResult.Days90
+  id: Days90
+  parent: SpartanMetrics.DurationCurveEngine.CurveResult
+  langs:
+  - csharp
+  - vb
+  name: Days90
+  nameWithType: DurationCurveEngine.CurveResult.Days90
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.Days90
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Days90
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double[] Days90 { get; init; }
+    parameters: []
+    return:
+      type: System.Double[]
+    content.vb: Public Property Days90 As Double()
+  overload: SpartanMetrics.DurationCurveEngine.CurveResult.Days90*
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.Days30
+  commentId: P:SpartanMetrics.DurationCurveEngine.CurveResult.Days30
+  id: Days30
+  parent: SpartanMetrics.DurationCurveEngine.CurveResult
+  langs:
+  - csharp
+  - vb
+  name: Days30
+  nameWithType: DurationCurveEngine.CurveResult.Days30
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.Days30
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Days30
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double[] Days30 { get; init; }
+    parameters: []
+    return:
+      type: System.Double[]
+    content.vb: Public Property Days30 As Double()
+  overload: SpartanMetrics.DurationCurveEngine.CurveResult.Days30*
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.CriticalSpeedMph
+  commentId: P:SpartanMetrics.DurationCurveEngine.CurveResult.CriticalSpeedMph
+  id: CriticalSpeedMph
+  parent: SpartanMetrics.DurationCurveEngine.CurveResult
+  langs:
+  - csharp
+  - vb
+  name: CriticalSpeedMph
+  nameWithType: DurationCurveEngine.CurveResult.CriticalSpeedMph
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.CriticalSpeedMph
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CriticalSpeedMph
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double CriticalSpeedMph { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CriticalSpeedMph As Double
+  overload: SpartanMetrics.DurationCurveEngine.CurveResult.CriticalSpeedMph*
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.DPrimeMeters
+  commentId: P:SpartanMetrics.DurationCurveEngine.CurveResult.DPrimeMeters
+  id: DPrimeMeters
+  parent: SpartanMetrics.DurationCurveEngine.CurveResult
+  langs:
+  - csharp
+  - vb
+  name: DPrimeMeters
+  nameWithType: DurationCurveEngine.CurveResult.DPrimeMeters
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.DPrimeMeters
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DPrimeMeters
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double DPrimeMeters { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property DPrimeMeters As Double
+  overload: SpartanMetrics.DurationCurveEngine.CurveResult.DPrimeMeters*
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.EstFtpWatts
+  commentId: P:SpartanMetrics.DurationCurveEngine.CurveResult.EstFtpWatts
+  id: EstFtpWatts
+  parent: SpartanMetrics.DurationCurveEngine.CurveResult
+  langs:
+  - csharp
+  - vb
+  name: EstFtpWatts
+  nameWithType: DurationCurveEngine.CurveResult.EstFtpWatts
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.EstFtpWatts
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EstFtpWatts
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public int EstFtpWatts { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property EstFtpWatts As Integer
+  overload: SpartanMetrics.DurationCurveEngine.CurveResult.EstFtpWatts*
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.Sport
+  commentId: P:SpartanMetrics.DurationCurveEngine.CurveResult.Sport
+  id: Sport
+  parent: SpartanMetrics.DurationCurveEngine.CurveResult
+  langs:
+  - csharp
+  - vb
+  name: Sport
+  nameWithType: DurationCurveEngine.CurveResult.Sport
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.Sport
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Sport
+    path: SpartanMetrics/SpartanMetrics/DurationCurveEngine.cs
+    startLine: 24
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public DurationCurveEngine.CurveSport Sport { get; init; }
+    parameters: []
+    return:
+      type: SpartanMetrics.DurationCurveEngine.CurveSport
+    content.vb: Public Property Sport As DurationCurveEngine.CurveSport
+  overload: SpartanMetrics.DurationCurveEngine.CurveResult.Sport*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{SpartanMetrics.DurationCurveEngine.CurveResult}
+  commentId: T:System.IEquatable{SpartanMetrics.DurationCurveEngine.CurveResult}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<DurationCurveEngine.CurveResult>
+  nameWithType: IEquatable<DurationCurveEngine.CurveResult>
+  fullName: System.IEquatable<SpartanMetrics.DurationCurveEngine.CurveResult>
+  nameWithType.vb: IEquatable(Of DurationCurveEngine.CurveResult)
+  fullName.vb: System.IEquatable(Of SpartanMetrics.DurationCurveEngine.CurveResult)
+  name.vb: IEquatable(Of DurationCurveEngine.CurveResult)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveResult
+    name: CurveResult
+    href: SpartanMetrics.DurationCurveEngine.CurveResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveResult
+    name: CurveResult
+    href: SpartanMetrics.DurationCurveEngine.CurveResult.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.#ctor*
+  commentId: Overload:SpartanMetrics.DurationCurveEngine.CurveResult.#ctor
+  href: SpartanMetrics.DurationCurveEngine.CurveResult.html#SpartanMetrics_DurationCurveEngine_CurveResult__ctor_System_Double___System_Double___System_Double___System_Double_System_Double_System_Int32_SpartanMetrics_DurationCurveEngine_CurveSport_
+  name: CurveResult
+  nameWithType: DurationCurveEngine.CurveResult.CurveResult
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.CurveResult
+  nameWithType.vb: DurationCurveEngine.CurveResult.New
+  fullName.vb: SpartanMetrics.DurationCurveEngine.CurveResult.New
+  name.vb: New
+- uid: System.Double[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double[]
+  nameWithType: double[]
+  fullName: double[]
+  nameWithType.vb: Double()
+  fullName.vb: Double()
+  name.vb: Double()
+  spec.csharp:
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: (
+  - name: )
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.DurationCurveEngine.CurveSport
+  commentId: T:SpartanMetrics.DurationCurveEngine.CurveSport
+  parent: SpartanMetrics
+  href: SpartanMetrics.DurationCurveEngine.html
+  name: DurationCurveEngine.CurveSport
+  nameWithType: DurationCurveEngine.CurveSport
+  fullName: SpartanMetrics.DurationCurveEngine.CurveSport
+  spec.csharp:
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveSport
+    name: CurveSport
+    href: SpartanMetrics.DurationCurveEngine.CurveSport.html
+  spec.vb:
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    href: SpartanMetrics.DurationCurveEngine.html
+  - name: .
+  - uid: SpartanMetrics.DurationCurveEngine.CurveSport
+    name: CurveSport
+    href: SpartanMetrics.DurationCurveEngine.CurveSport.html
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.AllTime*
+  commentId: Overload:SpartanMetrics.DurationCurveEngine.CurveResult.AllTime
+  href: SpartanMetrics.DurationCurveEngine.CurveResult.html#SpartanMetrics_DurationCurveEngine_CurveResult_AllTime
+  name: AllTime
+  nameWithType: DurationCurveEngine.CurveResult.AllTime
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.AllTime
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.Days90*
+  commentId: Overload:SpartanMetrics.DurationCurveEngine.CurveResult.Days90
+  href: SpartanMetrics.DurationCurveEngine.CurveResult.html#SpartanMetrics_DurationCurveEngine_CurveResult_Days90
+  name: Days90
+  nameWithType: DurationCurveEngine.CurveResult.Days90
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.Days90
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.Days30*
+  commentId: Overload:SpartanMetrics.DurationCurveEngine.CurveResult.Days30
+  href: SpartanMetrics.DurationCurveEngine.CurveResult.html#SpartanMetrics_DurationCurveEngine_CurveResult_Days30
+  name: Days30
+  nameWithType: DurationCurveEngine.CurveResult.Days30
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.Days30
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.CriticalSpeedMph*
+  commentId: Overload:SpartanMetrics.DurationCurveEngine.CurveResult.CriticalSpeedMph
+  href: SpartanMetrics.DurationCurveEngine.CurveResult.html#SpartanMetrics_DurationCurveEngine_CurveResult_CriticalSpeedMph
+  name: CriticalSpeedMph
+  nameWithType: DurationCurveEngine.CurveResult.CriticalSpeedMph
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.CriticalSpeedMph
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.DPrimeMeters*
+  commentId: Overload:SpartanMetrics.DurationCurveEngine.CurveResult.DPrimeMeters
+  href: SpartanMetrics.DurationCurveEngine.CurveResult.html#SpartanMetrics_DurationCurveEngine_CurveResult_DPrimeMeters
+  name: DPrimeMeters
+  nameWithType: DurationCurveEngine.CurveResult.DPrimeMeters
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.DPrimeMeters
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.EstFtpWatts*
+  commentId: Overload:SpartanMetrics.DurationCurveEngine.CurveResult.EstFtpWatts
+  href: SpartanMetrics.DurationCurveEngine.CurveResult.html#SpartanMetrics_DurationCurveEngine_CurveResult_EstFtpWatts
+  name: EstFtpWatts
+  nameWithType: DurationCurveEngine.CurveResult.EstFtpWatts
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.EstFtpWatts
+- uid: SpartanMetrics.DurationCurveEngine.CurveResult.Sport*
+  commentId: Overload:SpartanMetrics.DurationCurveEngine.CurveResult.Sport
+  href: SpartanMetrics.DurationCurveEngine.CurveResult.html#SpartanMetrics_DurationCurveEngine_CurveResult_Sport
+  name: Sport
+  nameWithType: DurationCurveEngine.CurveResult.Sport
+  fullName: SpartanMetrics.DurationCurveEngine.CurveResult.Sport

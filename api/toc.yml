@@ -1,0 +1,439 @@
+### YamlMime:TableOfContent
+items:
+- uid: SpartanMetrics
+  name: SpartanMetrics
+  type: Namespace
+  items:
+  - uid: SpartanMetrics.AboutForm
+    name: AboutForm
+    type: Class
+  - uid: SpartanMetrics.AddRaceForm
+    name: AddRaceForm
+    type: Class
+  - uid: SpartanMetrics.AddRaceTopPanelBuilder
+    name: AddRaceTopPanelBuilder
+    type: Class
+  - uid: SpartanMetrics.ApplicationConfiguration
+    name: ApplicationConfiguration
+    type: Class
+  - uid: SpartanMetrics.AppTheme
+    name: AppTheme
+    type: Enum
+  - uid: SpartanMetrics.BiometricImporterMapper
+    name: BiometricImporterMapper
+    type: Class
+  - uid: SpartanMetrics.BrickAndStageSummaryForm
+    name: BrickAndStageSummaryForm
+    type: Class
+  - uid: SpartanMetrics.CalendarForm
+    name: CalendarForm
+    type: Class
+  - uid: SpartanMetrics.CalendarItemEntry
+    name: CalendarItemEntry
+    type: Class
+  - uid: SpartanMetrics.CalendarWorkoutScheduleHelper
+    name: CalendarWorkoutScheduleHelper
+    type: Class
+  - uid: SpartanMetrics.CourseCheckpoint
+    name: CourseCheckpoint
+    type: Class
+  - uid: SpartanMetrics.CourseCheckpointCategory
+    name: CourseCheckpointCategory
+    type: Enum
+  - uid: SpartanMetrics.CourseGeoMath
+    name: CourseGeoMath
+    type: Class
+  - uid: SpartanMetrics.CourseLegIntegrator
+    name: CourseLegIntegrator
+    type: Class
+  - uid: SpartanMetrics.CourseLegSimulationResult
+    name: CourseLegSimulationResult
+    type: Class
+  - uid: SpartanMetrics.CoursePhysicsAndFuelingSolver
+    name: CoursePhysicsAndFuelingSolver
+    type: Class
+  - uid: SpartanMetrics.CourseSegmentPhysics
+    name: CourseSegmentPhysics
+    type: Class
+  - uid: SpartanMetrics.CourseSimulationExporter
+    name: CourseSimulationExporter
+    type: Class
+  - uid: SpartanMetrics.CourseSimulationForm
+    name: CourseSimulationForm
+    type: Class
+  - uid: SpartanMetrics.CourseSimulationParameters
+    name: CourseSimulationParameters
+    type: Class
+  - uid: SpartanMetrics.CourseSimulationReport
+    name: CourseSimulationReport
+    type: Class
+  - uid: SpartanMetrics.CourseSolverPrefs
+    name: CourseSolverPrefs
+    type: Class
+  - uid: SpartanMetrics.CourseSportMode
+    name: CourseSportMode
+    type: Enum
+  - uid: SpartanMetrics.CourseTrackPoint
+    name: CourseTrackPoint
+    type: Class
+  - uid: SpartanMetrics.CustomThemeDialog
+    name: CustomThemeDialog
+    type: Class
+  - uid: SpartanMetrics.CustomThemeManager
+    name: CustomThemeManager
+    type: Class
+  - uid: SpartanMetrics.CustomThemeManager.CustomThemeConfig
+    name: CustomThemeManager.CustomThemeConfig
+    type: Class
+  - uid: SpartanMetrics.DailyBiometricRecord
+    name: DailyBiometricRecord
+    type: Class
+  - uid: SpartanMetrics.DashboardKpiMetrics
+    name: DashboardKpiMetrics
+    type: Class
+  - uid: SpartanMetrics.DashboardLogic
+    name: DashboardLogic
+    type: Class
+  - uid: SpartanMetrics.DateFormatManager
+    name: DateFormatManager
+    type: Class
+  - uid: SpartanMetrics.DateFormatManager.DateFormatOption
+    name: DateFormatManager.DateFormatOption
+    type: Class
+  - uid: SpartanMetrics.DemElevationEnricher
+    name: DemElevationEnricher
+    type: Class
+  - uid: SpartanMetrics.DeviceLocalImportForm
+    name: DeviceLocalImportForm
+    type: Class
+  - uid: SpartanMetrics.DeviceWebSyncForm
+    name: DeviceWebSyncForm
+    type: Class
+  - uid: SpartanMetrics.DocsPdfGenerator
+    name: DocsPdfGenerator
+    type: Class
+  - uid: SpartanMetrics.DurationCurveEngine
+    name: DurationCurveEngine
+    type: Class
+  - uid: SpartanMetrics.DurationCurveEngine.CurveResult
+    name: DurationCurveEngine.CurveResult
+    type: Class
+  - uid: SpartanMetrics.DurationCurveEngine.CurveSport
+    name: DurationCurveEngine.CurveSport
+    type: Enum
+  - uid: SpartanMetrics.DurationCurveForm
+    name: DurationCurveForm
+    type: Class
+  - uid: SpartanMetrics.ExcelReport
+    name: ExcelReport
+    type: Class
+  - uid: SpartanMetrics.FormHelpDialog
+    name: FormHelpDialog
+    type: Class
+  - uid: SpartanMetrics.GarminApiClient
+    name: GarminApiClient
+    type: Class
+  - uid: SpartanMetrics.GarminFitReader
+    name: GarminFitReader
+    type: Class
+  - uid: SpartanMetrics.GarminFitReader.GpsPoint
+    name: GarminFitReader.GpsPoint
+    type: Class
+  - uid: SpartanMetrics.GarminFitReader.WorkoutDetails
+    name: GarminFitReader.WorkoutDetails
+    type: Class
+  - uid: SpartanMetrics.GarminFitReader.WorkoutLap
+    name: GarminFitReader.WorkoutLap
+    type: Class
+  - uid: SpartanMetrics.GarminSyncDialogForm
+    name: GarminSyncDialogForm
+    type: Class
+  - uid: SpartanMetrics.GearItem
+    name: GearItem
+    type: Class
+  - uid: SpartanMetrics.GearTrackerForm
+    name: GearTrackerForm
+    type: Class
+  - uid: SpartanMetrics.GoalCardPanel
+    name: GoalCardPanel
+    type: Class
+  - uid: SpartanMetrics.GoalsForm
+    name: GoalsForm
+    type: Class
+  - uid: SpartanMetrics.GpxCourseParser
+    name: GpxCourseParser
+    type: Class
+  - uid: SpartanMetrics.GpxWaypointExtractor
+    name: GpxWaypointExtractor
+    type: Class
+  - uid: SpartanMetrics.GroupedWorkoutEvent
+    name: GroupedWorkoutEvent
+    type: Class
+  - uid: SpartanMetrics.ImportOuraJsonForm
+    name: ImportOuraJsonForm
+    type: Class
+  - uid: SpartanMetrics.InfoDialogForm
+    name: InfoDialogForm
+    type: Class
+  - uid: SpartanMetrics.InteractiveMapControl
+    name: InteractiveMapControl
+    type: Class
+  - uid: SpartanMetrics.KpiCardRenderer
+    name: KpiCardRenderer
+    type: Class
+  - uid: SpartanMetrics.LoadGarminFitFolderForm
+    name: LoadGarminFitFolderForm
+    type: Class
+  - uid: SpartanMetrics.LocalDocsServer
+    name: LocalDocsServer
+    type: Class
+  - uid: SpartanMetrics.MainForm
+    name: MainForm
+    type: Class
+  - uid: SpartanMetrics.MapTerrainLayer
+    name: MapTerrainLayer
+    type: Enum
+  - uid: SpartanMetrics.MapTileRenderer
+    name: MapTileRenderer
+    type: Class
+  - uid: SpartanMetrics.MileageGoalProgress
+    name: MileageGoalProgress
+    type: Class
+  - uid: SpartanMetrics.ModernUiStyler
+    name: ModernUiStyler
+    type: Class
+  - uid: SpartanMetrics.MonthlyTrainingPlanForm
+    name: MonthlyTrainingPlanForm
+    type: Class
+  - uid: SpartanMetrics.MultiSourceDeduplicator
+    name: MultiSourceDeduplicator
+    type: Class
+  - uid: SpartanMetrics.MultiSourceImporter
+    name: MultiSourceImporter
+    type: Class
+  - uid: SpartanMetrics.MultiSourceStorageHelper
+    name: MultiSourceStorageHelper
+    type: Class
+  - uid: SpartanMetrics.OsThemes
+    name: OsThemes
+    type: Class
+  - uid: SpartanMetrics.OuraSyncDialogForm
+    name: OuraSyncDialogForm
+    type: Class
+  - uid: SpartanMetrics.PainBodyMapControl
+    name: PainBodyMapControl
+    type: Class
+  - uid: SpartanMetrics.PainInjuryDialogForm
+    name: PainInjuryDialogForm
+    type: Class
+  - uid: SpartanMetrics.PainLogEntry
+    name: PainLogEntry
+    type: Class
+  - uid: SpartanMetrics.ParsedGpxCourse
+    name: ParsedGpxCourse
+    type: Class
+  - uid: SpartanMetrics.PeakPerformanceRecord
+    name: PeakPerformanceRecord
+    type: Class
+  - uid: SpartanMetrics.PeakPerformanceTabBuilder
+    name: PeakPerformanceTabBuilder
+    type: Class
+  - uid: SpartanMetrics.PerformanceAnalyticsEngine
+    name: PerformanceAnalyticsEngine
+    type: Class
+  - uid: SpartanMetrics.PlannedSessionItem
+    name: PlannedSessionItem
+    type: Class
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    type: Class
+  - uid: SpartanMetrics.PlanTemplatesDialogForm
+    name: PlanTemplatesDialogForm
+    type: Class
+  - uid: SpartanMetrics.PmcChartEnhancer
+    name: PmcChartEnhancer
+    type: Class
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    type: Class
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+    name: PolarizedAndDecouplingEngine.AuditResult
+    type: Class
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+    name: PolarizedAndDecouplingEngine.DecouplingSession
+    type: Class
+  - uid: SpartanMetrics.PolarizedAndDecouplingForm
+    name: PolarizedAndDecouplingForm
+    type: Class
+  - uid: SpartanMetrics.Program
+    name: Program
+    type: Class
+  - uid: SpartanMetrics.RaceFuelingAndEnvironmentEngine
+    name: RaceFuelingAndEnvironmentEngine
+    type: Class
+  - uid: SpartanMetrics.RaceFuelingDialogForm
+    name: RaceFuelingDialogForm
+    type: Class
+  - uid: SpartanMetrics.RaceGoalsForm
+    name: RaceGoalsForm
+    type: Class
+  - uid: SpartanMetrics.RacePaceCalculatorForm
+    name: RacePaceCalculatorForm
+    type: Class
+  - uid: SpartanMetrics.RacePlanSummary
+    name: RacePlanSummary
+    type: Class
+  - uid: SpartanMetrics.RaceRegistrationHelper
+    name: RaceRegistrationHelper
+    type: Class
+  - uid: SpartanMetrics.ReadinessHelpDialog
+    name: ReadinessHelpDialog
+    type: Class
+  - uid: SpartanMetrics.ReadinessSummary
+    name: ReadinessSummary
+    type: Class
+  - uid: SpartanMetrics.ReportCategory
+    name: ReportCategory
+    type: Enum
+  - uid: SpartanMetrics.ReportsForm
+    name: ReportsForm
+    type: Class
+  - uid: SpartanMetrics.RunningPaceMatrixForm
+    name: RunningPaceMatrixForm
+    type: Class
+  - uid: SpartanMetrics.SampleMultiSourceFixtureGenerator
+    name: SampleMultiSourceFixtureGenerator
+    type: Class
+  - uid: SpartanMetrics.SourceThemes
+    name: SourceThemes
+    type: Class
+  - uid: SpartanMetrics.SouthFloridaTeamThemes
+    name: SouthFloridaTeamThemes
+    type: Class
+  - uid: SpartanMetrics.SpartanLogoRenderer
+    name: SpartanLogoRenderer
+    type: Class
+  - uid: SpartanMetrics.SportProgressBar
+    name: SportProgressBar
+    type: Class
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    type: Class
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: StateAndCountryThemes.GeoDef
+    type: Class
+  - uid: SpartanMetrics.StravaApiClient
+    name: StravaApiClient
+    type: Class
+  - uid: SpartanMetrics.StravaApiClient.SavedCookie
+    name: StravaApiClient.SavedCookie
+    type: Class
+  - uid: SpartanMetrics.StravaArchiveImporter
+    name: StravaArchiveImporter
+    type: Class
+  - uid: SpartanMetrics.StravaConfig
+    name: StravaConfig
+    type: Class
+  - uid: SpartanMetrics.StravaService
+    name: StravaService
+    type: Class
+  - uid: SpartanMetrics.StravaSyncDialogForm
+    name: StravaSyncDialogForm
+    type: Class
+  - uid: SpartanMetrics.StructuredWorkoutBuilderForm
+    name: StructuredWorkoutBuilderForm
+    type: Class
+  - uid: SpartanMetrics.StructuredWorkoutEngine
+    name: StructuredWorkoutEngine
+    type: Class
+  - uid: SpartanMetrics.StructuredWorkoutEngine.StepKind
+    name: StructuredWorkoutEngine.StepKind
+    type: Enum
+  - uid: SpartanMetrics.StructuredWorkoutEngine.WorkoutStep
+    name: StructuredWorkoutEngine.WorkoutStep
+    type: Class
+  - uid: SpartanMetrics.TaperAndAcwrEngine
+    name: TaperAndAcwrEngine
+    type: Class
+  - uid: SpartanMetrics.TaperAndAcwrEngine.PmcPoint
+    name: TaperAndAcwrEngine.PmcPoint
+    type: Class
+  - uid: SpartanMetrics.TaperAndAcwrEngine.TaperProjection
+    name: TaperAndAcwrEngine.TaperProjection
+    type: Class
+  - uid: SpartanMetrics.TaperAndAcwrForm
+    name: TaperAndAcwrForm
+    type: Class
+  - uid: SpartanMetrics.TargetRaceEntry
+    name: TargetRaceEntry
+    type: Class
+  - uid: SpartanMetrics.TelemetryCacheHelper
+    name: TelemetryCacheHelper
+    type: Class
+  - uid: SpartanMetrics.ThemedMenuColorTable
+    name: ThemedMenuColorTable
+    type: Class
+  - uid: SpartanMetrics.ThemedToolStripRenderer
+    name: ThemedToolStripRenderer
+    type: Class
+  - uid: SpartanMetrics.ThemedToolStripRenderer.ThemedColorTable
+    name: ThemedToolStripRenderer.ThemedColorTable
+    type: Class
+  - uid: SpartanMetrics.ThemePalette
+    name: ThemePalette
+    type: Class
+  - uid: SpartanMetrics.TrainingDigestDialogForm
+    name: TrainingDigestDialogForm
+    type: Class
+  - uid: SpartanMetrics.TrainingDigestGenerator
+    name: TrainingDigestGenerator
+    type: Class
+  - uid: SpartanMetrics.TrainingLoadPoint
+    name: TrainingLoadPoint
+    type: Class
+  - uid: SpartanMetrics.TrainingPlanTemplateEngine
+    name: TrainingPlanTemplateEngine
+    type: Class
+  - uid: SpartanMetrics.UltraSignupCacheStore
+    name: UltraSignupCacheStore
+    type: Class
+  - uid: SpartanMetrics.UltraSignupClient
+    name: UltraSignupClient
+    type: Class
+  - uid: SpartanMetrics.UltraSignupPrForm
+    name: UltraSignupPrForm
+    type: Class
+  - uid: SpartanMetrics.UltraSignupPrRecord
+    name: UltraSignupPrRecord
+    type: Class
+  - uid: SpartanMetrics.UltraSignupRaceResult
+    name: UltraSignupRaceResult
+    type: Class
+  - uid: SpartanMetrics.UltraSignupWebViewDialogForm
+    name: UltraSignupWebViewDialogForm
+    type: Class
+  - uid: SpartanMetrics.WeeklyPlanManager
+    name: WeeklyPlanManager
+    type: Class
+  - uid: SpartanMetrics.WeeklyTrainingPlanForm
+    name: WeeklyTrainingPlanForm
+    type: Class
+  - uid: SpartanMetrics.WorkoutDataStore
+    name: WorkoutDataStore
+    type: Class
+  - uid: SpartanMetrics.WorkoutHelper
+    name: WorkoutHelper
+    type: Class
+  - uid: SpartanMetrics.WorkoutNoteEditorForm
+    name: WorkoutNoteEditorForm
+    type: Class
+  - uid: SpartanMetrics.WorkoutNoteEntry
+    name: WorkoutNoteEntry
+    type: Class
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    type: Class
+  - uid: SpartanMetrics.WorldFlagRenderer
+    name: WorldFlagRenderer
+    type: Class
+memberLayout: SamePage

@@ -1,0 +1,766 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+  commentId: T:SpartanMetrics.StateAndCountryThemes.GeoDef
+  id: StateAndCountryThemes.GeoDef
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.#ctor(SpartanMetrics.AppTheme,System.String,System.String,System.Drawing.Color,System.Drawing.Color,System.String,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color)
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.F1
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.F2
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.F3
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.Group
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.Name
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.P1
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.P2
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.Style
+  - SpartanMetrics.StateAndCountryThemes.GeoDef.Theme
+  langs:
+  - csharp
+  - vb
+  name: StateAndCountryThemes.GeoDef
+  nameWithType: StateAndCountryThemes.GeoDef
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GeoDef
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents a U.S. state or world country theme entry.
+  example: []
+  syntax:
+    content: 'internal sealed record StateAndCountryThemes.GeoDef : IEquatable<StateAndCountryThemes.GeoDef>'
+    content.vb: Friend NotInheritable Class StateAndCountryThemes.GeoDef Implements IEquatable(Of StateAndCountryThemes.GeoDef)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{SpartanMetrics.StateAndCountryThemes.GeoDef}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.#ctor(SpartanMetrics.AppTheme,System.String,System.String,System.Drawing.Color,System.Drawing.Color,System.String,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color)
+  commentId: M:SpartanMetrics.StateAndCountryThemes.GeoDef.#ctor(SpartanMetrics.AppTheme,System.String,System.String,System.Drawing.Color,System.Drawing.Color,System.String,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color)
+  id: '#ctor(SpartanMetrics.AppTheme,System.String,System.String,System.Drawing.Color,System.Drawing.Color,System.String,System.Drawing.Color,System.Drawing.Color,System.Drawing.Color)'
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: GeoDef(AppTheme, string, string, Color, Color, string, Color, Color, Color)
+  nameWithType: StateAndCountryThemes.GeoDef.GeoDef(AppTheme, string, string, Color, Color, string, Color, Color, Color)
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.GeoDef(SpartanMetrics.AppTheme, string, string, System.Drawing.Color, System.Drawing.Color, string, System.Drawing.Color, System.Drawing.Color, System.Drawing.Color)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Represents a U.S. state or world country theme entry.
+  example: []
+  syntax:
+    content: public GeoDef(AppTheme Theme, string Name, string Group, Color P1, Color P2, string Style, Color F1, Color F2, Color F3)
+    parameters:
+    - id: Theme
+      type: SpartanMetrics.AppTheme
+    - id: Name
+      type: System.String
+    - id: Group
+      type: System.String
+    - id: P1
+      type: System.Drawing.Color
+    - id: P2
+      type: System.Drawing.Color
+    - id: Style
+      type: System.String
+    - id: F1
+      type: System.Drawing.Color
+    - id: F2
+      type: System.Drawing.Color
+    - id: F3
+      type: System.Drawing.Color
+    content.vb: Public Sub New(Theme As AppTheme, Name As String, Group As String, P1 As Color, P2 As Color, Style As String, F1 As Color, F2 As Color, F3 As Color)
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.#ctor*
+  nameWithType.vb: StateAndCountryThemes.GeoDef.New(AppTheme, String, String, Color, Color, String, Color, Color, Color)
+  fullName.vb: SpartanMetrics.StateAndCountryThemes.GeoDef.New(SpartanMetrics.AppTheme, String, String, System.Drawing.Color, System.Drawing.Color, String, System.Drawing.Color, System.Drawing.Color, System.Drawing.Color)
+  name.vb: New(AppTheme, String, String, Color, Color, String, Color, Color, Color)
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.Theme
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.Theme
+  id: Theme
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: Theme
+  nameWithType: StateAndCountryThemes.GeoDef.Theme
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.Theme
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Theme
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public AppTheme Theme { get; init; }
+    parameters: []
+    return:
+      type: SpartanMetrics.AppTheme
+    content.vb: Public Property Theme As AppTheme
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.Theme*
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.Name
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.Name
+  id: Name
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: StateAndCountryThemes.GeoDef.Name
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.Name
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Name
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string Name { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Name As String
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.Name*
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.Group
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.Group
+  id: Group
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: Group
+  nameWithType: StateAndCountryThemes.GeoDef.Group
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.Group
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Group
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string Group { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Group As String
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.Group*
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.P1
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.P1
+  id: P1
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: P1
+  nameWithType: StateAndCountryThemes.GeoDef.P1
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.P1
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: P1
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public Color P1 { get; init; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Property P1 As Color
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.P1*
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.P2
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.P2
+  id: P2
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: P2
+  nameWithType: StateAndCountryThemes.GeoDef.P2
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.P2
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: P2
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public Color P2 { get; init; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Property P2 As Color
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.P2*
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.Style
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.Style
+  id: Style
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: Style
+  nameWithType: StateAndCountryThemes.GeoDef.Style
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.Style
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Style
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string Style { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Style As String
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.Style*
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.F1
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.F1
+  id: F1
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: F1
+  nameWithType: StateAndCountryThemes.GeoDef.F1
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.F1
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: F1
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public Color F1 { get; init; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Property F1 As Color
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.F1*
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.F2
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.F2
+  id: F2
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: F2
+  nameWithType: StateAndCountryThemes.GeoDef.F2
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.F2
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: F2
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public Color F2 { get; init; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Property F2 As Color
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.F2*
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.F3
+  commentId: P:SpartanMetrics.StateAndCountryThemes.GeoDef.F3
+  id: F3
+  parent: SpartanMetrics.StateAndCountryThemes.GeoDef
+  langs:
+  - csharp
+  - vb
+  name: F3
+  nameWithType: StateAndCountryThemes.GeoDef.F3
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.F3
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: F3
+    path: SpartanMetrics/SpartanMetrics/StateAndCountryThemes.cs
+    startLine: 21
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public Color F3 { get; init; }
+    parameters: []
+    return:
+      type: System.Drawing.Color
+    content.vb: Public Property F3 As Color
+  overload: SpartanMetrics.StateAndCountryThemes.GeoDef.F3*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{SpartanMetrics.StateAndCountryThemes.GeoDef}
+  commentId: T:System.IEquatable{SpartanMetrics.StateAndCountryThemes.GeoDef}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<StateAndCountryThemes.GeoDef>
+  nameWithType: IEquatable<StateAndCountryThemes.GeoDef>
+  fullName: System.IEquatable<SpartanMetrics.StateAndCountryThemes.GeoDef>
+  nameWithType.vb: IEquatable(Of StateAndCountryThemes.GeoDef)
+  fullName.vb: System.IEquatable(Of SpartanMetrics.StateAndCountryThemes.GeoDef)
+  name.vb: IEquatable(Of StateAndCountryThemes.GeoDef)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.StateAndCountryThemes
+    name: StateAndCountryThemes
+    href: SpartanMetrics.StateAndCountryThemes.html
+  - name: .
+  - uid: SpartanMetrics.StateAndCountryThemes.GeoDef
+    name: GeoDef
+    href: SpartanMetrics.StateAndCountryThemes.GeoDef.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.#ctor*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.#ctor
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef__ctor_SpartanMetrics_AppTheme_System_String_System_String_System_Drawing_Color_System_Drawing_Color_System_String_System_Drawing_Color_System_Drawing_Color_System_Drawing_Color_
+  name: GeoDef
+  nameWithType: StateAndCountryThemes.GeoDef.GeoDef
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.GeoDef
+  nameWithType.vb: StateAndCountryThemes.GeoDef.New
+  fullName.vb: SpartanMetrics.StateAndCountryThemes.GeoDef.New
+  name.vb: New
+- uid: SpartanMetrics.AppTheme
+  commentId: T:SpartanMetrics.AppTheme
+  parent: SpartanMetrics
+  href: SpartanMetrics.AppTheme.html
+  name: AppTheme
+  nameWithType: AppTheme
+  fullName: SpartanMetrics.AppTheme
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Drawing.Color
+  commentId: T:System.Drawing.Color
+  parent: System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.drawing.color
+  name: Color
+  nameWithType: Color
+  fullName: System.Drawing.Color
+- uid: System.Drawing
+  commentId: N:System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Drawing
+  nameWithType: System.Drawing
+  fullName: System.Drawing
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.Theme*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.Theme
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_Theme
+  name: Theme
+  nameWithType: StateAndCountryThemes.GeoDef.Theme
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.Theme
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.Name*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.Name
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_Name
+  name: Name
+  nameWithType: StateAndCountryThemes.GeoDef.Name
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.Name
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.Group*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.Group
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_Group
+  name: Group
+  nameWithType: StateAndCountryThemes.GeoDef.Group
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.Group
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.P1*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.P1
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_P1
+  name: P1
+  nameWithType: StateAndCountryThemes.GeoDef.P1
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.P1
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.P2*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.P2
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_P2
+  name: P2
+  nameWithType: StateAndCountryThemes.GeoDef.P2
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.P2
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.Style*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.Style
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_Style
+  name: Style
+  nameWithType: StateAndCountryThemes.GeoDef.Style
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.Style
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.F1*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.F1
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_F1
+  name: F1
+  nameWithType: StateAndCountryThemes.GeoDef.F1
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.F1
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.F2*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.F2
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_F2
+  name: F2
+  nameWithType: StateAndCountryThemes.GeoDef.F2
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.F2
+- uid: SpartanMetrics.StateAndCountryThemes.GeoDef.F3*
+  commentId: Overload:SpartanMetrics.StateAndCountryThemes.GeoDef.F3
+  href: SpartanMetrics.StateAndCountryThemes.GeoDef.html#SpartanMetrics_StateAndCountryThemes_GeoDef_F3
+  name: F3
+  nameWithType: StateAndCountryThemes.GeoDef.F3
+  fullName: SpartanMetrics.StateAndCountryThemes.GeoDef.F3

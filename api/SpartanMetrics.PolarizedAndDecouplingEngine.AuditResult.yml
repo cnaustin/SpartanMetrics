@@ -1,0 +1,727 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  commentId: T:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  id: PolarizedAndDecouplingEngine.AuditResult
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.#ctor(System.Double,System.Double,System.Double,System.String,System.Double,System.Collections.Generic.List{SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession})
+  - SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct
+  - SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.ModelLabel
+  - SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Sessions
+  - SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z1Pct
+  - SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z2Pct
+  - SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z3Pct
+  langs:
+  - csharp
+  - vb
+  name: PolarizedAndDecouplingEngine.AuditResult
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AuditResult
+    path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Encapsulates 3-zone intensity percentages, classification label, and endurance decoupling sessions.
+  example: []
+  syntax:
+    content: 'public sealed record PolarizedAndDecouplingEngine.AuditResult : IEquatable<PolarizedAndDecouplingEngine.AuditResult>'
+    content.vb: Public NotInheritable Class PolarizedAndDecouplingEngine.AuditResult Implements IEquatable(Of PolarizedAndDecouplingEngine.AuditResult)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.#ctor(System.Double,System.Double,System.Double,System.String,System.Double,System.Collections.Generic.List{SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession})
+  commentId: M:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.#ctor(System.Double,System.Double,System.Double,System.String,System.Double,System.Collections.Generic.List{SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession})
+  id: '#ctor(System.Double,System.Double,System.Double,System.String,System.Double,System.Collections.Generic.List{SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession})'
+  parent: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  langs:
+  - csharp
+  - vb
+  name: AuditResult(double, double, double, string, double, List<DecouplingSession>)
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.AuditResult(double, double, double, string, double, List<PolarizedAndDecouplingEngine.DecouplingSession>)
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AuditResult(double, double, double, string, double, System.Collections.Generic.List<SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession>)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Encapsulates 3-zone intensity percentages, classification label, and endurance decoupling sessions.
+  example: []
+  syntax:
+    content: public AuditResult(double Z1Pct, double Z2Pct, double Z3Pct, string ModelLabel, double AvgDecouplingPct, List<PolarizedAndDecouplingEngine.DecouplingSession> Sessions)
+    parameters:
+    - id: Z1Pct
+      type: System.Double
+    - id: Z2Pct
+      type: System.Double
+    - id: Z3Pct
+      type: System.Double
+    - id: ModelLabel
+      type: System.String
+    - id: AvgDecouplingPct
+      type: System.Double
+    - id: Sessions
+      type: System.Collections.Generic.List{SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession}
+    content.vb: Public Sub New(Z1Pct As Double, Z2Pct As Double, Z3Pct As Double, ModelLabel As String, AvgDecouplingPct As Double, Sessions As List(Of PolarizedAndDecouplingEngine.DecouplingSession))
+  overload: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.#ctor*
+  nameWithType.vb: PolarizedAndDecouplingEngine.AuditResult.New(Double, Double, Double, String, Double, List(Of PolarizedAndDecouplingEngine.DecouplingSession))
+  fullName.vb: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.New(Double, Double, Double, String, Double, System.Collections.Generic.List(Of SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession))
+  name.vb: New(Double, Double, Double, String, Double, List(Of DecouplingSession))
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z1Pct
+  commentId: P:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z1Pct
+  id: Z1Pct
+  parent: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  langs:
+  - csharp
+  - vb
+  name: Z1Pct
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.Z1Pct
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z1Pct
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Z1Pct
+    path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double Z1Pct { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Z1Pct As Double
+  overload: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z1Pct*
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z2Pct
+  commentId: P:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z2Pct
+  id: Z2Pct
+  parent: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  langs:
+  - csharp
+  - vb
+  name: Z2Pct
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.Z2Pct
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z2Pct
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Z2Pct
+    path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double Z2Pct { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Z2Pct As Double
+  overload: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z2Pct*
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z3Pct
+  commentId: P:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z3Pct
+  id: Z3Pct
+  parent: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  langs:
+  - csharp
+  - vb
+  name: Z3Pct
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.Z3Pct
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z3Pct
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Z3Pct
+    path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double Z3Pct { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Z3Pct As Double
+  overload: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z3Pct*
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.ModelLabel
+  commentId: P:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.ModelLabel
+  id: ModelLabel
+  parent: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  langs:
+  - csharp
+  - vb
+  name: ModelLabel
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.ModelLabel
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.ModelLabel
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ModelLabel
+    path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public string ModelLabel { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ModelLabel As String
+  overload: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.ModelLabel*
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct
+  commentId: P:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct
+  id: AvgDecouplingPct
+  parent: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  langs:
+  - csharp
+  - vb
+  name: AvgDecouplingPct
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AvgDecouplingPct
+    path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public double AvgDecouplingPct { get; init; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AvgDecouplingPct As Double
+  overload: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct*
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Sessions
+  commentId: P:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Sessions
+  id: Sessions
+  parent: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+  langs:
+  - csharp
+  - vb
+  name: Sessions
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.Sessions
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Sessions
+  type: Property
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Sessions
+    path: SpartanMetrics/SpartanMetrics/PolarizedAndDecouplingEngine.cs
+    startLine: 18
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: public List<PolarizedAndDecouplingEngine.DecouplingSession> Sessions { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession}
+    content.vb: Public Property Sessions As List(Of PolarizedAndDecouplingEngine.DecouplingSession)
+  overload: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Sessions*
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult}
+  commentId: T:System.IEquatable{SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<PolarizedAndDecouplingEngine.AuditResult>
+  nameWithType: IEquatable<PolarizedAndDecouplingEngine.AuditResult>
+  fullName: System.IEquatable<SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult>
+  nameWithType.vb: IEquatable(Of PolarizedAndDecouplingEngine.AuditResult)
+  fullName.vb: System.IEquatable(Of SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult)
+  name.vb: IEquatable(Of PolarizedAndDecouplingEngine.AuditResult)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  - name: .
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+    name: AuditResult
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  - name: .
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult
+    name: AuditResult
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.#ctor*
+  commentId: Overload:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.#ctor
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html#SpartanMetrics_PolarizedAndDecouplingEngine_AuditResult__ctor_System_Double_System_Double_System_Double_System_String_System_Double_System_Collections_Generic_List_SpartanMetrics_PolarizedAndDecouplingEngine_DecouplingSession__
+  name: AuditResult
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.AuditResult
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AuditResult
+  nameWithType.vb: PolarizedAndDecouplingEngine.AuditResult.New
+  fullName.vb: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.New
+  name.vb: New
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.List{SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<PolarizedAndDecouplingEngine.DecouplingSession>
+  nameWithType: List<PolarizedAndDecouplingEngine.DecouplingSession>
+  fullName: System.Collections.Generic.List<SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession>
+  nameWithType.vb: List(Of PolarizedAndDecouplingEngine.DecouplingSession)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession)
+  name.vb: List(Of PolarizedAndDecouplingEngine.DecouplingSession)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  - name: .
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+    name: DecouplingSession
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine
+    name: PolarizedAndDecouplingEngine
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.html
+  - name: .
+  - uid: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession
+    name: DecouplingSession
+    href: SpartanMetrics.PolarizedAndDecouplingEngine.DecouplingSession.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z1Pct*
+  commentId: Overload:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z1Pct
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html#SpartanMetrics_PolarizedAndDecouplingEngine_AuditResult_Z1Pct
+  name: Z1Pct
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.Z1Pct
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z1Pct
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z2Pct*
+  commentId: Overload:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z2Pct
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html#SpartanMetrics_PolarizedAndDecouplingEngine_AuditResult_Z2Pct
+  name: Z2Pct
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.Z2Pct
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z2Pct
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z3Pct*
+  commentId: Overload:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z3Pct
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html#SpartanMetrics_PolarizedAndDecouplingEngine_AuditResult_Z3Pct
+  name: Z3Pct
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.Z3Pct
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Z3Pct
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.ModelLabel*
+  commentId: Overload:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.ModelLabel
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html#SpartanMetrics_PolarizedAndDecouplingEngine_AuditResult_ModelLabel
+  name: ModelLabel
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.ModelLabel
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.ModelLabel
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct*
+  commentId: Overload:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html#SpartanMetrics_PolarizedAndDecouplingEngine_AuditResult_AvgDecouplingPct
+  name: AvgDecouplingPct
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.AvgDecouplingPct
+- uid: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Sessions*
+  commentId: Overload:SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Sessions
+  href: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.html#SpartanMetrics_PolarizedAndDecouplingEngine_AuditResult_Sessions
+  name: Sessions
+  nameWithType: PolarizedAndDecouplingEngine.AuditResult.Sessions
+  fullName: SpartanMetrics.PolarizedAndDecouplingEngine.AuditResult.Sessions

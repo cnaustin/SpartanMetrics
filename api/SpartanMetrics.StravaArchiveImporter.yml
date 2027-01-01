@@ -1,0 +1,822 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.StravaArchiveImporter
+  commentId: T:SpartanMetrics.StravaArchiveImporter
+  id: StravaArchiveImporter
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.StravaArchiveImporter.FindColumn(System.Collections.Generic.List{System.String},System.String)
+  - SpartanMetrics.StravaArchiveImporter.GetCol(System.Collections.Generic.List{System.String},System.Int32)
+  - SpartanMetrics.StravaArchiveImporter.ImportFromFile(System.String)
+  - SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport(System.String)
+  - SpartanMetrics.StravaArchiveImporter.ParseActivitiesCsv(System.IO.TextReader)
+  - SpartanMetrics.StravaArchiveImporter.ParseDouble(System.String)
+  - SpartanMetrics.StravaArchiveImporter.ReadNextCsvRecord(System.IO.TextReader)
+  langs:
+  - csharp
+  - vb
+  name: StravaArchiveImporter
+  nameWithType: StravaArchiveImporter
+  fullName: SpartanMetrics.StravaArchiveImporter
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: StravaArchiveImporter
+    path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+    startLine: 32
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Imports workout summaries from a Strava bulk export ZIP archive or standalone <code>activities.csv</code> file.
+  example: []
+  syntax:
+    content: public static class StravaArchiveImporter
+    content.vb: Public Module StravaArchiveImporter
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.StravaArchiveImporter.ImportFromFile(System.String)
+  commentId: M:SpartanMetrics.StravaArchiveImporter.ImportFromFile(System.String)
+  id: ImportFromFile(System.String)
+  parent: SpartanMetrics.StravaArchiveImporter
+  langs:
+  - csharp
+  - vb
+  name: ImportFromFile(string)
+  nameWithType: StravaArchiveImporter.ImportFromFile(string)
+  fullName: SpartanMetrics.StravaArchiveImporter.ImportFromFile(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ImportFromFile
+    path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+    startLine: 39
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Reads and parses workout activities from either a Strava <code>.zip</code> export archive or an <code>activities.csv</code> file.
+  example: []
+  syntax:
+    content: public static List<WorkoutSummary> ImportFromFile(string filePath)
+    parameters:
+    - id: filePath
+      type: System.String
+      description: The full file path to the Strava <code>.zip</code> archive or <code>.csv</code> export file.
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+      description: A List of WorkoutSummary of <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref> objects parsed from the export file.
+    content.vb: Public Shared Function ImportFromFile(filePath As String) As List(Of WorkoutSummary)
+  overload: SpartanMetrics.StravaArchiveImporter.ImportFromFile*
+  nameWithType.vb: StravaArchiveImporter.ImportFromFile(String)
+  fullName.vb: SpartanMetrics.StravaArchiveImporter.ImportFromFile(String)
+  name.vb: ImportFromFile(String)
+- uid: SpartanMetrics.StravaArchiveImporter.ParseActivitiesCsv(System.IO.TextReader)
+  commentId: M:SpartanMetrics.StravaArchiveImporter.ParseActivitiesCsv(System.IO.TextReader)
+  id: ParseActivitiesCsv(System.IO.TextReader)
+  parent: SpartanMetrics.StravaArchiveImporter
+  langs:
+  - csharp
+  - vb
+  name: ParseActivitiesCsv(TextReader)
+  nameWithType: StravaArchiveImporter.ParseActivitiesCsv(TextReader)
+  fullName: SpartanMetrics.StravaArchiveImporter.ParseActivitiesCsv(System.IO.TextReader)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ParseActivitiesCsv
+    path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+    startLine: 62
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Parses complete RFC-4180 records from a Strava <code>activities.csv</code> stream into normalized
+
+    <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref> records.
+  example: []
+  syntax:
+    content: private static List<WorkoutSummary> ParseActivitiesCsv(TextReader reader)
+    parameters:
+    - id: reader
+      type: System.IO.TextReader
+      description: The <xref href="System.IO.TextReader" data-throw-if-not-resolved="false"></xref> positioned at the start of <code>activities.csv</code>.
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+      description: A List of WorkoutSummary of populated <xref href="SpartanMetrics.WorkoutSummary" data-throw-if-not-resolved="false"></xref> instances.
+    content.vb: Private Shared Function ParseActivitiesCsv(reader As TextReader) As List(Of WorkoutSummary)
+  overload: SpartanMetrics.StravaArchiveImporter.ParseActivitiesCsv*
+- uid: SpartanMetrics.StravaArchiveImporter.ReadNextCsvRecord(System.IO.TextReader)
+  commentId: M:SpartanMetrics.StravaArchiveImporter.ReadNextCsvRecord(System.IO.TextReader)
+  id: ReadNextCsvRecord(System.IO.TextReader)
+  parent: SpartanMetrics.StravaArchiveImporter
+  langs:
+  - csharp
+  - vb
+  name: ReadNextCsvRecord(TextReader)
+  nameWithType: StravaArchiveImporter.ReadNextCsvRecord(TextReader)
+  fullName: SpartanMetrics.StravaArchiveImporter.ReadNextCsvRecord(System.IO.TextReader)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ReadNextCsvRecord
+    path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+    startLine: 149
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Reads the next complete RFC-4180 CSV record from &lt;paramref name="reader"/&gt;, keeping newlines
+
+    inside double-quoted fields intact so multi-line descriptions never split into false rows.
+  example: []
+  syntax:
+    content: private static List<string>? ReadNextCsvRecord(TextReader reader)
+    parameters:
+    - id: reader
+      type: System.IO.TextReader
+      description: The underlying CSV text stream.
+    return:
+      type: System.Collections.Generic.List{System.String}
+      description: A List of WorkoutSummary of unquoted field values for the next record, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> at EOF.
+    content.vb: Private Shared Function ReadNextCsvRecord(reader As TextReader) As List(Of String)
+  overload: SpartanMetrics.StravaArchiveImporter.ReadNextCsvRecord*
+- uid: SpartanMetrics.StravaArchiveImporter.FindColumn(System.Collections.Generic.List{System.String},System.String)
+  commentId: M:SpartanMetrics.StravaArchiveImporter.FindColumn(System.Collections.Generic.List{System.String},System.String)
+  id: FindColumn(System.Collections.Generic.List{System.String},System.String)
+  parent: SpartanMetrics.StravaArchiveImporter
+  langs:
+  - csharp
+  - vb
+  name: FindColumn(List<string>, string)
+  nameWithType: StravaArchiveImporter.FindColumn(List<string>, string)
+  fullName: SpartanMetrics.StravaArchiveImporter.FindColumn(System.Collections.Generic.List<string>, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FindColumn
+    path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+    startLine: 218
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Finds the zero-based column index matching the specified header name (case-insensitive).
+  example: []
+  syntax:
+    content: private static int FindColumn(List<string> headers, string name)
+    parameters:
+    - id: headers
+      type: System.Collections.Generic.List{System.String}
+      description: The parsed List of WorkoutSummary of CSV header names.
+    - id: name
+      type: System.String
+      description: The target column header name to locate.
+    return:
+      type: System.Int32
+      description: The matching column index, or <code>-1</code> if not found.
+    content.vb: Private Shared Function FindColumn(headers As List(Of String), name As String) As Integer
+  overload: SpartanMetrics.StravaArchiveImporter.FindColumn*
+  nameWithType.vb: StravaArchiveImporter.FindColumn(List(Of String), String)
+  fullName.vb: SpartanMetrics.StravaArchiveImporter.FindColumn(System.Collections.Generic.List(Of String), String)
+  name.vb: FindColumn(List(Of String), String)
+- uid: SpartanMetrics.StravaArchiveImporter.GetCol(System.Collections.Generic.List{System.String},System.Int32)
+  commentId: M:SpartanMetrics.StravaArchiveImporter.GetCol(System.Collections.Generic.List{System.String},System.Int32)
+  id: GetCol(System.Collections.Generic.List{System.String},System.Int32)
+  parent: SpartanMetrics.StravaArchiveImporter
+  langs:
+  - csharp
+  - vb
+  name: GetCol(List<string>, int)
+  nameWithType: StravaArchiveImporter.GetCol(List<string>, int)
+  fullName: SpartanMetrics.StravaArchiveImporter.GetCol(System.Collections.Generic.List<string>, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetCol
+    path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+    startLine: 233
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Safely retrieves and trims a column value by index from a parsed CSV row.
+
+    The List of WorkoutSummary of column values for the current CSV row.
+
+    The zero-based column index.
+
+    The trimmed string value, or  if out of range.
+  example: []
+  syntax:
+    content: private static string GetCol(List<string> cols, int index)
+    parameters:
+    - id: cols
+      type: System.Collections.Generic.List{System.String}
+    - id: index
+      type: System.Int32
+    return:
+      type: System.String
+    content.vb: Private Shared Function GetCol(cols As List(Of String), index As Integer) As String
+  overload: SpartanMetrics.StravaArchiveImporter.GetCol*
+  nameWithType.vb: StravaArchiveImporter.GetCol(List(Of String), Integer)
+  fullName.vb: SpartanMetrics.StravaArchiveImporter.GetCol(System.Collections.Generic.List(Of String), Integer)
+  name.vb: GetCol(List(Of String), Integer)
+- uid: SpartanMetrics.StravaArchiveImporter.ParseDouble(System.String)
+  commentId: M:SpartanMetrics.StravaArchiveImporter.ParseDouble(System.String)
+  id: ParseDouble(System.String)
+  parent: SpartanMetrics.StravaArchiveImporter
+  langs:
+  - csharp
+  - vb
+  name: ParseDouble(string)
+  nameWithType: StravaArchiveImporter.ParseDouble(string)
+  fullName: SpartanMetrics.StravaArchiveImporter.ParseDouble(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ParseDouble
+    path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+    startLine: 241
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Parses a numeric string using invariant culture formatting, returning 0 if empty or invalid.
+
+    The raw numeric text from the CSV cell.
+
+    The parsed  value, or 0 on failure.
+  example: []
+  syntax:
+    content: private static double ParseDouble(string text)
+    parameters:
+    - id: text
+      type: System.String
+    return:
+      type: System.Double
+    content.vb: Private Shared Function ParseDouble(text As String) As Double
+  overload: SpartanMetrics.StravaArchiveImporter.ParseDouble*
+  nameWithType.vb: StravaArchiveImporter.ParseDouble(String)
+  fullName.vb: SpartanMetrics.StravaArchiveImporter.ParseDouble(String)
+  name.vb: ParseDouble(String)
+- uid: SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport(System.String)
+  commentId: M:SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport(System.String)
+  id: NormalizeStravaSport(System.String)
+  parent: SpartanMetrics.StravaArchiveImporter
+  langs:
+  - csharp
+  - vb
+  name: NormalizeStravaSport(string)
+  nameWithType: StravaArchiveImporter.NormalizeStravaSport(string)
+  fullName: SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NormalizeStravaSport
+    path: SpartanMetrics/SpartanMetrics/StravaArchiveImport.cs
+    startLine: 249
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Maps Strava's activity type names to the standardized sport categories used across SpartanMetrics.
+
+    The raw activity type string from Strava's CSV export.
+
+    A normalized sport display name (e.g., Running, Cycling, Swimming, Walking, Strength Training).
+  example: []
+  syntax:
+    content: private static string NormalizeStravaSport(string rawSport)
+    parameters:
+    - id: rawSport
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Private Shared Function NormalizeStravaSport(rawSport As String) As String
+  overload: SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport*
+  nameWithType.vb: StravaArchiveImporter.NormalizeStravaSport(String)
+  fullName.vb: SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport(String)
+  name.vb: NormalizeStravaSport(String)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: SpartanMetrics.WorkoutSummary
+  commentId: T:SpartanMetrics.WorkoutSummary
+  parent: SpartanMetrics
+  href: SpartanMetrics.WorkoutSummary.html
+  name: WorkoutSummary
+  nameWithType: WorkoutSummary
+  fullName: SpartanMetrics.WorkoutSummary
+- uid: SpartanMetrics.StravaArchiveImporter.ImportFromFile*
+  commentId: Overload:SpartanMetrics.StravaArchiveImporter.ImportFromFile
+  href: SpartanMetrics.StravaArchiveImporter.html#SpartanMetrics_StravaArchiveImporter_ImportFromFile_System_String_
+  name: ImportFromFile
+  nameWithType: StravaArchiveImporter.ImportFromFile
+  fullName: SpartanMetrics.StravaArchiveImporter.ImportFromFile
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<WorkoutSummary>
+  nameWithType: List<WorkoutSummary>
+  fullName: System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: List(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary)
+  name.vb: List(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.IO.TextReader
+  commentId: T:System.IO.TextReader
+  parent: System.IO
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.io.textreader
+  name: TextReader
+  nameWithType: TextReader
+  fullName: System.IO.TextReader
+- uid: SpartanMetrics.StravaArchiveImporter.ParseActivitiesCsv*
+  commentId: Overload:SpartanMetrics.StravaArchiveImporter.ParseActivitiesCsv
+  href: SpartanMetrics.StravaArchiveImporter.html#SpartanMetrics_StravaArchiveImporter_ParseActivitiesCsv_System_IO_TextReader_
+  name: ParseActivitiesCsv
+  nameWithType: StravaArchiveImporter.ParseActivitiesCsv
+  fullName: SpartanMetrics.StravaArchiveImporter.ParseActivitiesCsv
+- uid: System.IO
+  commentId: N:System.IO
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.IO
+  nameWithType: System.IO
+  fullName: System.IO
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.IO
+    name: IO
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.io
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.IO
+    name: IO
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.io
+- uid: SpartanMetrics.StravaArchiveImporter.ReadNextCsvRecord*
+  commentId: Overload:SpartanMetrics.StravaArchiveImporter.ReadNextCsvRecord
+  href: SpartanMetrics.StravaArchiveImporter.html#SpartanMetrics_StravaArchiveImporter_ReadNextCsvRecord_System_IO_TextReader_
+  name: ReadNextCsvRecord
+  nameWithType: StravaArchiveImporter.ReadNextCsvRecord
+  fullName: SpartanMetrics.StravaArchiveImporter.ReadNextCsvRecord
+- uid: System.Collections.Generic.List{System.String}
+  commentId: T:System.Collections.Generic.List{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<string>
+  nameWithType: List<string>
+  fullName: System.Collections.Generic.List<string>
+  nameWithType.vb: List(Of String)
+  fullName.vb: System.Collections.Generic.List(Of String)
+  name.vb: List(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: SpartanMetrics.StravaArchiveImporter.FindColumn*
+  commentId: Overload:SpartanMetrics.StravaArchiveImporter.FindColumn
+  href: SpartanMetrics.StravaArchiveImporter.html#SpartanMetrics_StravaArchiveImporter_FindColumn_System_Collections_Generic_List_System_String__System_String_
+  name: FindColumn
+  nameWithType: StravaArchiveImporter.FindColumn
+  fullName: SpartanMetrics.StravaArchiveImporter.FindColumn
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.StravaArchiveImporter.GetCol*
+  commentId: Overload:SpartanMetrics.StravaArchiveImporter.GetCol
+  href: SpartanMetrics.StravaArchiveImporter.html#SpartanMetrics_StravaArchiveImporter_GetCol_System_Collections_Generic_List_System_String__System_Int32_
+  name: GetCol
+  nameWithType: StravaArchiveImporter.GetCol
+  fullName: SpartanMetrics.StravaArchiveImporter.GetCol
+- uid: SpartanMetrics.StravaArchiveImporter.ParseDouble*
+  commentId: Overload:SpartanMetrics.StravaArchiveImporter.ParseDouble
+  href: SpartanMetrics.StravaArchiveImporter.html#SpartanMetrics_StravaArchiveImporter_ParseDouble_System_String_
+  name: ParseDouble
+  nameWithType: StravaArchiveImporter.ParseDouble
+  fullName: SpartanMetrics.StravaArchiveImporter.ParseDouble
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport*
+  commentId: Overload:SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport
+  href: SpartanMetrics.StravaArchiveImporter.html#SpartanMetrics_StravaArchiveImporter_NormalizeStravaSport_System_String_
+  name: NormalizeStravaSport
+  nameWithType: StravaArchiveImporter.NormalizeStravaSport
+  fullName: SpartanMetrics.StravaArchiveImporter.NormalizeStravaSport

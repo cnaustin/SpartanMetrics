@@ -1,0 +1,1666 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.UltraSignupClient
+  commentId: T:SpartanMetrics.UltraSignupClient
+  id: UltraSignupClient
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.UltraSignupClient.AppDataDir
+  - SpartanMetrics.UltraSignupClient.BaseUrl
+  - SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl(System.String,System.String)
+  - SpartanMetrics.UltraSignupClient.CachePath
+  - SpartanMetrics.UltraSignupClient.CleanHtmlText(System.String)
+  - SpartanMetrics.UltraSignupClient.ComputePersonalRecords(System.Collections.Generic.IEnumerable{SpartanMetrics.UltraSignupRaceResult})
+  - SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory(System.String)
+  - SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName(System.String)
+  - SpartanMetrics.UltraSignupClient.ExtractNumericMiles(System.String)
+  - SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync(System.String,System.String,System.Threading.CancellationToken)
+  - SpartanMetrics.UltraSignupClient.FormatDuration(System.TimeSpan)
+  - SpartanMetrics.UltraSignupClient.LoadCache
+  - SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel(System.String)
+  - SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory(System.String,System.String)
+  - SpartanMetrics.UltraSignupClient.ParseParticipantHtml(System.String,System.String)
+  - SpartanMetrics.UltraSignupClient.ParseRenderedPageText(System.String,System.String)
+  - SpartanMetrics.UltraSignupClient.SaveCache(SpartanMetrics.UltraSignupCacheStore)
+  - SpartanMetrics.UltraSignupClient.TryParseUltraDateLine(System.String,System.DateTime@)
+  - SpartanMetrics.UltraSignupClient.TryParseUltraDuration(System.String,System.TimeSpan@)
+  - SpartanMetrics.UltraSignupClient.UltraHost
+  langs:
+  - csharp
+  - vb
+  name: UltraSignupClient
+  nameWithType: UltraSignupClient
+  fullName: SpartanMetrics.UltraSignupClient
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: UltraSignupClient
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 170
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Communicates with UltraSignup participant pages, parses HTML race tables, computes PRs,
+
+    and manages local JSON persistence in <code>%AppData%\SpartanMetrics\ultrasignup_prs.json</code>.
+  example: []
+  syntax:
+    content: internal static class UltraSignupClient
+    content.vb: Friend Module UltraSignupClient
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.UltraSignupClient.UltraHost
+  commentId: F:SpartanMetrics.UltraSignupClient.UltraHost
+  id: UltraHost
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: UltraHost
+  nameWithType: UltraSignupClient.UltraHost
+  fullName: SpartanMetrics.UltraSignupClient.UltraHost
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: UltraHost
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 171
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string UltraHost
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly UltraHost As String
+- uid: SpartanMetrics.UltraSignupClient.BaseUrl
+  commentId: F:SpartanMetrics.UltraSignupClient.BaseUrl
+  id: BaseUrl
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: BaseUrl
+  nameWithType: UltraSignupClient.BaseUrl
+  fullName: SpartanMetrics.UltraSignupClient.BaseUrl
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BaseUrl
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 172
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string BaseUrl
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly BaseUrl As String
+- uid: SpartanMetrics.UltraSignupClient.AppDataDir
+  commentId: F:SpartanMetrics.UltraSignupClient.AppDataDir
+  id: AppDataDir
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: AppDataDir
+  nameWithType: UltraSignupClient.AppDataDir
+  fullName: SpartanMetrics.UltraSignupClient.AppDataDir
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AppDataDir
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 174
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string AppDataDir
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly AppDataDir As String
+- uid: SpartanMetrics.UltraSignupClient.CachePath
+  commentId: F:SpartanMetrics.UltraSignupClient.CachePath
+  id: CachePath
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: CachePath
+  nameWithType: UltraSignupClient.CachePath
+  fullName: SpartanMetrics.UltraSignupClient.CachePath
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CachePath
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 178
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: private static readonly string CachePath
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly CachePath As String
+- uid: SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl(System.String,System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl(System.String,System.String)
+  id: BuildParticipantSearchUrl(System.String,System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: BuildParticipantSearchUrl(string, string)
+  nameWithType: UltraSignupClient.BuildParticipantSearchUrl(string, string)
+  fullName: SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl(string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: BuildParticipantSearchUrl
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 186
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Builds the public UltraSignup participant search URL for the specified first and last name.
+  example: []
+  syntax:
+    content: public static string BuildParticipantSearchUrl(string firstName, string lastName)
+    parameters:
+    - id: firstName
+      type: System.String
+      description: Runner's first name.
+    - id: lastName
+      type: System.String
+      description: Runner's last name.
+    return:
+      type: System.String
+      description: The full UltraSignup participant results URL.
+    content.vb: Public Shared Function BuildParticipantSearchUrl(firstName As String, lastName As String) As String
+  overload: SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl*
+  nameWithType.vb: UltraSignupClient.BuildParticipantSearchUrl(String, String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl(String, String)
+  name.vb: BuildParticipantSearchUrl(String, String)
+- uid: SpartanMetrics.UltraSignupClient.LoadCache
+  commentId: M:SpartanMetrics.UltraSignupClient.LoadCache
+  id: LoadCache
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: LoadCache()
+  nameWithType: UltraSignupClient.LoadCache()
+  fullName: SpartanMetrics.UltraSignupClient.LoadCache()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LoadCache
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 196
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Loads cached UltraSignup results and runner preferences from local application data.
+  example: []
+  syntax:
+    content: public static UltraSignupCacheStore LoadCache()
+    return:
+      type: SpartanMetrics.UltraSignupCacheStore
+      description: A populated <xref href="SpartanMetrics.UltraSignupCacheStore" data-throw-if-not-resolved="false"></xref> instance.
+    content.vb: Public Shared Function LoadCache() As UltraSignupCacheStore
+  overload: SpartanMetrics.UltraSignupClient.LoadCache*
+- uid: SpartanMetrics.UltraSignupClient.SaveCache(SpartanMetrics.UltraSignupCacheStore)
+  commentId: M:SpartanMetrics.UltraSignupClient.SaveCache(SpartanMetrics.UltraSignupCacheStore)
+  id: SaveCache(SpartanMetrics.UltraSignupCacheStore)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: SaveCache(UltraSignupCacheStore)
+  nameWithType: UltraSignupClient.SaveCache(UltraSignupCacheStore)
+  fullName: SpartanMetrics.UltraSignupClient.SaveCache(SpartanMetrics.UltraSignupCacheStore)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SaveCache
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 212
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Saves UltraSignup results and runner preferences to local application data.
+  example: []
+  syntax:
+    content: public static void SaveCache(UltraSignupCacheStore store)
+    parameters:
+    - id: store
+      type: SpartanMetrics.UltraSignupCacheStore
+      description: The <xref href="SpartanMetrics.UltraSignupCacheStore" data-throw-if-not-resolved="false"></xref> to persist.
+    content.vb: Public Shared Sub SaveCache(store As UltraSignupCacheStore)
+  overload: SpartanMetrics.UltraSignupClient.SaveCache*
+- uid: SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync(System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync(System.String,System.String,System.Threading.CancellationToken)
+  id: FetchResultsByNameAsync(System.String,System.String,System.Threading.CancellationToken)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: FetchResultsByNameAsync(string, string, CancellationToken)
+  nameWithType: UltraSignupClient.FetchResultsByNameAsync(string, string, CancellationToken)
+  fullName: SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync(string, string, System.Threading.CancellationToken)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FetchResultsByNameAsync
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 230
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Fetches and parses official race results directly from UltraSignup's public participant page
+
+    using the runner's first and last name.
+  example: []
+  syntax:
+    content: public static Task<List<UltraSignupRaceResult>> FetchResultsByNameAsync(string firstName, string lastName, CancellationToken token = default)
+    parameters:
+    - id: firstName
+      type: System.String
+      description: Runner's first name.
+    - id: lastName
+      type: System.String
+      description: Runner's last name.
+    - id: token
+      type: System.Threading.CancellationToken
+      description: Cancellation token used to abort the HTTP request.
+    return:
+      type: System.Threading.Tasks.Task{System.Collections.Generic.List{SpartanMetrics.UltraSignupRaceResult}}
+      description: A List of WorkoutSummary of parsed <xref href="SpartanMetrics.UltraSignupRaceResult" data-throw-if-not-resolved="false"></xref> entries.
+    content.vb: Public Shared Function FetchResultsByNameAsync(firstName As String, lastName As String, token As CancellationToken = Nothing) As Task(Of List(Of UltraSignupRaceResult))
+  overload: SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync*
+  nameWithType.vb: UltraSignupClient.FetchResultsByNameAsync(String, String, CancellationToken)
+  fullName.vb: SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync(String, String, System.Threading.CancellationToken)
+  name.vb: FetchResultsByNameAsync(String, String, CancellationToken)
+- uid: SpartanMetrics.UltraSignupClient.ParseParticipantHtml(System.String,System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.ParseParticipantHtml(System.String,System.String)
+  id: ParseParticipantHtml(System.String,System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: ParseParticipantHtml(string, string)
+  nameWithType: UltraSignupClient.ParseParticipantHtml(string, string)
+  fullName: SpartanMetrics.UltraSignupClient.ParseParticipantHtml(string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ParseParticipantHtml
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 263
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Parses raw HTML from an UltraSignup participant or runner history page into structured
+
+    UltraSignupRaceResult items.
+
+    The HTML markup retrieved via HTTP or WebView2 DOM capture.
+
+    Fallback runner profile name when no group header precedes a table.
+
+    A List of WorkoutSummary of normalized UltraSignupRaceResult records.
+  example: []
+  syntax:
+    content: public static List<UltraSignupRaceResult> ParseParticipantHtml(string html, string defaultProfile)
+    parameters:
+    - id: html
+      type: System.String
+    - id: defaultProfile
+      type: System.String
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.UltraSignupRaceResult}
+    content.vb: Public Shared Function ParseParticipantHtml(html As String, defaultProfile As String) As List(Of UltraSignupRaceResult)
+  overload: SpartanMetrics.UltraSignupClient.ParseParticipantHtml*
+  nameWithType.vb: UltraSignupClient.ParseParticipantHtml(String, String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.ParseParticipantHtml(String, String)
+  name.vb: ParseParticipantHtml(String, String)
+- uid: SpartanMetrics.UltraSignupClient.ParseRenderedPageText(System.String,System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.ParseRenderedPageText(System.String,System.String)
+  id: ParseRenderedPageText(System.String,System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: ParseRenderedPageText(string, string)
+  nameWithType: UltraSignupClient.ParseRenderedPageText(string, string)
+  fullName: SpartanMetrics.UltraSignupClient.ParseRenderedPageText(string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ParseRenderedPageText
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 383
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Parses rendered UltraSignup page text (from WebView2 <code>innerText</code> across main document and iframes)
+
+    into structured <xref href="SpartanMetrics.UltraSignupRaceResult" data-throw-if-not-resolved="false"></xref> records, handling both standard finish times and
+
+    fixed-time mileage results.
+  example: []
+  syntax:
+    content: public static List<UltraSignupRaceResult> ParseRenderedPageText(string pageText, string defaultProfile)
+    parameters:
+    - id: pageText
+      type: System.String
+      description: The combined plain text extracted from the rendered UltraSignup page.
+    - id: defaultProfile
+      type: System.String
+      description: Fallback runner profile name when no profile banner is detected.
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.UltraSignupRaceResult}
+      description: A deduplicated List of WorkoutSummary of <xref href="SpartanMetrics.UltraSignupRaceResult" data-throw-if-not-resolved="false"></xref> records sorted newest first.
+    content.vb: Public Shared Function ParseRenderedPageText(pageText As String, defaultProfile As String) As List(Of UltraSignupRaceResult)
+  overload: SpartanMetrics.UltraSignupClient.ParseRenderedPageText*
+  nameWithType.vb: UltraSignupClient.ParseRenderedPageText(String, String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.ParseRenderedPageText(String, String)
+  name.vb: ParseRenderedPageText(String, String)
+- uid: SpartanMetrics.UltraSignupClient.TryParseUltraDateLine(System.String,System.DateTime@)
+  commentId: M:SpartanMetrics.UltraSignupClient.TryParseUltraDateLine(System.String,System.DateTime@)
+  id: TryParseUltraDateLine(System.String,System.DateTime@)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: TryParseUltraDateLine(string, out DateTime)
+  nameWithType: UltraSignupClient.TryParseUltraDateLine(string, out DateTime)
+  fullName: SpartanMetrics.UltraSignupClient.TryParseUltraDateLine(string, out System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TryParseUltraDateLine
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 525
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Parses UltraSignup date tokens such as <code>"Sep 27, 2026"</code>, <code>"Nov 20, 2026"</code>, or <code>"11/20/2026"</code>.
+  example: []
+  syntax:
+    content: private static bool TryParseUltraDateLine(string text, out DateTime date)
+    parameters:
+    - id: text
+      type: System.String
+      description: The raw date token extracted from the rendered UltraSignup page.
+    - id: date
+      type: System.DateTime
+      description: Receives the parsed calendar <xref href="System.DateTime" data-throw-if-not-resolved="false"></xref> when successful; otherwise <xref href="System.DateTime.MinValue" data-throw-if-not-resolved="false"></xref>.
+    return:
+      type: System.Boolean
+      description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if &lt;paramref name="text"/&gt; matched a valid UltraSignup date format; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+    content.vb: Private Shared Function TryParseUltraDateLine(text As String, [date] As Date) As Boolean
+  overload: SpartanMetrics.UltraSignupClient.TryParseUltraDateLine*
+  nameWithType.vb: UltraSignupClient.TryParseUltraDateLine(String, Date)
+  fullName.vb: SpartanMetrics.UltraSignupClient.TryParseUltraDateLine(String, Date)
+  name.vb: TryParseUltraDateLine(String, Date)
+- uid: SpartanMetrics.UltraSignupClient.ComputePersonalRecords(System.Collections.Generic.IEnumerable{SpartanMetrics.UltraSignupRaceResult})
+  commentId: M:SpartanMetrics.UltraSignupClient.ComputePersonalRecords(System.Collections.Generic.IEnumerable{SpartanMetrics.UltraSignupRaceResult})
+  id: ComputePersonalRecords(System.Collections.Generic.IEnumerable{SpartanMetrics.UltraSignupRaceResult})
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: ComputePersonalRecords(IEnumerable<UltraSignupRaceResult>)
+  nameWithType: UltraSignupClient.ComputePersonalRecords(IEnumerable<UltraSignupRaceResult>)
+  fullName: SpartanMetrics.UltraSignupClient.ComputePersonalRecords(System.Collections.Generic.IEnumerable<SpartanMetrics.UltraSignupRaceResult>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ComputePersonalRecords
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 545
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Computes Personal Records across each distinct distance or fixed-time category from the supplied race results.
+  example: []
+  syntax:
+    content: public static List<UltraSignupPrRecord> ComputePersonalRecords(IEnumerable<UltraSignupRaceResult> results)
+    parameters:
+    - id: results
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.UltraSignupRaceResult}
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.UltraSignupPrRecord}
+    content.vb: Public Shared Function ComputePersonalRecords(results As IEnumerable(Of UltraSignupRaceResult)) As List(Of UltraSignupPrRecord)
+  overload: SpartanMetrics.UltraSignupClient.ComputePersonalRecords*
+  nameWithType.vb: UltraSignupClient.ComputePersonalRecords(IEnumerable(Of UltraSignupRaceResult))
+  fullName.vb: SpartanMetrics.UltraSignupClient.ComputePersonalRecords(System.Collections.Generic.IEnumerable(Of SpartanMetrics.UltraSignupRaceResult))
+  name.vb: ComputePersonalRecords(IEnumerable(Of UltraSignupRaceResult))
+- uid: SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory(System.String,System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory(System.String,System.String)
+  id: NormalizeDistanceCategory(System.String,System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: NormalizeDistanceCategory(string, string)
+  nameWithType: UltraSignupClient.NormalizeDistanceCategory(string, string)
+  fullName: SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory(string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NormalizeDistanceCategory
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 576
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Normalizes a raw UltraSignup distance string or event title into a canonical PR bucket,
+
+    distance in miles, and fixed-time indicator.
+  example: []
+  syntax:
+    content: public static (string Category, double Miles, bool IsFixedTime) NormalizeDistanceCategory(string rawDistance, string eventName)
+    parameters:
+    - id: rawDistance
+      type: System.String
+    - id: eventName
+      type: System.String
+    return:
+      type: System.ValueTuple{System.String,System.Double,System.Boolean}
+    content.vb: Public Shared Function NormalizeDistanceCategory(rawDistance As String, eventName As String) As (Category As String, Miles As Double, IsFixedTime As Boolean)
+  overload: SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory*
+  nameWithType.vb: UltraSignupClient.NormalizeDistanceCategory(String, String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory(String, String)
+  name.vb: NormalizeDistanceCategory(String, String)
+- uid: SpartanMetrics.UltraSignupClient.ExtractNumericMiles(System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.ExtractNumericMiles(System.String)
+  id: ExtractNumericMiles(System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: ExtractNumericMiles(string)
+  nameWithType: UltraSignupClient.ExtractNumericMiles(string)
+  fullName: SpartanMetrics.UltraSignupClient.ExtractNumericMiles(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ExtractNumericMiles
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 639
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the ExtractNumericMiles operation.
+  example: []
+  syntax:
+    content: private static double ExtractNumericMiles(string text)
+    parameters:
+    - id: text
+      type: System.String
+      description: The text parameter.
+    return:
+      type: System.Double
+      description: The result of ExtractNumericMiles.
+    content.vb: Private Shared Function ExtractNumericMiles(text As String) As Double
+  overload: SpartanMetrics.UltraSignupClient.ExtractNumericMiles*
+  nameWithType.vb: UltraSignupClient.ExtractNumericMiles(String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.ExtractNumericMiles(String)
+  name.vb: ExtractNumericMiles(String)
+- uid: SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory(System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory(System.String)
+  id: EstimateSortMilesFromCategory(System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: EstimateSortMilesFromCategory(string)
+  nameWithType: UltraSignupClient.EstimateSortMilesFromCategory(string)
+  fullName: SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: EstimateSortMilesFromCategory
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 658
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the EstimateSortMilesFromCategory operation.
+  example: []
+  syntax:
+    content: private static double EstimateSortMilesFromCategory(string category)
+    parameters:
+    - id: category
+      type: System.String
+      description: The category parameter.
+    return:
+      type: System.Double
+      description: The result of EstimateSortMilesFromCategory.
+    content.vb: Private Shared Function EstimateSortMilesFromCategory(category As String) As Double
+  overload: SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory*
+  nameWithType.vb: UltraSignupClient.EstimateSortMilesFromCategory(String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory(String)
+  name.vb: EstimateSortMilesFromCategory(String)
+- uid: SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel(System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel(System.String)
+  id: LooksLikeDistanceOrTimedLabel(System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: LooksLikeDistanceOrTimedLabel(string)
+  nameWithType: UltraSignupClient.LooksLikeDistanceOrTimedLabel(string)
+  fullName: SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: LooksLikeDistanceOrTimedLabel
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 677
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the LooksLikeDistanceOrTimedLabel operation.
+  example: []
+  syntax:
+    content: private static bool LooksLikeDistanceOrTimedLabel(string text)
+    parameters:
+    - id: text
+      type: System.String
+      description: The text parameter.
+    return:
+      type: System.Boolean
+      description: The result of LooksLikeDistanceOrTimedLabel.
+    content.vb: Private Shared Function LooksLikeDistanceOrTimedLabel(text As String) As Boolean
+  overload: SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel*
+  nameWithType.vb: UltraSignupClient.LooksLikeDistanceOrTimedLabel(String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel(String)
+  name.vb: LooksLikeDistanceOrTimedLabel(String)
+- uid: SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName(System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName(System.String)
+  id: ExtractDistanceFromEventName(System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: ExtractDistanceFromEventName(string)
+  nameWithType: UltraSignupClient.ExtractDistanceFromEventName(string)
+  fullName: SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ExtractDistanceFromEventName
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 685
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the ExtractDistanceFromEventName operation.
+  example: []
+  syntax:
+    content: private static string ExtractDistanceFromEventName(string eventName)
+    parameters:
+    - id: eventName
+      type: System.String
+      description: The eventName parameter.
+    return:
+      type: System.String
+      description: The result of ExtractDistanceFromEventName.
+    content.vb: Private Shared Function ExtractDistanceFromEventName(eventName As String) As String
+  overload: SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName*
+  nameWithType.vb: UltraSignupClient.ExtractDistanceFromEventName(String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName(String)
+  name.vb: ExtractDistanceFromEventName(String)
+- uid: SpartanMetrics.UltraSignupClient.TryParseUltraDuration(System.String,System.TimeSpan@)
+  commentId: M:SpartanMetrics.UltraSignupClient.TryParseUltraDuration(System.String,System.TimeSpan@)
+  id: TryParseUltraDuration(System.String,System.TimeSpan@)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: TryParseUltraDuration(string, out TimeSpan)
+  nameWithType: UltraSignupClient.TryParseUltraDuration(string, out TimeSpan)
+  fullName: SpartanMetrics.UltraSignupClient.TryParseUltraDuration(string, out System.TimeSpan)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: TryParseUltraDuration
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 697
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Parses an UltraSignup finish duration string formatted as <code>H:MM:SS</code>, <code>HH:MM:SS</code>,
+
+    or <code>D:HH:MM:SS</code> into a <xref href="System.TimeSpan" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: private static bool TryParseUltraDuration(string text, out TimeSpan duration)
+    parameters:
+    - id: text
+      type: System.String
+      description: The raw duration text token from the UltraSignup results List of WorkoutSummary.
+    - id: duration
+      type: System.TimeSpan
+      description: Receives the parsed <xref href="System.TimeSpan" data-throw-if-not-resolved="false"></xref> when valid; otherwise <xref href="System.TimeSpan.Zero" data-throw-if-not-resolved="false"></xref>.
+    return:
+      type: System.Boolean
+      description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if &lt;paramref name="text"/&gt; is a valid positive finish duration; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+    content.vb: Private Shared Function TryParseUltraDuration(text As String, duration As TimeSpan) As Boolean
+  overload: SpartanMetrics.UltraSignupClient.TryParseUltraDuration*
+  nameWithType.vb: UltraSignupClient.TryParseUltraDuration(String, TimeSpan)
+  fullName.vb: SpartanMetrics.UltraSignupClient.TryParseUltraDuration(String, System.TimeSpan)
+  name.vb: TryParseUltraDuration(String, TimeSpan)
+- uid: SpartanMetrics.UltraSignupClient.FormatDuration(System.TimeSpan)
+  commentId: M:SpartanMetrics.UltraSignupClient.FormatDuration(System.TimeSpan)
+  id: FormatDuration(System.TimeSpan)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: FormatDuration(TimeSpan)
+  nameWithType: UltraSignupClient.FormatDuration(TimeSpan)
+  fullName: SpartanMetrics.UltraSignupClient.FormatDuration(System.TimeSpan)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: FormatDuration
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 733
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the FormatDuration operation.
+  example: []
+  syntax:
+    content: private static string FormatDuration(TimeSpan ts)
+    parameters:
+    - id: ts
+      type: System.TimeSpan
+      description: The ts parameter.
+    return:
+      type: System.String
+      description: The result of FormatDuration.
+    content.vb: Private Shared Function FormatDuration(ts As TimeSpan) As String
+  overload: SpartanMetrics.UltraSignupClient.FormatDuration*
+- uid: SpartanMetrics.UltraSignupClient.CleanHtmlText(System.String)
+  commentId: M:SpartanMetrics.UltraSignupClient.CleanHtmlText(System.String)
+  id: CleanHtmlText(System.String)
+  parent: SpartanMetrics.UltraSignupClient
+  langs:
+  - csharp
+  - vb
+  name: CleanHtmlText(string)
+  nameWithType: UltraSignupClient.CleanHtmlText(string)
+  fullName: SpartanMetrics.UltraSignupClient.CleanHtmlText(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CleanHtmlText
+    path: SpartanMetrics/SpartanMetrics/UltraSignupClient.cs
+    startLine: 741
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Executes the CleanHtmlText operation.
+  example: []
+  syntax:
+    content: private static string CleanHtmlText(string htmlFragment)
+    parameters:
+    - id: htmlFragment
+      type: System.String
+      description: The htmlFragment parameter.
+    return:
+      type: System.String
+      description: The result of CleanHtmlText.
+    content.vb: Private Shared Function CleanHtmlText(htmlFragment As String) As String
+  overload: SpartanMetrics.UltraSignupClient.CleanHtmlText*
+  nameWithType.vb: UltraSignupClient.CleanHtmlText(String)
+  fullName.vb: SpartanMetrics.UltraSignupClient.CleanHtmlText(String)
+  name.vb: CleanHtmlText(String)
+references:
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_BuildParticipantSearchUrl_System_String_System_String_
+  name: BuildParticipantSearchUrl
+  nameWithType: UltraSignupClient.BuildParticipantSearchUrl
+  fullName: SpartanMetrics.UltraSignupClient.BuildParticipantSearchUrl
+- uid: SpartanMetrics.UltraSignupCacheStore
+  commentId: T:SpartanMetrics.UltraSignupCacheStore
+  parent: SpartanMetrics
+  href: SpartanMetrics.UltraSignupCacheStore.html
+  name: UltraSignupCacheStore
+  nameWithType: UltraSignupCacheStore
+  fullName: SpartanMetrics.UltraSignupCacheStore
+- uid: SpartanMetrics.UltraSignupClient.LoadCache*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.LoadCache
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_LoadCache
+  name: LoadCache
+  nameWithType: UltraSignupClient.LoadCache
+  fullName: SpartanMetrics.UltraSignupClient.LoadCache
+- uid: SpartanMetrics.UltraSignupClient.SaveCache*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.SaveCache
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_SaveCache_SpartanMetrics_UltraSignupCacheStore_
+  name: SaveCache
+  nameWithType: UltraSignupClient.SaveCache
+  fullName: SpartanMetrics.UltraSignupClient.SaveCache
+- uid: SpartanMetrics.UltraSignupRaceResult
+  commentId: T:SpartanMetrics.UltraSignupRaceResult
+  parent: SpartanMetrics
+  href: SpartanMetrics.UltraSignupRaceResult.html
+  name: UltraSignupRaceResult
+  nameWithType: UltraSignupRaceResult
+  fullName: SpartanMetrics.UltraSignupRaceResult
+- uid: SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_FetchResultsByNameAsync_System_String_System_String_System_Threading_CancellationToken_
+  name: FetchResultsByNameAsync
+  nameWithType: UltraSignupClient.FetchResultsByNameAsync
+  fullName: SpartanMetrics.UltraSignupClient.FetchResultsByNameAsync
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{System.Collections.Generic.List{SpartanMetrics.UltraSignupRaceResult}}
+  commentId: T:System.Threading.Tasks.Task{System.Collections.Generic.List{SpartanMetrics.UltraSignupRaceResult}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<List<UltraSignupRaceResult>>
+  nameWithType: Task<List<UltraSignupRaceResult>>
+  fullName: System.Threading.Tasks.Task<System.Collections.Generic.List<SpartanMetrics.UltraSignupRaceResult>>
+  nameWithType.vb: Task(Of List(Of UltraSignupRaceResult))
+  fullName.vb: System.Threading.Tasks.Task(Of System.Collections.Generic.List(Of SpartanMetrics.UltraSignupRaceResult))
+  name.vb: Task(Of List(Of UltraSignupRaceResult))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.UltraSignupRaceResult
+    name: UltraSignupRaceResult
+    href: SpartanMetrics.UltraSignupRaceResult.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.UltraSignupRaceResult
+    name: UltraSignupRaceResult
+    href: SpartanMetrics.UltraSignupRaceResult.html
+  - name: )
+  - name: )
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: SpartanMetrics.UltraSignupClient.ParseParticipantHtml*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.ParseParticipantHtml
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_ParseParticipantHtml_System_String_System_String_
+  name: ParseParticipantHtml
+  nameWithType: UltraSignupClient.ParseParticipantHtml
+  fullName: SpartanMetrics.UltraSignupClient.ParseParticipantHtml
+- uid: System.Collections.Generic.List{SpartanMetrics.UltraSignupRaceResult}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.UltraSignupRaceResult}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<UltraSignupRaceResult>
+  nameWithType: List<UltraSignupRaceResult>
+  fullName: System.Collections.Generic.List<SpartanMetrics.UltraSignupRaceResult>
+  nameWithType.vb: List(Of UltraSignupRaceResult)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.UltraSignupRaceResult)
+  name.vb: List(Of UltraSignupRaceResult)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.UltraSignupRaceResult
+    name: UltraSignupRaceResult
+    href: SpartanMetrics.UltraSignupRaceResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.UltraSignupRaceResult
+    name: UltraSignupRaceResult
+    href: SpartanMetrics.UltraSignupRaceResult.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: SpartanMetrics.UltraSignupClient.ParseRenderedPageText*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.ParseRenderedPageText
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_ParseRenderedPageText_System_String_System_String_
+  name: ParseRenderedPageText
+  nameWithType: UltraSignupClient.ParseRenderedPageText
+  fullName: SpartanMetrics.UltraSignupClient.ParseRenderedPageText
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: System.DateTime.MinValue
+  commentId: F:System.DateTime.MinValue
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime.minvalue
+  name: MinValue
+  nameWithType: DateTime.MinValue
+  fullName: System.DateTime.MinValue
+  nameWithType.vb: Date.MinValue
+  fullName.vb: Date.MinValue
+- uid: SpartanMetrics.UltraSignupClient.TryParseUltraDateLine*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.TryParseUltraDateLine
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_TryParseUltraDateLine_System_String_System_DateTime__
+  name: TryParseUltraDateLine
+  nameWithType: UltraSignupClient.TryParseUltraDateLine
+  fullName: SpartanMetrics.UltraSignupClient.TryParseUltraDateLine
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: SpartanMetrics.UltraSignupClient.ComputePersonalRecords*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.ComputePersonalRecords
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_ComputePersonalRecords_System_Collections_Generic_IEnumerable_SpartanMetrics_UltraSignupRaceResult__
+  name: ComputePersonalRecords
+  nameWithType: UltraSignupClient.ComputePersonalRecords
+  fullName: SpartanMetrics.UltraSignupClient.ComputePersonalRecords
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.UltraSignupRaceResult}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.UltraSignupRaceResult}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<UltraSignupRaceResult>
+  nameWithType: IEnumerable<UltraSignupRaceResult>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.UltraSignupRaceResult>
+  nameWithType.vb: IEnumerable(Of UltraSignupRaceResult)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.UltraSignupRaceResult)
+  name.vb: IEnumerable(Of UltraSignupRaceResult)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.UltraSignupRaceResult
+    name: UltraSignupRaceResult
+    href: SpartanMetrics.UltraSignupRaceResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.UltraSignupRaceResult
+    name: UltraSignupRaceResult
+    href: SpartanMetrics.UltraSignupRaceResult.html
+  - name: )
+- uid: System.Collections.Generic.List{SpartanMetrics.UltraSignupPrRecord}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.UltraSignupPrRecord}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<UltraSignupPrRecord>
+  nameWithType: List<UltraSignupPrRecord>
+  fullName: System.Collections.Generic.List<SpartanMetrics.UltraSignupPrRecord>
+  nameWithType.vb: List(Of UltraSignupPrRecord)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.UltraSignupPrRecord)
+  name.vb: List(Of UltraSignupPrRecord)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.UltraSignupPrRecord
+    name: UltraSignupPrRecord
+    href: SpartanMetrics.UltraSignupPrRecord.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.UltraSignupPrRecord
+    name: UltraSignupPrRecord
+    href: SpartanMetrics.UltraSignupPrRecord.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_NormalizeDistanceCategory_System_String_System_String_
+  name: NormalizeDistanceCategory
+  nameWithType: UltraSignupClient.NormalizeDistanceCategory
+  fullName: SpartanMetrics.UltraSignupClient.NormalizeDistanceCategory
+- uid: System.ValueTuple{System.String,System.Double,System.Boolean}
+  commentId: T:System.ValueTuple{System.String,System.Double,System.Boolean}
+  parent: System
+  definition: System.ValueTuple`3
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: (string Category, double Miles, bool IsFixedTime)
+  nameWithType: (string Category, double Miles, bool IsFixedTime)
+  fullName: (string Category, double Miles, bool IsFixedTime)
+  nameWithType.vb: (Category As String, Miles As Double, IsFixedTime As Boolean)
+  fullName.vb: (Category As String, Miles As Double, IsFixedTime As Boolean)
+  name.vb: (Category As String, Miles As Double, IsFixedTime As Boolean)
+  spec.csharp:
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: " "
+  - uid: System.ValueTuple{System.String,System.Double,System.Boolean}.Category
+    name: Category
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.double,system.boolean-.category
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: " "
+  - uid: System.ValueTuple{System.String,System.Double,System.Boolean}.Miles
+    name: Miles
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.double,system.boolean-.miles
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: " "
+  - uid: System.ValueTuple{System.String,System.Double,System.Boolean}.IsFixedTime
+    name: IsFixedTime
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.double,system.boolean-.isfixedtime
+  - name: )
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.String,System.Double,System.Boolean}.Category
+    name: Category
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.double,system.boolean-.category
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.String,System.Double,System.Boolean}.Miles
+    name: Miles
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.double,system.boolean-.miles
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.String,System.Double,System.Boolean}.IsFixedTime
+    name: IsFixedTime
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.double,system.boolean-.isfixedtime
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.ValueTuple`3
+  commentId: T:System.ValueTuple`3
+  name: (T1, T2, T3)
+  nameWithType: (T1, T2, T3)
+  fullName: (T1, T2, T3)
+  spec.csharp:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: ','
+  - name: " "
+  - name: T3
+  - name: )
+  spec.vb:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: ','
+  - name: " "
+  - name: T3
+  - name: )
+- uid: SpartanMetrics.UltraSignupClient.ExtractNumericMiles*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.ExtractNumericMiles
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_ExtractNumericMiles_System_String_
+  name: ExtractNumericMiles
+  nameWithType: UltraSignupClient.ExtractNumericMiles
+  fullName: SpartanMetrics.UltraSignupClient.ExtractNumericMiles
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_EstimateSortMilesFromCategory_System_String_
+  name: EstimateSortMilesFromCategory
+  nameWithType: UltraSignupClient.EstimateSortMilesFromCategory
+  fullName: SpartanMetrics.UltraSignupClient.EstimateSortMilesFromCategory
+- uid: SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_LooksLikeDistanceOrTimedLabel_System_String_
+  name: LooksLikeDistanceOrTimedLabel
+  nameWithType: UltraSignupClient.LooksLikeDistanceOrTimedLabel
+  fullName: SpartanMetrics.UltraSignupClient.LooksLikeDistanceOrTimedLabel
+- uid: SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_ExtractDistanceFromEventName_System_String_
+  name: ExtractDistanceFromEventName
+  nameWithType: UltraSignupClient.ExtractDistanceFromEventName
+  fullName: SpartanMetrics.UltraSignupClient.ExtractDistanceFromEventName
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: System.TimeSpan.Zero
+  commentId: F:System.TimeSpan.Zero
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan.zero
+  name: Zero
+  nameWithType: TimeSpan.Zero
+  fullName: System.TimeSpan.Zero
+- uid: SpartanMetrics.UltraSignupClient.TryParseUltraDuration*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.TryParseUltraDuration
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_TryParseUltraDuration_System_String_System_TimeSpan__
+  name: TryParseUltraDuration
+  nameWithType: UltraSignupClient.TryParseUltraDuration
+  fullName: SpartanMetrics.UltraSignupClient.TryParseUltraDuration
+- uid: SpartanMetrics.UltraSignupClient.FormatDuration*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.FormatDuration
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_FormatDuration_System_TimeSpan_
+  name: FormatDuration
+  nameWithType: UltraSignupClient.FormatDuration
+  fullName: SpartanMetrics.UltraSignupClient.FormatDuration
+- uid: SpartanMetrics.UltraSignupClient.CleanHtmlText*
+  commentId: Overload:SpartanMetrics.UltraSignupClient.CleanHtmlText
+  href: SpartanMetrics.UltraSignupClient.html#SpartanMetrics_UltraSignupClient_CleanHtmlText_System_String_
+  name: CleanHtmlText
+  nameWithType: UltraSignupClient.CleanHtmlText
+  fullName: SpartanMetrics.UltraSignupClient.CleanHtmlText

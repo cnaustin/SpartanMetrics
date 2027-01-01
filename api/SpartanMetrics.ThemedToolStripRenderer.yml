@@ -1,0 +1,1484 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.ThemedToolStripRenderer
+  commentId: T:SpartanMetrics.ThemedToolStripRenderer
+  id: ThemedToolStripRenderer
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.ThemedToolStripRenderer.#ctor(SpartanMetrics.ThemePalette)
+  - SpartanMetrics.ThemedToolStripRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  - SpartanMetrics.ThemedToolStripRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  - SpartanMetrics.ThemedToolStripRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - SpartanMetrics.ThemedToolStripRenderer.palette
+  langs:
+  - csharp
+  - vb
+  name: ThemedToolStripRenderer
+  nameWithType: ThemedToolStripRenderer
+  fullName: SpartanMetrics.ThemedToolStripRenderer
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: ThemedToolStripRenderer
+    path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+    startLine: 16
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Renders menu bars, dropdowns, hover highlights, and checked badges using the active <xref href="SpartanMetrics.ThemePalette" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: 'internal sealed class ThemedToolStripRenderer : ToolStripProfessionalRenderer'
+    content.vb: Friend NotInheritable Class ThemedToolStripRenderer Inherits ToolStripProfessionalRenderer
+  inheritance:
+  - System.Object
+  - System.Windows.Forms.ToolStripRenderer
+  - System.Windows.Forms.ToolStripProfessionalRenderer
+  inheritedMembers:
+  - System.Windows.Forms.ToolStripProfessionalRenderer.ColorTable
+  - System.Windows.Forms.ToolStripProfessionalRenderer.RoundedEdges
+  - System.Windows.Forms.ToolStripRenderer.CreateDisabledImage(System.Drawing.Image)
+  - System.Windows.Forms.ToolStripRenderer.DrawArrow(System.Windows.Forms.ToolStripArrowRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawToolStripBackground(System.Windows.Forms.ToolStripRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawGrip(System.Windows.Forms.ToolStripGripRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawImageMargin(System.Windows.Forms.ToolStripRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawToolStripBorder(System.Windows.Forms.ToolStripRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawDropDownButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawOverflowButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawItemImage(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawSplitButton(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawToolStripStatusLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawStatusStripSizingGrip(System.Windows.Forms.ToolStripRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawSeparator(System.Windows.Forms.ToolStripSeparatorRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawToolStripPanelBackground(System.Windows.Forms.ToolStripPanelRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.DrawToolStripContentPanelBackground(System.Windows.Forms.ToolStripContentPanelRenderEventArgs)
+  - System.Windows.Forms.ToolStripRenderer.RenderArrow
+  - System.Windows.Forms.ToolStripRenderer.RenderToolStripBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderToolStripPanelBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderToolStripContentPanelBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderToolStripBorder
+  - System.Windows.Forms.ToolStripRenderer.RenderButtonBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderDropDownButtonBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderOverflowButtonBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderGrip
+  - System.Windows.Forms.ToolStripRenderer.RenderItemBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderItemImage
+  - System.Windows.Forms.ToolStripRenderer.RenderItemCheck
+  - System.Windows.Forms.ToolStripRenderer.RenderItemText
+  - System.Windows.Forms.ToolStripRenderer.RenderImageMargin
+  - System.Windows.Forms.ToolStripRenderer.RenderLabelBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderMenuItemBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderToolStripStatusLabelBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderStatusStripSizingGrip
+  - System.Windows.Forms.ToolStripRenderer.RenderSplitButtonBackground
+  - System.Windows.Forms.ToolStripRenderer.RenderSeparator
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.ThemedToolStripRenderer.palette
+  commentId: F:SpartanMetrics.ThemedToolStripRenderer.palette
+  id: palette
+  parent: SpartanMetrics.ThemedToolStripRenderer
+  langs:
+  - csharp
+  - vb
+  name: palette
+  nameWithType: ThemedToolStripRenderer.palette
+  fullName: SpartanMetrics.ThemedToolStripRenderer.palette
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: palette
+    path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+    startLine: 20
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Active theme palette used for menu colors.
+  example: []
+  syntax:
+    content: private readonly ThemePalette palette
+    return:
+      type: SpartanMetrics.ThemePalette
+    content.vb: Private ReadOnly palette As ThemePalette
+- uid: SpartanMetrics.ThemedToolStripRenderer.#ctor(SpartanMetrics.ThemePalette)
+  commentId: M:SpartanMetrics.ThemedToolStripRenderer.#ctor(SpartanMetrics.ThemePalette)
+  id: '#ctor(SpartanMetrics.ThemePalette)'
+  parent: SpartanMetrics.ThemedToolStripRenderer
+  langs:
+  - csharp
+  - vb
+  name: ThemedToolStripRenderer(ThemePalette)
+  nameWithType: ThemedToolStripRenderer.ThemedToolStripRenderer(ThemePalette)
+  fullName: SpartanMetrics.ThemedToolStripRenderer.ThemedToolStripRenderer(SpartanMetrics.ThemePalette)
+  type: Constructor
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: .ctor
+    path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+    startLine: 26
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Initializes a new instance of <xref href="SpartanMetrics.ThemedToolStripRenderer" data-throw-if-not-resolved="false"></xref> with the specified palette.
+  example: []
+  syntax:
+    content: public ThemedToolStripRenderer(ThemePalette palette)
+    parameters:
+    - id: palette
+      type: SpartanMetrics.ThemePalette
+      description: The active <xref href="SpartanMetrics.ThemePalette" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Public Sub New(palette As ThemePalette)
+  overload: SpartanMetrics.ThemedToolStripRenderer.#ctor*
+  nameWithType.vb: ThemedToolStripRenderer.New(ThemePalette)
+  fullName.vb: SpartanMetrics.ThemedToolStripRenderer.New(SpartanMetrics.ThemePalette)
+  name.vb: New(ThemePalette)
+- uid: SpartanMetrics.ThemedToolStripRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:SpartanMetrics.ThemedToolStripRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  id: OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: SpartanMetrics.ThemedToolStripRenderer
+  langs:
+  - csharp
+  - vb
+  name: OnRenderMenuItemBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ThemedToolStripRenderer.OnRenderMenuItemBackground(ToolStripItemRenderEventArgs)
+  fullName: SpartanMetrics.ThemedToolStripRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: OnRenderMenuItemBackground
+    path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+    startLine: 35
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Renders the selection/hover background for menu items without harsh system-blue borders.
+  example: []
+  syntax:
+    content: protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
+    parameters:
+    - id: e
+      type: System.Windows.Forms.ToolStripItemRenderEventArgs
+      description: Event arguments containing graphics surface and item bounds.
+    content.vb: Protected Overrides Sub OnRenderMenuItemBackground(e As ToolStripItemRenderEventArgs)
+  overridden: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  overload: SpartanMetrics.ThemedToolStripRenderer.OnRenderMenuItemBackground*
+- uid: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  commentId: M:SpartanMetrics.ThemedToolStripRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  id: OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  parent: SpartanMetrics.ThemedToolStripRenderer
+  langs:
+  - csharp
+  - vb
+  name: OnRenderItemCheck(ToolStripItemImageRenderEventArgs)
+  nameWithType: ThemedToolStripRenderer.OnRenderItemCheck(ToolStripItemImageRenderEventArgs)
+  fullName: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: OnRenderItemCheck
+    path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+    startLine: 57
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Renders a themed pill highlight behind checked menu item icons instead of the default system-blue square.
+  example: []
+  syntax:
+    content: protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
+    parameters:
+    - id: e
+      type: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+      description: Event arguments containing graphics surface and image bounds.
+    content.vb: Protected Overrides Sub OnRenderItemCheck(e As ToolStripItemImageRenderEventArgs)
+  overridden: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  overload: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemCheck*
+- uid: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  commentId: M:SpartanMetrics.ThemedToolStripRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  id: OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  parent: SpartanMetrics.ThemedToolStripRenderer
+  langs:
+  - csharp
+  - vb
+  name: OnRenderItemText(ToolStripItemTextRenderEventArgs)
+  nameWithType: ThemedToolStripRenderer.OnRenderItemText(ToolStripItemTextRenderEventArgs)
+  fullName: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: OnRenderItemText
+    path: SpartanMetrics/SpartanMetrics/ThemedToolStripRenderer.cs
+    startLine: 70
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Ensures menu item text always maintains high contrast against the active bar or dropdown background.
+  example: []
+  syntax:
+    content: protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+    parameters:
+    - id: e
+      type: System.Windows.Forms.ToolStripItemTextRenderEventArgs
+      description: Event arguments containing text and graphics context.
+    content.vb: Protected Overrides Sub OnRenderItemText(e As ToolStripItemTextRenderEventArgs)
+  overridden: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  overload: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemText*
+references:
+- uid: SpartanMetrics.ThemePalette
+  commentId: T:SpartanMetrics.ThemePalette
+  parent: SpartanMetrics
+  href: SpartanMetrics.ThemePalette.html
+  name: ThemePalette
+  nameWithType: ThemePalette
+  fullName: SpartanMetrics.ThemePalette
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Windows.Forms.ToolStripRenderer
+  commentId: T:System.Windows.Forms.ToolStripRenderer
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer
+  name: ToolStripRenderer
+  nameWithType: ToolStripRenderer
+  fullName: System.Windows.Forms.ToolStripRenderer
+- uid: System.Windows.Forms.ToolStripProfessionalRenderer
+  commentId: T:System.Windows.Forms.ToolStripProfessionalRenderer
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer
+  name: ToolStripProfessionalRenderer
+  nameWithType: ToolStripProfessionalRenderer
+  fullName: System.Windows.Forms.ToolStripProfessionalRenderer
+- uid: System.Windows.Forms.ToolStripProfessionalRenderer.ColorTable
+  commentId: P:System.Windows.Forms.ToolStripProfessionalRenderer.ColorTable
+  parent: System.Windows.Forms.ToolStripProfessionalRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.colortable
+  name: ColorTable
+  nameWithType: ToolStripProfessionalRenderer.ColorTable
+  fullName: System.Windows.Forms.ToolStripProfessionalRenderer.ColorTable
+- uid: System.Windows.Forms.ToolStripProfessionalRenderer.RoundedEdges
+  commentId: P:System.Windows.Forms.ToolStripProfessionalRenderer.RoundedEdges
+  parent: System.Windows.Forms.ToolStripProfessionalRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.roundededges
+  name: RoundedEdges
+  nameWithType: ToolStripProfessionalRenderer.RoundedEdges
+  fullName: System.Windows.Forms.ToolStripProfessionalRenderer.RoundedEdges
+- uid: System.Windows.Forms.ToolStripRenderer.CreateDisabledImage(System.Drawing.Image)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.CreateDisabledImage(System.Drawing.Image)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.createdisabledimage
+  name: CreateDisabledImage(Image)
+  nameWithType: ToolStripRenderer.CreateDisabledImage(Image)
+  fullName: System.Windows.Forms.ToolStripRenderer.CreateDisabledImage(System.Drawing.Image)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.CreateDisabledImage(System.Drawing.Image)
+    name: CreateDisabledImage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.createdisabledimage
+  - name: (
+  - uid: System.Drawing.Image
+    name: Image
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing.image
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.CreateDisabledImage(System.Drawing.Image)
+    name: CreateDisabledImage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.createdisabledimage
+  - name: (
+  - uid: System.Drawing.Image
+    name: Image
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing.image
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawArrow(System.Windows.Forms.ToolStripArrowRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawArrow(System.Windows.Forms.ToolStripArrowRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawarrow
+  name: DrawArrow(ToolStripArrowRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawArrow(ToolStripArrowRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawArrow(System.Windows.Forms.ToolStripArrowRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawArrow(System.Windows.Forms.ToolStripArrowRenderEventArgs)
+    name: DrawArrow
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawarrow
+  - name: (
+  - uid: System.Windows.Forms.ToolStripArrowRenderEventArgs
+    name: ToolStripArrowRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriparrowrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawArrow(System.Windows.Forms.ToolStripArrowRenderEventArgs)
+    name: DrawArrow
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawarrow
+  - name: (
+  - uid: System.Windows.Forms.ToolStripArrowRenderEventArgs
+    name: ToolStripArrowRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriparrowrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripBackground(System.Windows.Forms.ToolStripRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawToolStripBackground(System.Windows.Forms.ToolStripRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripbackground
+  name: DrawToolStripBackground(ToolStripRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawToolStripBackground(ToolStripRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawToolStripBackground(System.Windows.Forms.ToolStripRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripBackground(System.Windows.Forms.ToolStripRenderEventArgs)
+    name: DrawToolStripBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripRenderEventArgs
+    name: ToolStripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripBackground(System.Windows.Forms.ToolStripRenderEventArgs)
+    name: DrawToolStripBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripRenderEventArgs
+    name: ToolStripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawGrip(System.Windows.Forms.ToolStripGripRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawGrip(System.Windows.Forms.ToolStripGripRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawgrip
+  name: DrawGrip(ToolStripGripRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawGrip(ToolStripGripRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawGrip(System.Windows.Forms.ToolStripGripRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawGrip(System.Windows.Forms.ToolStripGripRenderEventArgs)
+    name: DrawGrip
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawgrip
+  - name: (
+  - uid: System.Windows.Forms.ToolStripGripRenderEventArgs
+    name: ToolStripGripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripgriprendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawGrip(System.Windows.Forms.ToolStripGripRenderEventArgs)
+    name: DrawGrip
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawgrip
+  - name: (
+  - uid: System.Windows.Forms.ToolStripGripRenderEventArgs
+    name: ToolStripGripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripgriprendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitembackground
+  name: DrawItemBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawItemBackground(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawItemBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitembackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawItemBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitembackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawImageMargin(System.Windows.Forms.ToolStripRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawImageMargin(System.Windows.Forms.ToolStripRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawimagemargin
+  name: DrawImageMargin(ToolStripRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawImageMargin(ToolStripRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawImageMargin(System.Windows.Forms.ToolStripRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawImageMargin(System.Windows.Forms.ToolStripRenderEventArgs)
+    name: DrawImageMargin
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawimagemargin
+  - name: (
+  - uid: System.Windows.Forms.ToolStripRenderEventArgs
+    name: ToolStripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawImageMargin(System.Windows.Forms.ToolStripRenderEventArgs)
+    name: DrawImageMargin
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawimagemargin
+  - name: (
+  - uid: System.Windows.Forms.ToolStripRenderEventArgs
+    name: ToolStripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawlabelbackground
+  name: DrawLabelBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawLabelBackground(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawLabelBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawlabelbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawLabelBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawlabelbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawbuttonbackground
+  name: DrawButtonBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawButtonBackground(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawButtonBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawbuttonbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawButtonBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawbuttonbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripBorder(System.Windows.Forms.ToolStripRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawToolStripBorder(System.Windows.Forms.ToolStripRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripborder
+  name: DrawToolStripBorder(ToolStripRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawToolStripBorder(ToolStripRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawToolStripBorder(System.Windows.Forms.ToolStripRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripBorder(System.Windows.Forms.ToolStripRenderEventArgs)
+    name: DrawToolStripBorder
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripborder
+  - name: (
+  - uid: System.Windows.Forms.ToolStripRenderEventArgs
+    name: ToolStripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripBorder(System.Windows.Forms.ToolStripRenderEventArgs)
+    name: DrawToolStripBorder
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripborder
+  - name: (
+  - uid: System.Windows.Forms.ToolStripRenderEventArgs
+    name: ToolStripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawDropDownButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawDropDownButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawdropdownbuttonbackground
+  name: DrawDropDownButtonBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawDropDownButtonBackground(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawDropDownButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawDropDownButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawDropDownButtonBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawdropdownbuttonbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawDropDownButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawDropDownButtonBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawdropdownbuttonbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawOverflowButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawOverflowButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawoverflowbuttonbackground
+  name: DrawOverflowButtonBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawOverflowButtonBackground(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawOverflowButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawOverflowButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawOverflowButtonBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawoverflowbuttonbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawOverflowButtonBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawOverflowButtonBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawoverflowbuttonbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawItemImage(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawItemImage(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemimage
+  name: DrawItemImage(ToolStripItemImageRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawItemImage(ToolStripItemImageRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawItemImage(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawItemImage(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+    name: DrawItemImage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemimage
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+    name: ToolStripItemImageRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemimagerendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawItemImage(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+    name: DrawItemImage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemimage
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+    name: ToolStripItemImageRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemimagerendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemcheck
+  name: DrawItemCheck(ToolStripItemImageRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawItemCheck(ToolStripItemImageRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+    name: DrawItemCheck
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemcheck
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+    name: ToolStripItemImageRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemimagerendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+    name: DrawItemCheck
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemcheck
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+    name: ToolStripItemImageRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemimagerendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemtext
+  name: DrawItemText(ToolStripItemTextRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawItemText(ToolStripItemTextRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+    name: DrawItemText
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemtext
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemTextRenderEventArgs
+    name: ToolStripItemTextRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemtextrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+    name: DrawItemText
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawitemtext
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemTextRenderEventArgs
+    name: ToolStripItemTextRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemtextrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawmenuitembackground
+  name: DrawMenuItemBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawMenuItemBackground(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawMenuItemBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawmenuitembackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawMenuItemBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawmenuitembackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawSplitButton(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawSplitButton(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawsplitbutton
+  name: DrawSplitButton(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawSplitButton(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawSplitButton(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawSplitButton(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawSplitButton
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawsplitbutton
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawSplitButton(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawSplitButton
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawsplitbutton
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripStatusLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawToolStripStatusLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripstatuslabelbackground
+  name: DrawToolStripStatusLabelBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawToolStripStatusLabelBackground(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawToolStripStatusLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripStatusLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawToolStripStatusLabelBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripstatuslabelbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripStatusLabelBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: DrawToolStripStatusLabelBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripstatuslabelbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawStatusStripSizingGrip(System.Windows.Forms.ToolStripRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawStatusStripSizingGrip(System.Windows.Forms.ToolStripRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawstatusstripsizinggrip
+  name: DrawStatusStripSizingGrip(ToolStripRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawStatusStripSizingGrip(ToolStripRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawStatusStripSizingGrip(System.Windows.Forms.ToolStripRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawStatusStripSizingGrip(System.Windows.Forms.ToolStripRenderEventArgs)
+    name: DrawStatusStripSizingGrip
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawstatusstripsizinggrip
+  - name: (
+  - uid: System.Windows.Forms.ToolStripRenderEventArgs
+    name: ToolStripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawStatusStripSizingGrip(System.Windows.Forms.ToolStripRenderEventArgs)
+    name: DrawStatusStripSizingGrip
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawstatusstripsizinggrip
+  - name: (
+  - uid: System.Windows.Forms.ToolStripRenderEventArgs
+    name: ToolStripRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawSeparator(System.Windows.Forms.ToolStripSeparatorRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawSeparator(System.Windows.Forms.ToolStripSeparatorRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawseparator
+  name: DrawSeparator(ToolStripSeparatorRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawSeparator(ToolStripSeparatorRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawSeparator(System.Windows.Forms.ToolStripSeparatorRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawSeparator(System.Windows.Forms.ToolStripSeparatorRenderEventArgs)
+    name: DrawSeparator
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawseparator
+  - name: (
+  - uid: System.Windows.Forms.ToolStripSeparatorRenderEventArgs
+    name: ToolStripSeparatorRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripseparatorrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawSeparator(System.Windows.Forms.ToolStripSeparatorRenderEventArgs)
+    name: DrawSeparator
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawseparator
+  - name: (
+  - uid: System.Windows.Forms.ToolStripSeparatorRenderEventArgs
+    name: ToolStripSeparatorRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripseparatorrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripPanelBackground(System.Windows.Forms.ToolStripPanelRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawToolStripPanelBackground(System.Windows.Forms.ToolStripPanelRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstrippanelbackground
+  name: DrawToolStripPanelBackground(ToolStripPanelRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawToolStripPanelBackground(ToolStripPanelRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawToolStripPanelBackground(System.Windows.Forms.ToolStripPanelRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripPanelBackground(System.Windows.Forms.ToolStripPanelRenderEventArgs)
+    name: DrawToolStripPanelBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstrippanelbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripPanelRenderEventArgs
+    name: ToolStripPanelRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstrippanelrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripPanelBackground(System.Windows.Forms.ToolStripPanelRenderEventArgs)
+    name: DrawToolStripPanelBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstrippanelbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripPanelRenderEventArgs
+    name: ToolStripPanelRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstrippanelrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripContentPanelBackground(System.Windows.Forms.ToolStripContentPanelRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripRenderer.DrawToolStripContentPanelBackground(System.Windows.Forms.ToolStripContentPanelRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripcontentpanelbackground
+  name: DrawToolStripContentPanelBackground(ToolStripContentPanelRenderEventArgs)
+  nameWithType: ToolStripRenderer.DrawToolStripContentPanelBackground(ToolStripContentPanelRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripRenderer.DrawToolStripContentPanelBackground(System.Windows.Forms.ToolStripContentPanelRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripContentPanelBackground(System.Windows.Forms.ToolStripContentPanelRenderEventArgs)
+    name: DrawToolStripContentPanelBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripcontentpanelbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripContentPanelRenderEventArgs
+    name: ToolStripContentPanelRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontentpanelrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripRenderer.DrawToolStripContentPanelBackground(System.Windows.Forms.ToolStripContentPanelRenderEventArgs)
+    name: DrawToolStripContentPanelBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.drawtoolstripcontentpanelbackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripContentPanelRenderEventArgs
+    name: ToolStripContentPanelRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontentpanelrendereventargs
+  - name: )
+- uid: System.Windows.Forms.ToolStripRenderer.RenderArrow
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderArrow
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderarrow
+  name: RenderArrow
+  nameWithType: ToolStripRenderer.RenderArrow
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderArrow
+- uid: System.Windows.Forms.ToolStripRenderer.RenderToolStripBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderToolStripBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.rendertoolstripbackground
+  name: RenderToolStripBackground
+  nameWithType: ToolStripRenderer.RenderToolStripBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderToolStripBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderToolStripPanelBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderToolStripPanelBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.rendertoolstrippanelbackground
+  name: RenderToolStripPanelBackground
+  nameWithType: ToolStripRenderer.RenderToolStripPanelBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderToolStripPanelBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderToolStripContentPanelBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderToolStripContentPanelBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.rendertoolstripcontentpanelbackground
+  name: RenderToolStripContentPanelBackground
+  nameWithType: ToolStripRenderer.RenderToolStripContentPanelBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderToolStripContentPanelBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderToolStripBorder
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderToolStripBorder
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.rendertoolstripborder
+  name: RenderToolStripBorder
+  nameWithType: ToolStripRenderer.RenderToolStripBorder
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderToolStripBorder
+- uid: System.Windows.Forms.ToolStripRenderer.RenderButtonBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderButtonBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderbuttonbackground
+  name: RenderButtonBackground
+  nameWithType: ToolStripRenderer.RenderButtonBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderButtonBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderDropDownButtonBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderDropDownButtonBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderdropdownbuttonbackground
+  name: RenderDropDownButtonBackground
+  nameWithType: ToolStripRenderer.RenderDropDownButtonBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderDropDownButtonBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderOverflowButtonBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderOverflowButtonBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderoverflowbuttonbackground
+  name: RenderOverflowButtonBackground
+  nameWithType: ToolStripRenderer.RenderOverflowButtonBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderOverflowButtonBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderGrip
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderGrip
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.rendergrip
+  name: RenderGrip
+  nameWithType: ToolStripRenderer.RenderGrip
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderGrip
+- uid: System.Windows.Forms.ToolStripRenderer.RenderItemBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderItemBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderitembackground
+  name: RenderItemBackground
+  nameWithType: ToolStripRenderer.RenderItemBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderItemBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderItemImage
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderItemImage
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderitemimage
+  name: RenderItemImage
+  nameWithType: ToolStripRenderer.RenderItemImage
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderItemImage
+- uid: System.Windows.Forms.ToolStripRenderer.RenderItemCheck
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderItemCheck
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderitemcheck
+  name: RenderItemCheck
+  nameWithType: ToolStripRenderer.RenderItemCheck
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderItemCheck
+- uid: System.Windows.Forms.ToolStripRenderer.RenderItemText
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderItemText
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderitemtext
+  name: RenderItemText
+  nameWithType: ToolStripRenderer.RenderItemText
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderItemText
+- uid: System.Windows.Forms.ToolStripRenderer.RenderImageMargin
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderImageMargin
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderimagemargin
+  name: RenderImageMargin
+  nameWithType: ToolStripRenderer.RenderImageMargin
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderImageMargin
+- uid: System.Windows.Forms.ToolStripRenderer.RenderLabelBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderLabelBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderlabelbackground
+  name: RenderLabelBackground
+  nameWithType: ToolStripRenderer.RenderLabelBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderLabelBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderMenuItemBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderMenuItemBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.rendermenuitembackground
+  name: RenderMenuItemBackground
+  nameWithType: ToolStripRenderer.RenderMenuItemBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderMenuItemBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderToolStripStatusLabelBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderToolStripStatusLabelBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.rendertoolstripstatuslabelbackground
+  name: RenderToolStripStatusLabelBackground
+  nameWithType: ToolStripRenderer.RenderToolStripStatusLabelBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderToolStripStatusLabelBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderStatusStripSizingGrip
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderStatusStripSizingGrip
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderstatusstripsizinggrip
+  name: RenderStatusStripSizingGrip
+  nameWithType: ToolStripRenderer.RenderStatusStripSizingGrip
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderStatusStripSizingGrip
+- uid: System.Windows.Forms.ToolStripRenderer.RenderSplitButtonBackground
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderSplitButtonBackground
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.rendersplitbuttonbackground
+  name: RenderSplitButtonBackground
+  nameWithType: ToolStripRenderer.RenderSplitButtonBackground
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderSplitButtonBackground
+- uid: System.Windows.Forms.ToolStripRenderer.RenderSeparator
+  commentId: E:System.Windows.Forms.ToolStripRenderer.RenderSeparator
+  parent: System.Windows.Forms.ToolStripRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstriprenderer.renderseparator
+  name: RenderSeparator
+  nameWithType: ToolStripRenderer.RenderSeparator
+  fullName: System.Windows.Forms.ToolStripRenderer.RenderSeparator
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Windows.Forms
+  commentId: N:System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Windows.Forms
+  nameWithType: System.Windows.Forms
+  fullName: System.Windows.Forms
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Forms
+    name: Forms
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms
+- uid: SpartanMetrics.ThemedToolStripRenderer
+  commentId: T:SpartanMetrics.ThemedToolStripRenderer
+  href: SpartanMetrics.ThemedToolStripRenderer.html
+  name: ThemedToolStripRenderer
+  nameWithType: ThemedToolStripRenderer
+  fullName: SpartanMetrics.ThemedToolStripRenderer
+- uid: SpartanMetrics.ThemedToolStripRenderer.#ctor*
+  commentId: Overload:SpartanMetrics.ThemedToolStripRenderer.#ctor
+  href: SpartanMetrics.ThemedToolStripRenderer.html#SpartanMetrics_ThemedToolStripRenderer__ctor_SpartanMetrics_ThemePalette_
+  name: ThemedToolStripRenderer
+  nameWithType: ThemedToolStripRenderer.ThemedToolStripRenderer
+  fullName: SpartanMetrics.ThemedToolStripRenderer.ThemedToolStripRenderer
+  nameWithType.vb: ThemedToolStripRenderer.New
+  fullName.vb: SpartanMetrics.ThemedToolStripRenderer.New
+  name.vb: New
+- uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripProfessionalRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrendermenuitembackground
+  name: OnRenderMenuItemBackground(ToolStripItemRenderEventArgs)
+  nameWithType: ToolStripProfessionalRenderer.OnRenderMenuItemBackground(ToolStripItemRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: OnRenderMenuItemBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrendermenuitembackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderMenuItemBackground(System.Windows.Forms.ToolStripItemRenderEventArgs)
+    name: OnRenderMenuItemBackground
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrendermenuitembackground
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+    name: ToolStripItemRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  - name: )
+- uid: SpartanMetrics.ThemedToolStripRenderer.OnRenderMenuItemBackground*
+  commentId: Overload:SpartanMetrics.ThemedToolStripRenderer.OnRenderMenuItemBackground
+  href: SpartanMetrics.ThemedToolStripRenderer.html#SpartanMetrics_ThemedToolStripRenderer_OnRenderMenuItemBackground_System_Windows_Forms_ToolStripItemRenderEventArgs_
+  name: OnRenderMenuItemBackground
+  nameWithType: ThemedToolStripRenderer.OnRenderMenuItemBackground
+  fullName: SpartanMetrics.ThemedToolStripRenderer.OnRenderMenuItemBackground
+- uid: System.Windows.Forms.ToolStripItemRenderEventArgs
+  commentId: T:System.Windows.Forms.ToolStripItemRenderEventArgs
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemrendereventargs
+  name: ToolStripItemRenderEventArgs
+  nameWithType: ToolStripItemRenderEventArgs
+  fullName: System.Windows.Forms.ToolStripItemRenderEventArgs
+- uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripProfessionalRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrenderitemcheck
+  name: OnRenderItemCheck(ToolStripItemImageRenderEventArgs)
+  nameWithType: ToolStripProfessionalRenderer.OnRenderItemCheck(ToolStripItemImageRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+    name: OnRenderItemCheck
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrenderitemcheck
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+    name: ToolStripItemImageRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemimagerendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemCheck(System.Windows.Forms.ToolStripItemImageRenderEventArgs)
+    name: OnRenderItemCheck
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrenderitemcheck
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+    name: ToolStripItemImageRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemimagerendereventargs
+  - name: )
+- uid: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemCheck*
+  commentId: Overload:SpartanMetrics.ThemedToolStripRenderer.OnRenderItemCheck
+  href: SpartanMetrics.ThemedToolStripRenderer.html#SpartanMetrics_ThemedToolStripRenderer_OnRenderItemCheck_System_Windows_Forms_ToolStripItemImageRenderEventArgs_
+  name: OnRenderItemCheck
+  nameWithType: ThemedToolStripRenderer.OnRenderItemCheck
+  fullName: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemCheck
+- uid: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+  commentId: T:System.Windows.Forms.ToolStripItemImageRenderEventArgs
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemimagerendereventargs
+  name: ToolStripItemImageRenderEventArgs
+  nameWithType: ToolStripItemImageRenderEventArgs
+  fullName: System.Windows.Forms.ToolStripItemImageRenderEventArgs
+- uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  commentId: M:System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  parent: System.Windows.Forms.ToolStripProfessionalRenderer
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrenderitemtext
+  name: OnRenderItemText(ToolStripItemTextRenderEventArgs)
+  nameWithType: ToolStripProfessionalRenderer.OnRenderItemText(ToolStripItemTextRenderEventArgs)
+  fullName: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+  spec.csharp:
+  - uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+    name: OnRenderItemText
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrenderitemtext
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemTextRenderEventArgs
+    name: ToolStripItemTextRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemtextrendereventargs
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Forms.ToolStripProfessionalRenderer.OnRenderItemText(System.Windows.Forms.ToolStripItemTextRenderEventArgs)
+    name: OnRenderItemText
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripprofessionalrenderer.onrenderitemtext
+  - name: (
+  - uid: System.Windows.Forms.ToolStripItemTextRenderEventArgs
+    name: ToolStripItemTextRenderEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemtextrendereventargs
+  - name: )
+- uid: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemText*
+  commentId: Overload:SpartanMetrics.ThemedToolStripRenderer.OnRenderItemText
+  href: SpartanMetrics.ThemedToolStripRenderer.html#SpartanMetrics_ThemedToolStripRenderer_OnRenderItemText_System_Windows_Forms_ToolStripItemTextRenderEventArgs_
+  name: OnRenderItemText
+  nameWithType: ThemedToolStripRenderer.OnRenderItemText
+  fullName: SpartanMetrics.ThemedToolStripRenderer.OnRenderItemText
+- uid: System.Windows.Forms.ToolStripItemTextRenderEventArgs
+  commentId: T:System.Windows.Forms.ToolStripItemTextRenderEventArgs
+  parent: System.Windows.Forms
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitemtextrendereventargs
+  name: ToolStripItemTextRenderEventArgs
+  nameWithType: ToolStripItemTextRenderEventArgs
+  fullName: System.Windows.Forms.ToolStripItemTextRenderEventArgs

@@ -1,0 +1,1567 @@
+### YamlMime:ManagedReference
+items:
+- uid: SpartanMetrics.WeeklyPlanManager
+  commentId: T:SpartanMetrics.WeeklyPlanManager
+  id: WeeklyPlanManager
+  parent: SpartanMetrics
+  children:
+  - SpartanMetrics.WeeklyPlanManager.AutoMatchRange(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime,System.Boolean)
+  - SpartanMetrics.WeeklyPlanManager.AutoMatchWeek(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.DateTime,System.Boolean)
+  - SpartanMetrics.WeeklyPlanManager.CloneEntryToDate(SpartanMetrics.PlannedWorkoutEntry,System.DateTime)
+  - SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.DateTime)
+  - SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.DateTime)
+  - SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon(System.String)
+  - SpartanMetrics.WeeklyPlanManager.DisplayToMiles(System.String,System.Decimal,System.Boolean)
+  - SpartanMetrics.WeeklyPlanManager.GetActivityIcon(System.String)
+  - SpartanMetrics.WeeklyPlanManager.GetSportIconKey(System.String)
+  - SpartanMetrics.WeeklyPlanManager.IconCache
+  - SpartanMetrics.WeeklyPlanManager.Load
+  - SpartanMetrics.WeeklyPlanManager.MetersPerMile
+  - SpartanMetrics.WeeklyPlanManager.MilesToDisplay(System.String,System.Double,System.Boolean)
+  - SpartanMetrics.WeeklyPlanManager.MilesToKm
+  - SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},SpartanMetrics.PlannedWorkoutEntry,System.DateTime,System.Int32)
+  - SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel(System.String)
+  - SpartanMetrics.WeeklyPlanManager.PlanFilePath
+  - SpartanMetrics.WeeklyPlanManager.Save(System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry})
+  - SpartanMetrics.WeeklyPlanManager.SportsMatch(System.String,System.String)
+  - SpartanMetrics.WeeklyPlanManager.YardsPerMile
+  langs:
+  - csharp
+  - vb
+  name: WeeklyPlanManager
+  nameWithType: WeeklyPlanManager
+  fullName: SpartanMetrics.WeeklyPlanManager
+  type: Class
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: WeeklyPlanManager
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 96
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Provides standalone JSON persistence, Garmin/Strava workout auto-matching, unit conversions,
+
+    and shared activity icon rendering for <xref href="SpartanMetrics.WeeklyTrainingPlanForm" data-throw-if-not-resolved="false"></xref> and <xref href="SpartanMetrics.MonthlyTrainingPlanForm" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: internal static class WeeklyPlanManager
+    content.vb: Friend Module WeeklyPlanManager
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: SpartanMetrics.WeeklyPlanManager.MilesToKm
+  commentId: F:SpartanMetrics.WeeklyPlanManager.MilesToKm
+  id: MilesToKm
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: MilesToKm
+  nameWithType: WeeklyPlanManager.MilesToKm
+  fullName: SpartanMetrics.WeeklyPlanManager.MilesToKm
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MilesToKm
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 97
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: internal const double MilesToKm = 1.609344
+    return:
+      type: System.Double
+    content.vb: Friend Const MilesToKm As Double = 1.609344
+- uid: SpartanMetrics.WeeklyPlanManager.YardsPerMile
+  commentId: F:SpartanMetrics.WeeklyPlanManager.YardsPerMile
+  id: YardsPerMile
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: YardsPerMile
+  nameWithType: WeeklyPlanManager.YardsPerMile
+  fullName: SpartanMetrics.WeeklyPlanManager.YardsPerMile
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: YardsPerMile
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 98
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: internal const double YardsPerMile = 1760
+    return:
+      type: System.Double
+    content.vb: Friend Const YardsPerMile As Double = 1760
+- uid: SpartanMetrics.WeeklyPlanManager.MetersPerMile
+  commentId: F:SpartanMetrics.WeeklyPlanManager.MetersPerMile
+  id: MetersPerMile
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: MetersPerMile
+  nameWithType: WeeklyPlanManager.MetersPerMile
+  fullName: SpartanMetrics.WeeklyPlanManager.MetersPerMile
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MetersPerMile
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 99
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  syntax:
+    content: internal const double MetersPerMile = 1609.344
+    return:
+      type: System.Double
+    content.vb: Friend Const MetersPerMile As Double = 1609.344
+- uid: SpartanMetrics.WeeklyPlanManager.IconCache
+  commentId: F:SpartanMetrics.WeeklyPlanManager.IconCache
+  id: IconCache
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: IconCache
+  nameWithType: WeeklyPlanManager.IconCache
+  fullName: SpartanMetrics.WeeklyPlanManager.IconCache
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: IconCache
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 104
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Shared cache of 16x16 activity icons keyed by normalized activity identifier.
+  example: []
+  syntax:
+    content: private static readonly Dictionary<string, Bitmap> IconCache
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,System.Drawing.Bitmap}
+    content.vb: Private Shared ReadOnly IconCache As Dictionary(Of String, Bitmap)
+- uid: SpartanMetrics.WeeklyPlanManager.PlanFilePath
+  commentId: F:SpartanMetrics.WeeklyPlanManager.PlanFilePath
+  id: PlanFilePath
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: PlanFilePath
+  nameWithType: WeeklyPlanManager.PlanFilePath
+  fullName: SpartanMetrics.WeeklyPlanManager.PlanFilePath
+  type: Field
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: PlanFilePath
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 109
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: File path where scheduled training plan entries are persisted (<code>%AppData%\SpartanMetrics\weekly_plan.json</code>).
+  example: []
+  syntax:
+    content: private static readonly string PlanFilePath
+    return:
+      type: System.String
+    content.vb: Private Shared ReadOnly PlanFilePath As String
+- uid: SpartanMetrics.WeeklyPlanManager.Load
+  commentId: M:SpartanMetrics.WeeklyPlanManager.Load
+  id: Load
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: Load()
+  nameWithType: WeeklyPlanManager.Load()
+  fullName: SpartanMetrics.WeeklyPlanManager.Load()
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Load
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 118
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Loads all saved <xref href="SpartanMetrics.PlannedWorkoutEntry" data-throw-if-not-resolved="false"></xref> items from <code>%AppData%\SpartanMetrics\weekly_plan.json</code>.
+  example: []
+  syntax:
+    content: public static List<PlannedWorkoutEntry> Load()
+    return:
+      type: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+      description: A List of WorkoutSummary of scheduled workout entries.
+    content.vb: Public Shared Function Load() As List(Of PlannedWorkoutEntry)
+  overload: SpartanMetrics.WeeklyPlanManager.Load*
+- uid: SpartanMetrics.WeeklyPlanManager.Save(System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry})
+  commentId: M:SpartanMetrics.WeeklyPlanManager.Save(System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry})
+  id: Save(System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry})
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: Save(IEnumerable<PlannedWorkoutEntry>)
+  nameWithType: WeeklyPlanManager.Save(IEnumerable<PlannedWorkoutEntry>)
+  fullName: SpartanMetrics.WeeklyPlanManager.Save(System.Collections.Generic.IEnumerable<SpartanMetrics.PlannedWorkoutEntry>)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: Save
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 134
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Persists all <xref href="SpartanMetrics.PlannedWorkoutEntry" data-throw-if-not-resolved="false"></xref> items to <code>%AppData%\SpartanMetrics\weekly_plan.json</code>.
+  example: []
+  syntax:
+    content: public static void Save(IEnumerable<PlannedWorkoutEntry> entries)
+    parameters:
+    - id: entries
+      type: System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry}
+      description: The collection of training plan entries to save.
+    content.vb: Public Shared Sub Save(entries As IEnumerable(Of PlannedWorkoutEntry))
+  overload: SpartanMetrics.WeeklyPlanManager.Save*
+  nameWithType.vb: WeeklyPlanManager.Save(IEnumerable(Of PlannedWorkoutEntry))
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.Save(System.Collections.Generic.IEnumerable(Of SpartanMetrics.PlannedWorkoutEntry))
+  name.vb: Save(IEnumerable(Of PlannedWorkoutEntry))
+- uid: SpartanMetrics.WeeklyPlanManager.AutoMatchWeek(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.DateTime,System.Boolean)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.AutoMatchWeek(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.DateTime,System.Boolean)
+  id: AutoMatchWeek(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.DateTime,System.Boolean)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: AutoMatchWeek(List<PlannedWorkoutEntry>, List<WorkoutSummary>, DateTime, bool)
+  nameWithType: WeeklyPlanManager.AutoMatchWeek(List<PlannedWorkoutEntry>, List<WorkoutSummary>, DateTime, bool)
+  fullName: SpartanMetrics.WeeklyPlanManager.AutoMatchWeek(System.Collections.Generic.List<SpartanMetrics.PlannedWorkoutEntry>, System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>, System.DateTime, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AutoMatchWeek
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 152
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Matches deduplicated Garmin and Strava workouts in the active Monday–Sunday week to scheduled
+
+    plan entries on the same date and activity (supporting multiple workouts per day without double-counting).
+  example: []
+  syntax:
+    content: public static void AutoMatchWeek(List<PlannedWorkoutEntry> allEntries, List<WorkoutSummary> allWorkouts, DateTime weekMonday, bool overwriteManual)
+    parameters:
+    - id: allEntries
+      type: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+      description: All stored training plan entries.
+    - id: allWorkouts
+      type: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+      description: All loaded Garmin and Strava workouts.
+    - id: weekMonday
+      type: System.DateTime
+      description: The Monday start date of the target week.
+    - id: overwriteManual
+      type: System.Boolean
+      description: True to overwrite manual completion entries; false to preserve them.
+    content.vb: Public Shared Sub AutoMatchWeek(allEntries As List(Of PlannedWorkoutEntry), allWorkouts As List(Of WorkoutSummary), weekMonday As Date, overwriteManual As Boolean)
+  overload: SpartanMetrics.WeeklyPlanManager.AutoMatchWeek*
+  nameWithType.vb: WeeklyPlanManager.AutoMatchWeek(List(Of PlannedWorkoutEntry), List(Of WorkoutSummary), Date, Boolean)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.AutoMatchWeek(System.Collections.Generic.List(Of SpartanMetrics.PlannedWorkoutEntry), System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary), Date, Boolean)
+  name.vb: AutoMatchWeek(List(Of PlannedWorkoutEntry), List(Of WorkoutSummary), Date, Boolean)
+- uid: SpartanMetrics.WeeklyPlanManager.AutoMatchRange(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime,System.Boolean)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.AutoMatchRange(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime,System.Boolean)
+  id: AutoMatchRange(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.Collections.Generic.List{SpartanMetrics.WorkoutSummary},System.DateTime,System.DateTime,System.Boolean)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: AutoMatchRange(List<PlannedWorkoutEntry>, List<WorkoutSummary>, DateTime, DateTime, bool)
+  nameWithType: WeeklyPlanManager.AutoMatchRange(List<PlannedWorkoutEntry>, List<WorkoutSummary>, DateTime, DateTime, bool)
+  fullName: SpartanMetrics.WeeklyPlanManager.AutoMatchRange(System.Collections.Generic.List<SpartanMetrics.PlannedWorkoutEntry>, System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>, System.DateTime, System.DateTime, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: AutoMatchRange
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 169
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Matches deduplicated Garmin and Strava workouts across an inclusive calendar date range
+
+    to scheduled plan entries on the same date and activity.
+  example: []
+  syntax:
+    content: public static void AutoMatchRange(List<PlannedWorkoutEntry> allEntries, List<WorkoutSummary> allWorkouts, DateTime startDate, DateTime endDate, bool overwriteManual)
+    parameters:
+    - id: allEntries
+      type: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+      description: All stored training plan entries.
+    - id: allWorkouts
+      type: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+      description: All loaded Garmin and Strava workouts.
+    - id: startDate
+      type: System.DateTime
+      description: The inclusive first calendar date to match.
+    - id: endDate
+      type: System.DateTime
+      description: The inclusive final calendar date to match.
+    - id: overwriteManual
+      type: System.Boolean
+      description: True to overwrite manual completion entries; false to preserve them.
+    content.vb: Public Shared Sub AutoMatchRange(allEntries As List(Of PlannedWorkoutEntry), allWorkouts As List(Of WorkoutSummary), startDate As Date, endDate As Date, overwriteManual As Boolean)
+  overload: SpartanMetrics.WeeklyPlanManager.AutoMatchRange*
+  nameWithType.vb: WeeklyPlanManager.AutoMatchRange(List(Of PlannedWorkoutEntry), List(Of WorkoutSummary), Date, Date, Boolean)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.AutoMatchRange(System.Collections.Generic.List(Of SpartanMetrics.PlannedWorkoutEntry), System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary), Date, Date, Boolean)
+  name.vb: AutoMatchRange(List(Of PlannedWorkoutEntry), List(Of WorkoutSummary), Date, Date, Boolean)
+- uid: SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.DateTime)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.DateTime)
+  id: CopyPreviousWeek(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.DateTime)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: CopyPreviousWeek(List<PlannedWorkoutEntry>, DateTime)
+  nameWithType: WeeklyPlanManager.CopyPreviousWeek(List<PlannedWorkoutEntry>, DateTime)
+  fullName: SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek(System.Collections.Generic.List<SpartanMetrics.PlannedWorkoutEntry>, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CopyPreviousWeek
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 223
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Copies all planned sessions from the preceding week into &lt;paramref name="targetWeekMonday"/&gt; as fresh Planned entries.
+  example: []
+  syntax:
+    content: public static int CopyPreviousWeek(List<PlannedWorkoutEntry> allEntries, DateTime targetWeekMonday)
+    parameters:
+    - id: allEntries
+      type: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+      description: All stored training plan entries.
+    - id: targetWeekMonday
+      type: System.DateTime
+      description: The Monday start date of the destination week.
+    return:
+      type: System.Int32
+      description: The number of sessions copied from the previous week.
+    content.vb: Public Shared Function CopyPreviousWeek(allEntries As List(Of PlannedWorkoutEntry), targetWeekMonday As Date) As Integer
+  overload: SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek*
+  nameWithType.vb: WeeklyPlanManager.CopyPreviousWeek(List(Of PlannedWorkoutEntry), Date)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek(System.Collections.Generic.List(Of SpartanMetrics.PlannedWorkoutEntry), Date)
+  name.vb: CopyPreviousWeek(List(Of PlannedWorkoutEntry), Date)
+- uid: SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.DateTime)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.DateTime)
+  id: CopyPreviousMonth(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},System.DateTime)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: CopyPreviousMonth(List<PlannedWorkoutEntry>, DateTime)
+  nameWithType: WeeklyPlanManager.CopyPreviousMonth(List<PlannedWorkoutEntry>, DateTime)
+  fullName: SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth(System.Collections.Generic.List<SpartanMetrics.PlannedWorkoutEntry>, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CopyPreviousMonth
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 253
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Copies all scheduled sessions from the preceding calendar month into
+
+    aligned by day-of-month (clamped to the target month's maximum days).
+
+    All stored training plan entries.
+
+    The first day of the destination month.
+
+    The number of sessions copied from the previous month.
+  example: []
+  syntax:
+    content: public static int CopyPreviousMonth(List<PlannedWorkoutEntry> allEntries, DateTime targetMonthFirstDay)
+    parameters:
+    - id: allEntries
+      type: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+    - id: targetMonthFirstDay
+      type: System.DateTime
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function CopyPreviousMonth(allEntries As List(Of PlannedWorkoutEntry), targetMonthFirstDay As Date) As Integer
+  overload: SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth*
+  nameWithType.vb: WeeklyPlanManager.CopyPreviousMonth(List(Of PlannedWorkoutEntry), Date)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth(System.Collections.Generic.List(Of SpartanMetrics.PlannedWorkoutEntry), Date)
+  name.vb: CopyPreviousMonth(List(Of PlannedWorkoutEntry), Date)
+- uid: SpartanMetrics.WeeklyPlanManager.CloneEntryToDate(SpartanMetrics.PlannedWorkoutEntry,System.DateTime)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.CloneEntryToDate(SpartanMetrics.PlannedWorkoutEntry,System.DateTime)
+  id: CloneEntryToDate(SpartanMetrics.PlannedWorkoutEntry,System.DateTime)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: CloneEntryToDate(PlannedWorkoutEntry, DateTime)
+  nameWithType: WeeklyPlanManager.CloneEntryToDate(PlannedWorkoutEntry, DateTime)
+  fullName: SpartanMetrics.WeeklyPlanManager.CloneEntryToDate(SpartanMetrics.PlannedWorkoutEntry, System.DateTime)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CloneEntryToDate
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 282
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Creates a fresh copy of &lt;paramref name="source"/&gt; scheduled on &lt;paramref name="targetDate"/&gt;
+
+    with a new unique identifier and <code>"Planned"</code> status.
+  example: []
+  syntax:
+    content: public static PlannedWorkoutEntry CloneEntryToDate(PlannedWorkoutEntry source, DateTime targetDate)
+    parameters:
+    - id: source
+      type: SpartanMetrics.PlannedWorkoutEntry
+    - id: targetDate
+      type: System.DateTime
+    return:
+      type: SpartanMetrics.PlannedWorkoutEntry
+    content.vb: Public Shared Function CloneEntryToDate(source As PlannedWorkoutEntry, targetDate As Date) As PlannedWorkoutEntry
+  overload: SpartanMetrics.WeeklyPlanManager.CloneEntryToDate*
+  nameWithType.vb: WeeklyPlanManager.CloneEntryToDate(PlannedWorkoutEntry, Date)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.CloneEntryToDate(SpartanMetrics.PlannedWorkoutEntry, Date)
+  name.vb: CloneEntryToDate(PlannedWorkoutEntry, Date)
+- uid: SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},SpartanMetrics.PlannedWorkoutEntry,System.DateTime,System.Int32)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},SpartanMetrics.PlannedWorkoutEntry,System.DateTime,System.Int32)
+  id: MoveEntryToDateAtIndex(System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry},SpartanMetrics.PlannedWorkoutEntry,System.DateTime,System.Int32)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: MoveEntryToDateAtIndex(List<PlannedWorkoutEntry>, PlannedWorkoutEntry, DateTime, int)
+  nameWithType: WeeklyPlanManager.MoveEntryToDateAtIndex(List<PlannedWorkoutEntry>, PlannedWorkoutEntry, DateTime, int)
+  fullName: SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex(System.Collections.Generic.List<SpartanMetrics.PlannedWorkoutEntry>, SpartanMetrics.PlannedWorkoutEntry, System.DateTime, int)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MoveEntryToDateAtIndex
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 302
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Moves &lt;paramref name="entry"/&gt; to &lt;paramref name="targetDate"/&gt; and inserts it at the exact
+
+    zero-based &lt;paramref name="targetIndexWithinDay"/&gt; position among workouts scheduled on that date.
+  example: []
+  syntax:
+    content: public static void MoveEntryToDateAtIndex(List<PlannedWorkoutEntry> allEntries, PlannedWorkoutEntry entry, DateTime targetDate, int targetIndexWithinDay)
+    parameters:
+    - id: allEntries
+      type: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+    - id: entry
+      type: SpartanMetrics.PlannedWorkoutEntry
+    - id: targetDate
+      type: System.DateTime
+    - id: targetIndexWithinDay
+      type: System.Int32
+    content.vb: Public Shared Sub MoveEntryToDateAtIndex(allEntries As List(Of PlannedWorkoutEntry), entry As PlannedWorkoutEntry, targetDate As Date, targetIndexWithinDay As Integer)
+  overload: SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex*
+  nameWithType.vb: WeeklyPlanManager.MoveEntryToDateAtIndex(List(Of PlannedWorkoutEntry), PlannedWorkoutEntry, Date, Integer)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex(System.Collections.Generic.List(Of SpartanMetrics.PlannedWorkoutEntry), SpartanMetrics.PlannedWorkoutEntry, Date, Integer)
+  name.vb: MoveEntryToDateAtIndex(List(Of PlannedWorkoutEntry), PlannedWorkoutEntry, Date, Integer)
+- uid: SpartanMetrics.WeeklyPlanManager.SportsMatch(System.String,System.String)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.SportsMatch(System.String,System.String)
+  id: SportsMatch(System.String,System.String)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: SportsMatch(string, string)
+  nameWithType: WeeklyPlanManager.SportsMatch(string, string)
+  fullName: SpartanMetrics.WeeklyPlanManager.SportsMatch(string, string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: SportsMatch
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 342
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Determines whether a planned activity category matches an imported Garmin or Strava sport name.
+
+    The activity selected in the training plan.
+
+    The sport recorded in the Garmin/Strava activity.
+
+    if the activities match; otherwise, .
+  example: []
+  syntax:
+    content: public static bool SportsMatch(string plannedSport, string actualSport)
+    parameters:
+    - id: plannedSport
+      type: System.String
+    - id: actualSport
+      type: System.String
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function SportsMatch(plannedSport As String, actualSport As String) As Boolean
+  overload: SpartanMetrics.WeeklyPlanManager.SportsMatch*
+  nameWithType.vb: WeeklyPlanManager.SportsMatch(String, String)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.SportsMatch(String, String)
+  name.vb: SportsMatch(String, String)
+- uid: SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel(System.String)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel(System.String)
+  id: NormalizeActivityLabel(System.String)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: NormalizeActivityLabel(string)
+  nameWithType: WeeklyPlanManager.NormalizeActivityLabel(string)
+  fullName: SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: NormalizeActivityLabel
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 372
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Normalizes legacy full sport names (Running, Cycling, Swimming) to concise Activity labels (Run, Bike, Swim).
+
+    The stored sport or activity label.
+
+    The normalized concise Activity label.
+  example: []
+  syntax:
+    content: public static string NormalizeActivityLabel(string sport)
+    parameters:
+    - id: sport
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Public Shared Function NormalizeActivityLabel(sport As String) As String
+  overload: SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel*
+  nameWithType.vb: WeeklyPlanManager.NormalizeActivityLabel(String)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel(String)
+  name.vb: NormalizeActivityLabel(String)
+- uid: SpartanMetrics.WeeklyPlanManager.GetSportIconKey(System.String)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.GetSportIconKey(System.String)
+  id: GetSportIconKey(System.String)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: GetSportIconKey(string)
+  nameWithType: WeeklyPlanManager.GetSportIconKey(string)
+  fullName: SpartanMetrics.WeeklyPlanManager.GetSportIconKey(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetSportIconKey
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 384
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Maps a workout activity name to a normalized icon key for UI rendering.
+
+    The activity name (for example, Run, Bike, Mountain Bike, or Swim).
+
+    A normalized icon identifier string.
+  example: []
+  syntax:
+    content: public static string GetSportIconKey(string sport)
+    parameters:
+    - id: sport
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Public Shared Function GetSportIconKey(sport As String) As String
+  overload: SpartanMetrics.WeeklyPlanManager.GetSportIconKey*
+  nameWithType.vb: WeeklyPlanManager.GetSportIconKey(String)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.GetSportIconKey(String)
+  name.vb: GetSportIconKey(String)
+- uid: SpartanMetrics.WeeklyPlanManager.GetActivityIcon(System.String)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.GetActivityIcon(System.String)
+  id: GetActivityIcon(System.String)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: GetActivityIcon(string)
+  nameWithType: WeeklyPlanManager.GetActivityIcon(string)
+  fullName: SpartanMetrics.WeeklyPlanManager.GetActivityIcon(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: GetActivityIcon
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 422
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: Generates or retrieves a graphical icon representing the specified workout sport or activity category.
+  example: []
+  syntax:
+    content: public static Bitmap GetActivityIcon(string sport)
+    parameters:
+    - id: sport
+      type: System.String
+      description: The normalized sport or activity name (e.g., Run, Bike, Swim, Strength).
+    return:
+      type: System.Drawing.Bitmap
+      description: A <xref href="System.Drawing.Bitmap" data-throw-if-not-resolved="false"></xref> icon corresponding to the given activity.
+    content.vb: Public Shared Function GetActivityIcon(sport As String) As Bitmap
+  overload: SpartanMetrics.WeeklyPlanManager.GetActivityIcon*
+  nameWithType.vb: WeeklyPlanManager.GetActivityIcon(String)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.GetActivityIcon(String)
+  name.vb: GetActivityIcon(String)
+- uid: SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon(System.String)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon(System.String)
+  id: CreateVectorActivityIcon(System.String)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: CreateVectorActivityIcon(string)
+  nameWithType: WeeklyPlanManager.CreateVectorActivityIcon(string)
+  fullName: SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon(string)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: CreateVectorActivityIcon
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 465
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Draws a crisp 16x16 vector badge icon for the specified normalized activity key.
+
+    Normalized activity key returned by .
+
+    A rendered 16x16  icon.
+  example: []
+  syntax:
+    content: private static Bitmap CreateVectorActivityIcon(string key)
+    parameters:
+    - id: key
+      type: System.String
+    return:
+      type: System.Drawing.Bitmap
+    content.vb: Private Shared Function CreateVectorActivityIcon(key As String) As Bitmap
+  overload: SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon*
+  nameWithType.vb: WeeklyPlanManager.CreateVectorActivityIcon(String)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon(String)
+  name.vb: CreateVectorActivityIcon(String)
+- uid: SpartanMetrics.WeeklyPlanManager.DisplayToMiles(System.String,System.Decimal,System.Boolean)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.DisplayToMiles(System.String,System.Decimal,System.Boolean)
+  id: DisplayToMiles(System.String,System.Decimal,System.Boolean)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: DisplayToMiles(string, decimal, bool)
+  nameWithType: WeeklyPlanManager.DisplayToMiles(string, decimal, bool)
+  fullName: SpartanMetrics.WeeklyPlanManager.DisplayToMiles(string, decimal, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: DisplayToMiles
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 555
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Converts a user-entered distance value into canonical miles based on activity and unit mode.
+
+    The workout activity discipline.
+
+    The distance entered in the UI (yd/m for Swim, mi/km otherwise).
+
+    True if Metric units are active; false for Imperial.
+
+    The equivalent distance in miles.
+  example: []
+  syntax:
+    content: public static double DisplayToMiles(string sport, decimal displayValue, bool isMetric)
+    parameters:
+    - id: sport
+      type: System.String
+    - id: displayValue
+      type: System.Decimal
+    - id: isMetric
+      type: System.Boolean
+    return:
+      type: System.Double
+    content.vb: Public Shared Function DisplayToMiles(sport As String, displayValue As Decimal, isMetric As Boolean) As Double
+  overload: SpartanMetrics.WeeklyPlanManager.DisplayToMiles*
+  nameWithType.vb: WeeklyPlanManager.DisplayToMiles(String, Decimal, Boolean)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.DisplayToMiles(String, Decimal, Boolean)
+  name.vb: DisplayToMiles(String, Decimal, Boolean)
+- uid: SpartanMetrics.WeeklyPlanManager.MilesToDisplay(System.String,System.Double,System.Boolean)
+  commentId: M:SpartanMetrics.WeeklyPlanManager.MilesToDisplay(System.String,System.Double,System.Boolean)
+  id: MilesToDisplay(System.String,System.Double,System.Boolean)
+  parent: SpartanMetrics.WeeklyPlanManager
+  langs:
+  - csharp
+  - vb
+  name: MilesToDisplay(string, double, bool)
+  nameWithType: WeeklyPlanManager.MilesToDisplay(string, double, bool)
+  fullName: SpartanMetrics.WeeklyPlanManager.MilesToDisplay(string, double, bool)
+  type: Method
+  source:
+    remote:
+      path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+      branch: main
+      repo: https://github.com/cnaustin/SpartanMetrics.git
+    id: MilesToDisplay
+    path: SpartanMetrics/SpartanMetrics/WeeklyPlanManager.cs
+    startLine: 570
+  assemblies:
+  - SpartanMetrics
+  namespace: SpartanMetrics
+  summary: >-
+    Converts canonical miles into the appropriate display unit (yd/m for Swim, mi/km otherwise).
+
+    The workout activity discipline.
+
+    The stored distance in canonical miles.
+
+    True if Metric units are active; false for Imperial.
+
+    The rounded display value.
+  example: []
+  syntax:
+    content: public static decimal MilesToDisplay(string sport, double miles, bool isMetric)
+    parameters:
+    - id: sport
+      type: System.String
+    - id: miles
+      type: System.Double
+    - id: isMetric
+      type: System.Boolean
+    return:
+      type: System.Decimal
+    content.vb: Public Shared Function MilesToDisplay(sport As String, miles As Double, isMetric As Boolean) As Decimal
+  overload: SpartanMetrics.WeeklyPlanManager.MilesToDisplay*
+  nameWithType.vb: WeeklyPlanManager.MilesToDisplay(String, Double, Boolean)
+  fullName.vb: SpartanMetrics.WeeklyPlanManager.MilesToDisplay(String, Double, Boolean)
+  name.vb: MilesToDisplay(String, Double, Boolean)
+references:
+- uid: SpartanMetrics.WeeklyTrainingPlanForm
+  commentId: T:SpartanMetrics.WeeklyTrainingPlanForm
+  href: SpartanMetrics.WeeklyTrainingPlanForm.html
+  name: WeeklyTrainingPlanForm
+  nameWithType: WeeklyTrainingPlanForm
+  fullName: SpartanMetrics.WeeklyTrainingPlanForm
+- uid: SpartanMetrics.MonthlyTrainingPlanForm
+  commentId: T:SpartanMetrics.MonthlyTrainingPlanForm
+  href: SpartanMetrics.MonthlyTrainingPlanForm.html
+  name: MonthlyTrainingPlanForm
+  nameWithType: MonthlyTrainingPlanForm
+  fullName: SpartanMetrics.MonthlyTrainingPlanForm
+- uid: SpartanMetrics
+  commentId: N:SpartanMetrics
+  name: SpartanMetrics
+  nameWithType: SpartanMetrics
+  fullName: SpartanMetrics
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.Collections.Generic.Dictionary{System.String,System.Drawing.Bitmap}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,System.Drawing.Bitmap}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, Bitmap>
+  nameWithType: Dictionary<string, Bitmap>
+  fullName: System.Collections.Generic.Dictionary<string, System.Drawing.Bitmap>
+  nameWithType.vb: Dictionary(Of String, Bitmap)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, System.Drawing.Bitmap)
+  name.vb: Dictionary(Of String, Bitmap)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Drawing.Bitmap
+    name: Bitmap
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing.bitmap
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Drawing.Bitmap
+    name: Bitmap
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing.bitmap
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: SpartanMetrics.PlannedWorkoutEntry
+  commentId: T:SpartanMetrics.PlannedWorkoutEntry
+  parent: SpartanMetrics
+  href: SpartanMetrics.PlannedWorkoutEntry.html
+  name: PlannedWorkoutEntry
+  nameWithType: PlannedWorkoutEntry
+  fullName: SpartanMetrics.PlannedWorkoutEntry
+- uid: SpartanMetrics.WeeklyPlanManager.Load*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.Load
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_Load
+  name: Load
+  nameWithType: WeeklyPlanManager.Load
+  fullName: SpartanMetrics.WeeklyPlanManager.Load
+- uid: System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.PlannedWorkoutEntry}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<PlannedWorkoutEntry>
+  nameWithType: List<PlannedWorkoutEntry>
+  fullName: System.Collections.Generic.List<SpartanMetrics.PlannedWorkoutEntry>
+  nameWithType.vb: List(Of PlannedWorkoutEntry)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.PlannedWorkoutEntry)
+  name.vb: List(Of PlannedWorkoutEntry)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    href: SpartanMetrics.PlannedWorkoutEntry.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    href: SpartanMetrics.PlannedWorkoutEntry.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.WeeklyPlanManager.Save*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.Save
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_Save_System_Collections_Generic_IEnumerable_SpartanMetrics_PlannedWorkoutEntry__
+  name: Save
+  nameWithType: WeeklyPlanManager.Save
+  fullName: SpartanMetrics.WeeklyPlanManager.Save
+- uid: System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry}
+  commentId: T:System.Collections.Generic.IEnumerable{SpartanMetrics.PlannedWorkoutEntry}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<PlannedWorkoutEntry>
+  nameWithType: IEnumerable<PlannedWorkoutEntry>
+  fullName: System.Collections.Generic.IEnumerable<SpartanMetrics.PlannedWorkoutEntry>
+  nameWithType.vb: IEnumerable(Of PlannedWorkoutEntry)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of SpartanMetrics.PlannedWorkoutEntry)
+  name.vb: IEnumerable(Of PlannedWorkoutEntry)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    href: SpartanMetrics.PlannedWorkoutEntry.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.PlannedWorkoutEntry
+    name: PlannedWorkoutEntry
+    href: SpartanMetrics.PlannedWorkoutEntry.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: SpartanMetrics.WeeklyPlanManager.AutoMatchWeek*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.AutoMatchWeek
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_AutoMatchWeek_System_Collections_Generic_List_SpartanMetrics_PlannedWorkoutEntry__System_Collections_Generic_List_SpartanMetrics_WorkoutSummary__System_DateTime_System_Boolean_
+  name: AutoMatchWeek
+  nameWithType: WeeklyPlanManager.AutoMatchWeek
+  fullName: SpartanMetrics.WeeklyPlanManager.AutoMatchWeek
+- uid: System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  commentId: T:System.Collections.Generic.List{SpartanMetrics.WorkoutSummary}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<WorkoutSummary>
+  nameWithType: List<WorkoutSummary>
+  fullName: System.Collections.Generic.List<SpartanMetrics.WorkoutSummary>
+  nameWithType.vb: List(Of WorkoutSummary)
+  fullName.vb: System.Collections.Generic.List(Of SpartanMetrics.WorkoutSummary)
+  name.vb: List(Of WorkoutSummary)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: SpartanMetrics.WorkoutSummary
+    name: WorkoutSummary
+    href: SpartanMetrics.WorkoutSummary.html
+  - name: )
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: SpartanMetrics.WeeklyPlanManager.AutoMatchRange*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.AutoMatchRange
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_AutoMatchRange_System_Collections_Generic_List_SpartanMetrics_PlannedWorkoutEntry__System_Collections_Generic_List_SpartanMetrics_WorkoutSummary__System_DateTime_System_DateTime_System_Boolean_
+  name: AutoMatchRange
+  nameWithType: WeeklyPlanManager.AutoMatchRange
+  fullName: SpartanMetrics.WeeklyPlanManager.AutoMatchRange
+- uid: SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_CopyPreviousWeek_System_Collections_Generic_List_SpartanMetrics_PlannedWorkoutEntry__System_DateTime_
+  name: CopyPreviousWeek
+  nameWithType: WeeklyPlanManager.CopyPreviousWeek
+  fullName: SpartanMetrics.WeeklyPlanManager.CopyPreviousWeek
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_CopyPreviousMonth_System_Collections_Generic_List_SpartanMetrics_PlannedWorkoutEntry__System_DateTime_
+  name: CopyPreviousMonth
+  nameWithType: WeeklyPlanManager.CopyPreviousMonth
+  fullName: SpartanMetrics.WeeklyPlanManager.CopyPreviousMonth
+- uid: SpartanMetrics.WeeklyPlanManager.CloneEntryToDate*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.CloneEntryToDate
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_CloneEntryToDate_SpartanMetrics_PlannedWorkoutEntry_System_DateTime_
+  name: CloneEntryToDate
+  nameWithType: WeeklyPlanManager.CloneEntryToDate
+  fullName: SpartanMetrics.WeeklyPlanManager.CloneEntryToDate
+- uid: SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_MoveEntryToDateAtIndex_System_Collections_Generic_List_SpartanMetrics_PlannedWorkoutEntry__SpartanMetrics_PlannedWorkoutEntry_System_DateTime_System_Int32_
+  name: MoveEntryToDateAtIndex
+  nameWithType: WeeklyPlanManager.MoveEntryToDateAtIndex
+  fullName: SpartanMetrics.WeeklyPlanManager.MoveEntryToDateAtIndex
+- uid: SpartanMetrics.WeeklyPlanManager.SportsMatch*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.SportsMatch
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_SportsMatch_System_String_System_String_
+  name: SportsMatch
+  nameWithType: WeeklyPlanManager.SportsMatch
+  fullName: SpartanMetrics.WeeklyPlanManager.SportsMatch
+- uid: SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_NormalizeActivityLabel_System_String_
+  name: NormalizeActivityLabel
+  nameWithType: WeeklyPlanManager.NormalizeActivityLabel
+  fullName: SpartanMetrics.WeeklyPlanManager.NormalizeActivityLabel
+- uid: SpartanMetrics.WeeklyPlanManager.GetSportIconKey*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.GetSportIconKey
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_GetSportIconKey_System_String_
+  name: GetSportIconKey
+  nameWithType: WeeklyPlanManager.GetSportIconKey
+  fullName: SpartanMetrics.WeeklyPlanManager.GetSportIconKey
+- uid: System.Drawing.Bitmap
+  commentId: T:System.Drawing.Bitmap
+  parent: System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.drawing.bitmap
+  name: Bitmap
+  nameWithType: Bitmap
+  fullName: System.Drawing.Bitmap
+- uid: SpartanMetrics.WeeklyPlanManager.GetActivityIcon*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.GetActivityIcon
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_GetActivityIcon_System_String_
+  name: GetActivityIcon
+  nameWithType: WeeklyPlanManager.GetActivityIcon
+  fullName: SpartanMetrics.WeeklyPlanManager.GetActivityIcon
+- uid: System.Drawing
+  commentId: N:System.Drawing
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Drawing
+  nameWithType: System.Drawing
+  fullName: System.Drawing
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Drawing
+    name: Drawing
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.drawing
+- uid: SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_CreateVectorActivityIcon_System_String_
+  name: CreateVectorActivityIcon
+  nameWithType: WeeklyPlanManager.CreateVectorActivityIcon
+  fullName: SpartanMetrics.WeeklyPlanManager.CreateVectorActivityIcon
+- uid: SpartanMetrics.WeeklyPlanManager.DisplayToMiles*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.DisplayToMiles
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_DisplayToMiles_System_String_System_Decimal_System_Boolean_
+  name: DisplayToMiles
+  nameWithType: WeeklyPlanManager.DisplayToMiles
+  fullName: SpartanMetrics.WeeklyPlanManager.DisplayToMiles
+- uid: System.Decimal
+  commentId: T:System.Decimal
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.decimal
+  name: decimal
+  nameWithType: decimal
+  fullName: decimal
+  nameWithType.vb: Decimal
+  fullName.vb: Decimal
+  name.vb: Decimal
+- uid: SpartanMetrics.WeeklyPlanManager.MilesToDisplay*
+  commentId: Overload:SpartanMetrics.WeeklyPlanManager.MilesToDisplay
+  href: SpartanMetrics.WeeklyPlanManager.html#SpartanMetrics_WeeklyPlanManager_MilesToDisplay_System_String_System_Double_System_Boolean_
+  name: MilesToDisplay
+  nameWithType: WeeklyPlanManager.MilesToDisplay
+  fullName: SpartanMetrics.WeeklyPlanManager.MilesToDisplay
